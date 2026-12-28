@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -26,9 +26,9 @@ ErrorOr<LocalResource, ByteString> load_about_page(URL::URL const& url)
     auto serialized_path = URL::percent_decode(url.serialize_path());
     auto target_file = ByteString::formatted("{}.html", serialized_path);
 
-    auto about_directory = MUST(Core::Resource::load_from_uri("resource://ladybird/about-pages"_string));
+    auto about_directory = MUST(Core::Resource::load_from_uri("resource://webroxi/about-pages"_string));
     if (about_directory->children().contains_slow(target_file.view())) {
-        auto resource = Core::Resource::load_from_uri(ByteString::formatted("resource://ladybird/about-pages/{}", target_file));
+        auto resource = Core::Resource::load_from_uri(ByteString::formatted("resource://webroxi/about-pages/{}", target_file));
         if (!resource.is_error()) {
             auto data = TRY(copy_bytes(resource.value()->data()));
             return LocalResource {

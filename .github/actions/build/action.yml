@@ -1,6 +1,6 @@
-name: 'Build'
+﻿name: 'Build'
 description: 'Configures, builds and installs Lagom into Build/ and Install/'
-author: 'Ladybird'
+author: 'webroxi'
 
 inputs:
   os:
@@ -56,7 +56,7 @@ runs:
       id: 'build-parameters'
       shell: bash
       run: |
-        CMAKE_OPTIONS="-DLADYBIRD_BASELINE_CPU_TARGET=ON"
+        CMAKE_OPTIONS="-DWEBROXI_BASELINE_CPU_TARGET=ON"
         if ${{ inputs.os == 'Linux' }} ; then
           if ${{ inputs.build_preset == 'Distribution' }} && [[ -r /etc/os-release ]]; then
             # shellcheck source=/dev/null
@@ -64,7 +64,7 @@ runs:
 
             # Ubuntu 26.04 is the first release with Qt 6.10 or newer.
             if [[ "${ID:-}" == 'ubuntu' && -n "${VERSION_ID:-}" ]] && dpkg --compare-versions "$VERSION_ID" lt 26; then
-              CMAKE_OPTIONS="$CMAKE_OPTIONS -DLADYBIRD_BUILD_QT=ON"
+              CMAKE_OPTIONS="$CMAKE_OPTIONS -DWEBROXI_BUILD_QT=ON"
             fi
           fi
 
@@ -138,7 +138,7 @@ runs:
           -DPython3_EXECUTABLE=${{ env.pythonLocation }}/bin/python \
           -DCMAKE_C_COMPILER=${{ steps.build-parameters.outputs.host_cc }} \
           -DCMAKE_CXX_COMPILER=${{ steps.build-parameters.outputs.host_cxx }} \
-          "-DLADYBIRD_VERSION=${RELEASE_VERSION}"
+          "-DWEBROXI_VERSION=${RELEASE_VERSION}"
 
     - name: Create Build Environment (Windows)
       if: ${{ inputs.os == 'Windows' }}
@@ -146,7 +146,7 @@ runs:
       shell: pwsh
       run: |
         cmake --preset ${{ inputs.build_preset }} -B Build `
-          -DLADYBIRD_BASELINE_CPU_TARGET=ON
+          -DWEBROXI_BASELINE_CPU_TARGET=ON
 
     - name: Create Build Environment (Fuzzers)
       if: ${{ inputs.build_preset == 'Fuzzers' }}

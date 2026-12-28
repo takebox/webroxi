@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -15,7 +15,7 @@ use super::visitor::{Trace, Visitor};
 use crate::layout::cell::Gc;
 
 /// A type whose GC pointers do not keep their cells alive: wherever a value of it is, the pointers to cells that a
-/// collection frees are cleared before anything reads them. Ladybird's Rust GC lints accept such values in a Box or a
+/// collection frees are cleared before anything reads them. webroxi's Rust GC lints accept such values in a Box or a
 /// Vec.
 ///
 /// # Safety

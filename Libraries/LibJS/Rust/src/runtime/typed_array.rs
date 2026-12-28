@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -712,9 +712,9 @@ impl TypedArrayBase {
             // a. Let length be TypedArrayLength(taRecord).
             let length = typed_array_length(&typed_array_record);
 
-            // b. For each integer i such that 0 ≤ i < length, in ascending order, do
+            // b. For each integer i such that 0 â‰¤ i < length, in ascending order, do
             for i in 0..length {
-                // i. Append ! ToString(𝔽(i)) to keys.
+                // i. Append ! ToString(ð”½(i)) to keys.
                 keys.push(Value::from_string(PrimitiveString::create_from_unsigned_integer(
                     vm, i as u64,
                 )));
@@ -811,7 +811,7 @@ pub fn typed_array_byte_length(typed_array_record: &TypedArrayWithBufferWitness)
     // 6. Let elementSize be TypedArrayElementSize(O).
     let element_size = object.element_size();
 
-    // 7. Return length × elementSize.
+    // 7. Return length Ã— elementSize.
     length * element_size
 }
 
@@ -876,7 +876,7 @@ pub fn is_typed_array_out_of_bounds(typed_array_record: &TypedArrayWithBufferWit
         // a. Let elementSize be TypedArrayElementSize(O).
         let element_size = object.element_size();
 
-        // b. Let byteOffsetEnd be byteOffsetStart + O.[[ArrayLength]] × elementSize.
+        // b. Let byteOffsetEnd be byteOffsetStart + O.[[ArrayLength]] Ã— elementSize.
         byte_offset_start + object.array_length().length() * element_size
     };
 
@@ -918,7 +918,7 @@ pub fn is_valid_integer_index(typed_array: &TypedArrayBase, property_index: Cano
     }
 
     // 2. If IsIntegralNumber(index) is false, return false.
-    // 3. If index is -0𝔽, return false.
+    // 3. If index is -0ð”½, return false.
     if !property_index.is_index() {
         return false;
     }
@@ -953,7 +953,7 @@ pub fn is_valid_integer_index_slow_case(typed_array: &TypedArrayBase, property_i
     // 7. Let length be TypedArrayLength(taRecord).
     let length = typed_array_length(&typed_array_record);
 
-    // 8. If ℝ(index) < 0 or ℝ(index) ≥ length, return false.
+    // 8. If â„(index) < 0 or â„(index) â‰¥ length, return false.
     if property_index.as_index() as usize >= length {
         return false;
     }
@@ -973,7 +973,7 @@ pub fn typed_array_get_element(vm: &Vm, typed_array: &TypedArrayBase, property_i
     let offset = typed_array.byte_offset();
 
     // 3. Let elementSize be TypedArrayElementSize(O).
-    // 4. Let byteIndexInBuffer be (ℝ(index) × elementSize) + offset.
+    // 4. Let byteIndexInBuffer be (â„(index) Ã— elementSize) + offset.
     let byte_index_in_buffer = property_index.as_index() as usize * typed_array.element_size() + offset;
 
     // 5. Let elementType be TypedArrayElementType(O).
@@ -1010,7 +1010,7 @@ pub fn typed_array_set_element(
     let offset = typed_array.byte_offset();
 
     // b. Let elementSize be TypedArrayElementSize(O).
-    // c. Let byteIndexInBuffer be (ℝ(index) × elementSize) + offset.
+    // c. Let byteIndexInBuffer be (â„(index) Ã— elementSize) + offset.
     let byte_index_in_buffer = property_index.as_index() as usize * typed_array.element_size() + offset;
 
     // d. Let elementType be TypedArrayElementType(O).
@@ -1057,7 +1057,7 @@ pub fn initialize_typed_array_from_array_buffer(
     // 2. Let offset be ? ToIndex(byteOffset).
     let offset = byte_offset.to_index(vm)? as usize;
 
-    // 3. If offset modulo elementSize ≠ 0, throw a RangeError exception.
+    // 3. If offset modulo elementSize â‰  0, throw a RangeError exception.
     if !offset.is_multiple_of(element_size) {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -1107,7 +1107,7 @@ pub fn initialize_typed_array_from_array_buffer(
 
         // a. If length is undefined, then
         if length.is_undefined() {
-            // i. If bufferByteLength modulo elementSize ≠ 0, throw a RangeError exception.
+            // i. If bufferByteLength modulo elementSize â‰  0, throw a RangeError exception.
             if !buffer_byte_length.is_multiple_of(element_size) {
                 return vm.throw_completion(
                     ErrorKind::RangeError,
@@ -1129,7 +1129,7 @@ pub fn initialize_typed_array_from_array_buffer(
         }
         // b. Else,
         else {
-            // i. Let newByteLength be newLength × elementSize.
+            // i. Let newByteLength be newLength Ã— elementSize.
             let Some(byte_length) = new_length.checked_mul(element_size) else {
                 return vm.throw_completion(ErrorKind::RangeError, ErrorType::InvalidLength, &[&"typed array"]);
             };
@@ -1205,7 +1205,7 @@ fn initialize_typed_array_from_typed_array(
     // 9. Let elementLength be TypedArrayLength(srcRecord).
     let element_length = typed_array_length(&source_record);
 
-    // 10. Let byteLength be elementSize × elementLength.
+    // 10. Let byteLength be elementSize Ã— elementLength.
     validate_typed_array_length(vm, element_length, element_size)?;
     let byte_length = element_size * element_length;
 
@@ -1302,7 +1302,7 @@ fn allocate_typed_array_buffer(vm: &Vm, typed_array: &TypedArrayBase, length: us
     let element_size = typed_array.element_size();
     validate_typed_array_length(vm, length, element_size)?;
 
-    // 3. Let byteLength be elementSize × length.
+    // 3. Let byteLength be elementSize Ã— length.
     let byte_length = element_size * length;
 
     // 4. Let data be ? AllocateArrayBuffer(%ArrayBuffer%, byteLength).
@@ -1343,7 +1343,7 @@ pub(crate) fn iterable_to_list(
     iterator_to_list(vm, &get_iterator_from_method_impl(vm, source, using_iterator)?)
 }
 
-/// OPTIMIZATION: Performs TypedArraySetElement(typedArray, 𝔽(k), values[k]) for every k at once, if that cannot be
+/// OPTIMIZATION: Performs TypedArraySetElement(typedArray, ð”½(k), values[k]) for every k at once, if that cannot be
 /// observed: the values are numbers, whose conversion runs no code, for a typed array of numbers whose elements at
 /// those indices are valid, in a buffer that is not shared. Returns whether it did.
 pub(crate) fn set_elements_to_numbers_if_unobservable(typed_array: &TypedArrayBase, values: &[Value]) -> bool {
@@ -1411,7 +1411,7 @@ fn initialize_typed_array_from_array_like(
     // 3. Let k be 0.
     // 4. Repeat, while k < len,
     for k in 0..length {
-        // a. Let Pk be ! ToString(𝔽(k)).
+        // a. Let Pk be ! ToString(ð”½(k)).
         // b. Let kValue be ? Get(arrayLike, Pk).
         let k_value = array_like.get(vm, &PropertyKey::from_number(k))?;
 
@@ -1451,7 +1451,7 @@ fn initialize_typed_array_from_list(
     // 3. Let k be 0.
     // 4. Repeat, while k < len,
     for k in 0..length {
-        // a. Let Pk be ! ToString(𝔽(k)).
+        // a. Let Pk be ! ToString(ð”½(k)).
         // b. Let kValue be the first element of values and remove that element from values.
         let value = list.get(k).expect("the index is in bounds");
 
@@ -1496,7 +1496,7 @@ pub fn typed_array_create(
         // b. Let length be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // c. If length < ℝ(argumentList[0]), throw a TypeError exception.
+        // c. If length < â„(argumentList[0]), throw a TypeError exception.
         if (length as f64) < first_argument {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::InvalidLength, &[&"typed array"]);
         }
@@ -1560,11 +1560,11 @@ pub fn compare_typed_array_elements(
 
     // 2. If comparefn is not undefined, then
     if let Some(comparefn) = comparefn {
-        // a. Let v be ? ToNumber(? Call(comparefn, undefined, « x, y »)).
+        // a. Let v be ? ToNumber(? Call(comparefn, undefined, Â« x, y Â»)).
         let value = call_function_object(vm, comparefn, Value::UNDEFINED, &[x, y])?;
         let value_number = value.to_number(vm)?;
 
-        // b. If v is NaN, return +0𝔽.
+        // b. If v is NaN, return +0ð”½.
         if value_number.is_nan() {
             return Ok(0.0);
         }
@@ -1573,22 +1573,22 @@ pub fn compare_typed_array_elements(
         return Ok(value_number.as_f64());
     }
 
-    // 3. If x and y are both NaN, return +0𝔽.
+    // 3. If x and y are both NaN, return +0ð”½.
     if x.is_nan() && y.is_nan() {
         return Ok(0.0);
     }
 
-    // 4. If x is NaN, return 1𝔽.
+    // 4. If x is NaN, return 1ð”½.
     if x.is_nan() {
         return Ok(1.0);
     }
 
-    // 5. If y is NaN, return -1𝔽.
+    // 5. If y is NaN, return -1ð”½.
     if y.is_nan() {
         return Ok(-1.0);
     }
 
-    // 6. If x < y, return -1𝔽.
+    // 6. If x < y, return -1ð”½.
     let is_less_than = if x.is_bigint() {
         x.as_bigint().big_integer() < y.as_bigint().big_integer()
     } else {
@@ -1598,7 +1598,7 @@ pub fn compare_typed_array_elements(
         return Ok(-1.0);
     }
 
-    // 7. If x > y, return 1𝔽.
+    // 7. If x > y, return 1ð”½.
     let is_greater_than = if x.is_bigint() {
         x.as_bigint().big_integer() > y.as_bigint().big_integer()
     } else {
@@ -1608,17 +1608,17 @@ pub fn compare_typed_array_elements(
         return Ok(1.0);
     }
 
-    // 8. If x is -0𝔽 and y is +0𝔽, return -1𝔽.
+    // 8. If x is -0ð”½ and y is +0ð”½, return -1ð”½.
     if x.is_negative_zero() && y.is_positive_zero() {
         return Ok(-1.0);
     }
 
-    // 9. If x is +0𝔽 and y is -0𝔽, return 1𝔽.
+    // 9. If x is +0ð”½ and y is -0ð”½, return 1ð”½.
     if x.is_positive_zero() && y.is_negative_zero() {
         return Ok(1.0);
     }
 
-    // 10. Return +0𝔽.
+    // 10. Return +0ð”½.
     Ok(0.0)
 }
 

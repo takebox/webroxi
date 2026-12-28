@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -335,13 +335,13 @@ impl DurationFormat {
 impl IntlObject for DurationFormat {
     // 13.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.DurationFormat-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « "nu" ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« "nu" Â».
         &["nu"]
     }
 
     // 13.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.DurationFormat-internal-slots
     fn resolution_option_descriptors<'vm>(&self, vm: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « { [[Key]]: "nu", [[Property]]: "numberingSystem" } ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« { [[Key]]: "nu", [[Property]]: "numberingSystem" } Â».
         vec![ResolutionOptionDescriptor::string("nu", &vm.names.numberingSystem)]
     }
 }
@@ -679,7 +679,7 @@ pub fn get_duration_unit_options(
     // 5. Let displayField be the string-concatenation of unit and "Display".
     let display_field = unit_to_display_property_key(vm, unit);
 
-    // 6. Let display be ? GetOption(options, displayField, STRING, « "auto", "always" », displayDefault).
+    // 6. Let display be ? GetOption(options, displayField, STRING, Â« "auto", "always" Â», displayDefault).
     let display_value = get_option(
         vm,
         options,
@@ -812,7 +812,7 @@ pub fn format_numeric_hours(
 
     // 7. If hoursStyle is "2-digit", then
     if hours_style == ValueStyle::TwoDigit {
-        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2𝔽).
+        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2ð”½).
         number_format_options
             .create_data_property_or_throw(vm, &names.minimumIntegerDigits, Value::from_i32(2))
             .must();
@@ -831,7 +831,7 @@ pub fn format_numeric_hours(
         .create_data_property_or_throw(vm, &names.useGrouping, Value::from_bool(false))
         .must();
 
-    // 10. Let nf be ! Construct(%Intl.NumberFormat%, « durationFormat.[[Locale]], nfOpts »).
+    // 10. Let nf be ! Construct(%Intl.NumberFormat%, Â« durationFormat.[[Locale]], nfOpts Â»).
     let number_format = construct_number_format(vm, &duration_format, number_format_options);
 
     // 11. Let hoursParts be PartitionNumberPattern(nf, hoursValue).
@@ -903,7 +903,7 @@ pub fn format_numeric_minutes(
 
     // 8. If minutesStyle is "2-digit", then
     if minutes_style == ValueStyle::TwoDigit {
-        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2𝔽).
+        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2ð”½).
         number_format_options
             .create_data_property_or_throw(vm, &names.minimumIntegerDigits, Value::from_i32(2))
             .must();
@@ -922,7 +922,7 @@ pub fn format_numeric_minutes(
         .create_data_property_or_throw(vm, &names.useGrouping, Value::from_bool(false))
         .must();
 
-    // 11. Let nf be ! Construct(%Intl.NumberFormat%, « durationFormat.[[Locale]], nfOpts »).
+    // 11. Let nf be ! Construct(%Intl.NumberFormat%, Â« durationFormat.[[Locale]], nfOpts Â»).
     let number_format = construct_number_format(vm, &duration_format, number_format_options);
 
     // 12. Let minutesParts be PartitionNumberPattern(nf, minutesValue).
@@ -994,7 +994,7 @@ pub fn format_numeric_seconds(
 
     // 8. If secondsStyle is "2-digit", then
     if seconds_style == ValueStyle::TwoDigit {
-        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2𝔽).
+        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumIntegerDigits", 2ð”½).
         number_format_options
             .create_data_property_or_throw(vm, &names.minimumIntegerDigits, Value::from_i32(2))
             .must();
@@ -1016,12 +1016,12 @@ pub fn format_numeric_seconds(
     // 11. Let fractionDigits be durationFormat.[[FractionalDigits]].
     // 12. If fractionDigits is undefined, then
     if !duration_format.has_fractional_digits() {
-        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "maximumFractionDigits", 9𝔽).
+        // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "maximumFractionDigits", 9ð”½).
         number_format_options
             .create_data_property_or_throw(vm, &names.maximumFractionDigits, Value::from_i32(9))
             .must();
 
-        // b. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumFractionDigits", +0𝔽).
+        // b. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumFractionDigits", +0ð”½).
         number_format_options
             .create_data_property_or_throw(vm, &names.minimumFractionDigits, Value::from_i32(0))
             .must();
@@ -1054,7 +1054,7 @@ pub fn format_numeric_seconds(
         .create_data_property_or_throw(vm, &names.roundingMode, string_value(vm, "trunc"))
         .must();
 
-    // 15. Let nf be ! Construct(%Intl.NumberFormat%, « durationFormat.[[Locale]], nfOpts »).
+    // 15. Let nf be ! Construct(%Intl.NumberFormat%, Â« durationFormat.[[Locale]], nfOpts Â»).
     let number_format = construct_number_format(vm, &duration_format, number_format_options);
 
     // 16. Let secondsParts be PartitionNumberPattern(nf, secondsValue).
@@ -1264,7 +1264,7 @@ pub fn list_format_parts(
         .create_data_property_or_throw(vm, &names.style, string_value(vm, locale_list_style))
         .must();
 
-    // 6. Let lf be ! Construct(%Intl.ListFormat%, « durationFormat.[[Locale]], lfOpts »).
+    // 6. Let lf be ! Construct(%Intl.ListFormat%, Â« durationFormat.[[Locale]], lfOpts Â»).
     let list_format = construct_list_format(vm, &duration_format, list_format_options);
 
     // 7. Let strings be a new empty List.
@@ -1405,12 +1405,12 @@ pub fn partition_duration_format_pattern(
                 // 2. Let fractionDigits be durationFormat.[[FractionalDigits]].
                 // 3. If fractionDigits is undefined, then
                 if !duration_format.has_fractional_digits() {
-                    // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "maximumFractionDigits", 9𝔽).
+                    // a. Perform ! CreateDataPropertyOrThrow(nfOpts, "maximumFractionDigits", 9ð”½).
                     number_format_options
                         .create_data_property_or_throw(vm, &names.maximumFractionDigits, Value::from_i32(9))
                         .must();
 
-                    // b. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumFractionDigits", +0𝔽).
+                    // b. Perform ! CreateDataPropertyOrThrow(nfOpts, "minimumFractionDigits", +0ð”½).
                     number_format_options
                         .create_data_property_or_throw(vm, &names.minimumFractionDigits, Value::from_i32(0))
                         .must();
@@ -1499,7 +1499,7 @@ pub fn partition_duration_format_pattern(
                     .create_data_property_or_throw(vm, &names.unitDisplay, string_value(vm, locale_style))
                     .must();
 
-                // 6. Let nf be ! Construct(%Intl.NumberFormat%, « durationFormat.[[Locale]], nfOpts »).
+                // 6. Let nf be ! Construct(%Intl.NumberFormat%, Â« durationFormat.[[Locale]], nfOpts Â»).
                 let number_format = construct_number_format(vm, &duration_format, number_format_options);
 
                 // 7. Let parts be PartitionNumberPattern(nf, value).

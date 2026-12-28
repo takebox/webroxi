@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -20,7 +20,7 @@
 //! parsed as URLs, since they may start with "*", so the host in a glob must be written as the view has it: in
 //! lowercase, without a trailing dot, and in punycode, as in "https://xn--bcher-kva.de/*". A glob with a host in
 //! uppercase, with a trailing dot, or in Unicode never matches. Non-ASCII characters and escapes in a glob are
-//! encoded as in a path, so "*café*" matches the path "/caf%C3%A9". A glob may name the default port of the scheme,
+//! encoded as in a path, so "*cafÃ©*" matches the path "/caf%C3%A9". A glob may name the default port of the scheme,
 //! as in "https://example.com:443/*", and a glob that names no port matches every port.
 //!
 //! Non-ASCII text in the query of a pattern or a glob is encoded as UTF-8, so it does not match a query that a document
@@ -215,15 +215,15 @@ mod tests {
         assert_eq!(normalize_percent_encoding("%"), "%25");
         assert_eq!(normalize_percent_encoding("%4"), "%254");
         assert_eq!(normalize_percent_encoding("%zz%41"), "%25zzA");
-        assert_eq!(normalize_percent_encoding("é%é%41"), "é%25éA");
+        assert_eq!(normalize_percent_encoding("Ã©%Ã©%41"), "Ã©%25Ã©A");
         assert_eq!(normalize_percent_encoding("%%41"), "%25A");
-        assert_eq!(normalize_percent_encoding("%é"), "%25é");
-        assert_eq!(normalize_percent_encoding("é%"), "é%25");
-        assert_eq!(normalize_percent_encoding("%4é%é4"), "%254é%25é4");
+        assert_eq!(normalize_percent_encoding("%Ã©"), "%25Ã©");
+        assert_eq!(normalize_percent_encoding("Ã©%"), "Ã©%25");
+        assert_eq!(normalize_percent_encoding("%4Ã©%Ã©4"), "%254Ã©%25Ã©4");
         assert_eq!(normalize_percent_encoding("/%2%46"), "/%252F");
 
         // No input makes it panic, and it never changes text that has no escape.
-        let pieces = ["%", "4", "1", "é", "a", "%C3", "%a9", "😀", "%7E"];
+        let pieces = ["%", "4", "1", "Ã©", "a", "%C3", "%a9", "ðŸ˜€", "%7E"];
         for first in pieces {
             for second in pieces {
                 for third in pieces {

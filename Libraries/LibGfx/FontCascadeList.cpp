@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2023, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -25,7 +25,7 @@ void set_pending_face_resolver(PendingFaceResolver resolver)
 
 size_t request_wanted_pending_faces()
 {
-    return FFI::ladybird_gfx_request_wanted_pending_faces();
+    return FFI::webroxi_gfx_request_wanted_pending_faces();
 }
 
 EmojiPresentationResult emoji_presentation_for_code_point(u32 code_point, Optional<u32> next_code_point, Optional<u32> code_point_after_next)
@@ -86,12 +86,12 @@ void FontCascadeListBuilder::extend_fallback(FontCascadeListBuilder const& other
 // https://drafts.csswg.org/css-fonts/#first-available-font
 Gfx::Font const& FontCascadeList::first_available_font() const
 {
-    return *static_cast<Font const*>(FFI::ladybird_gfx_frozen_font_list_first_available_font(this));
+    return *static_cast<Font const*>(FFI::webroxi_gfx_frozen_font_list_first_available_font(this));
 }
 
 Gfx::Font const& FontCascadeList::font_for_code_point(u32 code_point, EmojiPresentationResult presentation, Lookup lookup) const
 {
-    return *static_cast<Font const*>(FFI::ladybird_gfx_frozen_font_list_font_for_code_point(this,
+    return *static_cast<Font const*>(FFI::webroxi_gfx_frozen_font_list_font_for_code_point(this,
         code_point, presentation.presentation == EmojiPresentation::Emoji, presentation.forced == ForcedPresentation::Yes, lookup == Lookup::Live));
 }
 
@@ -150,44 +150,44 @@ NonnullRefPtr<FontCascadeList const> FontCascadeListBuilder::build()
         .system_fallback_allows_small_caps_synthesis = request.allows_small_caps_synthesis,
         .has_system_fallback = m_system_fallback_request.has_value(),
     };
-    return adopt_ref(*static_cast<FontCascadeList const*>(FFI::ladybird_gfx_frozen_font_list_build(&snapshot)));
+    return adopt_ref(*static_cast<FontCascadeList const*>(FFI::webroxi_gfx_frozen_font_list_build(&snapshot)));
 }
 
 bool FontCascadeList::equals(FontCascadeList const& other) const
 {
-    return FFI::ladybird_gfx_frozen_font_lists_equal(this, &other);
+    return FFI::webroxi_gfx_frozen_font_lists_equal(this, &other);
 }
 
 bool FontCascadeList::fills_toward(FontCascadeList const& resolved) const
 {
-    return FFI::ladybird_gfx_font_cascade_list_fills_toward(this, &resolved);
+    return FFI::webroxi_gfx_font_cascade_list_fills_toward(this, &resolved);
 }
 
 Font const* FontCascadeList::font_at(size_t index) const
 {
-    return static_cast<Font const*>(FFI::ladybird_gfx_frozen_font_list_font(this, index));
+    return static_cast<Font const*>(FFI::webroxi_gfx_frozen_font_list_font(this, index));
 }
 
 void FontCascadeList::ref() const
 {
-    FFI::ladybird_gfx_frozen_font_list_retain(this);
+    FFI::webroxi_gfx_frozen_font_list_retain(this);
 }
 
 void FontCascadeList::unref() const
 {
-    FFI::ladybird_gfx_frozen_font_list_release(this);
+    FFI::webroxi_gfx_frozen_font_list_release(this);
 }
 
 }
 
 extern "C" {
-u8 ladybird_gfx_emoji_presentation_for_code_point(u32, u32, bool, u32, bool);
-u8 ladybird_gfx_pending_face_resolve(u64);
-void const* ladybird_gfx_pending_face_font(void*);
-void ladybird_gfx_pending_face_font_release(void*);
+u8 webroxi_gfx_emoji_presentation_for_code_point(u32, u32, bool, u32, bool);
+u8 webroxi_gfx_pending_face_resolve(u64);
+void const* webroxi_gfx_pending_face_font(void*);
+void webroxi_gfx_pending_face_font_release(void*);
 }
 
-extern "C" u8 ladybird_gfx_emoji_presentation_for_code_point(u32 code_point, u32 next_code_point, bool has_next_code_point, u32 code_point_after_next, bool has_code_point_after_next)
+extern "C" u8 webroxi_gfx_emoji_presentation_for_code_point(u32 code_point, u32 next_code_point, bool has_next_code_point, u32 code_point_after_next, bool has_code_point_after_next)
 {
     auto result = Gfx::emoji_presentation_for_code_point(
         code_point,
@@ -208,19 +208,19 @@ static_assert(offsetof(Gfx::ShapeFeature, set_by_feature_settings) == offsetof(G
 static_assert(offsetof(Gfx::ShapeFeature, requested_by_font_variant_caps) == offsetof(Gfx::FFI::FfiShapeFeature, requested_by_font_variant_caps));
 
 // Asks the document for the load of the face, and gives the state of the face, or 3 for a face that is gone.
-extern "C" u8 ladybird_gfx_pending_face_resolve(u64 id)
+extern "C" u8 webroxi_gfx_pending_face_resolve(u64 id)
 {
     auto resolve = Gfx::s_pending_face_resolver.load(AK::MemoryOrder::memory_order_relaxed);
     auto state = resolve ? resolve(id) : Optional<Gfx::PendingFontState> {};
     return state.has_value() ? to_underlying(*state) : 3;
 }
 
-extern "C" void const* ladybird_gfx_pending_face_font(void* font)
+extern "C" void const* webroxi_gfx_pending_face_font(void* font)
 {
     return (*static_cast<Gfx::PendingFaceFont*>(font))().leak_ref();
 }
 
-extern "C" void ladybird_gfx_pending_face_font_release(void* font)
+extern "C" void webroxi_gfx_pending_face_font_release(void* font)
 {
     delete static_cast<Gfx::PendingFaceFont*>(font);
 }

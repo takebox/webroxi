@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -711,7 +711,7 @@ DecoderErrorOr<SampleEntry> Reader::parse_sample_entry(Streamer& streamer, BoxHe
                 adopt_parameters(Codecs::AAC::parse_configuration_record(entry.codec_initialization_data.span(), object_type_indication));
         } else if (child.type == MASTERING_DISPLAY_COLOUR_VOLUME_BOX && entry.video.has_value()) {
             // The box holds the fields of the H.265 mastering display colour volume SEI message, whose primaries are
-            // in the order green, blue, red, with chromaticities in units of 0.00002 and luminances of 0.0001 cd/m².
+            // in the order green, blue, red, with chromaticities in units of 0.00002 and luminances of 0.0001 cd/mÂ².
             static constexpr size_t MASTERING_DISPLAY_COLOUR_VOLUME_BOX_SIZE = 24;
             if (child.content_size.value() < MASTERING_DISPLAY_COLOUR_VOLUME_BOX_SIZE)
                 return IterationDecision::Continue;

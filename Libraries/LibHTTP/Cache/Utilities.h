@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2025-2026, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -17,10 +17,10 @@
 
 namespace HTTP {
 
-constexpr inline auto TEST_CACHE_ENABLED_HEADER = "X-Ladybird-Enable-Disk-Cache"sv;
-constexpr inline auto TEST_CACHE_STATUS_HEADER = "X-Ladybird-Disk-Cache-Status"sv;
-constexpr inline auto TEST_CACHE_REVALIDATION_STATUS_HEADER = "X-Ladybird-Revalidation-Status"sv;
-constexpr inline auto TEST_CACHE_REQUEST_TIME_OFFSET = "X-Ladybird-Request-Time-Offset"sv;
+constexpr inline auto TEST_CACHE_ENABLED_HEADER = "X-webroxi-Enable-Disk-Cache"sv;
+constexpr inline auto TEST_CACHE_STATUS_HEADER = "X-webroxi-Disk-Cache-Status"sv;
+constexpr inline auto TEST_CACHE_REVALIDATION_STATUS_HEADER = "X-webroxi-Revalidation-Status"sv;
+constexpr inline auto TEST_CACHE_REQUEST_TIME_OFFSET = "X-webroxi-Request-Time-Offset"sv;
 
 constexpr inline u64 DEFAULT_MAXIMUM_DISK_CACHE_SIZE = 5 * GiB;
 

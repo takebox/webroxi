@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2026, Tim Ledbetter <tim.ledbetter@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2026, Tim Ledbetter <tim.ledbetter@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

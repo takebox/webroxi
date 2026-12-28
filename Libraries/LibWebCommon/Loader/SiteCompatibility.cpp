@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -48,8 +48,8 @@ static ErrorOr<Vector<UserAgentTransformation>> parse_user_agent_transformations
         auto const& transformation = transformations->at(i);
         if (!transformation.is_string())
             return Error::from_string_literal("User-Agent transformations must be strings");
-        if (transformation.as_string() == "hide_Ladybird"sv)
-            TRY(result.try_append(UserAgentTransformation::HideLadybird));
+        if (transformation.as_string() == "hide_webroxi"sv)
+            TRY(result.try_append(UserAgentTransformation::Hidewebroxi));
         else if (transformation.as_string() == "hide_Chromium"sv)
             TRY(result.try_append(UserAgentTransformation::HideChromium));
         else
@@ -185,8 +185,8 @@ String SiteCompatibilityRule::apply_user_agent_transformations(StringView user_a
     auto transformed_user_agent = MUST(String::from_utf8(user_agent));
     for (auto transformation : m_user_agent_transformations) {
         switch (transformation) {
-        case UserAgentTransformation::HideLadybird:
-            transformed_user_agent = remove_product(transformed_user_agent, "Ladybird"sv);
+        case UserAgentTransformation::Hidewebroxi:
+            transformed_user_agent = remove_product(transformed_user_agent, "webroxi"sv);
             break;
         case UserAgentTransformation::HideChromium:
             transformed_user_agent = remove_product(transformed_user_agent, "Chrome"sv);

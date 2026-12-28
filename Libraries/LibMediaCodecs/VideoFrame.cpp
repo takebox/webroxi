@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022-2026, Gregory Bertilson <gregory@ladybird.org>
+﻿/*
+ * Copyright (c) 2022-2026, Gregory Bertilson <gregory@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

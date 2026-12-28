@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -7,18 +7,18 @@
 #include <LibMediaCodecs/FFmpeg/FFmpegFunctions.h>
 #include <LibMediaCodecs/FFmpeg/FFmpegHelpers.h>
 
-#ifndef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifndef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 #    include <AK/OwnPtr.h>
 #    include <LibMediaCodecs/FFmpeg/BundledFFmpeg.h>
 #endif
 
-#if defined(LADYBIRD_SYSTEM_FFMPEG_NAMESPACE) || defined(LADYBIRD_BUNDLED_LIBAVCODEC)
+#if defined(WEBROXI_SYSTEM_FFMPEG_NAMESPACE) || defined(WEBROXI_BUNDLED_LIBAVCODEC)
 #    include <dlfcn.h>
 #endif
 
 namespace FFMPEG_ABI_NAMESPACE {
 
-#ifdef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifdef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 
 FFmpegFunctions const* FFmpegFunctions::resolved_from_library(void* library_handle)
 {
@@ -41,7 +41,7 @@ FFmpegFunctions const* FFmpegFunctions::resolved_from_library(void* library_hand
 
 static FFmpegFunctions const* s_bundled_functions = nullptr;
 
-#    ifdef LADYBIRD_BUNDLED_LIBAVCODEC
+#    ifdef WEBROXI_BUNDLED_LIBAVCODEC
 
 // musl binds each symbol to the first definition of it in the global scope, whichever version of the library the
 // caller was linked against. So that a system libavcodec loaded later still binds to its own libavutil, the bundled
@@ -56,8 +56,8 @@ static ErrorOr<FFmpegFunctions const*> load_bundled_ffmpeg_libraries()
         }
         return library_handle;
     };
-    auto* libavcodec = TRY(open_library(LADYBIRD_BUNDLED_LIBAVCODEC));
-    auto* libswresample = TRY(open_library(LADYBIRD_BUNDLED_LIBSWRESAMPLE));
+    auto* libavcodec = TRY(open_library(WEBROXI_BUNDLED_LIBAVCODEC));
+    auto* libswresample = TRY(open_library(WEBROXI_BUNDLED_LIBSWRESAMPLE));
 
     auto functions = adopt_own_if_nonnull(new (nothrow) FFmpegFunctions);
     if (!functions)
@@ -95,7 +95,7 @@ ErrorOr<void> load_bundled_ffmpeg()
 {
     if (s_bundled_functions != nullptr)
         return {};
-#    ifdef LADYBIRD_BUNDLED_LIBAVCODEC
+#    ifdef WEBROXI_BUNDLED_LIBAVCODEC
     s_bundled_functions = TRY(load_bundled_ffmpeg_libraries());
 #    else
     s_bundled_functions = &linked_functions;
@@ -113,7 +113,7 @@ FFmpegFunctions const& FFmpegFunctions::bundled()
 
 bool FFmpegFunctions::is_bundled() const
 {
-#ifdef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifdef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
     return false;
 #else
     return this == s_bundled_functions;

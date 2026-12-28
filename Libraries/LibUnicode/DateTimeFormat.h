@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2021-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2021-2026, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

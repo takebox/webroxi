@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate a local page for style-arrival measurements.
 
 A real page load is network-dominated and cannot see a per-element style regression. This one can:
@@ -12,7 +12,7 @@ can vary exactly one property of the page - which is the method that found what 
 
 Then, from the build directory:
 
-    ./bin/Ladybird.app/Contents/MacOS/ladybird-driver --headless -p 4540 &
+    ./bin/webroxi.app/Contents/MacOS/webroxi-driver --headless -p 4540 &
     ./Meta/measure-style-load.py 4540 file:///tmp/style-load.html
 """
 

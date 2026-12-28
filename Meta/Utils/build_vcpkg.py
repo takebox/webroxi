@@ -1,5 +1,5 @@
-# Copyright (c) 2024, pheonixfirewingz <luke.a.shore@proton.me>
-# Copyright (c) 2024-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿# Copyright (c) 2024, pheonixfirewingz <luke.a.shore@proton.me>
+# Copyright (c) 2024-2026, Tim Flynn <trflynn89@webroxi.org>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -10,7 +10,7 @@ import sys
 import time
 
 META_SOURCE_DIR = pathlib.Path(__file__).resolve().parent.parent
-LADYBIRD_SOURCE_DIR = META_SOURCE_DIR.parent
+WEBROXI_SOURCE_DIR = META_SOURCE_DIR.parent
 
 sys.path.append(str(META_SOURCE_DIR))
 
@@ -21,7 +21,7 @@ from Utils.host_platform import Platform  # noqa: E402
 def build_vcpkg(vcpkg_checkout: pathlib.Path):
     platform = Platform()
 
-    with open(LADYBIRD_SOURCE_DIR / "vcpkg.json", "r") as vcpkg_json_file:
+    with open(WEBROXI_SOURCE_DIR / "vcpkg.json", "r") as vcpkg_json_file:
         vcpkg_json = json.load(vcpkg_json_file)
 
     git_repo = "https://github.com/microsoft/vcpkg.git"

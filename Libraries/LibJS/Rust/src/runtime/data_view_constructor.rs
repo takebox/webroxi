@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -150,7 +150,7 @@ impl DataViewConstructor {
             }
         }
 
-        // 10. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%DataView.prototype%", « [[DataView]], [[ViewedArrayBuffer]], [[ByteLength]], [[ByteOffset]] »).
+        // 10. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%DataView.prototype%", Â« [[DataView]], [[ViewedArrayBuffer]], [[ByteLength]], [[ByteOffset]] Â»).
         let data_view = ordinary_create_from_constructor_of(
             vm,
             realm,

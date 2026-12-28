@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -211,7 +211,7 @@ impl MapPrototype {
             // c. If e.[[Key]] is not empty, then
             // NOTE: This is handled by Map's IteratorImpl.
 
-            // i. Perform ? Call(callbackfn, thisArg, « e.[[Value]], e.[[Key]], M »).
+            // i. Perform ? Call(callbackfn, thisArg, Â« e.[[Value]], e.[[Key]], M Â»).
             call(
                 vm,
                 callbackfn,
@@ -298,7 +298,7 @@ impl MapPrototype {
             return Ok(result);
         }
 
-        // 6. Let value be ? Call(callback, undefined, « key »).
+        // 6. Let value be ? Call(callback, undefined, Â« key Â»).
         let value = call(vm, callback, Value::UNDEFINED, &[key])?;
 
         // 7. NOTE: The Map may have been modified during execution of callback.
@@ -383,7 +383,7 @@ impl MapPrototype {
         //    a. If p.[[Key]] is not empty, set count to count + 1.
         let count = map.map_size();
 
-        // 5. Return 𝔽(count).
+        // 5. Return ð”½(count).
         Ok(Value::from_f64(count as f64))
     }
 

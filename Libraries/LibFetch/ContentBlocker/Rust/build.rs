@@ -1,9 +1,9 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 fn main() {
-    ladybird_build_support::generate_crate_ffi_header("ContentBlockerRustFFI.h");
+    webroxi_build_support::generate_crate_ffi_header("ContentBlockerRustFFI.h");
 }

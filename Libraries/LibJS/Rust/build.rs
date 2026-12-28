@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -299,12 +299,12 @@ fn assemble_interpreter(target: &Target, assembly_paths: &[PathBuf]) {
     build.files(assembly_paths);
     if target.is_apple
         && env::var("CARGO_CFG_TARGET_OS").is_ok_and(|os| os == "macos")
-        && let Some(deployment_target) = ladybird_build_support::macos_deployment_target()
+        && let Some(deployment_target) = webroxi_build_support::macos_deployment_target()
     {
         build.flag(format!("-mmacosx-version-min={deployment_target}"));
     }
     if env::var("CARGO_CFG_TARGET_ENV").is_ok_and(|environment| environment == "msvc") {
-        // flapc writes GNU assembly, which MSVC's cl.exe cannot assemble. Ladybird builds for Windows with clang-cl.
+        // flapc writes GNU assembly, which MSVC's cl.exe cannot assemble. webroxi builds for Windows with clang-cl.
         if !build
             .try_get_compiler()
             .is_ok_and(|compiler| compiler.is_like_clang_cl())

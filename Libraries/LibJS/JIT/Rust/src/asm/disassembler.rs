@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -425,15 +425,15 @@ mod tests {
     #[test]
     fn instruction_text_is_cut_at_the_boundary_of_a_character() {
         let mut text = InstructionText::new();
-        let _ = write!(text, "{}", "ä".repeat(InstructionText::ROOM));
-        assert_eq!(text.as_str(), "ä".repeat(InstructionText::ROOM / 2));
+        let _ = write!(text, "{}", "Ã¤".repeat(InstructionText::ROOM));
+        assert_eq!(text.as_str(), "Ã¤".repeat(InstructionText::ROOM / 2));
         let _ = write!(text, "a");
         assert_eq!(text.as_str().len(), InstructionText::ROOM);
         text.clear();
-        let _ = write!(text, "x{}", "€".repeat(InstructionText::ROOM));
+        let _ = write!(text, "x{}", "â‚¬".repeat(InstructionText::ROOM));
         assert_eq!(
             text.as_str(),
-            format!("x{}", "€".repeat((InstructionText::ROOM - 1) / 3))
+            format!("x{}", "â‚¬".repeat((InstructionText::ROOM - 1) / 3))
         );
     }
 

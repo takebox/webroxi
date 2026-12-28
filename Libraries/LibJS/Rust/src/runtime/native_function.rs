@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -203,7 +203,7 @@ impl NativeFunction {
         function
     }
 
-    /// CreateBuiltinFunction(behaviour, length, "", « »).
+    /// CreateBuiltinFunction(behaviour, length, "", Â« Â»).
     pub fn create_anonymous<C, F>(vm: &Vm, captures: C, behaviour: F, length: i32) -> Gc<NativeFunction>
     where
         C: Trace + 'static,

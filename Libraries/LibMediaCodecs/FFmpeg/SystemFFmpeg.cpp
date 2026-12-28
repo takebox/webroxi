@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -93,7 +93,7 @@ DecoderErrorOr<NonnullOwnPtr<SystemFFmpeg>> SystemFFmpeg::try_load(ByteString co
 
 static OwnPtr<SystemFFmpeg> load_preferred_library()
 {
-    if (auto library_path = Core::Environment::get("LADYBIRD_SYSTEM_FFMPEG_LIBAVCODEC"sv); library_path.has_value()) {
+    if (auto library_path = Core::Environment::get("WEBROXI_SYSTEM_FFMPEG_LIBAVCODEC"sv); library_path.has_value()) {
         auto library = SystemFFmpeg::try_load(*library_path);
         if (library.is_error()) {
             dbgln("SystemFFmpeg: {}", library.error().description());

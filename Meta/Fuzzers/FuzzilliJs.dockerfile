@@ -1,4 +1,4 @@
-# Build the image:
+﻿# Build the image:
 # $ podman build \
 #       --tag fuzzillijs \
 #       -f ./FuzzilliJs.dockerfile
@@ -22,9 +22,9 @@ FROM fedora:39 AS serenity-build
 
 WORKDIR /home
 RUN dnf install -y clang cmake git-core ninja-build
-RUN git clone --depth=1 https://github.com/LadybirdBrowser/ladybird
+RUN git clone --depth=1 https://github.com/webroxiBrowser/webroxi
 
-RUN cd ladybird/Meta/Fuzzers && ./BuildFuzzers.sh
+RUN cd webroxi/Meta/Fuzzers && ./BuildFuzzers.sh
 
 FROM fedora:39 AS fuzzilli-build
 

@@ -1,4 +1,4 @@
-import { registerDialogDeepLink } from "./dialog-deep-link.js";
+﻿import { registerDialogDeepLink } from "./dialog-deep-link.js";
 
 const siteSettings = document.querySelector("#site-settings");
 const siteSettingsAdd = document.querySelector("#site-settings-add");
@@ -105,7 +105,7 @@ function renderSiteSettings() {
         select.setAttribute("aria-label", `Policy for ${siteFilter}`);
         populatePolicySelect(select, site.policy);
         select.addEventListener("change", () => {
-            ladybird.sendMessage("addSiteSettingFilter", {
+            webroxi.sendMessage("addSiteSettingFilter", {
                 setting: CURRENT_SETTING,
                 filter: siteFilter,
                 policy: select.value,
@@ -118,7 +118,7 @@ function renderSiteSettings() {
         remove.innerHTML =
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>';
         remove.addEventListener("click", () => {
-            ladybird.sendMessage("removeSiteSettingFilter", {
+            webroxi.sendMessage("removeSiteSettingFilter", {
                 setting: CURRENT_SETTING,
                 filter: siteFilter,
             });
@@ -165,7 +165,7 @@ function addSiteSettingFilter() {
     }
     filter = url.origin;
 
-    ladybird.sendMessage("addSiteSettingFilter", {
+    webroxi.sendMessage("addSiteSettingFilter", {
         setting: CURRENT_SETTING,
         filter,
         policy: siteSettingsDecision.value,
@@ -198,7 +198,7 @@ siteSettingsClose.addEventListener("click", () => {
 });
 
 siteSettingsRemoveAll.addEventListener("click", () => {
-    ladybird.sendMessage("removeAllSiteSettingFilters", { setting: CURRENT_SETTING });
+    webroxi.sendMessage("removeAllSiteSettingFilters", { setting: CURRENT_SETTING });
 });
 
 for (const setting of Object.keys(SITE_SETTINGS)) {
@@ -211,7 +211,7 @@ for (const setting of Object.keys(SITE_SETTINGS)) {
 
     const control = document.querySelector(`#${setting}-policy`);
     control.addEventListener("change", () => {
-        ladybird.sendMessage("setSiteSettingPolicy", {
+        webroxi.sendMessage("setSiteSettingPolicy", {
             setting,
             policy: control.type === "checkbox" ? (control.checked ? "ask" : "block") : control.value,
         });
@@ -223,7 +223,7 @@ for (const setting of Object.keys(SITE_SETTINGS)) {
 }
 
 document.addEventListener("WebUILoaded", () => {
-    ladybird.sendMessage("loadForciblyEnabledSiteSettings");
+    webroxi.sendMessage("loadForciblyEnabledSiteSettings");
 });
 
 document.addEventListener("WebUIMessage", event => {

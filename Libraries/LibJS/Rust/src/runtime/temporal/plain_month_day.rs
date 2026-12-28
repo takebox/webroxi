@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -109,7 +109,7 @@ pub fn to_temporal_month_day(vm: &Vm, item: Value, options: Value) -> ThrowCompl
         // b. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(item).
         let calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // c. Let fields be ? PrepareCalendarFields(calendar, item, « YEAR, MONTH, MONTH-CODE, DAY », «», «»).
+        // c. Let fields be ? PrepareCalendarFields(calendar, item, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â«Â», Â«Â»).
         let mut fields = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -142,7 +142,7 @@ pub fn to_temporal_month_day(vm: &Vm, item: Value, options: Value) -> ThrowCompl
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidPlainMonthDay, &[]);
     }
 
-    // 4. Let result be ? ParseISODateTime(item, « TemporalMonthDayString »).
+    // 4. Let result be ? ParseISODateTime(item, Â« TemporalMonthDayString Â»).
     let item_string = item.as_string().utf16_string();
     let parse_result = parse_iso_date_time(
         vm,
@@ -225,7 +225,7 @@ pub fn create_temporal_month_day(
     // 2. If newTarget is not present, set newTarget to %Temporal.PlainMonthDay%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_plain_month_day_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainMonthDay.prototype%", « [[InitializedTemporalMonthDay]], [[ISODate]], [[Calendar]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainMonthDay.prototype%", Â« [[InitializedTemporalMonthDay]], [[ISODate]], [[Calendar]] Â»).
     // 4. Set object.[[ISODate]] to isoDate.
     // 5. Set object.[[Calendar]] to calendar.
     let object = ordinary_create_from_constructor_of(

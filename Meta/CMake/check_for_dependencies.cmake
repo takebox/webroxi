@@ -1,4 +1,4 @@
-include_guard()
+﻿include_guard()
 
 find_package(PkgConfig REQUIRED)
 
@@ -26,9 +26,9 @@ find_path(WUFFS_INCLUDE_DIR NAMES wuffs/wuffs-v0.3.c REQUIRED)
 
 # TODO: Figure out if we can do this the same way on all platforms
 if (NOT ANDROID)
-    pkg_check_modules(AVCODEC REQUIRED IMPORTED_TARGET libavcodec-ladybird)
-    pkg_check_modules(AVUTIL REQUIRED IMPORTED_TARGET libavutil-ladybird)
-    pkg_check_modules(LIBSWRESAMPLE REQUIRED IMPORTED_TARGET libswresample-ladybird)
+    pkg_check_modules(AVCODEC REQUIRED IMPORTED_TARGET libavcodec-webroxi)
+    pkg_check_modules(AVUTIL REQUIRED IMPORTED_TARGET libavutil-webroxi)
+    pkg_check_modules(LIBSWRESAMPLE REQUIRED IMPORTED_TARGET libswresample-webroxi)
 else()
     find_package(FFMPEG REQUIRED)
 endif()
@@ -38,25 +38,25 @@ endif()
 if (LINUX AND NOT ANDROID)
     foreach (library IN ITEMS AVCODEC LIBSWRESAMPLE)
         # pkg-config leaves out the directory of a library in a default one, so the path it was resolved to is used.
-        set(LADYBIRD_BUNDLED_${library}_LIBRARY "${${library}_LINK_LIBRARIES}")
-        list(FILTER LADYBIRD_BUNDLED_${library}_LIBRARY INCLUDE REGEX "/lib${${library}_LIBRARIES}\\.so$")
-        if (NOT LADYBIRD_BUNDLED_${library}_LIBRARY)
+        set(WEBROXI_BUNDLED_${library}_LIBRARY "${${library}_LINK_LIBRARIES}")
+        list(FILTER WEBROXI_BUNDLED_${library}_LIBRARY INCLUDE REGEX "/lib${${library}_LIBRARIES}\\.so$")
+        if (NOT WEBROXI_BUNDLED_${library}_LIBRARY)
             message(FATAL_ERROR "The bundled lib${${library}_LIBRARIES} is not a shared library")
         endif()
-        file(REAL_PATH "${LADYBIRD_BUNDLED_${library}_LIBRARY}" library_file)
+        file(REAL_PATH "${WEBROXI_BUNDLED_${library}_LIBRARY}" library_file)
         # FFmpeg names each library's soname after its major version, which the file's name starts with.
         cmake_path(GET library_file FILENAME library_file_name)
         if (NOT library_file_name MATCHES "^(.+\\.so\\.[0-9]+)")
             message(FATAL_ERROR "Cannot tell the soname of the bundled ${library_file_name}")
         endif()
-        set(LADYBIRD_BUNDLED_${library}_SONAME "${CMAKE_MATCH_1}")
+        set(WEBROXI_BUNDLED_${library}_SONAME "${CMAKE_MATCH_1}")
         add_library(BundledFFmpeg::${library} SHARED IMPORTED)
         set_target_properties(BundledFFmpeg::${library} PROPERTIES IMPORTED_LOCATION "${library_file}")
 
         # Without vcpkg, installs do not carry the bundled FFmpeg, so binaries look for it where it was found, as they do
         # for the libraries they link.
         if ("${VCPKG_INSTALLED_DIR}" STREQUAL "")
-            cmake_path(GET LADYBIRD_BUNDLED_${library}_LIBRARY PARENT_PATH library_directory)
+            cmake_path(GET WEBROXI_BUNDLED_${library}_LIBRARY PARENT_PATH library_directory)
             if (NOT library_directory IN_LIST CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES AND NOT library_directory IN_LIST CMAKE_INSTALL_RPATH)
                 list(APPEND CMAKE_INSTALL_RPATH "${library_directory}")
             endif()
@@ -66,7 +66,7 @@ endif()
 
 # Compiles a target against the bundled FFmpeg's headers without linking it, for code that calls it through the
 # functions LibMediaCodecs loads.
-function(ladybird_use_bundled_ffmpeg_headers target)
+function(webroxi_use_bundled_ffmpeg_headers target)
     foreach (library IN ITEMS AVCODEC AVUTIL LIBSWRESAMPLE)
         target_include_directories(${target} SYSTEM PRIVATE $<TARGET_PROPERTY:PkgConfig::${library},INTERFACE_INCLUDE_DIRECTORIES>)
         target_compile_options(${target} PRIVATE $<TARGET_PROPERTY:PkgConfig::${library},INTERFACE_COMPILE_OPTIONS>)
@@ -161,7 +161,7 @@ if(unofficial-skia_FOUND)
     endif()
 else()
     # Get skia version from vcpkg.json
-    file(READ ${LADYBIRD_SOURCE_DIR}/vcpkg.json VCPKG_DOT_JSON)
+    file(READ ${WEBROXI_SOURCE_DIR}/vcpkg.json VCPKG_DOT_JSON)
     string(JSON VCPKG_OVERRIDES_LENGTH LENGTH ${VCPKG_DOT_JSON} overrides)
     MATH(EXPR VCPKG_OVERRIDES_END_RANGE "${VCPKG_OVERRIDES_LENGTH}-1")
     foreach(IDX RANGE ${VCPKG_OVERRIDES_END_RANGE})
@@ -191,15 +191,15 @@ else()
 endif()
 
 if (ENABLE_GUI_TARGETS AND NOT ANDROID)
-    set(LADYBIRD_QT_COMPONENTS Core Gui Widgets)
+    set(WEBROXI_QT_COMPONENTS Core Gui Widgets)
     if (NOT APPLE)
-        list(APPEND LADYBIRD_QT_COMPONENTS Positioning)
+        list(APPEND WEBROXI_QT_COMPONENTS Positioning)
     endif()
 
     if (APPLE)
         # The native presentation path uses platform GPU buffer handles directly instead of copying frames through CPU
         # memory.
-        list(APPEND LADYBIRD_QT_COMPONENTS GuiPrivate)
+        list(APPEND WEBROXI_QT_COMPONENTS GuiPrivate)
         set(QT_NO_PRIVATE_MODULE_WARNING ON)
     endif()
 
@@ -217,14 +217,14 @@ if (ENABLE_GUI_TARGETS AND NOT ANDROID)
             endif()
         endforeach()
 
-        list(APPEND LADYBIRD_QT_COMPONENTS Svg)
-        find_package(Qt6 6.10 REQUIRED COMPONENTS ${LADYBIRD_QT_COMPONENTS} PATHS "${vcpkg_qt_dir}" NO_DEFAULT_PATH)
+        list(APPEND WEBROXI_QT_COMPONENTS Svg)
+        find_package(Qt6 6.10 REQUIRED COMPONENTS ${WEBROXI_QT_COMPONENTS} PATHS "${vcpkg_qt_dir}" NO_DEFAULT_PATH)
 
         get_target_property(qt_core_type Qt6::Core TYPE)
         if (NOT qt_core_type STREQUAL "SHARED_LIBRARY" OR NOT Qt6_DIR STREQUAL vcpkg_qt_dir)
             message(FATAL_ERROR "The qt feature requires shared Qt from vcpkg.")
         endif()
     else()
-        find_package(Qt6 6.10 REQUIRED COMPONENTS ${LADYBIRD_QT_COMPONENTS})
+        find_package(Qt6 6.10 REQUIRED COMPONENTS ${WEBROXI_QT_COMPONENTS})
     endif()
 endif()

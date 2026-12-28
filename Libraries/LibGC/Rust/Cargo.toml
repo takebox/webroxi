@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "libgc_rust"
 version = "0.1.0"
 edition = "2024"
@@ -8,14 +8,14 @@ crate-type = ["staticlib", "rlib"]
 
 [features]
 address-sanitizer = []
-allocator = ["dep:ladybird_allocator"]
+allocator = ["dep:webroxi_allocator"]
 
 # After changing dependencies, regenerate the Flatpak sources:
 #   python3 Meta/CMake/flatpak/generate-cargo-sources.py
 [dependencies]
 ak = { path = "../../../AK/Rust" }
 crossbeam-deque = "0.8"
-ladybird_allocator = { path = "../../RustAllocator", optional = true }
+webroxi_allocator = { path = "../../RustAllocator", optional = true }
 rustc-demangle = "0.1"
 
 [target.'cfg(unix)'.dependencies]
@@ -25,7 +25,7 @@ libc = "0.2"
 windows-sys = { version = "0.61", features = ["Win32_System_Memory"] }
 
 [build-dependencies]
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 
 [lints]
 workspace = true

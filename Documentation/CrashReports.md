@@ -1,14 +1,14 @@
-# Crash reports
+﻿# Crash reports
 
-On macOS, Linux and Windows, Ladybird saves local text reports when the browser
+On macOS, Linux and Windows, webroxi saves local text reports when the browser
 or a helper process crashes: WebContent, RequestServer, ImageDecoder, Compositor,
 MediaServer, AudioServer, CameraServer and VideoDecoderServer. A worker runs on a thread of a
 WebContent process, so its crash is a WebContent crash and is reported as one.
 Reports are stored in
-`~/Library/Application Support/Ladybird/CrashReports/` on macOS and
-`~/.local/share/Ladybird/CrashReports/` on Linux, or under
-`$XDG_DATA_HOME/Ladybird/CrashReports/` if that variable is set. On Windows,
-they are stored in `%LOCALAPPDATA%\Ladybird\Profiles\<profile>\CrashReports\`.
+`~/Library/Application Support/webroxi/CrashReports/` on macOS and
+`~/.local/share/webroxi/CrashReports/` on Linux, or under
+`$XDG_DATA_HOME/webroxi/CrashReports/` if that variable is set. On Windows,
+they are stored in `%LOCALAPPDATA%\webroxi\Profiles\<profile>\CrashReports\`.
 The directory is private to the current user, and report files are read-only,
 with mode `0400`. On Windows, the directory must be owned by the current user
 and must not be a junction or other link, it takes its permissions from the
@@ -16,7 +16,7 @@ profile directory, and report files have the read-only attribute.
 Reports awaiting review are always kept; of the reports that have already been
 offered, the newest 20 are kept. Filenames start with a UTC date and time,
 for example
-`2026-09-06T12-34-56Z-ladybird-render-a1B2c3.txt`, so they sort chronologically.
+`2026-09-06T12-34-56Z-webroxi-render-a1B2c3.txt`, so they sort chronologically.
 Hyphens in the time keep filenames compatible with Windows; the random suffix
 avoids collisions. Retention includes reports saved with the older filenames.
 Nothing is uploaded automatically.
@@ -32,7 +32,7 @@ which **Close tab** closes. A report on its way keeps being sent after the
 screen that showed its review is closed or lost. A browser-process report is
 recovered on the next launch, which shows the same popover for the newest report
 still awaiting review. While no browser window is active, the popover waits
-until one is. Browsers driven by WebDriver never ask. Ladybird automatically
+until one is. Browsers driven by WebDriver never ask. webroxi automatically
 offers each report at most once; leaving the crash screen or the popover without
 answering keeps the report on the device without offering it again on a later
 launch. Dismissing the popover, or closing the tab opened for a review, does the
@@ -50,7 +50,7 @@ report. Report details lists its main fields, such as the failure, signal,
 version and commit, and shows the full report, exactly as it would be attached,
 in place of the review. Submissions omit the website URL by default; when
 the crashed page had one, the user can explicitly include it and edit it first.
-Ladybird does not collect contact information. Network errors, timeouts, rate
+webroxi does not collect contact information. Network errors, timeouts, rate
 limits and server errors are retried a few times, honoring the server's
 `Retry-After`; a report the server rejects is not. Until a report is sent,
 **Cancel** stops sending it and returns to the review. A report that changed on
@@ -127,7 +127,7 @@ exits, SIGTERM and SIGKILL do not produce reports. Other abnormal exits still
 produce a minimal report when capture was unavailable. Helpers launched by a
 test-mode browser do not produce automatic reports.
 
-The browser process has no parent process to finish its report, so Ladybird
+The browser process has no parent process to finish its report, so webroxi
 recovers its signal-safe crash data on the next launch. Clean exits and exits
 without a captured fatal signal do not produce a browser report. The record also
 keeps a description of the browser's build, so a report recovered after an
@@ -155,7 +155,7 @@ handle to it closes, and the child inherits its handle. Windows has no signals,
 so a report names the exception that ended the process, and the exception the
 handler captured, with their codes. The browser sends the exception and its code
 along with a submitted report. Exit codes 0 and 1 do not produce reports,
-because Ladybird and Task Manager both end a process with exit code 1, and
+because webroxi and Task Manager both end a process with exit code 1, and
 neither does an exit by Ctrl+C. Frames carry binary IDs and addresses only,
 without symbol names.
 
@@ -188,8 +188,8 @@ On Windows, a build ID is the binary's PDB GUID followed by its age as eight
 hex digits, which `llvm-readobj --coff-debug-directory <binary>` prints as
 `PDBGUID` and `PDBAge`. Use `llvm-symbolizer --obj=<binary> --relative-address
 <object-address>` with the matching PDB next to the binary. A build configured
-with `LADYBIRD_GENERATE_SYMBOL_FILES` names its PDBs without a path, and its
-`ladybird_Symbols` component holds every binary that the browser installs in a
+with `WEBROXI_GENERATE_SYMBOL_FILES` names its PDBs without a path, and its
+`webroxi_Symbols` component holds every binary that the browser installs in a
 folder named by the build ID that reports give for it, with its PDB next to it,
 so `llvm-symbolizer --obj=symbols/<build-id>/<binary>` finds both. DLLs from
 vcpkg ports that are built without PDBs, such as Skia's, are kept there without

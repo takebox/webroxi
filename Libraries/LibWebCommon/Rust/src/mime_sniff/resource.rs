@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2023-2024, Kemal Zebari <kemalzebra@gmail.com>.
  * Copyright (c) 2025, Ben Eidson <b.e.eidson@gmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -92,10 +92,10 @@ fn pattern_matching_algorithm(input: &[u8], row: &BytePatternTableRow) -> bool {
     let mask = row.pattern_mask;
     let ignored = row.ignored_leading_bytes;
 
-    // 1. Assert: pattern’s length is equal to mask’s length.
+    // 1. Assert: patternâ€™s length is equal to maskâ€™s length.
     assert_eq!(pattern.len(), mask.len());
 
-    // 2. If input’s length is less than pattern’s length, return false.
+    // 2. If inputâ€™s length is less than patternâ€™s length, return false.
     if input.len() < pattern.len() {
         return false;
     }
@@ -103,7 +103,7 @@ fn pattern_matching_algorithm(input: &[u8], row: &BytePatternTableRow) -> bool {
     // 3. Let s be 0.
     let mut s = 0;
 
-    // 4. While s < input’s length:
+    // 4. While s < inputâ€™s length:
     while s < input.len() {
         // 1. If ignored does not contain input[s], break.
         if !ignored.contains(&input[s]) {
@@ -117,7 +117,7 @@ fn pattern_matching_algorithm(input: &[u8], row: &BytePatternTableRow) -> bool {
     // 5. Let p be 0.
     let mut p = 0;
 
-    // 6. While p < pattern’s length:
+    // 6. While p < patternâ€™s length:
     while p < pattern.len() {
         // NB: Leading ignored bytes can leave fewer bytes of input than the pattern has.
         let Some(&byte) = input.get(s) else {
@@ -729,7 +729,7 @@ impl<'a> Resource<'a> {
             return Ok(());
         }
 
-        // 2. If the supplied MIME type is undefined or if the supplied MIME type’s essence
+        // 2. If the supplied MIME type is undefined or if the supplied MIME typeâ€™s essence
         //    is "unknown/unknown", "application/unknown", or "*/*", execute the rules for
         //    identifying an unknown MIME type with the sniff-scriptable flag equal to the
         //    inverse of the no-sniff flag and abort these steps.
@@ -896,7 +896,7 @@ impl<'a> Resource<'a> {
                 ),
             ];
 
-            // 1. Let patternMatched be the result of the pattern matching algorithm given resource’s resource header,
+            // 1. Let patternMatched be the result of the pattern matching algorithm given resourceâ€™s resource header,
             //    the value in the first column of row, the value in the second column of row, and the value in the
             //    third column of row.
             // 2. If patternMatched is true, return the value in the fourth column of row.
@@ -922,7 +922,7 @@ impl<'a> Resource<'a> {
             row(b"\xEF\xBB\xBF\x00", b"\xFF\xFF\xFF\x00", NO_IGNORED_BYTES, "text/plain"),
         ];
 
-        // 1. Let patternMatched be the result of the pattern matching algorithm given resource’s resource header,
+        // 1. Let patternMatched be the result of the pattern matching algorithm given resourceâ€™s resource header,
         //    the value in the first column of row, the value in the second column of row, and the value in the
         //    third column of row.
         // 2. If patternMatched is true, return the value in the fourth column of row.
@@ -930,25 +930,25 @@ impl<'a> Resource<'a> {
             return Ok(matched_type);
         }
 
-        // 3. Let matchedType be the result of executing the image type pattern matching algorithm given resource’s resource header.
+        // 3. Let matchedType be the result of executing the image type pattern matching algorithm given resourceâ€™s resource header.
         // 4. If matchedType is not undefined, return matchedType.
         if let Some(matched_type) = match_an_image_type_pattern(resource_header) {
             return Ok(matched_type);
         }
 
-        // 5. Set matchedType to the result of executing the audio or video type pattern matching algorithm given resource’s resource header.
+        // 5. Set matchedType to the result of executing the audio or video type pattern matching algorithm given resourceâ€™s resource header.
         // 6. If matchedType is not undefined, return matchedType.
         if let Some(matched_type) = match_an_audio_or_video_type_pattern(resource_header) {
             return Ok(matched_type);
         }
 
-        // 7. Set matchedType to the result of executing the archive type pattern matching algorithm given resource’s resource header.
+        // 7. Set matchedType to the result of executing the archive type pattern matching algorithm given resourceâ€™s resource header.
         // 8. If matchedType is not undefined, return matchedType.
         if let Some(matched_type) = match_an_archive_type_pattern(resource_header) {
             return Ok(matched_type);
         }
 
-        // 9. If resource’s resource header contains no binary data bytes, return "text/plain".
+        // 9. If resourceâ€™s resource header contains no binary data bytes, return "text/plain".
         if !resource_header.iter().copied().any(is_binary_data_byte) {
             return Ok(mime_type("text/plain"));
         }

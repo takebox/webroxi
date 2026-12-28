@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -8,7 +8,7 @@ use std::env;
 use std::error::Error;
 use std::path::{Path, PathBuf};
 
-use ladybird_build_support::{generate_ffi_header, generate_ffi_header_strict};
+use webroxi_build_support::{generate_ffi_header, generate_ffi_header_strict};
 
 #[path = "generate/webgl_wire.rs"]
 mod webgl_wire;
@@ -235,7 +235,7 @@ fn generate_ipc_definitions(manifest_dir: &Path, out_dir: &Path) -> Result<(), B
             "RenderClockServerEndpoint.rs",
         ),
     ];
-    ladybird_build_support::generate_ipc_rust_modules(
+    webroxi_build_support::generate_ipc_rust_modules(
         definitions.map(|(definition, generated_file)| (source_dir.join(definition), out_dir.join(generated_file))),
     )
 }

@@ -1,4 +1,4 @@
-name: Run test262 and test-wasm
+﻿name: Run test262 and test-wasm
 
 on:
   push:
@@ -10,37 +10,37 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  LADYBIRD_SOURCE_DIR: ${{ github.workspace }}
+  WEBROXI_SOURCE_DIR: ${{ github.workspace }}
   CCACHE_DIR: ${{ github.workspace }}/.ccache
 
 jobs:
   run_and_update_results:
     runs-on: 'blacksmith-16vcpu-ubuntu-2404'
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     # Master runs check out libjs-data when they start and force-push it with their results appended, so they must not
     # overlap, or the run that pushes second drops the other's entry. Pull request runs never push, so they don't wait.
     concurrency:
       group: ${{ github.ref == 'refs/heads/master' && 'libjs-test262-master' || format('libjs-test262-{0}', github.run_id) }}
       cancel-in-progress: false
     container:
-      image: ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01
+      image: ghcr.io/webroxibrowser/webroxi-ci:2026.12.01
 
     steps:
-      - name: Checkout LadybirdBrowser/ladybird
+      - name: Checkout webroxiBrowser/webroxi
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - name: Checkout LadybirdBrowser/libjs-test262
+      - name: Checkout webroxiBrowser/libjs-test262
         uses: actions/checkout@v7.0.1
         with:
-          repository: LadybirdBrowser/libjs-test262
+          repository: webroxiBrowser/libjs-test262
           path: libjs-test262
 
-      - name: Checkout LadybirdBrowser/libjs-data
+      - name: Checkout webroxiBrowser/libjs-data
         uses: actions/checkout@v7.0.1
         with:
-          repository: LadybirdBrowser/libjs-data
+          repository: webroxiBrowser/libjs-data
           path: libjs-data
 
       - name: Checkout tc39/test262
@@ -93,7 +93,7 @@ jobs:
           cmake --preset Release -B libjs-test262/Build \
             -DCMAKE_C_COMPILER=clang \
             -DCMAKE_CXX_COMPILER=clang++ \
-            -DLADYBIRD_BASELINE_CPU_TARGET=ON \
+            -DWEBROXI_BASELINE_CPU_TARGET=ON \
             -DWASM_SPEC_TEST_SKIP_FORMATTING=ON \
             -DINCLUDE_WASM_SPEC_TESTS=ON \
             -DENABLE_GUI_TARGETS=OFF
@@ -160,7 +160,7 @@ jobs:
         with:
           client-id: ${{ vars.LIBJS_DATA_APP_CLIENT_ID }}
           private-key: ${{ secrets.LIBJS_DATA_APP_PRIVATE_KEY }}
-          owner: LadybirdBrowser
+          owner: webroxiBrowser
           repositories: libjs-data
           permission-contents: write
 
@@ -168,9 +168,9 @@ jobs:
         if: ${{ github.ref == 'refs/heads/master' }}
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
-          git-config-name: LadybirdBot
-          git-config-email: ladybirdbot@ladybird.org
+          git-config-name: webroxiBot
+          git-config-email: webroxibot@webroxi.org
           branch: master
-          repository-name: LadybirdBrowser/libjs-data
+          repository-name: webroxiBrowser/libjs-data
           token: ${{ steps.libjs-data-token.outputs.token }}
           folder: libjs-data

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -135,7 +135,7 @@ impl SyntheticModule {
 
         // 2. Let setDefaultExport be a new Abstract Closure with parameters (module) that captures defaultExport and
         //    performs the following steps when called:
-        // 2. Return the Synthetic Module Record { [[Realm]]: realm, [[Environment]]: empty, [[Namespace]]: empty, [[HostDefined]]: undefined, [[ExportNames]]: « "default" », [[EvaluationSteps]]: setDefaultExport }.
+        // 2. Return the Synthetic Module Record { [[Realm]]: realm, [[Environment]]: empty, [[Namespace]]: empty, [[HostDefined]]: undefined, [[ExportNames]]: Â« "default" Â», [[EvaluationSteps]]: setDefaultExport }.
         Self::create(
             vm,
             realm,
@@ -291,7 +291,7 @@ impl SyntheticModule {
             Err(error) => {
                 call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error.value()]).must();
             }
-            // 15. Perform ! Call(pc.[[Resolve]], undefined, « undefined »).
+            // 15. Perform ! Call(pc.[[Resolve]], undefined, Â« undefined Â»).
             Ok(()) => {
                 call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED]).must();
             }

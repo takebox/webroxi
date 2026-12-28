@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -281,7 +281,7 @@ fn real_path(path: &str) -> Result<String, String> {
         .map_err(|error| system_error_string("realpath", &error))
 }
 
-fn ladybird_main(host: &'static JavaScriptTestHost, arguments: &[String]) -> c_int {
+fn webroxi_main(host: &'static JavaScriptTestHost, arguments: &[String]) -> c_int {
     let invocation_cwd = std::env::current_dir()
         .map(|path| path.to_string_lossy().into_owned())
         .unwrap_or_default();
@@ -316,18 +316,18 @@ fn ladybird_main(host: &'static JavaScriptTestHost, arguments: &[String]) -> c_i
     }
 
     let source_directory_is_required = || {
-        eprintln!("No test root given, {program_name} requires the LADYBIRD_SOURCE_DIR environment variable to be set");
+        eprintln!("No test root given, {program_name} requires the WEBROXI_SOURCE_DIR environment variable to be set");
         1
     };
 
     let mut common_path = options.common_path.clone();
     let mut test_root = if options.specified_test_root.is_empty() {
-        let Some(ladybird_source_dir) = std::env::var_os("LADYBIRD_SOURCE_DIR") else {
+        let Some(webroxi_source_dir) = std::env::var_os("WEBROXI_SOURCE_DIR") else {
             return source_directory_is_required();
         };
-        let ladybird_source_dir = ladybird_source_dir.to_string_lossy().into_owned();
-        common_path = join_path(&ladybird_source_dir, "Tests/LibJS/Runtime/test-common.js");
-        join_path(&ladybird_source_dir, host.test_root_fragment)
+        let webroxi_source_dir = webroxi_source_dir.to_string_lossy().into_owned();
+        common_path = join_path(&webroxi_source_dir, "Tests/LibJS/Runtime/test-common.js");
+        join_path(&webroxi_source_dir, host.test_root_fragment)
     } else {
         options.specified_test_root.clone()
     };
@@ -337,11 +337,11 @@ fn ladybird_main(host: &'static JavaScriptTestHost, arguments: &[String]) -> c_i
     }
 
     if common_path.is_empty() {
-        let Some(ladybird_source_dir) = std::env::var_os("LADYBIRD_SOURCE_DIR") else {
+        let Some(webroxi_source_dir) = std::env::var_os("WEBROXI_SOURCE_DIR") else {
             return source_directory_is_required();
         };
         common_path = join_path(
-            &ladybird_source_dir.to_string_lossy(),
+            &webroxi_source_dir.to_string_lossy(),
             "Tests/LibJS/Runtime/test-common.js",
         );
     }
@@ -417,7 +417,7 @@ pub unsafe fn javascript_test_runner_main(
                 .into_owned()
         })
         .collect();
-    let result = ladybird_main(host, &arguments);
+    let result = webroxi_main(host, &arguments);
     // Like exit(), which flushes C stdio.
     libjs_rust::standard_output::flush();
     result

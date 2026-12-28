@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -96,7 +96,7 @@ pub enum ZoneInstruction<'z> {
     /// Match succeeded.
     Match,
 
-    /// Fail — force backtrack.
+    /// Fail â€” force backtrack.
     Fail,
 
     /// Backreference: match the same string as capture group `index`.

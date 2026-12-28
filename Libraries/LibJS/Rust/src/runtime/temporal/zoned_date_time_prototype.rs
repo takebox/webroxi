@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -323,7 +323,7 @@ impl ZonedDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 6. Return 𝔽(result).
+        // 6. Return ð”½(result).
         Ok(Value::from_string(PrimitiveString::create(vm, result)))
     }
 
@@ -344,7 +344,7 @@ impl ZonedDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 6. Return 𝔽(result).
+        // 6. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -357,7 +357,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Year]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Year]]).
         Ok(Value::from_i32(calendar_date_of(&zoned_date_time, &iso_date_time).year))
     }
 
@@ -370,7 +370,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Month]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Month]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).month,
         )))
@@ -401,7 +401,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Day]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[Day]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).day,
         )))
@@ -416,7 +416,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Hour]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Hour]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.hour)))
     }
 
@@ -429,7 +429,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Minute]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Minute]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.minute)))
     }
 
@@ -442,7 +442,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Second]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Second]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.second)))
     }
 
@@ -455,7 +455,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Millisecond]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Millisecond]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.millisecond)))
     }
 
@@ -468,7 +468,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Microsecond]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Microsecond]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.microsecond)))
     }
 
@@ -481,7 +481,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(isoDateTime.[[Time]].[[Nanosecond]]).
+        // 4. Return ð”½(isoDateTime.[[Time]].[[Nanosecond]]).
         Ok(Value::from_i32(i32::from(iso_date_time.time.nanosecond)))
     }
 
@@ -494,10 +494,10 @@ impl ZonedDateTimePrototype {
         // 3. Let ns be zonedDateTime.[[EpochNanoseconds]].
         let nanoseconds = zoned_date_time.epoch_nanoseconds();
 
-        // 4. Let ms be floor(ℝ(ns) / 10**6).
+        // 4. Let ms be floor(â„(ns) / 10**6).
         let milliseconds = big_floor(nanoseconds.big_integer(), &NANOSECONDS_PER_MILLISECOND);
 
-        // 5. Return 𝔽(ms).
+        // 5. Return ð”½(ms).
         Ok(Value::from_f64(big_int_algorithms::to_double(&milliseconds)))
     }
 
@@ -520,7 +520,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DayOfWeek]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DayOfWeek]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).day_of_week,
         )))
@@ -535,7 +535,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DayOfYear]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DayOfYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).day_of_year,
         )))
@@ -558,7 +558,7 @@ impl ZonedDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 6. Return 𝔽(result).
+        // 6. Return ð”½(result).
         Ok(Value::from_i32(i32::from(result)))
     }
 
@@ -579,7 +579,7 @@ impl ZonedDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 6. Return 𝔽(result).
+        // 6. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -611,7 +611,7 @@ impl ZonedDateTimePrototype {
         // 9. Let diff be TimeDurationFromEpochNanosecondsDifference(tomorrowNs, todayNs).
         let diff = time_duration_from_epoch_nanoseconds_difference(&tomorrow_nanoseconds, &today_nanoseconds);
 
-        // 10. Return 𝔽(TotalTimeDuration(diff, HOUR)).
+        // 10. Return ð”½(TotalTimeDuration(diff, HOUR)).
         Ok(Value::from_f64(total_time_duration(&diff, Unit::Hour).to_double()))
     }
 
@@ -624,7 +624,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInWeek]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInWeek]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).days_in_week,
         )))
@@ -639,7 +639,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInMonth]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInMonth]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).days_in_month,
         )))
@@ -654,7 +654,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInYear]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[DaysInYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).days_in_year,
         )))
@@ -669,7 +669,7 @@ impl ZonedDateTimePrototype {
         // 3. Let isoDateTime be GetISODateTimeFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]]).
         let iso_date_time = iso_date_time_of(&zoned_date_time);
 
-        // 4. Return 𝔽(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[MonthsInYear]]).
+        // 4. Return ð”½(CalendarISOToDate(zonedDateTime.[[Calendar]], isoDateTime.[[ISODate]]).[[MonthsInYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&zoned_date_time, &iso_date_time).months_in_year,
         )))
@@ -696,7 +696,7 @@ impl ZonedDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(zonedDateTime, [[InitializedTemporalZonedDateTime]]).
         let zoned_date_time = typed_this_zoned_date_time(vm)?;
 
-        // 3. Return 𝔽(GetOffsetNanosecondsFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]])).
+        // 3. Return ð”½(GetOffsetNanosecondsFor(zonedDateTime.[[TimeZone]], zonedDateTime.[[EpochNanoseconds]])).
         let time_zone = zoned_date_time.time_zone();
         let offset_nanoseconds = get_offset_nanoseconds_for(
             Utf16View::of_string(&time_zone),
@@ -783,7 +783,7 @@ impl ZonedDateTimePrototype {
             offset_nanoseconds,
         )));
 
-        // 17. Let partialZonedDateTime be ? PrepareCalendarFields(calendar, temporalZonedDateTimeLike, « YEAR, MONTH, MONTH-CODE, DAY », « HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET », PARTIAL).
+        // 17. Let partialZonedDateTime be ? PrepareCalendarFields(calendar, temporalZonedDateTimeLike, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET Â», PARTIAL).
         let partial_zoned_date_time = prepare_calendar_fields(
             vm,
             calendar_view,
@@ -1073,7 +1073,7 @@ impl ZonedDateTimePrototype {
         let smallest_unit =
             get_temporal_unit_valued_option(vm, &round_to, &vm.names.smallestUnit, UnitDefault::Required)?;
 
-        // 10. Perform ? ValidateTemporalUnitValue(smallestUnit, TIME, « DAY »).
+        // 10. Perform ? ValidateTemporalUnitValue(smallestUnit, TIME, Â« DAY Â»).
         validate_temporal_unit_value(
             vm,
             &vm.names.smallestUnit,
@@ -1145,7 +1145,7 @@ impl ZonedDateTimePrototype {
             // c. Let startNs be ? GetStartOfDay(timeZone, dateStart).
             let start_nanoseconds = get_start_of_day(vm, time_zone_view, date_start)?;
 
-            // d. Assert: thisNs ≥ startNs.
+            // d. Assert: thisNs â‰¥ startNs.
             assert!(this_nanoseconds >= start_nanoseconds);
 
             // e. Let endNs be ? GetStartOfDay(timeZone, dateEnd).
@@ -1154,7 +1154,7 @@ impl ZonedDateTimePrototype {
             // f. Set thisNs to min(thisNs, endNs - 1).
             let this_nanoseconds_clamped = core::cmp::min(this_nanoseconds, &end_nanoseconds - 1);
 
-            // g. Let dayLengthNs be ℝ(endNs - startNs).
+            // g. Let dayLengthNs be â„(endNs - startNs).
             let day_length_nanoseconds = &end_nanoseconds - &start_nanoseconds;
 
             // h. Let dayProgressNs be TimeDurationFromEpochNanosecondsDifference(thisNs, startNs).
@@ -1208,7 +1208,7 @@ impl ZonedDateTimePrototype {
         // 3. Set other to ? ToTemporalZonedDateTime(other).
         let other = to_temporal_zoned_date_time(vm, vm.argument(0), Value::UNDEFINED)?;
 
-        // 4. If zonedDateTime.[[EpochNanoseconds]] ≠ other.[[EpochNanoseconds]], return false.
+        // 4. If zonedDateTime.[[EpochNanoseconds]] â‰  other.[[EpochNanoseconds]], return false.
         if zoned_date_time.epoch_nanoseconds().big_integer() != other.epoch_nanoseconds().big_integer() {
             return Ok(Value::from_bool(false));
         }

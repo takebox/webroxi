@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -206,13 +206,13 @@ impl DisplayNames {
 impl IntlObject for DisplayNames {
     // 12.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.DisplayNames-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« Â».
         &[]
     }
 
     // 12.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.DisplayNames-internal-slots
     fn resolution_option_descriptors<'vm>(&self, _: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« Â».
         Vec::new()
     }
 }
@@ -287,7 +287,7 @@ pub fn canonical_code_for_display_names(vm: &Vm, type_: Type, code: Utf16View<'_
             return invalid_code(vm, code, "calendar");
         }
 
-        // b. If code uses any of the backwards compatibility syntax described in Unicode Technical Standard #35 LDML § 3.3 BCP 47 Conformance, throw a RangeError exception.
+        // b. If code uses any of the backwards compatibility syntax described in Unicode Technical Standard #35 LDML Â§ 3.3 BCP 47 Conformance, throw a RangeError exception.
         if code.code_units().any(|code_unit| code_unit == u16::from(b'_')) {
             return invalid_code(vm, code, "calendar");
         }

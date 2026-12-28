@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2022, Florent Castelli <florent.castelli@gmail.com>
  * Copyright (c) 2022, Linus Groh <linusg@serenityos.org>
- * Copyright (c) 2022-2024, Tim Flynn <trflynn89@ladybird.org>
+ * Copyright (c) 2022-2024, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -72,7 +72,7 @@ public:
     // Extension: https://html.spec.whatwg.org/multipage/interaction.html#user-activation-user-agent-automation
     virtual ResponsePromise consume_user_activation(Parameters parameters, JsonValue payload) = 0;
 
-    // Ladybird extension for browser integration tests.
+    // webroxi extension for browser integration tests.
     virtual ResponsePromise crash_current_page(Parameters parameters, JsonValue payload) = 0;
     virtual ResponsePromise load_url_from_ui(Parameters parameters, JsonValue payload) = 0;
     virtual ResponsePromise traverse_history_from_ui(Parameters parameters, JsonValue payload) = 0;

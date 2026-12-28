@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -22,10 +22,10 @@ use std::time::Duration;
 use anyhow::{Result, bail};
 use tokio::sync::mpsc;
 
-use ladybird_webrtc::ipc::{self, client as Client, server as Server};
-use ladybird_webrtc::media::{play_track, push_sine_to_track};
-use ladybird_webrtc::peer::{build_default_api, new_peer_connection};
-use ladybird_webrtc::{service, signal};
+use webroxi_webrtc::ipc::{self, client as Client, server as Server};
+use webroxi_webrtc::media::{play_track, push_sine_to_track};
+use webroxi_webrtc::peer::{build_default_api, new_peer_connection};
+use webroxi_webrtc::{service, signal};
 use libipc_rust::EndpointMessage;
 use libipc_rust::wire::{Decode, Decoder, decode_message_header};
 use webrtc::api::media_engine::MIME_TYPE_OPUS;
@@ -55,7 +55,7 @@ fn parse_mode() -> Result<Mode> {
             "--ipc-loopback" => ipc_loopback = true,
             "-h" | "--help" => {
                 println!(
-                    "usage: webrtc-test [--role offerer|answerer | --ipc-loopback]\n  no flag → in-process two-peer test"
+                    "usage: webrtc-test [--role offerer|answerer | --ipc-loopback]\n  no flag â†’ in-process two-peer test"
                 );
                 std::process::exit(0);
             }
@@ -94,7 +94,7 @@ async fn run_ipc_loopback() -> Result<()> {
         }
     });
 
-    log::info!("→ InitTransport");
+    log::info!("â†’ InitTransport");
     ipc::send(
         &client,
         &Server::InitTransport {
@@ -102,10 +102,10 @@ async fn run_ipc_loopback() -> Result<()> {
         },
     )?;
     let resp: Server::InitTransportResponse = read_msg(&client)?;
-    log::info!("← InitTransportResponse peer_pid={}", resp.peer_pid);
+    log::info!("â† InitTransportResponse peer_pid={}", resp.peer_pid);
     assert!(resp.peer_pid > 0);
 
-    log::info!("→ CreatePeerConnection pc_id=1");
+    log::info!("â†’ CreatePeerConnection pc_id=1");
     ipc::send(
         &client,
         &Server::CreatePeerConnection {
@@ -115,11 +115,11 @@ async fn run_ipc_loopback() -> Result<()> {
     )?;
     let resp: Server::CreatePeerConnectionResponse = read_msg(&client)?;
     let error = ipc::to_string(resp.error);
-    log::info!("← CreatePeerConnectionResponse error={error:?}");
+    log::info!("â† CreatePeerConnectionResponse error={error:?}");
     assert!(error.is_empty());
 
     // Exercise offer creation without transceivers.
-    log::info!("→ CreateOffer pc_id=1");
+    log::info!("â†’ CreateOffer pc_id=1");
     ipc::send(
         &client,
         &Server::CreateOffer {
@@ -131,7 +131,7 @@ async fn run_ipc_loopback() -> Result<()> {
     let resp: Client::OnCreateOfferResult = read_msg(&client)?;
     let sdp_type = ipc::to_string(resp.sdp_type);
     log::info!(
-        "← OnCreateOfferResult ok={} sdp_type={} sdp_len={}",
+        "â† OnCreateOfferResult ok={} sdp_type={} sdp_len={}",
         resp.ok,
         sdp_type,
         resp.sdp.as_bytes().len()
@@ -140,7 +140,7 @@ async fn run_ipc_loopback() -> Result<()> {
     assert_eq!(sdp_type, "offer");
 
     // ClosePeerConnection has no response.
-    log::info!("→ ClosePeerConnection pc_id=1");
+    log::info!("â†’ ClosePeerConnection pc_id=1");
     ipc::send(&client, &Server::ClosePeerConnection { pc_id: 1 })?;
 
     // Drain any state-change events the server emits before tearing down.
@@ -172,7 +172,7 @@ fn build_audio_track() -> Arc<TrackLocalStaticSample> {
             ..Default::default()
         },
         "audio".to_owned(),
-        "ladybird-mic".to_owned(),
+        "webroxi-mic".to_owned(),
     ))
 }
 
@@ -254,7 +254,7 @@ async fn run_in_process() -> Result<()> {
     offerer.set_remote_description(local_answer).await?;
 
     wait_until_connected(&mut state_rx, &["offerer", "answerer"]).await?;
-    log::info!("both peers connected — pushing 440Hz sine for 10s");
+    log::info!("both peers connected â€” pushing 440Hz sine for 10s");
     push_sine_to_track(local_track, 440.0)?;
     tokio::time::sleep(Duration::from_secs(10)).await;
 
@@ -295,7 +295,7 @@ async fn run_offerer() -> Result<()> {
     pc.set_remote_description(remote_answer).await?;
 
     wait_until_connected(&mut state_rx, &["offerer"]).await?;
-    log::info!("connected — pushing 440Hz sine for 30s");
+    log::info!("connected â€” pushing 440Hz sine for 30s");
     push_sine_to_track(local_track, 440.0)?;
     tokio::time::sleep(Duration::from_secs(30)).await;
 
@@ -342,7 +342,7 @@ async fn run_answerer() -> Result<()> {
     signal::write_to_stdout(&local_answer)?;
 
     wait_until_connected(&mut state_rx, &["answerer"]).await?;
-    log::info!("connected — playing for 30s");
+    log::info!("connected â€” playing for 30s");
     tokio::time::sleep(Duration::from_secs(30)).await;
 
     pc.close().await?;

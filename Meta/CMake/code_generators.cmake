@@ -1,4 +1,4 @@
-#
+﻿#
 # Functions for generating sources using host tools
 #
 
@@ -10,16 +10,16 @@ function(embed_as_string name source_file output source_variable_name)
     endif()
     add_custom_command(
         OUTPUT "${output}"
-        COMMAND "${Python3_EXECUTABLE}" "${LADYBIRD_SOURCE_DIR}/Meta/Generators/embed_as_string.py" "${source_file}" -o "${output}.tmp" -n "${source_variable_name}" ${namespace_arg}
+        COMMAND "${Python3_EXECUTABLE}" "${WEBROXI_SOURCE_DIR}/Meta/Generators/embed_as_string.py" "${source_file}" -o "${output}.tmp" -n "${source_variable_name}" ${namespace_arg}
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${output}.tmp" "${output}"
         COMMAND "${CMAKE_COMMAND}" -E remove "${output}.tmp"
         VERBATIM
-        DEPENDS "${LADYBIRD_SOURCE_DIR}/Meta/Generators/embed_as_string.py"
+        DEPENDS "${WEBROXI_SOURCE_DIR}/Meta/Generators/embed_as_string.py"
         MAIN_DEPENDENCY "${source_file}"
     )
 
     add_custom_target("generate_${name}" DEPENDS "${output}")
-    add_dependencies(ladybird_codegen_accumulator "generate_${name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${name}")
 endfunction()
 
 function(compile_ipc source output)
@@ -32,11 +32,11 @@ function(compile_ipc source output)
     endif()
     cmake_path(REPLACE_EXTENSION output LAST_ONLY .cpp OUTPUT_VARIABLE implementation)
     get_filename_component(output_name ${output} NAME)
-    cmake_path(RELATIVE_PATH CMAKE_CURRENT_SOURCE_DIR BASE_DIRECTORY ${LADYBIRD_SOURCE_DIR} OUTPUT_VARIABLE current_source_dir_relative)
+    cmake_path(RELATIVE_PATH CMAKE_CURRENT_SOURCE_DIR BASE_DIRECTORY ${WEBROXI_SOURCE_DIR} OUTPUT_VARIABLE current_source_dir_relative)
     set(library_arguments)
     if (current_source_dir_relative MATCHES "^Libraries/(Lib[^/]+)(/|$)")
         # NB: The library is defined after its IPC files, so its export macro is only known when the build is generated.
-        list(APPEND library_arguments --library ${CMAKE_MATCH_1} "--export-macro=$<TARGET_PROPERTY:${CMAKE_MATCH_1},LADYBIRD_EXPORT_MACRO>")
+        list(APPEND library_arguments --library ${CMAKE_MATCH_1} "--export-macro=$<TARGET_PROPERTY:${CMAKE_MATCH_1},WEBROXI_EXPORT_MACRO>")
         set(GENERATED_IPC TRUE PARENT_SCOPE)
     endif()
     set(rust_arguments)
@@ -51,7 +51,7 @@ function(compile_ipc source output)
     endif()
     add_custom_command(
         OUTPUT ${output} ${implementation} ${rust_output}
-        COMMAND "${Python3_EXECUTABLE}" "${LADYBIRD_SOURCE_DIR}/Meta/Generators/generate_ipc_definitions.py"
+        COMMAND "${Python3_EXECUTABLE}" "${WEBROXI_SOURCE_DIR}/Meta/Generators/generate_ipc_definitions.py"
             --input ${source} --output ${output}.tmp --implementation ${implementation}.tmp
             --header-name ${output_name} ${library_arguments} ${rust_arguments}
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${output}.tmp ${output}
@@ -59,13 +59,13 @@ function(compile_ipc source output)
         COMMAND "${CMAKE_COMMAND}" -E remove ${output}.tmp ${implementation}.tmp
         ${rust_commands}
         VERBATIM
-        DEPENDS "${LADYBIRD_SOURCE_DIR}/Meta/Generators/generate_ipc_definitions.py"
-            "${LADYBIRD_SOURCE_DIR}/Meta/Utils/lexer.py"
-            "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
+        DEPENDS "${WEBROXI_SOURCE_DIR}/Meta/Generators/generate_ipc_definitions.py"
+            "${WEBROXI_SOURCE_DIR}/Meta/Utils/lexer.py"
+            "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
         MAIN_DEPENDENCY ${source}
     )
     add_custom_target(generate_${output_name} DEPENDS ${output} ${implementation} ${rust_output})
-    add_dependencies(ladybird_codegen_accumulator generate_${output_name})
+    add_dependencies(webroxi_codegen_accumulator generate_${output_name})
     list(APPEND SOURCES ${implementation})
     set(SOURCES ${SOURCES} PARENT_SCOPE)
 

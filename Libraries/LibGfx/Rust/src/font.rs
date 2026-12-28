@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,11 +12,11 @@ use std::ptr::NonNull;
 use std::sync::Arc;
 
 unsafe extern "C" {
-    fn ladybird_gfx_font_snapshot(font: *const c_void, out_snapshot: *mut FfiFontSnapshot);
-    fn ladybird_gfx_font_is_emoji_font(font: *const c_void) -> bool;
-    fn ladybird_gfx_font_ref(font: *const c_void);
-    fn ladybird_gfx_font_unref(font: *const c_void);
-    fn ladybird_gfx_emoji_presentation_for_code_point(
+    fn webroxi_gfx_font_snapshot(font: *const c_void, out_snapshot: *mut FfiFontSnapshot);
+    fn webroxi_gfx_font_is_emoji_font(font: *const c_void) -> bool;
+    fn webroxi_gfx_font_ref(font: *const c_void);
+    fn webroxi_gfx_font_unref(font: *const c_void);
+    fn webroxi_gfx_emoji_presentation_for_code_point(
         code_point: u32,
         next_code_point: u32,
         has_next_code_point: bool,
@@ -301,7 +301,7 @@ unsafe impl Sync for FontEntry {}
 impl Drop for FontEntry {
     fn drop(&mut self) {
         // SAFETY: FontHandle::intern took the reference this releases.
-        unsafe { ladybird_gfx_font_unref(self.raw.as_ptr()) };
+        unsafe { webroxi_gfx_font_unref(self.raw.as_ptr()) };
     }
 }
 
@@ -317,10 +317,10 @@ impl FontHandle {
         let mut snapshot = FfiFontSnapshot::default();
         // SAFETY: The caller guarantees the font is live, and the out-pointer
         // addresses a local.
-        unsafe { ladybird_gfx_font_snapshot(raw.as_ptr(), &raw mut snapshot) };
+        unsafe { webroxi_gfx_font_snapshot(raw.as_ptr(), &raw mut snapshot) };
         // SAFETY: The caller guarantees the font is live; the reference taken
         // here keeps it that way until the entry drops.
-        unsafe { ladybird_gfx_font_ref(raw.as_ptr()) };
+        unsafe { webroxi_gfx_font_ref(raw.as_ptr()) };
         Self(Arc::new(FontEntry {
             id: FontId(snapshot.id),
             raw,
@@ -360,7 +360,7 @@ impl FontHandle {
         // SAFETY: Guaranteed by the caller; interning takes a reference of its own.
         let handle = unsafe { Self::intern(raw) };
         // SAFETY: The reference the caller gave up, which the handle no longer needs.
-        unsafe { ladybird_gfx_font_unref(raw) };
+        unsafe { webroxi_gfx_font_unref(raw) };
         handle
     }
 
@@ -382,7 +382,7 @@ impl FontHandle {
     pub fn is_emoji_font(&self) -> bool {
         self.0.is_emoji_font.get(|| {
             // SAFETY: The entry's retained reference keeps the font live.
-            unsafe { ladybird_gfx_font_is_emoji_font(self.as_raw()) }
+            unsafe { webroxi_gfx_font_is_emoji_font(self.as_raw()) }
         })
     }
 
@@ -457,7 +457,7 @@ impl FontHandle {
             // SAFETY: The handle keeps the font live, and the variant arrives with one reference this handle takes
             //         over.
             unsafe {
-                FontHandle::adopt(ladybird_gfx_font_synthetic_small_caps_variant(
+                FontHandle::adopt(webroxi_gfx_font_synthetic_small_caps_variant(
                     self.as_raw(),
                     language as u8,
                 ))
@@ -549,7 +549,7 @@ pub fn emoji_presentation_for_code_point(
 ) -> EmojiPresentation {
     // SAFETY: The lookup reads only immutable Unicode tables.
     let encoded = unsafe {
-        ladybird_gfx_emoji_presentation_for_code_point(
+        webroxi_gfx_emoji_presentation_for_code_point(
             code_point,
             next_code_point.unwrap_or(0),
             next_code_point.is_some(),
@@ -565,11 +565,11 @@ pub fn emoji_presentation_for_code_point(
 
 unsafe extern "C" {
     /// Asks the document for the load of a face, and gives its `Gfx::PendingFontState`, or `PENDING_FACE_IS_GONE`.
-    fn ladybird_gfx_pending_face_resolve(face_id: u64) -> u8;
+    fn webroxi_gfx_pending_face_resolve(face_id: u64) -> u8;
     /// The font that a face has by now, with a reference that the caller takes over, or null.
-    fn ladybird_gfx_pending_face_font(font: *mut c_void) -> *const c_void;
-    fn ladybird_gfx_pending_face_font_release(font: *mut c_void);
-    fn ladybird_gfx_system_fallback_font(
+    fn webroxi_gfx_pending_face_font(font: *mut c_void) -> *const c_void;
+    fn webroxi_gfx_pending_face_font_release(font: *mut c_void);
+    fn webroxi_gfx_system_fallback_font(
         code_point: u32,
         base_font: *const c_void,
         weight: u16,
@@ -581,13 +581,13 @@ unsafe extern "C" {
         feature_count: usize,
         allows_small_caps_synthesis: bool,
     ) -> *const c_void;
-    fn ladybird_gfx_font_invisible_variant(font: *const c_void) -> *const c_void;
-    fn ladybird_gfx_font_synthetic_small_caps_variant(font: *const c_void, case_language: u8) -> *const c_void;
+    fn webroxi_gfx_font_invisible_variant(font: *const c_void) -> *const c_void;
+    fn webroxi_gfx_font_synthetic_small_caps_variant(font: *const c_void, case_language: u8) -> *const c_void;
 
     // The process-wide state this crate is not allowed to hold; see `LibGfx/RustProcessState.cpp`.
-    fn ladybird_gfx_process_note_wanted_pending_face(face_id: u64);
-    fn ladybird_gfx_process_requeue_wanted_pending_face(face_id: u64);
-    fn ladybird_gfx_process_take_wanted_pending_faces(
+    fn webroxi_gfx_process_note_wanted_pending_face(face_id: u64);
+    fn webroxi_gfx_process_requeue_wanted_pending_face(face_id: u64);
+    fn webroxi_gfx_process_take_wanted_pending_faces(
         context: *mut c_void,
         visit: extern "C" fn(*mut c_void, u64, bool),
     );
@@ -721,7 +721,7 @@ unsafe impl Sync for PendingFaceFont {}
 impl Drop for PendingFaceFont {
     fn drop(&mut self) {
         // SAFETY: The list took `make` over, and nothing uses it after this.
-        unsafe { ladybird_gfx_pending_face_font_release(self.make.as_ptr()) };
+        unsafe { webroxi_gfx_pending_face_font_release(self.make.as_ptr()) };
     }
 }
 
@@ -1019,7 +1019,7 @@ impl FrozenEntry {
             return Some(font);
         }
         // SAFETY: The list owns `make`, which answers with a live font and a reference for the caller, or with null.
-        let font = unsafe { ladybird_gfx_pending_face_font(pending_font.make.as_ptr()) };
+        let font = unsafe { webroxi_gfx_pending_face_font(pending_font.make.as_ptr()) };
         if font.is_null() {
             return None;
         }
@@ -1138,7 +1138,7 @@ pub fn take_wanted_pending_faces() -> Vec<(u64, bool)> {
     }
     let mut wanted = Vec::new();
     // SAFETY: The context outlives the call, and the callback only appends to it.
-    unsafe { ladybird_gfx_process_take_wanted_pending_faces((&raw mut wanted).cast(), visit) };
+    unsafe { webroxi_gfx_process_take_wanted_pending_faces((&raw mut wanted).cast(), visit) };
     wanted
 }
 
@@ -1327,7 +1327,7 @@ impl FrozenFontList {
             .or_insert_with(|| {
                 // SAFETY: The handle keeps the visible font live, and the variant arrives with one
                 // reference this handle takes over.
-                unsafe { FontHandle::adopt(ladybird_gfx_font_invisible_variant(font.as_raw())) }
+                unsafe { FontHandle::adopt(webroxi_gfx_font_invisible_variant(font.as_raw())) }
             })
             .clone()
     }
@@ -1342,7 +1342,7 @@ impl FrozenFontList {
         // SAFETY: The first available font stays live for the call. The service answers with a font it transfers one
         // reference to, or with null.
         let raw = unsafe {
-            ladybird_gfx_system_fallback_font(
+            webroxi_gfx_system_fallback_font(
                 code_point,
                 base_font.as_raw(),
                 style.weight,
@@ -1559,7 +1559,7 @@ impl FrozenFontList {
                 }
                 let (state, font) = if live {
                     // SAFETY: The number names a face that the document registered.
-                    match PendingFontState::from_raw(unsafe { ladybird_gfx_pending_face_resolve(face_id) }) {
+                    match PendingFontState::from_raw(unsafe { webroxi_gfx_pending_face_resolve(face_id) }) {
                         Some(PendingFontState::Failed) | None => continue,
                         Some(state) => (state, entry.live_font()),
                     }
@@ -1728,7 +1728,7 @@ impl FrozenFontList {
             return;
         }
         // SAFETY: The list is LibGfx's, and the number is all it takes.
-        unsafe { ladybird_gfx_process_note_wanted_pending_face(face_id) };
+        unsafe { webroxi_gfx_process_note_wanted_pending_face(face_id) };
     }
 
     /// Remembers the answer `font`, which is one of the cascade's own fonts, borrowed, or one the system fallback
@@ -1806,7 +1806,7 @@ impl FrozenFontListRef {
     ///
     /// # Safety
     ///
-    /// `list` must be null or a live list that `ladybird_gfx_frozen_font_list_build` made.
+    /// `list` must be null or a live list that `webroxi_gfx_frozen_font_list_build` made.
     pub unsafe fn retain(list: *const c_void) -> Self {
         if !list.is_null() {
             // SAFETY: Guaranteed by the caller.
@@ -1817,7 +1817,7 @@ impl FrozenFontListRef {
 
     /// # Safety
     ///
-    /// `list` must be null or a live list that `ladybird_gfx_frozen_font_list_build` made, with a
+    /// `list` must be null or a live list that `webroxi_gfx_frozen_font_list_build` made, with a
     /// reference that the caller gives up to this.
     pub const unsafe fn adopt(list: *const c_void) -> Self {
         Self { pointer: list }
@@ -1894,13 +1894,13 @@ impl std::fmt::Debug for FrozenFontListRef {
 }
 
 /// Freezes a completed cascade list. The returned pointer is an `Arc<FrozenFontList>` the caller
-/// owns and gives back to `ladybird_gfx_frozen_font_list_release`.
+/// owns and gives back to `webroxi_gfx_frozen_font_list_release`.
 ///
 /// # Safety
 ///
 /// The arrays and the fonts that the snapshot names must be live.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_build(snapshot: &FfiCascadeSnapshot) -> *const c_void {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_build(snapshot: &FfiCascadeSnapshot) -> *const c_void {
     // SAFETY: Guaranteed by the caller.
     let frozen = Arc::new(unsafe { FrozenFontList::from_snapshot(snapshot) });
     Arc::into_raw(frozen).cast()
@@ -1908,27 +1908,27 @@ pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_build(snapshot: &FfiCasca
 
 /// # Safety
 ///
-/// `frozen` must be a pointer `ladybird_gfx_frozen_font_list_build` returned and nobody released.
+/// `frozen` must be a pointer `webroxi_gfx_frozen_font_list_build` returned and nobody released.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_retain(frozen: *const c_void) {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_retain(frozen: *const c_void) {
     // SAFETY: Guaranteed by the caller.
     unsafe { Arc::increment_strong_count(frozen.cast::<FrozenFontList>()) };
 }
 
 /// # Safety
 ///
-/// `frozen` must be a pointer `ladybird_gfx_frozen_font_list_build` returned and nobody released.
+/// `frozen` must be a pointer `webroxi_gfx_frozen_font_list_build` returned and nobody released.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_release(frozen: *const c_void) {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_release(frozen: *const c_void) {
     // SAFETY: Guaranteed by the caller.
     unsafe { Arc::decrement_strong_count(frozen.cast::<FrozenFontList>()) };
 }
 
 /// # Safety
 ///
-/// Both pointers must name live frozen lists returned by `ladybird_gfx_frozen_font_list_build`.
+/// Both pointers must name live frozen lists returned by `webroxi_gfx_frozen_font_list_build`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_lists_equal(list: *const c_void, other: *const c_void) -> bool {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_lists_equal(list: *const c_void, other: *const c_void) -> bool {
     assert!(
         !list.is_null() && !other.is_null(),
         "frozen font lists must not be null"
@@ -1957,7 +1957,7 @@ impl FrozenFontFills {
 ///
 /// Both pointers must name live `Gfx::FontCascadeList`s.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_font_cascade_list_fills_toward(
+pub unsafe extern "C" fn webroxi_gfx_font_cascade_list_fills_toward(
     list: *const c_void,
     resolved: *const c_void,
 ) -> bool {
@@ -1970,9 +1970,9 @@ pub unsafe extern "C" fn ladybird_gfx_font_cascade_list_fills_toward(
 /// number, and resolving it here is what starts the fetch, arms the display-period timer and
 /// engages the load-event delayer.
 #[unsafe(no_mangle)]
-pub extern "C" fn ladybird_gfx_request_wanted_pending_face(face_id: u64, has_been_retried: bool) -> bool {
+pub extern "C" fn webroxi_gfx_request_wanted_pending_face(face_id: u64, has_been_retried: bool) -> bool {
     // SAFETY: The id names a face the document registered.
-    if unsafe { ladybird_gfx_pending_face_resolve(face_id) } != PENDING_FACE_IS_GONE {
+    if unsafe { webroxi_gfx_pending_face_resolve(face_id) } != PENDING_FACE_IS_GONE {
         return true;
     }
     if !has_been_retried {
@@ -1981,7 +1981,7 @@ pub extern "C" fn ladybird_gfx_request_wanted_pending_face(face_id: u64, has_bee
         // only have been out of reach for this one. A want is offered exactly twice, so a face
         // that really is gone cannot make this spin.
         // SAFETY: The list is LibGfx's, and the number is all it takes.
-        unsafe { ladybird_gfx_process_requeue_wanted_pending_face(face_id) };
+        unsafe { webroxi_gfx_process_requeue_wanted_pending_face(face_id) };
     }
     false
 }
@@ -1989,18 +1989,18 @@ pub extern "C" fn ladybird_gfx_request_wanted_pending_face(face_id: u64, has_bee
 /// Requests the loads render passes wanted since the last call, and answers how many faces were
 /// still around to request.
 #[unsafe(no_mangle)]
-pub extern "C" fn ladybird_gfx_request_wanted_pending_faces() -> usize {
+pub extern "C" fn webroxi_gfx_request_wanted_pending_faces() -> usize {
     take_wanted_pending_faces()
         .into_iter()
-        .filter(|(face_id, has_been_retried)| ladybird_gfx_request_wanted_pending_face(*face_id, *has_been_retried))
+        .filter(|(face_id, has_been_retried)| webroxi_gfx_request_wanted_pending_face(*face_id, *has_been_retried))
         .count()
 }
 
 /// # Safety
 ///
-/// `frozen` must be a pointer `ladybird_gfx_frozen_font_list_build` returned and nobody released.
+/// `frozen` must be a pointer `webroxi_gfx_frozen_font_list_build` returned and nobody released.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_first_available_font(frozen: *const c_void) -> *const c_void {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_first_available_font(frozen: *const c_void) -> *const c_void {
     // SAFETY: Guaranteed by the caller.
     unsafe { &*frozen.cast::<FrozenFontList>() }
         .live_first_available_font()
@@ -2011,9 +2011,9 @@ pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_first_available_font(froz
 ///
 /// # Safety
 ///
-/// `frozen` must be a pointer `ladybird_gfx_frozen_font_list_build` returned and nobody released.
+/// `frozen` must be a pointer `webroxi_gfx_frozen_font_list_build` returned and nobody released.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_font(frozen: *const c_void, index: usize) -> *const c_void {
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_font(frozen: *const c_void, index: usize) -> *const c_void {
     // SAFETY: Guaranteed by the caller.
     unsafe { &*frozen.cast::<FrozenFontList>() }
         .own_fonts()
@@ -2026,9 +2026,9 @@ pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_font(frozen: *const c_voi
 ///
 /// # Safety
 ///
-/// `frozen` must be a pointer `ladybird_gfx_frozen_font_list_build` returned and nobody released.
+/// `frozen` must be a pointer `webroxi_gfx_frozen_font_list_build` returned and nobody released.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_frozen_font_list_font_for_code_point(
+pub unsafe extern "C" fn webroxi_gfx_frozen_font_list_font_for_code_point(
     frozen: *const c_void,
     code_point: u32,
     is_emoji: bool,

@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 #
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -14,10 +14,10 @@ import venv
 from pathlib import Path
 from typing import BinaryIO
 
-LADYBIRD_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
+WEBROXI_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
 
-REQUIREMENTS = LADYBIRD_SOURCE_DIR / "requirements.txt"
-CACHE_ROOT = LADYBIRD_SOURCE_DIR / "Build" / "venv"
+REQUIREMENTS = WEBROXI_SOURCE_DIR / "requirements.txt"
+CACHE_ROOT = WEBROXI_SOURCE_DIR / "Build" / "venv"
 
 
 def lock_environment(lock_file: BinaryIO) -> None:

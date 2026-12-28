@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -90,7 +90,7 @@ ErrorOr<Vector<wchar_t>> absolute_path(StringView path)
         TRY(absolute_path.try_resize(length));
     }
 
-    // What is left is on a drive ("C:\…") or on a share ("\\server\share\…"). Anything else names a device, and a
+    // What is left is on a drive ("C:\â€¦") or on a share ("\\server\share\â€¦"). Anything else names a device, and a
     // colon past the one of a drive names a stream of a file, which no policy speaks of.
     auto is_on_a_drive = absolute_path.size() >= 3 && is_ascii_alpha(absolute_path[0]) && absolute_path[1] == L':' && absolute_path[2] == L'\\';
     auto is_on_a_share = absolute_path.size() >= 3 && absolute_path[0] == L'\\' && absolute_path[1] == L'\\' && absolute_path[2] != L'?' && absolute_path[2] != L'.';

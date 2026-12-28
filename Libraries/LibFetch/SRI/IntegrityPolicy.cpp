@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -17,31 +17,31 @@ ContentSecurityPolicy::Directives::Directive::Result should_request_be_blocked_b
 {
     VERIFY(request->policy_container().has<NonnullRefPtr<HTML::PolicyContainer const>>());
 
-    // 1. Let policyContainer be request’s policy container.
+    // 1. Let policyContainer be requestâ€™s policy container.
     auto const& policy_container = request->policy_container().get<NonnullRefPtr<HTML::PolicyContainer const>>();
 
-    // 2. Let parsedMetadata be the result of calling parse metadata with request’s integrity metadata.
+    // 2. Let parsedMetadata be the result of calling parse metadata with requestâ€™s integrity metadata.
     auto parsed_metadata = MUST(parse_metadata(request->integrity_metadata().utf16_view()));
 
-    // 3. If parsedMetadata is not the empty set and request’s mode is either "cors" or "same-origin", return "Allowed".
+    // 3. If parsedMetadata is not the empty set and requestâ€™s mode is either "cors" or "same-origin", return "Allowed".
     if (!parsed_metadata.is_empty() && (request->mode() == Fetch::Infrastructure::Request::Mode::CORS || request->mode() == Fetch::Infrastructure::Request::Mode::SameOrigin))
         return ContentSecurityPolicy::Directives::Directive::Result::Allowed;
 
-    // 4. If request’s url is local, return "Allowed".
+    // 4. If requestâ€™s url is local, return "Allowed".
     if (Fetch::Infrastructure::is_local_url(request->url()))
         return ContentSecurityPolicy::Directives::Directive::Result::Allowed;
 
-    // 5. Let policy be policyContainer’s integrity policy.
+    // 5. Let policy be policyContainerâ€™s integrity policy.
     auto const& policy = policy_container->integrity_policy;
 
-    // 6. Let reportPolicy be policyContainer’s report only integrity policy.
+    // 6. Let reportPolicy be policyContainerâ€™s report only integrity policy.
     auto const& report_policy = policy_container->report_only_integrity_policy;
 
     // 7. If both policy and reportPolicy are empty integrity policys, return "Allowed".
     if (policy.is_empty() && report_policy.is_empty())
         return ContentSecurityPolicy::Directives::Directive::Result::Allowed;
 
-    // 8. Let global be request’s client’s global object.
+    // 8. Let global be requestâ€™s clientâ€™s global object.
     auto global_kind = request->client_snapshot()->global_kind;
 
     // 9. If global is not a Window nor a WorkerGlobalScope, return "Allowed".
@@ -54,13 +54,13 @@ ContentSecurityPolicy::Directives::Directive::Result should_request_be_blocked_b
     // FIXME: 11. Let reportBlock be a boolean, initially false.
     [[maybe_unused]] auto report_block = false;
 
-    // 12. If policy’s sources contains "inline" and policy’s blocked destinations contains request’s destination, set block to true.
+    // 12. If policyâ€™s sources contains "inline" and policyâ€™s blocked destinations contains requestâ€™s destination, set block to true.
     if (policy.sources.contains_slow(u"inline"sv)
         && request->destination().has_value()
         && policy.blocked_destinations.contains_slow(request->destination().value()))
         block = true;
 
-    // 13. If reportPolicy’s sources contains "inline" and reportPolicy’s blocked destinations contains request’s destination, set reportBlock to true.
+    // 13. If reportPolicyâ€™s sources contains "inline" and reportPolicyâ€™s blocked destinations contains requestâ€™s destination, set reportBlock to true.
     if (report_policy.sources.contains_slow(u"inline"sv)
         && request->destination().has_value()
         && report_policy.blocked_destinations.contains_slow(request->destination().value()))

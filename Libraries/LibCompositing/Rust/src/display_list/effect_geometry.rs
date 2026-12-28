@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -49,7 +49,7 @@ pub(crate) fn filter_read_reach_in_device_pixels(filter: &[u8], effect_to_device
     .into_iter()
     .fold(0.0f32, f32::max);
     let affine = effect_plane_to_device.extract_2d_affine();
-    // A point of the effect's space lands at the device x of a·x + c·y and at the device y of b·x + d·y.
+    // A point of the effect's space lands at the device x of aÂ·x + cÂ·y and at the device y of bÂ·x + dÂ·y.
     let largest_stretch_along_a_device_axis =
         (affine.a().abs() + affine.c().abs()).max(affine.b().abs() + affine.d().abs());
     let reach_in_device_pixels = (reach_in_effect_space * largest_stretch_along_a_device_axis).ceil()

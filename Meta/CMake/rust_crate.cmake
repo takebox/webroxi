@@ -1,4 +1,4 @@
-set_property(GLOBAL PROPERTY JOB_POOLS "${JOB_POOLS};cargo=1")
+﻿set_property(GLOBAL PROPERTY JOB_POOLS "${JOB_POOLS};cargo=1")
 
 # Detect the Rust toolchain.
 find_program(RUST_CARGO cargo REQUIRED)
@@ -335,11 +335,11 @@ function(test_rust_crate)
     list(APPEND cargo_env ${ARG_ENVIRONMENT})
     # Test binaries link OpenSSL themselves where libcrypto_rust is asked to; see its build script.
     if (OPENSSL_CRYPTO_LIBRARY)
-        list(APPEND cargo_env "LADYBIRD_OPENSSL_CRYPTO_LIBRARY=${OPENSSL_CRYPTO_LIBRARY}")
+        list(APPEND cargo_env "WEBROXI_OPENSSL_CRYPTO_LIBRARY=${OPENSSL_CRYPTO_LIBRARY}")
     endif()
     # And HarfBuzz where libgfx_rust is asked to; see its build script.
     if (TARGET harfbuzz)
-        list(APPEND cargo_env "LADYBIRD_HARFBUZZ_LIBRARY=$<TARGET_FILE:harfbuzz>")
+        list(APPEND cargo_env "WEBROXI_HARFBUZZ_LIBRARY=$<TARGET_FILE:harfbuzz>")
     endif()
     # cargo test accepts harness arguments after --, not rustc arguments.
     list(FIND cargo_common_flags "--" rustc_flags_start)
@@ -403,7 +403,7 @@ function(_rust_crate_common_setup)
         list(APPEND cargo_env "CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true")
     endif()
 
-    if (LADYBIRD_GENERATE_SYMBOL_FILES)
+    if (WEBROXI_GENERATE_SYMBOL_FILES)
         list(APPEND cargo_env "CARGO_PROFILE_RELEASE_DEBUG=line-tables-only")
     endif()
 
@@ -421,7 +421,7 @@ function(_rust_crate_common_setup)
     # The crates of the shared target directory link into libraries that link AK, so the ak crate leaves the math
     # functions to AK rather than compiling a copy of its own.
     if (NOT ARG_TARGET_DIR)
-        list(APPEND cargo_env "LADYBIRD_LINKS_AK=1")
+        list(APPEND cargo_env "WEBROXI_LINKS_AK=1")
     endif()
     list(APPEND cargo_env "LLVM_LIBC_INCLUDE_DIR=${LLVM_LIBC_INCLUDE_DIR}/llvm-libc")
 

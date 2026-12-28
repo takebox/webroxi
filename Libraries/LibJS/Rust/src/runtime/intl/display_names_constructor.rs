@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -97,7 +97,7 @@ impl DisplayNamesConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let displayNames be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.DisplayNames.prototype%", « [[InitializedDisplayNames]], [[Locale]], [[Style]], [[Type]], [[Fallback]], [[LanguageDisplay]], [[Fields]] »).
+        // 2. Let displayNames be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.DisplayNames.prototype%", Â« [[InitializedDisplayNames]], [[Locale]], [[Style]], [[Type]], [[Fallback]], [[LanguageDisplay]], [[Fields]] Â»).
         let display_names = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -106,7 +106,7 @@ impl DisplayNamesConstructor {
             |_, prototype| DisplayNames::new(vm, realm, prototype),
         )?;
 
-        // 3. Let optionsResolution be ? ResolveOptions(%Intl.DisplayNames%, %Intl.DisplayNames%.[[LocaleData]], locales, options, « REQUIRE-OPTIONS »).
+        // 3. Let optionsResolution be ? ResolveOptions(%Intl.DisplayNames%, %Intl.DisplayNames%.[[LocaleData]], locales, options, Â« REQUIRE-OPTIONS Â»).
         // 4. Set options to optionsResolution.[[Options]].
         // 5. Let r be optionsResolution.[[ResolvedLocale]].
         let ResolvedOptions {
@@ -122,7 +122,7 @@ impl DisplayNamesConstructor {
             None,
         )?;
 
-        // 6. Let style be ? GetOption(options, "style", string, « "narrow", "short", "long" », "long").
+        // 6. Let style be ? GetOption(options, "style", string, Â« "narrow", "short", "long" Â», "long").
         let style = get_option(
             vm,
             &options,
@@ -135,7 +135,7 @@ impl DisplayNamesConstructor {
         // 7. Set displayNames.[[Style]] to style.
         display_names.set_style(style.as_string().utf16_string_view());
 
-        // 8. Let type be ? GetOption(options, "type", string, « "language", "region", "script", "currency", "calendar", "dateTimeField" », undefined).
+        // 8. Let type be ? GetOption(options, "type", string, Â« "language", "region", "script", "currency", "calendar", "dateTimeField" Â», undefined).
         let type_ = get_option(
             vm,
             &options,
@@ -153,7 +153,7 @@ impl DisplayNamesConstructor {
         // 10. Set displayNames.[[Type]] to type.
         display_names.set_type(type_.as_string().utf16_string_view());
 
-        // 11. Let fallback be ? GetOption(options, "fallback", string, « "code", "none" », "code").
+        // 11. Let fallback be ? GetOption(options, "fallback", string, Â« "code", "none" Â», "code").
         let fallback = get_option(
             vm,
             &options,
@@ -174,7 +174,7 @@ impl DisplayNamesConstructor {
         // 15. Let types be resolvedLocaleData.[[types]].
         // 16. Assert: types is a Record (see 12.2.3).
 
-        // 17. Let languageDisplay be ? GetOption(options, "languageDisplay", string, « "dialect", "standard" », "dialect").
+        // 17. Let languageDisplay be ? GetOption(options, "languageDisplay", string, Â« "dialect", "standard" Â», "dialect").
         let language_display = get_option(
             vm,
             &options,

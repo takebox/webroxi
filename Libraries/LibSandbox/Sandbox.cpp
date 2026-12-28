@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -79,7 +79,7 @@ ErrorOr<void> install_no_new_privileges()
 
 bool sandbox_debugging_is_enabled()
 {
-    auto const* value = getenv("LADYBIRD_SANDBOX_DEBUG");
+    auto const* value = getenv("WEBROXI_SANDBOX_DEBUG");
     return value && *value && StringView { value, strlen(value) } != "0"sv;
 }
 
@@ -393,7 +393,7 @@ static ErrorOr<void> append_allowed_mach_services(StringBuilder& builder, Seatbe
     }
 
     // Two frameworks ask for the path behind a descriptor they hold: ANGLE for its own descriptors while it sets up an
-    // EGL display, and AudioToolbox's code-signing workaround checks while it creates its first AudioConverter — which
+    // EGL display, and AudioToolbox's code-signing workaround checks while it creates its first AudioConverter â€” which
     // crash with SIGBUS rather than fail when the command is denied. F_GETPATH also reveals the path of a descriptor
     // that was handed over without one, so the Audio service alone doesn't grant it: The renderer plays WebAudio, but
     // it also receives files from the Browser. MediaServer decodes, and receives nothing but sockets.
@@ -451,10 +451,10 @@ ErrorOr<void> apply_macos_sandbox(SeatbeltProfile const& options)
 )~~~"sv));
 
     // sandboxd symbolicates the backtrace of every refusal that it reports through coresymbolicationd, which caches the
-    // symbols of each binary that it sees. Every build of Ladybird brings new binaries, so on a machine that builds it
+    // symbols of each binary that it sees. Every build of webroxi brings new binaries, so on a machine that builds it
     // often, such as a CI runner, that cache grows by gigabytes a day.
     if (sandbox_debugging_is_enabled())
-        TRY(profile.try_append("(deny default (with message \"Ladybird macOS sandbox default deny\"))\n"sv));
+        TRY(profile.try_append("(deny default (with message \"webroxi macOS sandbox default deny\"))\n"sv));
     else
         TRY(profile.try_append("(deny default (with no-report))\n"sv));
 
@@ -521,7 +521,7 @@ ErrorOr<void> apply_macos_sandbox(SeatbeltProfile const& options)
 
 (deny syscall-unix
     (with send-signal SIGKILL)
-    (with message "Ladybird macOS sandbox syscall deny"))
+    (with message "webroxi macOS sandbox syscall deny"))
 
 (allow syscall-unix
     (syscall-group-bsdthread)

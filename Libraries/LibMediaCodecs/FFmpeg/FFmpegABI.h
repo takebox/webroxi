@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -7,13 +7,13 @@
 #pragma once
 
 // Code that reaches into FFmpeg's structs only works with the libavcodec major version whose headers it was compiled
-// against. Such code is compiled against the headers Ladybird is built with, and again against each other release's,
-// to run with a system FFmpeg of that version. Those builds define LADYBIRD_SYSTEM_FFMPEG_NAMESPACE, and keep FFmpeg's
+// against. Such code is compiled against the headers webroxi is built with, and again against each other release's,
+// to run with a system FFmpeg of that version. Those builds define WEBROXI_SYSTEM_FFMPEG_NAMESPACE, and keep FFmpeg's
 // declarations and their own in that namespace, since each sees different definitions of the same structs.
 //
 // Code that uses FFmpeg's declarations goes in FFMPEG_ABI_NAMESPACE.
 
-#ifdef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifdef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 
 // FFmpeg's headers include these, which must not be declared again inside the namespace.
 #    include <errno.h>
@@ -33,7 +33,7 @@
 #        include <va/va.h>
 #    endif
 
-#    define FFMPEG_ABI_NAMESPACE Media::FFmpeg::LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#    define FFMPEG_ABI_NAMESPACE Media::FFmpeg::WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 
 // Every FFmpeg header that such code uses is included here, so that none is included outside the namespace.
 namespace FFMPEG_ABI_NAMESPACE {

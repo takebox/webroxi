@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -303,13 +303,13 @@ pub fn small_vectors(cell: Gc<Cell>) {
 }
 
 pub fn suppressed(cell: Gc<Cell>) {
-    #[cfg_attr(ladybird_gc_lints, expect(gc_container_on_stack, reason = "cell stays alive in the caller"))]
+    #[cfg_attr(webroxi_gc_lints, expect(gc_container_on_stack, reason = "cell stays alive in the caller"))]
     let cells = vec![cell];
 
-    #[cfg_attr(ladybird_gc_lints, allow(gc_container_on_stack))] //~ ERROR allowing `gc_container_on_stack` needs a `reason = "..."`
+    #[cfg_attr(webroxi_gc_lints, allow(gc_container_on_stack))] //~ ERROR allowing `gc_container_on_stack` needs a `reason = "..."`
     let without_reason = vec![cell];
 
-    #[cfg_attr(ladybird_gc_lints, expect(gc_container_on_stack, reason = "nothing to suppress"))] //~ WARN this lint expectation is unfulfilled
+    #[cfg_attr(webroxi_gc_lints, expect(gc_container_on_stack, reason = "nothing to suppress"))] //~ WARN this lint expectation is unfulfilled
     let nothing = cell;
 }
 

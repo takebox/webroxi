@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -179,7 +179,7 @@ impl WeakMapPrototype {
             return Ok(result);
         }
 
-        // 6. Let value be ? Call(callback, undefined, « key »).
+        // 6. Let value be ? Call(callback, undefined, Â« key Â»).
         let value = call(vm, callback, Value::UNDEFINED, &[key])?;
 
         // 7. NOTE: The WeakMap may have been modified during execution of callback.

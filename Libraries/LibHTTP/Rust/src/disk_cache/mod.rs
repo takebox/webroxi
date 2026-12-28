@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -218,7 +218,7 @@ impl DiskCache {
         cache_root.join(cache_directory_for_mode(mode))
     }
 
-    /// Opens the cache below a cache root, or gives nothing if a newer version of Ladybird made the cache that is
+    /// Opens the cache below a cache root, or gives nothing if a newer version of webroxi made the cache that is
     /// there.
     ///
     /// The cache tells requests that the entry they waited for is closed through `deferred_invoke`, so that they are
@@ -258,7 +258,7 @@ impl DiskCache {
             // index would corrupt entries the newer build's index refers to. (A fresh memory-backed database always
             // migrates, so this is necessarily Mode::Normal.)
             eprintln!(
-                "Disk cache index was created by a newer Ladybird version; disabling disk cache for this session"
+                "Disk cache index was created by a newer webroxi version; disabling disk cache for this session"
             );
             return Ok(None);
         }

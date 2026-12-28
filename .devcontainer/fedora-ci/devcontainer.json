@@ -1,4 +1,4 @@
-// For format details, see https://aka.ms/devcontainer.json.
+﻿// For format details, see https://aka.ms/devcontainer.json.
 {
     "name": "Fedora CI",
     // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
@@ -16,7 +16,7 @@
         "ghcr.io/devcontainers/features/rust:1": {
             "profile": "default"
         },
-        "../features/ladybird" : {
+        "../features/webroxi" : {
             "distro": "fedora"
         }
     },

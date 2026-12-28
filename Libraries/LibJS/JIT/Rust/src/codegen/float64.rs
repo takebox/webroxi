@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -254,7 +254,7 @@ impl<M: PortableMacroAssembler> Codegen<'_, '_, M> {
         let (fraction, constant) = (Self::lowering_fpr(0), Self::lowering_fpr(1));
         let (increment, done) = (self.masm.new_label(), self.masm.new_label());
         // 1. Let number be ? ToNumber(argument).
-        // 2. If number is NaN, return +0𝔽.
+        // 2. If number is NaN, return +0ð”½.
         // 3. Let mv be the extended mathematical value of number.
         // 4. Let clamped be the result of clamping mv between 0 and 255.
         self.masm.move_imm32(output, 0);
@@ -268,8 +268,8 @@ impl<M: PortableMacroAssembler> Codegen<'_, '_, M> {
         // 5. Let f be floor(clamped).
         self.masm.floor_double(fraction, input);
         self.masm.truncate_double_to_int64(output, fraction);
-        // 6. If clamped < f + 0.5, return 𝔽(f).
-        // 7. If clamped > f + 0.5, return 𝔽(f + 1).
+        // 6. If clamped < f + 0.5, return ð”½(f).
+        // 7. If clamped > f + 0.5, return ð”½(f + 1).
         // NB: Subtracting the floor is exact in this range.
         self.masm.sub_double(fraction, input, fraction);
         self.masm.move_double_imm(constant, 0.5);
@@ -277,9 +277,9 @@ impl<M: PortableMacroAssembler> Codegen<'_, '_, M> {
             .branch_double(DoubleCondition::LessThan, fraction, constant, done);
         self.masm
             .branch_double(DoubleCondition::GreaterThan, fraction, constant, increment);
-        // 8. If f is even, return 𝔽(f).
+        // 8. If f is even, return ð”½(f).
         self.masm.branch_test32(Condition::Zero, output, 1, done);
-        // 9. Return 𝔽(f + 1).
+        // 9. Return ð”½(f + 1).
         self.masm.bind(increment);
         self.masm.add32_imm(output, output, 1);
         self.masm.bind(done);

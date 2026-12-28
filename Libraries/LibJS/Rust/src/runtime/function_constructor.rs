@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -270,7 +270,7 @@ impl FunctionConstructor {
         Ok(function)
     }
 
-    // 20.2.1.1 Function ( p1, p2, … , pn, body ), https://tc39.es/ecma262/#sec-function-p1-p2-pn-body
+    // 20.2.1.1 Function ( p1, p2, â€¦ , pn, body ), https://tc39.es/ecma262/#sec-function-p1-p2-pn-body
     fn call(function: &NativeFunction, vm: &Vm) -> ThrowCompletionOr<Value> {
         Ok(Value::from_object(Self::construct(
             function,

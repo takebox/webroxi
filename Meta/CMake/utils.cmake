@@ -1,17 +1,17 @@
-include(${CMAKE_CURRENT_LIST_DIR}/code_generators.cmake)
+﻿include(${CMAKE_CURRENT_LIST_DIR}/code_generators.cmake)
 
-function(ladybird_generated_sources target_name)
+function(webroxi_generated_sources target_name)
     if(DEFINED GENERATED_SOURCES)
         set_source_files_properties(${GENERATED_SOURCES} PROPERTIES GENERATED 1)
         foreach(generated ${GENERATED_SOURCES})
             get_filename_component(generated_name ${generated} NAME)
             add_dependencies(${target_name} generate_${generated_name})
-            add_dependencies(ladybird_codegen_accumulator generate_${generated_name})
+            add_dependencies(webroxi_codegen_accumulator generate_${generated_name})
         endforeach()
     endif()
 endfunction()
 
-function(ladybird_codesign_command output name)
+function(webroxi_codesign_command output name)
     set(${output}
         "${CMAKE_COMMAND}"
         "-DLOG=${CMAKE_CURRENT_BINARY_DIR}/${name}-codesign.log"
@@ -72,7 +72,7 @@ function(invoke_generator_impl name generator primary_source header implementati
 
     add_custom_target("generate_${name}" DEPENDS
         "${header}" "${implementation}" ${extra_outputs})
-    add_dependencies(ladybird_codegen_accumulator "generate_${name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${name}")
     list(APPEND CURRENT_LIB_GENERATED "${name}")
     set(CURRENT_LIB_GENERATED ${CURRENT_LIB_GENERATED} PARENT_SCOPE)
 endfunction()
@@ -101,7 +101,7 @@ function(invoke_py_generator name script primary_source header implementation)
 
     invoke_generator_impl(
         ${name}
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/${script}"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/${script}"
         ${primary_source}
         ${header}
         ${implementation}
@@ -115,7 +115,7 @@ endfunction()
 function(invoke_py_header_generator name script primary_source header)
     cmake_parse_arguments(invoke_py_header_generator "" "" "arguments;dependencies" ${ARGN})
 
-    set(script_path "${LADYBIRD_SOURCE_DIR}/Meta/Generators/${script}")
+    set(script_path "${WEBROXI_SOURCE_DIR}/Meta/Generators/${script}")
     add_custom_command(
         OUTPUT "${header}"
         COMMAND ${Python3_EXECUTABLE} "${script_path}"
@@ -128,7 +128,7 @@ function(invoke_py_header_generator name script primary_source header)
     )
 
     add_custom_target("generate_${name}" DEPENDS "${header}")
-    add_dependencies(ladybird_codegen_accumulator "generate_${name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${name}")
     list(APPEND CURRENT_LIB_GENERATED "${name}")
     set(CURRENT_LIB_GENERATED ${CURRENT_LIB_GENERATED} PARENT_SCOPE)
 endfunction()
@@ -149,8 +149,8 @@ function(invoke_idl_generator cpp_name idl_name generator primary_source header 
 
     add_custom_target("generate_${cpp_name}" DEPENDS "${header}" "${implementation}" "${idl}")
     add_custom_target("generate_${idl_name}" DEPENDS "generate_${cpp_name}")
-    add_dependencies(ladybird_codegen_accumulator "generate_${cpp_name}")
-    add_dependencies(ladybird_codegen_accumulator "generate_${idl_name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${cpp_name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${idl_name}")
     list(APPEND CURRENT_LIB_GENERATED "${name}")
     set(CURRENT_LIB_GENERATED ${CURRENT_LIB_GENERATED} PARENT_SCOPE)
 endfunction()
@@ -158,7 +158,7 @@ endfunction()
 function(invoke_py_idl_generator idl_name script primary_source idl)
     cmake_parse_arguments(invoke_py_idl_generator "" "" "arguments;dependencies" ${ARGN})
 
-    set(script_path "${LADYBIRD_SOURCE_DIR}/Meta/Generators/${script}")
+    set(script_path "${WEBROXI_SOURCE_DIR}/Meta/Generators/${script}")
     add_custom_command(
         OUTPUT "${idl}"
         COMMAND ${Python3_EXECUTABLE} "${script_path}" -i "${idl}.tmp" ${invoke_py_idl_generator_arguments}
@@ -169,7 +169,7 @@ function(invoke_py_idl_generator idl_name script primary_source idl)
     )
 
     add_custom_target("generate_${idl_name}" DEPENDS "${idl}")
-    add_dependencies(ladybird_codegen_accumulator "generate_${idl_name}")
+    add_dependencies(webroxi_codegen_accumulator "generate_${idl_name}")
     list(APPEND CURRENT_LIB_GENERATED "${idl_name}")
     set(CURRENT_LIB_GENERATED ${CURRENT_LIB_GENERATED} PARENT_SCOPE)
 endfunction()
@@ -254,7 +254,7 @@ function(add_lagom_library_install_rules target_name)
     )
 endfunction()
 
-function(ladybird_import_qt_plugin target_name plugin_name)
+function(webroxi_import_qt_plugin target_name plugin_name)
     # Some Qt installations (such as Ubuntu's) do not automatically load plugin CMake targets. Find the plugin
     # explicitly so qt_import_plugins can recognize it.
     if (NOT TARGET Qt6::${plugin_name})

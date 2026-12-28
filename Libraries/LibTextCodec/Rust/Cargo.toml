@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "libtextcodec_rust"
 version = "0.1.0"
 edition = "2024"
@@ -7,16 +7,16 @@ edition = "2024"
 crate-type = ["staticlib", "rlib"]
 
 [features]
-allocator = ["dep:ladybird_allocator"]
+allocator = ["dep:webroxi_allocator"]
 
 [dependencies]
 ak = { path = "../../../AK/Rust" }
 encoding_rs = "0.8.44"
-ladybird_allocator = { path = "../../RustAllocator", optional = true }
+webroxi_allocator = { path = "../../RustAllocator", optional = true }
 rustc-demangle = "0.1"
 
 [build-dependencies]
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 
 [lints]
 workspace = true

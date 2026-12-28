@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
 # Copyright (c) 2026, Ali Mohammad Pur <mpfard@serenityos.org>
 #
@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Optional
 
 META_SOURCE_DIR = Path(__file__).resolve().parent.parent
-LADYBIRD_SOURCE_DIR = META_SOURCE_DIR.parent
+WEBROXI_SOURCE_DIR = META_SOURCE_DIR.parent
 
 sys.path.append(str(META_SOURCE_DIR))
 
@@ -27,8 +27,8 @@ from Utils.host_platform import Platform  # noqa: E402
 # The features of vcpkg.json, with the CMake options and their defaults. All options for a feature must be on
 # to select it. Keep in sync with Meta/CMake/environment.cmake.
 MANIFEST_FEATURE_OPTIONS = {
-    "qt": {"LADYBIRD_BUILD_QT": False, "ENABLE_GUI_TARGETS": True},
-    "sparkle": {"LADYBIRD_ENABLE_UPDATE_CHECK": True, "LADYBIRD_ENABLE_SPARKLE": True},
+    "qt": {"WEBROXI_BUILD_QT": False, "ENABLE_GUI_TARGETS": True},
+    "sparkle": {"WEBROXI_ENABLE_UPDATE_CHECK": True, "WEBROXI_ENABLE_SPARKLE": True},
 }
 
 # The lists in Meta/CMake of the ports that distribution builds link dynamically. Keep in sync with
@@ -39,20 +39,20 @@ DEPEND_INFO_REGEX = re.compile(r"^([a-zA-Z0-9-]+)(?:\[([^]]*)\])?(:host)?:\s*(.*
 
 
 def vcpkg_type(preset: str) -> str:
-    # environment.cmake derives the overlay triplets from LADYBIRD_VCPKG_TYPE, which each preset sets in its _base.
-    presets_path = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "presets" / "CMakeBasePresets.json"
+    # environment.cmake derives the overlay triplets from WEBROXI_VCPKG_TYPE, which each preset sets in its _base.
+    presets_path = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "presets" / "CMakeBasePresets.json"
     with open(presets_path, "r") as presets_file:
         presets = json.load(presets_file)["configurePresets"]
     for entry in presets:
         if entry["name"] == f"{preset}_base":
-            return entry["cacheVariables"]["LADYBIRD_VCPKG_TYPE"]
-    raise RuntimeError(f"No LADYBIRD_VCPKG_TYPE for preset {preset} in {presets_path}")
+            return entry["cacheVariables"]["WEBROXI_VCPKG_TYPE"]
+    raise RuntimeError(f"No WEBROXI_VCPKG_TYPE for preset {preset} in {presets_path}")
 
 
 def vcpkg_root() -> Path:
     if root := os.environ.get("VCPKG_ROOT"):
         return Path(root)
-    return LADYBIRD_SOURCE_DIR / "Build" / "vcpkg"
+    return WEBROXI_SOURCE_DIR / "Build" / "vcpkg"
 
 
 def vcpkg_executable(platform: Platform) -> Path:
@@ -94,7 +94,7 @@ def determine_triplet(platform: Platform, preset: str) -> str:
 
 
 def overlay_triplets_dir(preset: str) -> Path:
-    return LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / f"{vcpkg_type(preset)}-triplets"
+    return WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / f"{vcpkg_type(preset)}-triplets"
 
 
 def deps_dir_for(build_dir: Path) -> Path:
@@ -102,12 +102,12 @@ def deps_dir_for(build_dir: Path) -> Path:
 
 
 def overlay_ports_dir() -> Path:
-    return LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / "overlay-ports"
+    return WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / "overlay-ports"
 
 
 def binary_cache_dir() -> Path:
-    # Keep in sync with LADYBIRD_CACHE_DIR in Meta/CMake/environment.cmake.
-    main_source_dir = os.environ.get("LADYBIRD_MAIN_SOURCE_DIR") or LADYBIRD_SOURCE_DIR
+    # Keep in sync with WEBROXI_CACHE_DIR in Meta/CMake/environment.cmake.
+    main_source_dir = os.environ.get("WEBROXI_MAIN_SOURCE_DIR") or WEBROXI_SOURCE_DIR
     return Path(main_source_dir) / "Build" / "caches" / "vcpkg-binary-cache"
 
 
@@ -145,7 +145,7 @@ def vcpkg_environment() -> dict[str, str]:
         binary_sources += f";{env['VCPKG_BINARY_SOURCES']}"
     env["VCPKG_BINARY_SOURCES"] = binary_sources
 
-    asset_sources = "clear;x-azurl,https://vcpkg-assets.ladybird.org/source-assets/,,read"
+    asset_sources = "clear;x-azurl,https://vcpkg-assets.webroxi.org/source-assets/,,read"
     if write_url := env.get("VCPKG_ASSET_WRITE_URL"):
         asset_sources += f";x-azurl,{write_url},,write"
     env["X_VCPKG_ASSET_SOURCES"] = asset_sources
@@ -206,7 +206,7 @@ def query_dependency_graph(
             f"--x-install-root={install_root}",
             "--format=list",
         ],
-        cwd=LADYBIRD_SOURCE_DIR,
+        cwd=WEBROXI_SOURCE_DIR,
         env=vcpkg_environment(),
         capture_output=True,
         text=True,
@@ -284,7 +284,7 @@ def generate_build_files(
     deps_dir = deps_dir_for(build_dir)
     deps_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(LADYBIRD_SOURCE_DIR / "vcpkg.json", "r") as vcpkg_json_file:
+    with open(WEBROXI_SOURCE_DIR / "vcpkg.json", "r") as vcpkg_json_file:
         vcpkg_json = json.load(vcpkg_json_file)
     baseline = vcpkg_json["builtin-baseline"]
     overrides = vcpkg_json.get("overrides", [])
@@ -297,7 +297,7 @@ def generate_build_files(
         overlay_triplets_dir(preset).parent / "base-triplets",
     ):
         triplet_inputs.extend(sorted(str(f) for f in triplet_dir.glob("*.cmake")))
-    triplet_inputs.extend(str(LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / name) for name in DYNAMIC_LIBRARY_LISTS)
+    triplet_inputs.extend(str(WEBROXI_SOURCE_DIR / "Meta" / "CMake" / name) for name in DYNAMIC_LIBRARY_LISTS)
 
     lines = [
         "ninja_required_version = 1.5",
@@ -344,7 +344,7 @@ def extra_vcpkg_variables_path(build_dir: Path) -> Path:
     return build_dir / "build-vcpkg-variables.cmake"
 
 
-# Without ladybird.py's shared pool, each port gets a private pool this large.
+# Without webroxi.py's shared pool, each port gets a private pool this large.
 PRIVATE_POOL_SIZE = 2
 # Builds that pass VCPKG_CONCURRENCY as their own -j run outside the pool.
 UNPOOLED_JOBS = 2
@@ -418,8 +418,8 @@ def warn_once_about_private_pools(deps_dir: Path):
         pass
     marker.write_text(ninja_pid)
     print(
-        f"warning: vcpkg dependencies are being built without Meta/ladybird.py, so each port is limited to"
-        f" {PRIVATE_POOL_SIZE} jobs. Run `Meta/ladybird.py deps` instead.",
+        f"warning: vcpkg dependencies are being built without Meta/webroxi.py, so each port is limited to"
+        f" {PRIVATE_POOL_SIZE} jobs. Run `Meta/webroxi.py deps` instead.",
         file=sys.stderr,
     )
 
@@ -443,9 +443,9 @@ def run_node(arguments: argparse.Namespace):
     environment = vcpkg_environment()
 
     private_fifo = None
-    token_fifo = environment.get("LADYBIRD_VCPKG_TOKEN_FIFO")
+    token_fifo = environment.get("WEBROXI_VCPKG_TOKEN_FIFO")
     if token_fifo and Path(token_fifo).exists():
-        pool = int(environment["LADYBIRD_VCPKG_TOKEN_POOL"])
+        pool = int(environment["WEBROXI_VCPKG_TOKEN_POOL"])
         fifo_fd = os.open(token_fifo, os.O_RDWR)
     else:
         warn_once_about_private_pools(node_dir.parent)
@@ -487,7 +487,7 @@ def run_quietly(arguments: list[str], log_path: Path, environment: dict[str, str
     with open(log_path, "w") as log:
         result = subprocess.run(
             arguments,
-            cwd=LADYBIRD_SOURCE_DIR,
+            cwd=WEBROXI_SOURCE_DIR,
             env=environment,
             stdout=log,
             stderr=subprocess.STDOUT,
@@ -560,7 +560,7 @@ def build_dependencies(
         if fetch_only:
             subprocess.check_call(
                 manifest_arguments + ["--only-downloads"],
-                cwd=LADYBIRD_SOURCE_DIR,
+                cwd=WEBROXI_SOURCE_DIR,
                 env=environment,
             )
             return triplet
@@ -597,8 +597,8 @@ def build_dependencies(
             if make_directory := jobserver_make_directory(deps_dir):
                 ninja_environment["PATH"] = os.pathsep.join([str(make_directory), ninja_environment.get("PATH", "")])
             warn_if_ninja_lacks_jobserver(vcpkg, environment)
-            ninja_environment["LADYBIRD_VCPKG_TOKEN_FIFO"] = str(token_fifo)
-            ninja_environment["LADYBIRD_VCPKG_TOKEN_POOL"] = str(tokens)
+            ninja_environment["WEBROXI_VCPKG_TOKEN_FIFO"] = str(token_fifo)
+            ninja_environment["WEBROXI_VCPKG_TOKEN_POOL"] = str(tokens)
 
             try:
                 ninja_arguments = ["ninja", "-C", str(deps_dir)]

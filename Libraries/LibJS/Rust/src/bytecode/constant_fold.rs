@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -147,7 +147,7 @@ fn try_constant_loosely_equals(lhs: &ConstantValue, rhs: &ConstantValue) -> Opti
         (ConstantValue::BigInt(a), ConstantValue::BigInt(b)) => return Some(a == b),
         _ => {}
     }
-    // Cross-type comparisons: Boolean → Number first, then retry.
+    // Cross-type comparisons: Boolean â†’ Number first, then retry.
     match (lhs, rhs) {
         (ConstantValue::Boolean(b), _) => {
             let coerced = ConstantValue::Number(if *b { 1.0 } else { 0.0 });
@@ -159,8 +159,8 @@ fn try_constant_loosely_equals(lhs: &ConstantValue, rhs: &ConstantValue) -> Opti
         }
         _ => {}
     }
-    // Number == String → compare ToNumber(string) to number.
-    // String == Number → compare number to ToNumber(string).
+    // Number == String â†’ compare ToNumber(string) to number.
+    // String == Number â†’ compare number to ToNumber(string).
     match (lhs, rhs) {
         (ConstantValue::Number(n), ConstantValue::String(s)) | (ConstantValue::String(s), ConstantValue::Number(n)) => {
             Some(*n == crate::host::string_to_number(&s.to_utf16()))
@@ -309,7 +309,7 @@ pub fn constant_to_string(val: &ConstantValue) -> Option<Utf16String> {
 fn compare_bigint_and_number(bigint_str: &str, number: f64) -> Option<Option<std::cmp::Ordering>> {
     use std::cmp::Ordering;
     if number.is_nan() {
-        return Some(None); // Comparisons with NaN return undefined → false.
+        return Some(None); // Comparisons with NaN return undefined â†’ false.
     }
     if number == f64::INFINITY {
         return Some(Some(Ordering::Less)); // Any BigInt < +Infinity

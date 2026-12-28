@@ -1,6 +1,6 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
-# Packages an installed Ladybird build as an AppImage, which names the zsync file that updates it.
+# Packages an installed webroxi build as an AppImage, which names the zsync file that updates it.
 #
 # Usage: package-appimage.sh BUILD_DIRECTORY VERSION ARCHITECTURE OUTPUT_DIRECTORY
 # BUILD_DIRECTORY is a configured and built Distribution build of Linux, and ARCHITECTURE is x86_64 or arm64.
@@ -42,8 +42,8 @@ case "$architecture" in
         ;;
 esac
 
-name="ladybird-${version}-Linux-${architecture}.AppImage"
-update_information="zsync|https://download.ladybird.org/linux/latest/ladybird-Linux-${architecture}.AppImage.zsync"
+name="webroxi-${version}-Linux-${architecture}.AppImage"
+update_information="zsync|https://download.webroxi.org/linux/latest/webroxi-Linux-${architecture}.AppImage.zsync"
 
 work_directory=$(mktemp -d)
 trap 'rm -rf "$work_directory"' EXIT
@@ -63,7 +63,7 @@ fetch "$RUNTIME_URL/runtime-$architecture" "$RUNTIME_SHA256" runtime
 export APPIMAGE_EXTRACT_AND_RUN=1
 
 appdir="$work_directory/AppDir"
-for component in ladybird_Runtime ladybird_Freedesktop; do
+for component in webroxi_Runtime webroxi_Freedesktop; do
     cmake --install "$build_directory" --prefix "$appdir/usr" --component "$component" --strip
 done
 echo AppImage >"$appdir/usr/share/Lagom/package-format"
@@ -80,9 +80,9 @@ done
 
 "$work_directory/linuxdeploy" --appdir "$appdir" \
     --deploy-deps-only "$appdir/usr/lib" --deploy-deps-only "$appdir/usr/libexec" \
-    --executable "$appdir/usr/bin/ladybird" \
-    --desktop-file "$appdir/usr/share/applications/org.ladybird.Ladybird.desktop" \
-    --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/org.ladybird.Ladybird.svg"
+    --executable "$appdir/usr/bin/webroxi" \
+    --desktop-file "$appdir/usr/share/applications/org.webroxi.webroxi.desktop" \
+    --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/org.webroxi.webroxi.svg"
 
 for library in "${icu_data_libraries[@]}"; do
     cp -p "$work_directory/icu-data/$(basename "$library")" "$library"
@@ -95,7 +95,7 @@ while IFS= read -r library; do
     fi
 done < <(find "$appdir/usr/lib" -mindepth 2 -type f -name '*.so*')
 
-ln -sf usr/bin/ladybird "$appdir/AppRun"
+ln -sf usr/bin/webroxi "$appdir/AppRun"
 
 ARCH="$architecture" "$work_directory/appimagetool" --no-appstream --runtime-file "$work_directory/runtime" \
     -u "$update_information" "$appdir" "$output_directory/$name"

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -352,7 +352,7 @@ impl RegExpConstructor {
                 //    the context after \c.
 
                 // ii. Let numericValue be the numeric value of c.
-                // iii. Let hex be Number::toString(𝔽(numericValue), 16).
+                // iii. Let hex be Number::toString(ð”½(numericValue), 16).
                 // iv. Assert: The length of hex is 2.
                 // v. Set escaped to the string-concatenation of the code unit 0x005C (REVERSE SOLIDUS), "x", and hex.
                 escaped.append_ascii(&format!("\\x{code_point:02x}"));
@@ -378,7 +378,7 @@ impl RegExpConstructor {
         Ok(vm.this_value())
     }
 
-    // Whether @@species still resolves to the intrinsic getter, which hands back its this value — so a
+    // Whether @@species still resolves to the intrinsic getter, which hands back its this value â€” so a
     // SpeciesConstructor that reaches this constructor would observe nothing and return %RegExp%.
     pub fn has_intrinsic_symbol_species_getter(&self, vm: &Vm) -> bool {
         let Some(species) = self.storage_get(vm, &PropertyKey::from(vm.well_known_symbols().species)) else {
@@ -545,13 +545,13 @@ fn encode_for_regexp_escape(code_point: u32) -> Utf16String {
         return builder.to_utf16_string();
     }
 
-    // 2. Else if c is the code point listed in some cell of the “Code Point” column of Table 63, then
+    // 2. Else if c is the code point listed in some cell of the â€œCode Pointâ€ column of Table 63, then
     if let Some((_, control_escape)) = CONTROL_ESCAPES
         .iter()
         .find(|(escape_code_point, _)| *escape_code_point == code_point)
     {
-        // a. Return the string-concatenation of 0x005C (REVERSE SOLIDUS) and the string in the “ControlEscape” column
-        //    of the row whose “Code Point” column contains c.
+        // a. Return the string-concatenation of 0x005C (REVERSE SOLIDUS) and the string in the â€œControlEscapeâ€ column
+        //    of the row whose â€œCode Pointâ€ column contains c.
         return Utf16String::from_utf8(&format!("\\{control_escape}"));
     }
 
@@ -567,9 +567,9 @@ fn encode_for_regexp_escape(code_point: u32) -> Utf16String {
         || is_unicode_surrogate(code_point)
     {
         // a. Let cNum be the numeric value of c.
-        // b. If cNum ≤ 0xFF, then
+        // b. If cNum â‰¤ 0xFF, then
         if code_point <= 0xFF {
-            // i. Let hex be Number::toString(𝔽(cNum), 16).
+            // i. Let hex be Number::toString(ð”½(cNum), 16).
             // ii. Return the string-concatenation of the code unit 0x005C (REVERSE SOLIDUS), "x", and
             //     StringPad(hex, 2, "0", START).
             return Utf16String::from_utf8(&format!("\\x{code_point:02x}"));

@@ -1,6 +1,6 @@
-# Fuzzing
+﻿# Fuzzing
 
-Lagom can be used to fuzz parts of Ladybird's code base. Fuzzers can be run locally, and they also run continuously on OSS-Fuzz.
+Lagom can be used to fuzz parts of webroxi's code base. Fuzzers can be run locally, and they also run continuously on OSS-Fuzz.
 
 ## Fuzzing locally
 
@@ -24,7 +24,7 @@ To build fuzzers without any kind of default instrumentation, pass the ``--stand
 ./Build/lagom-fuzzers-standalone/Fuzzers/FuzzSomething
 ```
 
-The fuzzing build's CMake cache can be manipulated with commands like `cmake -B Build/lagom-fuzzers -S . -DLADYBIRD_ENABLE_CCACHE=OFF`.
+The fuzzing build's CMake cache can be manipulated with commands like `cmake -B Build/lagom-fuzzers -S . -DWEBROXI_ENABLE_CCACHE=OFF`.
 
 Any fuzzing results (particularly slow inputs, crashes, etc.) will be dropped in the current directory.
 
@@ -43,7 +43,7 @@ on the second stage of the CMake build, or in your environment.
 There are many quirky files that exercise a lot of interesting edge cases.
 We should probably keep track of them, somewhere.
 
-We have a [bmp suite and a jpg suite and several others](https://github.com/LadybirdWebBrowser/ladybird/tree/master/Base/res/html/misc).
+We have a [bmp suite and a jpg suite and several others](https://github.com/webroxiWebBrowser/webroxi/tree/master/Base/res/html/misc).
 They are GPL'ed, and therefore not quite as compatible with the rest of Serenity.
 That's probably not a problem, but keeping "our" testcases separate from those GPL'ed suits sounds like a good idea.
 

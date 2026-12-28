@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "ffmpeg",
   "version": "9.1",
   "description": [
@@ -468,8 +468,8 @@
         "libilbc"
       ]
     },
-    "ladybird-components": {
-      "description": "Build only the decoders, parsers and demuxers used by Ladybird",
+    "webroxi-components": {
+      "description": "Build only the decoders, parsers and demuxers used by webroxi",
       "dependencies": [
         {
           "name": "ffmpeg",

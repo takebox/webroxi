@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Assertions.cpp
     Base64.cpp
     ByteString.cpp
@@ -55,14 +55,14 @@ else()
     )
 endif()
 
-ladybird_lib(AK ak)
+webroxi_lib(AK ak)
 
 configure_file(Debug.h.in Debug.h @ONLY)
 
 target_include_directories(AK SYSTEM PRIVATE "${LLVM_LIBC_INCLUDE_DIR}/llvm-libc")
 
 
-if(cpptrace_FOUND AND LADYBIRD_ENABLE_CPPTRACE)
+if(cpptrace_FOUND AND WEBROXI_ENABLE_CPPTRACE)
     target_link_libraries(AK PRIVATE cpptrace::cpptrace)
     target_compile_definitions(AK PRIVATE AK_HAS_CPPTRACE=1)
 elseif(Backtrace_FOUND)
@@ -101,7 +101,7 @@ if (WIN32)
     # FIXME: Windows on ARM
     target_link_libraries(AK PRIVATE clang_rt.builtins-x86_64.lib)
     target_link_libraries(AK PRIVATE Bcrypt.lib)
-    ladybird_delay_load(AK dbghelp.dll)
+    webroxi_delay_load(AK dbghelp.dll)
     # FIXME: Add support for building LibUnicode in sanitize
     #   lld-link: error: /failifmismatch: mismatch detected for 'annotate_string':
     #   >>> lagom-ak.lib(Utf16View.cpp.obj) has value 1

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2022, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2023, Andrew Kaster <akaster@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -20,14 +20,14 @@
 namespace WebView {
 
 // This is expected to be set from the build scripts, if a packager desires
-#if defined(LADYBIRD_LIBEXECDIR)
-static constexpr auto libexec_path = STRINGIFY(LADYBIRD_LIBEXECDIR);
+#if defined(WEBROXI_LIBEXECDIR)
+static constexpr auto libexec_path = STRINGIFY(WEBROXI_LIBEXECDIR);
 #else
 static constexpr auto libexec_path = "libexec"sv;
 #endif
 
-ByteString& s_ladybird_resource_root = *new ByteString;
-static auto& s_ladybird_binary_path = *new Optional<ByteString>;
+ByteString& s_webroxi_resource_root = *new ByteString;
+static auto& s_webroxi_binary_path = *new Optional<ByteString>;
 static auto& s_helper_process_directory_for_testing = *new Optional<ByteString>;
 
 Optional<ByteString>& s_mach_server_name = *new Optional<ByteString>;
@@ -46,13 +46,13 @@ void set_mach_server_name(ByteString name)
 
 ByteString mach_server_name_for_process(StringView process_name, pid_t pid)
 {
-    return ByteString::formatted("org.ladybird.{}.helper.{}", process_name, pid);
+    return ByteString::formatted("org.webroxi.{}.helper.{}", process_name, pid);
 }
 
 static ErrorOr<ByteString> application_directory()
 {
-    if (s_ladybird_binary_path.has_value())
-        return *s_ladybird_binary_path;
+    if (s_webroxi_binary_path.has_value())
+        return *s_webroxi_binary_path;
 
     auto current_executable_path = TRY(Core::System::current_executable_path());
     return LexicalPath::dirname(current_executable_path);
@@ -70,11 +70,11 @@ static LexicalPath find_prefix(LexicalPath const& application_directory)
     return application_directory.parent();
 }
 
-void platform_init(Optional<ByteString> ladybird_binary_path)
+void platform_init(Optional<ByteString> webroxi_binary_path)
 {
-    s_ladybird_binary_path = move(ladybird_binary_path);
+    s_webroxi_binary_path = move(webroxi_binary_path);
 
-    s_ladybird_resource_root = [] {
+    s_webroxi_resource_root = [] {
         auto app_dir = MUST(application_directory());
 #ifdef AK_OS_MACOS
         return LexicalPath(app_dir).parent().append("Resources"sv).string();
@@ -83,7 +83,7 @@ void platform_init(Optional<ByteString> ladybird_binary_path)
 #endif
     }();
 
-    Core::ResourceImplementation::install(make<Core::ResourceImplementationFile>(MUST(String::from_byte_string(s_ladybird_resource_root))));
+    Core::ResourceImplementation::install(make<Core::ResourceImplementationFile>(MUST(String::from_byte_string(s_webroxi_resource_root))));
 }
 
 void set_helper_process_directory_for_testing(Optional<ByteString> directory)

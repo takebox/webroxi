@@ -1,4 +1,4 @@
-# Sparkle is built by its Xcode project, so this port needs Xcode rather than only the Command Line Tools.
+﻿# Sparkle is built by its Xcode project, so this port needs Xcode rather than only the Command Line Tools.
 set(VCPKG_BUILD_TYPE release)
 set(VCPKG_POLICY_DLLS_IN_STATIC_LIBRARY enabled)
 set(VCPKG_POLICY_EMPTY_INCLUDE_FOLDER enabled)
@@ -28,7 +28,7 @@ if(NOT EXISTS "${developer_dir}/usr/bin/xcodebuild")
     message(FATAL_ERROR "Building Sparkle needs Xcode. Install it, or point DEVELOPER_DIR at its Developer directory.")
 endif()
 
-# Ladybird is not sandboxed, so it needs none of Sparkle's XPC services. It also needs none of the support for older
+# webroxi is not sandboxed, so it needs none of Sparkle's XPC services. It also needs none of the support for older
 # updaters, DSA signatures, older delta updates or installer packages.
 set(build_settings)
 if(VCPKG_OSX_ARCHITECTURES)

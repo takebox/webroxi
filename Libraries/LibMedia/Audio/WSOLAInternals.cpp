@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright 2013 The Chromium Authors
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */

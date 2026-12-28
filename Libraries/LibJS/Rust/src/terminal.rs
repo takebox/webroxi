@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 /// Writes control characters other than a newline or a tab as escapes (\x1b). What a page logs also goes to the
-/// terminal Ladybird runs in, and written as they are, they would take effect there, e.g. clearing the screen.
+/// terminal webroxi runs in, and written as they are, they would take effect there, e.g. clearing the screen.
 pub fn escape_for_terminal(text: &str) -> String {
     let mut escaped = String::with_capacity(text.len());
     for character in text.chars() {

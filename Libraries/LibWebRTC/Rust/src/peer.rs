@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -146,7 +146,7 @@ fn register_codecs(media_engine: &mut MediaEngine) -> Result<()> {
 pub fn build_api(local_network: LocalNetwork) -> Result<API> {
     let mut media_engine = MediaEngine::default();
     register_codecs(&mut media_engine)?;
-    // Required for routing bundled RTP streams to the right transceiver — without these
+    // Required for routing bundled RTP streams to the right transceiver â€” without these
     // webrtc-rs falls back to "needs simulcast probing" and drops every speech packet.
     for uri in [
         "urn:ietf:params:rtp-hdrext:sdes:mid",

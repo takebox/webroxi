@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -25,13 +25,13 @@ let settings;
 let engines;
 let features;
 let initialized = false;
-// Why the last attempt to make Ladybird the default browser failed, which is shown in place of the row's description.
+// Why the last attempt to make webroxi the default browser failed, which is shown in place of the row's description.
 let defaultBrowserFailure = null;
 
 function setSearchEngineSettings(name, suggestions) {
     // NB: Keep our copy current, as the settings update for this change can arrive after the next one is made.
     settings.searchEngine = { ...settings.searchEngine, engine: name, suggestions };
-    ladybird.sendMessage("setSearchEngineSettings", { engine: name, suggestions });
+    webroxi.sendMessage("setSearchEngineSettings", { engine: name, suggestions });
     updateSearchSuggestions();
 }
 
@@ -104,7 +104,7 @@ function updateColorTheme() {
     for (const input of colorThemeInputs) input.checked = input.value === colorTheme;
 }
 
-// The row is only shown where the system can tell which browser is the default, and lets Ladybird become it.
+// The row is only shown where the system can tell which browser is the default, and lets webroxi become it.
 function updateDefaultBrowser() {
     const isDefault = settings.defaultBrowser === "default";
     const canMakeDefault = settings.defaultBrowser === "not-default";
@@ -112,7 +112,7 @@ function updateDefaultBrowser() {
     defaultBrowser.classList.toggle("hidden", !isDefault && !canMakeDefault);
     defaultBrowserDescription.textContent =
         defaultBrowserFailure ??
-        (isDefault ? "Links from other apps open in Ladybird." : "Open links from other apps in Ladybird.");
+        (isDefault ? "Links from other apps open in webroxi." : "Open links from other apps in webroxi.");
     makeDefaultBrowser.classList.toggle("hidden", !canMakeDefault);
 
     // A control row is filled under the pointer, and a click anywhere on it reaches the control its label names. This
@@ -155,7 +155,7 @@ for (const input of tabLayoutInputs) {
             verticalTabsEnabled: input.value !== "horizontal",
             everythingInSidebar: input.value === "sidebar",
         };
-        ladybird.sendMessage("setTabSettings", settings.tabs);
+        webroxi.sendMessage("setTabSettings", settings.tabs);
     });
 }
 
@@ -165,7 +165,7 @@ for (const input of colorThemeInputs) {
         if (!initialized || !input.checked) return;
         // NB: Keep our copy current, as the settings update for this change can arrive after the next one is made.
         settings.appearance = { ...settings.appearance, colorTheme: input.value };
-        ladybird.sendMessage("setAppearance", settings.appearance);
+        webroxi.sendMessage("setAppearance", settings.appearance);
     });
 }
 
@@ -180,16 +180,16 @@ enableContentBlocking.addEventListener("change", () => {
     // Enable the lists before the content blocker, which then downloads every enabled list.
     if (enableContentBlocking.checked) {
         for (const identifier of ["easyList", "easyPrivacy"])
-            ladybird.sendMessage("setContentBlockerListEnabled", { identifier, enabled: true });
+            webroxi.sendMessage("setContentBlockerListEnabled", { identifier, enabled: true });
     }
 
-    ladybird.sendMessage("setContentBlockerEnabled", enableContentBlocking.checked);
-    ladybird.sendMessage("setFilterListUpdatesEnabled", enableContentBlocking.checked);
+    webroxi.sendMessage("setContentBlockerEnabled", enableContentBlocking.checked);
+    webroxi.sendMessage("setFilterListUpdatesEnabled", enableContentBlocking.checked);
 });
 
 enableUpdateChecks.addEventListener("change", () => {
     if (!initialized) return;
-    ladybird.sendMessage("setUpdateChecksEnabled", enableUpdateChecks.checked);
+    webroxi.sendMessage("setUpdateChecksEnabled", enableUpdateChecks.checked);
 });
 
 // The system may ask before it changes the default browser, so the button waits for its answer.
@@ -200,7 +200,7 @@ makeDefaultBrowser.addEventListener("click", () => {
     defaultBrowserFailure = null;
     updateDefaultBrowser();
 
-    ladybird.sendMessage("makeDefaultBrowser");
+    webroxi.sendMessage("makeDefaultBrowser");
 });
 
 form.addEventListener("submit", event => {
@@ -210,13 +210,13 @@ form.addEventListener("submit", event => {
     setupOptions.disabled = true;
     startBrowsing.disabled = true;
     saveStatus.textContent = "";
-    ladybird.sendMessage("completeFirstRun");
+    webroxi.sendMessage("completeFirstRun");
 });
 
 document.addEventListener("WebUILoaded", () => {
-    ladybird.sendMessage("loadFeatures");
-    ladybird.sendMessage("loadAvailableEngines");
-    ladybird.sendMessage("loadCurrentSettings");
+    webroxi.sendMessage("loadFeatures");
+    webroxi.sendMessage("loadAvailableEngines");
+    webroxi.sendMessage("loadCurrentSettings");
 });
 
 document.addEventListener("WebUIMessage", event => {

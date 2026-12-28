@@ -1,4 +1,4 @@
-# Rust GC lints
+﻿# Rust GC lints
 
 A rustc driver with lints for the Rust crates that use libjs_rust's GC, the first two ported from the LibJSGC clang
 plugin:
@@ -61,7 +61,7 @@ Meta/RustLints/run.sh
 builds the driver on the nightly pinned in `rust-toolchain.toml` (it links that nightly's compiler, so it needs the
 `rustc-dev` component) and runs `cargo check` on the JS runtime, web bindings, web runtime and command-line embedders
 with the driver as `RUSTC_WORKSPACE_WRAPPER`. Dependencies outside the workspace are compiled by the nightly's plain rustc. Set
-`LADYBIRD_RUST_LINTS_WARN=1` to report hits as warnings, so crates that depend on one with hits are still checked, and
+`WEBROXI_RUST_LINTS_WARN=1` to report hits as warnings, so crates that depend on one with hits are still checked, and
 `LIBWEB_RUST_BINDINGS` to the `RustBindings.rs` of a build to check the generated bindings too.
 
 The tests compile each `tests/ui/*.rs` against stand-ins for libjs_rust, smallvec and libwasm_engine and compare the
@@ -76,7 +76,7 @@ cargo test --manifest-path Meta/RustLints/Cargo.toml
 The lints exist only under the driver, so name them under the cfg it sets, with a reason:
 
 ```rust
-#[cfg_attr(ladybird_gc_lints, expect(gc_container_on_stack, reason = "every cell is also in the realm's list"))]
+#[cfg_attr(webroxi_gc_lints, expect(gc_container_on_stack, reason = "every cell is also in the realm's list"))]
 let cells = ...;
 ```
 

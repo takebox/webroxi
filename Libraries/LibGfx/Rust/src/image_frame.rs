@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -9,11 +9,11 @@ use std::ptr::NonNull;
 use std::sync::Arc;
 
 unsafe extern "C" {
-    fn ladybird_gfx_decoded_image_frame_retain(
+    fn webroxi_gfx_decoded_image_frame_retain(
         frame: *const c_void,
         out_snapshot: *mut FfiImageFrameSnapshot,
     ) -> *mut c_void;
-    fn ladybird_gfx_decoded_image_frame_release(frame: *mut c_void);
+    fn webroxi_gfx_decoded_image_frame_release(frame: *mut c_void);
 }
 
 #[repr(C)]
@@ -67,7 +67,7 @@ unsafe impl Sync for ImageFrameEntry {}
 impl Drop for ImageFrameEntry {
     fn drop(&mut self) {
         // SAFETY: ImageFrameHandle::retain took the copy this releases.
-        unsafe { ladybird_gfx_decoded_image_frame_release(self.raw.as_ptr()) };
+        unsafe { webroxi_gfx_decoded_image_frame_release(self.raw.as_ptr()) };
     }
 }
 
@@ -82,7 +82,7 @@ impl ImageFrameHandle {
         let mut snapshot = FfiImageFrameSnapshot::default();
         // SAFETY: The caller guarantees the frame is live, and the out-pointer
         // addresses a local. The returned copy is owned by the entry.
-        let raw = unsafe { ladybird_gfx_decoded_image_frame_retain(frame, &raw mut snapshot) };
+        let raw = unsafe { webroxi_gfx_decoded_image_frame_retain(frame, &raw mut snapshot) };
         let raw = NonNull::new(raw).expect("Gfx::DecodedImageFrame copy must not be null");
         Self(Arc::new(ImageFrameEntry { snapshot, raw }))
     }
@@ -97,7 +97,7 @@ impl ImageFrameHandle {
         // SAFETY: The caller passes a live frame.
         let handle = unsafe { Self::retain(frame) };
         // SAFETY: The caller hands the frame over, and the handle holds a copy of it.
-        unsafe { ladybird_gfx_decoded_image_frame_release(frame) };
+        unsafe { webroxi_gfx_decoded_image_frame_release(frame) };
         handle
     }
 
@@ -175,7 +175,7 @@ impl ImageFrameHandle {
     pub fn hand_over_copy(&self) -> *mut c_void {
         let mut snapshot_of_the_copy = self.0.snapshot;
         // SAFETY: The handle keeps the frame live, and the out-pointer addresses a local.
-        unsafe { ladybird_gfx_decoded_image_frame_retain(self.as_raw(), &raw mut snapshot_of_the_copy) }
+        unsafe { webroxi_gfx_decoded_image_frame_retain(self.as_raw(), &raw mut snapshot_of_the_copy) }
     }
 }
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -100,16 +100,16 @@ static ErrorOr<NonnullRefPtr<Gfx::Bitmap>, Error> draw_a_bounding_box_from_the_f
 // https://w3c.github.io/webdriver/#dfn-encoding-a-canvas-as-base64
 static Response encoding_a_canvas_as_base64(Gfx::Bitmap const& canvas)
 {
-    // 1. If the canvas element’s bitmap’s origin-clean flag is set to false, return error with error code unable to
+    // 1. If the canvas elementâ€™s bitmapâ€™s origin-clean flag is set to false, return error with error code unable to
     //    capture screen.
     // NB: The canvas holds nothing but the framebuffer, so its bitmap is origin-clean.
 
-    // 2. If the canvas element’s bitmap has no pixels (i.e. either its horizontal dimension or vertical dimension is
+    // 2. If the canvas elementâ€™s bitmap has no pixels (i.e. either its horizontal dimension or vertical dimension is
     //    zero) then return error with error code unable to capture screen.
     if (canvas.size().is_empty())
         return unable_to_capture_screen("Captured screenshot is empty"sv);
 
-    // 3. Let file be a serialization of the canvas element’s bitmap as a file, using "image/png" as an argument.
+    // 3. Let file be a serialization of the canvas elementâ€™s bitmap as a file, using "image/png" as an argument.
     Gfx::PNGWriterOptions png_options;
     png_options.compression = Gfx::PNGCompression::Fast;
     auto file = Gfx::PNGWriter::encode(canvas, png_options);

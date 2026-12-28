@@ -1,15 +1,15 @@
-const allowServicesNetworkAccess = document.querySelector("#allow-services-network-access");
+﻿const allowServicesNetworkAccess = document.querySelector("#allow-services-network-access");
 const filterListUpdates = document.querySelector("#filter-list-updates");
 const updateChecks = document.querySelector("#update-checks");
 
 allowServicesNetworkAccess.addEventListener("change", () => {
-    ladybird.sendMessage("setServicesNetworkAccessEnabled", allowServicesNetworkAccess.checked);
+    webroxi.sendMessage("setServicesNetworkAccessEnabled", allowServicesNetworkAccess.checked);
 });
 filterListUpdates.addEventListener("change", () => {
-    ladybird.sendMessage("setFilterListUpdatesEnabled", filterListUpdates.checked);
+    webroxi.sendMessage("setFilterListUpdatesEnabled", filterListUpdates.checked);
 });
 updateChecks.addEventListener("change", () => {
-    ladybird.sendMessage("setUpdateChecksEnabled", updateChecks.checked);
+    webroxi.sendMessage("setUpdateChecksEnabled", updateChecks.checked);
 });
 
 document.addEventListener("WebUIMessage", event => {
@@ -31,7 +31,7 @@ document.addEventListener("WebUIMessage", event => {
         updateChecks.checked = false;
         updateChecks.disabled = true;
         document.querySelector("#update-checks-description").textContent =
-            "Updates for this build of Ladybird are managed externally.";
+            "Updates for this build of webroxi are managed externally.";
     }
     document.querySelector("#services-paused-note").classList.toggle("hidden", settings.enabled);
 });

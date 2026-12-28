@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -46,7 +46,7 @@ fn get_value_from_constructor_argument(vm: &Vm) -> ThrowCompletionOr<Value> {
         // a. Let prim be ? ToNumeric(value).
         let primitive = vm.argument(0).to_numeric(vm)?;
 
-        // b. If Type(prim) is BigInt, let n be 𝔽(ℝ(prim)).
+        // b. If Type(prim) is BigInt, let n be ð”½(â„(prim)).
         if primitive.is_bigint() {
             return Ok(Value::from_f64(big_int_algorithms::to_double(
                 primitive.as_bigint().big_integer(),
@@ -58,7 +58,7 @@ fn get_value_from_constructor_argument(vm: &Vm) -> ThrowCompletionOr<Value> {
     }
 
     // 2. Else,
-    //     a. Let n be +0𝔽.
+    //     a. Let n be +0ð”½.
     Ok(Value::from_i32(0))
 }
 
@@ -170,7 +170,7 @@ impl NumberConstructor {
         // NOTE: get_value_from_constructor_argument performs steps 1 and 2 and returns n.
         let number = get_value_from_constructor_argument(vm)?;
 
-        // 4. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Number.prototype%", « [[NumberData]] »).
+        // 4. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Number.prototype%", Â« [[NumberData]] Â»).
         // 5. Set O.[[NumberData]] to n.
         // 6. Return O.
         let prototype = get_prototype_from_constructor(vm, new_target, Intrinsics::number_prototype)?;
@@ -219,7 +219,7 @@ impl NumberConstructor {
 
         // 1. If IsIntegralNumber(number) is true, then
         if number.is_integral_number() {
-            // a. If abs(ℝ(number)) ≤ 2^53 - 1, return true.
+            // a. If abs(â„(number)) â‰¤ 2^53 - 1, return true.
             if number.as_f64().abs() <= MAX_SAFE_INTEGER_VALUE {
                 return Ok(Value::TRUE);
             }

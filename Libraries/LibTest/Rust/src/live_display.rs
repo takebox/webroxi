@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -138,12 +138,12 @@ impl RenderTarget<'_> {
 
         self.builder.extend_from_slice(b"\x1b[32m[");
         for _ in 0..filled {
-            self.builder.extend_from_slice("█".as_bytes());
+            self.builder.extend_from_slice("â–ˆ".as_bytes());
         }
         if empty > 0 && filled < bar_width {
-            self.builder.extend_from_slice("\x1b[33m▓\x1b[0m\x1b[90m".as_bytes());
+            self.builder.extend_from_slice("\x1b[33mâ–“\x1b[0m\x1b[90m".as_bytes());
             for _ in 1..empty {
-                self.builder.extend_from_slice("░".as_bytes());
+                self.builder.extend_from_slice("â–‘".as_bytes());
             }
         }
         self.builder.extend_from_slice(b"\x1b[32m]\x1b[0m");

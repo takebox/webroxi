@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -28,14 +28,14 @@ namespace Gfx {
 
 // NB: Declared in the namespace the definitions below are in, so each has a previous declaration.
 extern "C" {
-u64 ladybird_gfx_process_next_path_identity();
-u64 ladybird_gfx_process_next_structural_epoch();
-u64 ladybird_gfx_process_next_display_list_id();
-void ladybird_gfx_process_note_crate_copy(void const* marker);
-size_t ladybird_gfx_process_crate_copies_seen();
-void ladybird_gfx_process_note_wanted_pending_face(u64 face_id);
-void ladybird_gfx_process_requeue_wanted_pending_face(u64 face_id);
-void ladybird_gfx_process_take_wanted_pending_faces(void* context, void (*visit)(void*, u64, bool));
+u64 webroxi_gfx_process_next_path_identity();
+u64 webroxi_gfx_process_next_structural_epoch();
+u64 webroxi_gfx_process_next_display_list_id();
+void webroxi_gfx_process_note_crate_copy(void const* marker);
+size_t webroxi_gfx_process_crate_copies_seen();
+void webroxi_gfx_process_note_wanted_pending_face(u64 face_id);
+void webroxi_gfx_process_requeue_wanted_pending_face(u64 face_id);
+void webroxi_gfx_process_take_wanted_pending_faces(void* context, void (*visit)(void*, u64, bool));
 }
 
 namespace {
@@ -71,29 +71,29 @@ Singleton<WantedPendingFaces> s_wanted_pending_faces;
 
 }
 
-extern "C" u64 ladybird_gfx_process_next_path_identity()
+extern "C" u64 webroxi_gfx_process_next_path_identity()
 {
     return s_next_path_identity.fetch_add(1, AK::memory_order_relaxed);
 }
 
-extern "C" u64 ladybird_gfx_process_next_structural_epoch()
+extern "C" u64 webroxi_gfx_process_next_structural_epoch()
 {
     return s_next_structural_epoch.fetch_add(1, AK::memory_order_relaxed);
 }
 
-extern "C" u64 ladybird_gfx_process_next_display_list_id()
+extern "C" u64 webroxi_gfx_process_next_display_list_id()
 {
     return s_next_display_list_id.fetch_add(1, AK::memory_order_relaxed);
 }
 
-extern "C" void ladybird_gfx_process_note_crate_copy(void const* marker)
+extern "C" void webroxi_gfx_process_note_crate_copy(void const* marker)
 {
     s_crate_copies.add(bit_cast<FlatPtr>(marker));
 }
 
 // Reachable by name, so that a test can ask how many copies have reported themselves through each
 // library's own copy of the crate, and so prove there is one store.
-extern "C" size_t ladybird_gfx_process_crate_copies_seen()
+extern "C" size_t webroxi_gfx_process_crate_copies_seen()
 {
     size_t seen = 0;
     s_crate_copies.for_each([&](FlatPtr) {
@@ -103,20 +103,20 @@ extern "C" size_t ladybird_gfx_process_crate_copies_seen()
     return seen;
 }
 
-extern "C" void ladybird_gfx_process_note_wanted_pending_face(u64 face_id)
+extern "C" void webroxi_gfx_process_note_wanted_pending_face(u64 face_id)
 {
     MutexLocker locker(s_wanted_pending_faces->mutex);
     s_wanted_pending_faces->faces.append({ face_id, false });
 }
 
-extern "C" void ladybird_gfx_process_requeue_wanted_pending_face(u64 face_id)
+extern "C" void webroxi_gfx_process_requeue_wanted_pending_face(u64 face_id)
 {
     MutexLocker locker(s_wanted_pending_faces->mutex);
     s_wanted_pending_faces->faces.append({ face_id, true });
 }
 
 // Hands every wanted face to `visit` and forgets them. The visitor may want faces again, which go to the next call.
-extern "C" void ladybird_gfx_process_take_wanted_pending_faces(void* context, void (*visit)(void*, u64, bool))
+extern "C" void webroxi_gfx_process_take_wanted_pending_faces(void* context, void (*visit)(void*, u64, bool))
 {
     Vector<WantedPendingFace> faces;
     {

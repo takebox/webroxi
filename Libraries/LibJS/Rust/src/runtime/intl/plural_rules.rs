@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -66,13 +66,13 @@ impl PluralRules {
 impl IntlObject for PluralRules {
     // 17.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.pluralrules-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« Â».
         &[]
     }
 
     // 17.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.pluralrules-internal-slots
     fn resolution_option_descriptors<'vm>(&self, _: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« Â».
         Vec::new()
     }
 }

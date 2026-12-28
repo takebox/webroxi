@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -81,7 +81,7 @@ impl AsyncFunctionDriverWrapper {
 
         let value = match result {
             // 3. If completion is an abrupt completion, then
-            //     a. Perform ! Call(promiseCapability.[[Reject]], undefined, « completion.[[Value]] »).
+            //     a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« completion.[[Value]] Â»).
             // NB: The same goes for a throw completion of the body (AsyncBlockStart).
             Err(exception) => {
                 top_level_promise.reject(vm, exception);
@@ -182,8 +182,8 @@ impl AsyncFunctionDriverWrapper {
         //    following steps when called:
         // OPTIMIZATION: onRejected and onFulfilled are identical other than the resumption value passed to continue_async_execution.
         //               To avoid allocated two GC functions down this path, we combine both callbacks into one function.
-        // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", « »).
-        // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+        // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", Â« Â»).
+        // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
         if this.on_settled.get().is_none() {
             let on_settled = NativeFunction::create_anonymous(
                 vm,

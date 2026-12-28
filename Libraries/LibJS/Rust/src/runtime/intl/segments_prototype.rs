@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -93,7 +93,7 @@ impl SegmentsPrototype {
         // 6. Let n be ? ToIntegerOrInfinity(index).
         let n = vm.argument(0).to_integer_or_infinity(vm)?;
 
-        // 7. If n < 0 or n ≥ len, return undefined.
+        // 7. If n < 0 or n â‰¥ len, return undefined.
         if n < 0.0 || n >= length as f64 {
             return Ok(Value::UNDEFINED);
         }

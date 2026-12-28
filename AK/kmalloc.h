@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2021, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2021, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, Daniel Bertalan <dani@danielbertalan.dev>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -31,7 +31,7 @@ void ak_kfree(void* ptr);
 [[nodiscard]] size_t ak_kmalloc_usable_size(void const* ptr);
 void ak_kmalloc_collect();
 // Gives back the memory that the calling thread keeps outside the allocator for its next jobs, for a thread that goes
-// idle (see ladybird_add_idle_thread_memory_release()).
+// idle (see webroxi_add_idle_thread_memory_release()).
 void ak_release_idle_thread_memory();
 
 [[nodiscard]] inline void* kcalloc(size_t count, size_t size)

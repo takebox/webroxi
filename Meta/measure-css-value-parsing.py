@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
 """Measure repeated stylesheet parsing through CSSStyleSheet.replaceSync()."""
@@ -18,7 +18,7 @@ import urllib.request
 
 from pathlib import Path
 
-DEFAULT_WEBDRIVER = "Build/release/bin/ladybird-driver"
+DEFAULT_WEBDRIVER = "Build/release/bin/webroxi-driver"
 DEFAULT_STYLESHEET = "Tests/LibWeb/WPT/wpt/tools/runner/css/bootstrap.min.css"
 
 BENCHMARK_SCRIPT = r"""
@@ -94,7 +94,7 @@ def stop_process(process):
 def run_benchmark(webdriver, source, iterations, parses_per_iteration, warmup_iterations, keep_stderr):
     port = unused_port()
     base_url = f"http://127.0.0.1:{port}"
-    with tempfile.TemporaryDirectory(prefix="ladybird-css-value-parsing-") as temporary_directory:
+    with tempfile.TemporaryDirectory(prefix="webroxi-css-value-parsing-") as temporary_directory:
         temporary_path = Path(temporary_directory)
         profiles_directory = temporary_path / "profiles"
         benchmark_page = temporary_path / "benchmark.html"

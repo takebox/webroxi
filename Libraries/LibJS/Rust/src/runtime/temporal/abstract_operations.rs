@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -378,7 +378,7 @@ pub fn iso_date_to_epoch_days(year: f64, month: f64, date: f64) -> f64 {
 
 // 13.2 EpochDaysToEpochMs ( day, time ), https://tc39.es/proposal-temporal/#sec-epochdaystoepochms
 pub fn epoch_days_to_epoch_ms(day: f64, time: f64) -> f64 {
-    // 1. Return day × ℝ(msPerDay) + time.
+    // 1. Return day Ã— â„(msPerDay) + time.
     day * crate::runtime::date::MS_PER_DAY + time
 }
 
@@ -416,7 +416,7 @@ fn string_value_is(value: Value, string: &str) -> bool {
 
 // 13.6 GetTemporalOverflowOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-gettemporaloverflowoption
 pub fn get_temporal_overflow_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<Overflow> {
-    // 1. Let stringValue be ? GetOption(options, "overflow", STRING, « "constrain", "reject" », "constrain").
+    // 1. Let stringValue be ? GetOption(options, "overflow", STRING, Â« "constrain", "reject" Â», "constrain").
     let string_value = string_option(
         vm,
         options,
@@ -436,7 +436,7 @@ pub fn get_temporal_overflow_option(vm: &Vm, options: &Object) -> ThrowCompletio
 
 // 13.7 GetTemporalDisambiguationOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-gettemporaldisambiguationoption
 pub fn get_temporal_disambiguation_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<Disambiguation> {
-    // 1. Let stringValue be ? GetOption(options, "disambiguation", STRING, « "compatible", "earlier", "later", "reject" », "compatible").
+    // 1. Let stringValue be ? GetOption(options, "disambiguation", STRING, Â« "compatible", "earlier", "later", "reject" Â», "compatible").
     let string_value = string_option(
         vm,
         options,
@@ -497,7 +497,7 @@ pub fn get_temporal_offset_option(
         OffsetOption::Reject => "reject",
     };
 
-    // 5. Let stringValue be ? GetOption(options, "offset", STRING, « "prefer", "use", "ignore", "reject" », stringFallback).
+    // 5. Let stringValue be ? GetOption(options, "offset", STRING, Â« "prefer", "use", "ignore", "reject" Â», stringFallback).
     let string_value = string_option(
         vm,
         options,
@@ -527,7 +527,7 @@ pub fn get_temporal_offset_option(
 
 // 13.10 GetTemporalShowCalendarNameOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-gettemporalshowcalendarnameoption
 pub fn get_temporal_show_calendar_name_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<ShowCalendar> {
-    // 1. Let stringValue be ? GetOption(options, "calendarName", STRING, « "auto", "always", "never", "critical" », "auto").
+    // 1. Let stringValue be ? GetOption(options, "calendarName", STRING, Â« "auto", "always", "never", "critical" Â», "auto").
     let string_value = string_option(
         vm,
         options,
@@ -557,7 +557,7 @@ pub fn get_temporal_show_calendar_name_option(vm: &Vm, options: &Object) -> Thro
 
 // 13.11 GetTemporalShowTimeZoneNameOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-gettemporalshowtimezonenameoption
 pub fn get_temporal_show_time_zone_name_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<ShowTimeZoneName> {
-    // 1. Let stringValue be ? GetOption(options, "timeZoneName", STRING, « "auto", "never", "critical" », "auto").
+    // 1. Let stringValue be ? GetOption(options, "timeZoneName", STRING, Â« "auto", "never", "critical" Â», "auto").
     let string_value = string_option(
         vm,
         options,
@@ -582,7 +582,7 @@ pub fn get_temporal_show_time_zone_name_option(vm: &Vm, options: &Object) -> Thr
 
 // 13.12 GetTemporalShowOffsetOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-gettemporalshowoffsetoption
 pub fn get_temporal_show_offset_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<ShowOffset> {
-    // 1. Let stringValue be ? GetOption(options, "offset", STRING, « "auto", "never" », "auto").
+    // 1. Let stringValue be ? GetOption(options, "offset", STRING, Â« "auto", "never" Â», "auto").
     let string_value = string_option(
         vm,
         options,
@@ -602,7 +602,7 @@ pub fn get_temporal_show_offset_option(vm: &Vm, options: &Object) -> ThrowComple
 
 // 13.13 GetDirectionOption ( options ), https://tc39.es/proposal-temporal/#sec-temporal-getdirectionoption
 pub fn get_direction_option(vm: &Vm, options: &Object) -> ThrowCompletionOr<Direction> {
-    // 1. Let stringValue be ? GetOption(options, "direction", STRING, « "next", "previous" », REQUIRED).
+    // 1. Let stringValue be ? GetOption(options, "direction", STRING, Â« "next", "previous" Â», REQUIRED).
     let string_value = string_option(
         vm,
         options,
@@ -650,7 +650,7 @@ pub fn validate_temporal_rounding_increment(
         );
     }
 
-    // 5. If dividend modulo increment ≠ 0, throw a RangeError exception.
+    // 5. If dividend modulo increment â‰  0, throw a RangeError exception.
     if !dividend.is_multiple_of(increment) {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -690,7 +690,7 @@ pub fn get_temporal_fractional_second_digits_option(vm: &Vm, options: &Object) -
         return Ok(Precision::Auto);
     }
 
-    // 4. If digitsValue is one of NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+    // 4. If digitsValue is one of NaN, +âˆžð”½, or -âˆžð”½, throw a RangeError exception.
     if digits_value.is_nan() || digits_value.is_infinity() {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -699,7 +699,7 @@ pub fn get_temporal_fractional_second_digits_option(vm: &Vm, options: &Object) -
         );
     }
 
-    // 5. Let digitCount be floor(ℝ(digitsValue)).
+    // 5. Let digitCount be floor(â„(digitsValue)).
     let digit_count = digits_value.as_f64().floor();
 
     // 6. If digitCount < 0 or digitCount > 9, throw a RangeError exception.
@@ -894,7 +894,7 @@ pub fn validate_temporal_unit_value(
         return Ok(());
     }
 
-    // 3. Let category be the value in the “Category” column of the row of Table 21 whose “Value” column contains value.
+    // 3. Let category be the value in the â€œCategoryâ€ column of the row of Table 21 whose â€œValueâ€ column contains value.
     //    If there is no such row, throw a RangeError exception.
     let UnitValue::Unit(unit_value) = value else {
         return vm.throw_completion(ErrorKind::RangeError, ErrorType::OptionIsNotValidValue, &[&"auto", key]);
@@ -986,7 +986,7 @@ pub fn get_temporal_relative_to_option(vm: &Vm, options: &Object) -> ThrowComple
         // d. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(value).
         calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // e. Let fields be ? PrepareCalendarFields(calendar, value, « YEAR, MONTH, MONTH-CODE, DAY », « HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET, TIME-ZONE », «»).
+        // e. Let fields be ? PrepareCalendarFields(calendar, value, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET, TIME-ZONE Â», Â«Â»).
         let mut fields = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -1039,7 +1039,7 @@ pub fn get_temporal_relative_to_option(vm: &Vm, options: &Object) -> ThrowComple
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::NotAString, &[&vm.names.relativeTo]);
         }
 
-        // b. Let result be ? ParseISODateTime(value, « TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned] »).
+        // b. Let result be ? ParseISODateTime(value, Â« TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned] Â»).
         let value_string = value.as_string().utf16_string();
         let result = parse_iso_date_time(
             vm,
@@ -1376,10 +1376,10 @@ pub fn apply_unsigned_rounding_mode(x: f64, r1: f64, r2: f64, unsigned_rounding_
         return r2;
     }
 
-    // 6. Let d1 be x – r1.
+    // 6. Let d1 be x â€“ r1.
     let d1 = x - r1;
 
-    // 7. Let d2 be r2 – x.
+    // 7. Let d2 be r2 â€“ x.
     let d2 = r2 - x;
 
     // 8. If d1 < d2, return r1.
@@ -1408,7 +1408,7 @@ pub fn apply_unsigned_rounding_mode(x: f64, r1: f64, r2: f64, unsigned_rounding_
     // 13. Assert: unsignedRoundingMode is HALF-EVEN.
     assert!(unsigned_rounding_mode == UnsignedRoundingMode::HalfEven);
 
-    // 14. Let cardinality be (r1 / (r2 – r1)) modulo 2.
+    // 14. Let cardinality be (r1 / (r2 â€“ r1)) modulo 2.
     let cardinality = modulo(r1 / (r2 - r1), 2.0);
 
     // 15. If cardinality = 0, return r1.
@@ -1454,10 +1454,10 @@ pub fn apply_unsigned_rounding_mode_to_division(
         return r2;
     }
 
-    // 6. Let d1 be x – r1.
+    // 6. Let d1 be x â€“ r1.
     let d1 = &x.remainder;
 
-    // 7. Let d2 be r2 – x.
+    // 7. Let d2 be r2 â€“ x.
     let d2 = if x.remainder.is_negative() {
         &x.remainder + increment
     } else {
@@ -1491,7 +1491,7 @@ pub fn apply_unsigned_rounding_mode_to_division(
     // 13. Assert: unsignedRoundingMode is HALF-EVEN.
     assert!(unsigned_rounding_mode == UnsignedRoundingMode::HalfEven);
 
-    // 14. Let cardinality be (r1 / (r2 – r1)) modulo 2.
+    // 14. Let cardinality be (r1 / (r2 â€“ r1)) modulo 2.
     let cardinality = big_modulo(&(&r1 / &(&r2 - &r1)), &SignedBigInteger::from(2));
 
     // 15. If cardinality = 0, return r1.
@@ -1525,7 +1525,7 @@ pub fn round_number_to_increment(x: f64, increment: u64, rounding_mode: Rounding
     // 4. Let unsignedRoundingMode be GetUnsignedRoundingMode(roundingMode, isNegative).
     let unsigned_rounding_mode = get_unsigned_rounding_mode(rounding_mode, is_negative);
 
-    // 5. Let r1 be the largest integer such that r1 ≤ quotient.
+    // 5. Let r1 be the largest integer such that r1 â‰¤ quotient.
     let r1 = quotient.floor();
 
     // 6. Let r2 be the smallest integer such that r2 > quotient.
@@ -1542,7 +1542,7 @@ pub fn round_number_to_increment(x: f64, increment: u64, rounding_mode: Rounding
         rounded = -rounded;
     }
 
-    // 9. Return rounded × increment.
+    // 9. Return rounded Ã— increment.
     rounded * increment as f64
 }
 
@@ -1586,7 +1586,7 @@ pub fn round_big_number_to_increment(
     // 4. Let unsignedRoundingMode be GetUnsignedRoundingMode(roundingMode, isNegative).
     let unsigned_rounding_mode = get_unsigned_rounding_mode(rounding_mode, is_negative);
 
-    // 5. Let r1 be the largest integer such that r1 ≤ quotient.
+    // 5. Let r1 be the largest integer such that r1 â‰¤ quotient.
     let r1 = division_result.quotient.clone();
 
     // 6. Let r2 be the smallest integer such that r2 > quotient.
@@ -1601,7 +1601,7 @@ pub fn round_big_number_to_increment(
         rounded = -rounded;
     }
 
-    // 9. Return rounded × increment.
+    // 9. Return rounded Ã— increment.
     rounded * increment
 }
 
@@ -1628,7 +1628,7 @@ pub fn round_number_to_increment_as_if_positive(
     // 2. Let unsignedRoundingMode be GetUnsignedRoundingMode(roundingMode, POSITIVE).
     let unsigned_rounding_mode = get_unsigned_rounding_mode(rounding_mode, Sign::Positive);
 
-    // 3. Let r1 be the largest integer such that r1 ≤ quotient.
+    // 3. Let r1 be the largest integer such that r1 â‰¤ quotient.
     // 4. Let r2 be the smallest integer such that r2 > quotient.
     let (r1, r2) = if x.is_negative() {
         (&division_result.quotient - 1, division_result.quotient.clone())
@@ -1639,7 +1639,7 @@ pub fn round_number_to_increment_as_if_positive(
     // 5. Let rounded be ApplyUnsignedRoundingMode(quotient, r1, r2, unsignedRoundingMode).
     let rounded = apply_unsigned_rounding_mode_to_division(&division_result, r1, r2, unsigned_rounding_mode, increment);
 
-    // 6. Return rounded × increment.
+    // 6. Return rounded Ã— increment.
     rounded * increment
 }
 
@@ -1767,37 +1767,37 @@ pub fn parse_iso_date_time(
     let second = parse_result.time_second.unwrap_or(Utf16View::EMPTY);
     let fractional_seconds = parse_result.time_fraction.unwrap_or(Utf16View::EMPTY);
 
-    // 8. Let yearMV be ℝ(StringToNumber(CodePointsToString(year))).
+    // 8. Let yearMV be â„(StringToNumber(CodePointsToString(year))).
     let year_value = view_to_number(year);
 
     // 9. If month is empty, then
     //        a. Let monthMV be 1.
     // 10. Else,
-    //         a. Let monthMV be ℝ(StringToNumber(CodePointsToString(month))).
+    //         a. Let monthMV be â„(StringToNumber(CodePointsToString(month))).
     let month_value = if month.is_empty() { 1.0 } else { view_to_number(month) };
 
     // 11. If day is empty, then
     //         a. Let dayMV be 1.
     // 12. Else,
-    //         a. Let dayMV be ℝ(StringToNumber(CodePointsToString(day))).
+    //         a. Let dayMV be â„(StringToNumber(CodePointsToString(day))).
     let day_value = if day.is_empty() { 1.0 } else { view_to_number(day) };
 
     // 13. If hour is empty, then
     //         a. Let hourMV be 0.
     // 14. Else,
-    //         a. Let hourMV be ℝ(StringToNumber(CodePointsToString(hour))).
+    //         a. Let hourMV be â„(StringToNumber(CodePointsToString(hour))).
     let hour_value = if hour.is_empty() { 0.0 } else { view_to_number(hour) };
 
     // 15. If minute is empty, then
     //         a. Let minuteMV be 0.
     // 16. Else,
-    //         a. Let minuteMV be ℝ(StringToNumber(CodePointsToString(minute))).
+    //         a. Let minuteMV be â„(StringToNumber(CodePointsToString(minute))).
     let minute_value = if minute.is_empty() { 0.0 } else { view_to_number(minute) };
 
     // 17. If second is empty, then
     //         a. Let secondMV be 0.
     // 18. Else,
-    //         a. Let secondMV be ℝ(StringToNumber(CodePointsToString(second))).
+    //         a. Let secondMV be â„(StringToNumber(CodePointsToString(second))).
     //         b. If secondMV = 60, then
     //                i. Set secondMV to 59.
     let second_value = if second.is_empty() {
@@ -1830,15 +1830,15 @@ pub fn parse_iso_date_time(
 
         // b. Let fSecondsDigitsExtended be the string-concatenation of fSecondsDigits and "000000000".
         // c. Let millisecond be the substring of fSecondsDigitsExtended from 0 to 3.
-        // f. Let millisecondMV be ℝ(StringToNumber(millisecond)).
+        // f. Let millisecondMV be â„(StringToNumber(millisecond)).
         millisecond_value = parse_fractional_digits(fractional_seconds_digits, 0);
 
         // d. Let microsecond be the substring of fSecondsDigitsExtended from 3 to 6.
-        // g. Let microsecondMV be ℝ(StringToNumber(microsecond)).
+        // g. Let microsecondMV be â„(StringToNumber(microsecond)).
         microsecond_value = parse_fractional_digits(fractional_seconds_digits, 3);
 
         // e. Let nanosecond be the substring of fSecondsDigitsExtended from 6 to 9.
-        // h. Let nanosecondMV be ℝ(StringToNumber(nanosecond)).
+        // h. Let nanosecondMV be â„(StringToNumber(nanosecond)).
         nanosecond_value = parse_fractional_digits(fractional_seconds_digits, 6);
     }
     // 20. Else,
@@ -1915,8 +1915,8 @@ const ALL_DATE_TIME_PRODUCTIONS: [Production; 6] = [
 
 // 13.36 ParseTemporalCalendarString ( string ), https://tc39.es/proposal-temporal/#sec-temporal-parsetemporalcalendarstring
 pub fn parse_temporal_calendar_string(vm: &Vm, string: Utf16View<'_>) -> ThrowCompletionOr<Utf16String> {
-    // 1. Let parseResult be Completion(ParseISODateTime(string, « TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned],
-    //    TemporalInstantString, TemporalTimeString, TemporalMonthDayString, TemporalYearMonthString »)).
+    // 1. Let parseResult be Completion(ParseISODateTime(string, Â« TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned],
+    //    TemporalInstantString, TemporalTimeString, TemporalMonthDayString, TemporalYearMonthString Â»)).
     let parse_result = parse_iso_date_time(vm, string, &ALL_DATE_TIME_PRODUCTIONS);
 
     // 2. If parseResult is a normal completion, then
@@ -2069,7 +2069,7 @@ pub fn parse_temporal_duration_string(vm: &Vm, iso_string: Utf16View<'_>) -> Thr
         // c. Let fHoursScale be the length of fHoursDigits.
         let fractional_hours_scale = fractional_hours_digits.length_in_code_units();
 
-        // d. Let minutesMV be ? ToIntegerWithTruncation(fHoursDigits) / 10**fHoursScale × 60.
+        // d. Let minutesMV be ? ToIntegerWithTruncation(fHoursDigits) / 10**fHoursScale Ã— 60.
         let minutes_integer = to_integer(fractional_hours_digits)?;
         &(&BigFraction::from_double(minutes_integer) / &power_of_ten(fractional_hours_scale))
             * &BigFraction::from_double(60.0)
@@ -2093,7 +2093,7 @@ pub fn parse_temporal_duration_string(vm: &Vm, iso_string: Utf16View<'_>) -> Thr
         // c. Let fMinutesScale be the length of fMinutesDigits.
         let fractional_minutes_scale = fractional_minutes_digits.length_in_code_units();
 
-        // d. Let secondsMV be ? ToIntegerWithTruncation(fMinutesDigits) / 10**fMinutesScale × 60.
+        // d. Let secondsMV be ? ToIntegerWithTruncation(fMinutesDigits) / 10**fMinutesScale Ã— 60.
         let seconds_integer = to_integer(fractional_minutes_digits)?;
         &(&BigFraction::from_double(seconds_integer) / &power_of_ten(fractional_minutes_scale))
             * &BigFraction::from_double(60.0)
@@ -2106,7 +2106,7 @@ pub fn parse_temporal_duration_string(vm: &Vm, iso_string: Utf16View<'_>) -> Thr
     }
     // 27. Else,
     else {
-        // a. Let secondsMV be remainder(minutesMV, 1) × 60.
+        // a. Let secondsMV be remainder(minutesMV, 1) Ã— 60.
         &remainder_one(&minutes_value) * &BigFraction::from_double(60.0)
     };
 
@@ -2118,21 +2118,21 @@ pub fn parse_temporal_duration_string(vm: &Vm, iso_string: Utf16View<'_>) -> Thr
         // b. Let fSecondsScale be the length of fSecondsDigits.
         let fractional_seconds_scale = fractional_seconds_digits.length_in_code_units();
 
-        // c. Let millisecondsMV be ? ToIntegerWithTruncation(fSecondsDigits) / 10**fSecondsScale × 1000.
+        // c. Let millisecondsMV be ? ToIntegerWithTruncation(fSecondsDigits) / 10**fSecondsScale Ã— 1000.
         let milliseconds_integer = to_integer(fractional_seconds_digits)?;
         &(&BigFraction::from_double(milliseconds_integer) / &power_of_ten(fractional_seconds_scale))
             * &BigFraction::from_double(1000.0)
     }
     // 29. Else,
     else {
-        // a. Let millisecondsMV be remainder(secondsMV, 1) × 1000.
+        // a. Let millisecondsMV be remainder(secondsMV, 1) Ã— 1000.
         &remainder_one(&seconds_value) * &BigFraction::from_double(1000.0)
     };
 
-    // 30. Let microsecondsMV be remainder(millisecondsMV, 1) × 1000.
+    // 30. Let microsecondsMV be remainder(millisecondsMV, 1) Ã— 1000.
     let microseconds_value = &remainder_one(&milliseconds_value) * &BigFraction::from_double(1000.0);
 
-    // 31. Let nanosecondsMV be remainder(microsecondsMV, 1) × 1000.
+    // 31. Let nanosecondsMV be remainder(microsecondsMV, 1) Ã— 1000.
     let nanoseconds_value = &remainder_one(&microseconds_value) * &BigFraction::from_double(1000.0);
 
     // 32. If sign contains the code point U+002D (HYPHEN-MINUS), then
@@ -2141,34 +2141,34 @@ pub fn parse_temporal_duration_string(vm: &Vm, iso_string: Utf16View<'_>) -> Thr
     //     a. Let factor be 1.
     let factor = if sign == Some(b'-') { -1.0 } else { 1.0 };
 
-    // 34. Set yearsMV to yearsMV × factor.
+    // 34. Set yearsMV to yearsMV Ã— factor.
     years_value *= factor;
 
-    // 35. Set monthsMV to monthsMV × factor.
+    // 35. Set monthsMV to monthsMV Ã— factor.
     months_value *= factor;
 
-    // 36. Set weeksMV to weeksMV × factor.
+    // 36. Set weeksMV to weeksMV Ã— factor.
     weeks_value *= factor;
 
-    // 37. Set daysMV to daysMV × factor.
+    // 37. Set daysMV to daysMV Ã— factor.
     days_value *= factor;
 
-    // 38. Set hoursMV to hoursMV × factor.
+    // 38. Set hoursMV to hoursMV Ã— factor.
     hours_value *= factor;
 
-    // 39. Set minutesMV to floor(minutesMV) × factor.
+    // 39. Set minutesMV to floor(minutesMV) Ã— factor.
     let factored_minutes_value = minutes_value.to_double().floor() * factor;
 
-    // 40. Set secondsMV to floor(secondsMV) × factor.
+    // 40. Set secondsMV to floor(secondsMV) Ã— factor.
     let factored_seconds_value = seconds_value.to_double().floor() * factor;
 
-    // 41. Set millisecondsMV to floor(millisecondsMV) × factor.
+    // 41. Set millisecondsMV to floor(millisecondsMV) Ã— factor.
     let factored_milliseconds_value = milliseconds_value.to_double().floor() * factor;
 
-    // 42. Set microsecondsMV to floor(microsecondsMV) × factor.
+    // 42. Set microsecondsMV to floor(microsecondsMV) Ã— factor.
     let factored_microseconds_value = microseconds_value.to_double().floor() * factor;
 
-    // 43. Set nanosecondsMV to floor(nanosecondsMV) × factor.
+    // 43. Set nanosecondsMV to floor(nanosecondsMV) Ã— factor.
     let factored_nanoseconds_value = nanoseconds_value.to_double().floor() * factor;
 
     // 44. Return ? CreateTemporalDuration(yearsMV, monthsMV, weeksMV, daysMV, hoursMV, minutesMV, secondsMV, millisecondsMV, microsecondsMV, nanosecondsMV).
@@ -2203,8 +2203,8 @@ pub fn parse_temporal_time_zone_string(
         return Ok(parse_time_zone_identifier_from_parse_result(&parse_result));
     }
 
-    // 3. Let result be ? ParseISODateTime(timeZoneString, « TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned],
-    //    TemporalInstantString, TemporalTimeString, TemporalMonthDayString, TemporalYearMonthString »).
+    // 3. Let result be ? ParseISODateTime(timeZoneString, Â« TemporalDateTimeString[+Zoned], TemporalDateTimeString[~Zoned],
+    //    TemporalInstantString, TemporalTimeString, TemporalMonthDayString, TemporalYearMonthString Â»).
     let result = parse_iso_date_time(vm, time_zone_string, &ALL_DATE_TIME_PRODUCTIONS)?;
 
     // 4. Let timeZoneResult be result.[[TimeZone]].
@@ -2308,7 +2308,7 @@ pub fn get_difference_settings(
     // 5. Let smallestUnit be ? GetTemporalUnitValuedOption(options, "smallestUnit", UNSET).
     let smallest_unit = get_temporal_unit_valued_option(vm, options, &vm.names.smallestUnit, UnitDefault::Unset)?;
 
-    // 6. Perform ? ValidateTemporalUnitValue(largestUnit, unitGroup, « AUTO »).
+    // 6. Perform ? ValidateTemporalUnitValue(largestUnit, unitGroup, Â« AUTO Â»).
     validate_temporal_unit_value(vm, &vm.names.largestUnit, largest_unit, unit_group, &[UnitValue::Auto])?;
 
     // 7. If largestUnit is UNSET, then
@@ -2401,12 +2401,12 @@ pub fn to_integer_with_truncation(
     // 1. Let number be ? ToNumber(argument).
     let number = argument.to_number(vm)?;
 
-    // 2. If number is one of NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+    // 2. If number is one of NaN, +âˆžð”½, or -âˆžð”½, throw a RangeError exception.
     if number.is_nan() || number.is_infinity() {
         return vm.throw_completion(ErrorKind::RangeError, error_type, arguments);
     }
 
-    // 3. Return truncate(ℝ(number)).
+    // 3. Return truncate(â„(number)).
     Ok(number.as_f64().trunc())
 }
 
@@ -2422,12 +2422,12 @@ pub fn to_integer_with_truncation_of_string(
     // 1. Let number be ? ToNumber(argument).
     let number = view_to_number(argument);
 
-    // 2. If number is one of NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+    // 2. If number is one of NaN, +âˆžð”½, or -âˆžð”½, throw a RangeError exception.
     if number.is_nan() || number.is_infinite() {
         return vm.throw_completion(ErrorKind::RangeError, error_type, arguments);
     }
 
-    // 3. Return truncate(ℝ(number)).
+    // 3. Return truncate(â„(number)).
     Ok(number.trunc())
 }
 
@@ -2441,7 +2441,7 @@ pub fn to_positive_integer_with_truncation(
     // 1. Let integer be ? ToIntegerWithTruncation(argument).
     let integer = to_integer_with_truncation(vm, argument, error_type, arguments)?;
 
-    // 2. If integer ≤ 0, throw a RangeError exception.
+    // 2. If integer â‰¤ 0, throw a RangeError exception.
     if integer <= 0.0 {
         return vm.throw_completion(ErrorKind::RangeError, error_type, arguments);
     }

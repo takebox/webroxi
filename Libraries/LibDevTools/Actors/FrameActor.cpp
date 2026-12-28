@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -219,7 +219,7 @@ void FrameActor::handle_message(Message const& message)
 
     if (message.type == "listWorkers"sv) {
         // FIXME: Return dedicated, shared, and service worker targets once
-        //        Ladybird exposes worker targets to DevTools.
+        //        webroxi exposes worker targets to DevTools.
         response.set("workers"sv, JsonArray {});
         send_response(message, move(response));
         return;

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022-2025, Gregory Bertilson <gregory@ladybird.org>
+﻿/*
+ * Copyright (c) 2022-2025, Gregory Bertilson <gregory@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -74,7 +74,7 @@ public:
     void set_trailing_discard(AK::Duration discard) { m_trailing_discard = discard; }
     AK::Duration decoded_start_timestamp() const { return m_presentation_timestamp - m_leading_discard; }
     FrameFlags flags() const { return m_flags; }
-    // The brightest light in the frame's scene in cd/m², where the container carries it apart from the bitstream.
+    // The brightest light in the frame's scene in cd/mÂ², where the container carries it apart from the bitstream.
     Optional<float> maximum_scene_luminance() const
     {
         if (m_maximum_scene_luminance > 0)

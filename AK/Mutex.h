@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2018-2021, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2021, kleines Filmröllchen <malu.bertsch@gmail.com>
+﻿/*
+ * Copyright (c) 2018-2021, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2021, kleines FilmrÃ¶llchen <malu.bertsch@gmail.com>
  * Copyright (c) 2025, Ryszard Goc <ryszardgoc@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause

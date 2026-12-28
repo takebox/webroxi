@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     BlockAllocator.cpp
     CAPI.cpp
     Cell.cpp
@@ -19,7 +19,7 @@ set(SOURCES
     WeakContainer.cpp
 )
 
-ladybird_lib(LibGC gc EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibGC gc EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibGC PRIVATE LibCore)
 target_link_libraries(LibGC PUBLIC LibThreading)
 
@@ -44,11 +44,11 @@ if (ENABLE_UNDEFINED_SANITIZER)
     target_compile_options(LibGC PRIVATE -fno-sanitize=vptr)
 endif()
 
-if(cpptrace_FOUND AND LADYBIRD_ENABLE_CPPTRACE)
+if(cpptrace_FOUND AND WEBROXI_ENABLE_CPPTRACE)
     target_link_libraries(LibGC PRIVATE cpptrace::cpptrace)
     target_compile_definitions(LibGC PRIVATE LIBGC_HAS_CPPTRACE=1)
 endif()
 
-# TODO: Use ladybird_generate_export_header and annotate entire LibGC with export macros
+# TODO: Use webroxi_generate_export_header and annotate entire LibGC with export macros
 include(GenerateExportHeader)
 generate_export_header(LibGC EXPORT_MACRO_NAME GC_API EXPORT_FILE_NAME "Export.h")

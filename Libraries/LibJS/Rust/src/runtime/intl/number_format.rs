@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -539,13 +539,13 @@ impl NumberFormat {
 impl IntlObject for NumberFormat {
     // 16.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.numberformat-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « "nu" ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« "nu" Â».
         &["nu"]
     }
 
     // 16.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.numberformat-internal-slots
     fn resolution_option_descriptors<'vm>(&self, vm: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « { [[Key]]: "nu", [[Property]]: "numberingSystem" } ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« { [[Key]]: "nu", [[Property]]: "numberingSystem" } Â».
         vec![ResolutionOptionDescriptor::string("nu", &vm.names.numberingSystem)]
     }
 }
@@ -631,7 +631,7 @@ pub fn to_intl_mathematical_value(vm: &Vm, value: Value) -> ThrowCompletionOr<Ma
     // 1. Let primValue be ? ToPrimitive(value, number).
     let primitive_value = value.to_primitive(vm, PreferredType::Number)?;
 
-    // 2. If primValue is a BigInt, return ℝ(primValue).
+    // 2. If primValue is a BigInt, return â„(primValue).
     if primitive_value.is_bigint() {
         return Ok(MathematicalValue::from_string(bigint_to_base_10(primitive_value)));
     }
@@ -640,7 +640,7 @@ pub fn to_intl_mathematical_value(vm: &Vm, value: Value) -> ThrowCompletionOr<Ma
     //     a. Let str be primValue.
     // 4. Else,
     //     a. Let x be ? ToNumber(primValue).
-    //     b. If x is -0𝔽, return negative-zero.
+    //     b. If x is -0ð”½, return negative-zero.
     //     c. Let str be Number::toString(x, 10).
     // NB: Parsing the string form of a Number in the remaining steps yields a value that formats the same as the
     //     Number itself, so the Number is returned as is.
@@ -667,26 +667,26 @@ pub fn to_intl_mathematical_value(vm: &Vm, value: Value) -> ThrowCompletionOr<Ma
         return Ok(MathematicalValue::from_symbol(MathematicalValueSymbol::NotANumber));
     }
 
-    //     b. If rounded is +∞𝔽 and intlMV < 0, return negative-infinity.
+    //     b. If rounded is +âˆžð”½ and intlMV < 0, return negative-infinity.
     if rounded == f64::NEG_INFINITY {
         return Ok(MathematicalValue::from_symbol(
             MathematicalValueSymbol::NegativeInfinity,
         ));
     }
 
-    //     c. If rounded is +∞𝔽, return positive-infinity.
+    //     c. If rounded is +âˆžð”½, return positive-infinity.
     if rounded == f64::INFINITY {
         return Ok(MathematicalValue::from_symbol(
             MathematicalValueSymbol::PositiveInfinity,
         ));
     }
 
-    //     d. If rounded is +0𝔽 and intlMV < 0, return negative-zero.
+    //     d. If rounded is +0ð”½ and intlMV < 0, return negative-zero.
     if rounded == 0.0 && rounded.is_sign_negative() {
         return Ok(MathematicalValue::from_symbol(MathematicalValueSymbol::NegativeZero));
     }
 
-    //     e. If rounded is +0𝔽, return 0.
+    //     e. If rounded is +0ð”½, return 0.
     if rounded == 0.0 {
         return Ok(MathematicalValue::from_number(0.0));
     }

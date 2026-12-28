@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -80,7 +80,7 @@ NavigationPopulationRequest create_navigation_population_request(NavigationStart
         .reload_pending = false,
         .reload_bypasses_cache = false,
         .ever_populated = false,
-        // A navigation with no source document is one the user agent supplied the URL for — and only that one is
+        // A navigation with no source document is one the user agent supplied the URL for â€” and only that one is
         // "browser UI" (steps 5 and 6 of navigate).
         .user_agent_initiated = start_request.user_involvement == UserNavigationInvolvement::BrowserUI ? UserAgentInitiated::Yes : UserAgentInitiated::No,
         .navigable_target_name = move(navigable_target_name),

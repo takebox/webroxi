@@ -1,5 +1,5 @@
-{
-    "name": "Ladybird",
+﻿{
+    "name": "webroxi",
     "image": "mcr.microsoft.com/devcontainers/base:noble",
     // Features to add to the dev container. More info: https://containers.dev/implementors/features.
     "features": {
@@ -8,7 +8,7 @@
         "ghcr.io/devcontainers/features/rust:1": {
             "profile": "default"
         },
-        "./features/ladybird": {
+        "./features/webroxi": {
             "llvm_version": 20
         },
         "./features/vcpkg-cache": {

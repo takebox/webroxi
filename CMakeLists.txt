@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+﻿cmake_minimum_required(VERSION 3.25)
 
 include("Meta/CMake/environment.cmake")
 
@@ -11,18 +11,18 @@ endif()
 
 # Pass additional information to vcpkg if we are using it.
 if (CMAKE_TOOLCHAIN_FILE MATCHES "vcpkg.cmake$")
-    set(CMAKE_PROJECT_ladybird_INCLUDE_BEFORE "Meta/CMake/vcpkg/generate_vcpkg_toolchain_variables.cmake")
+    set(CMAKE_PROJECT_webroxi_INCLUDE_BEFORE "Meta/CMake/vcpkg/generate_vcpkg_toolchain_variables.cmake")
 endif()
 
 if (APPLE AND NOT CMAKE_OSX_SYSROOT)
     set(CMAKE_OSX_SYSROOT macosx)
 endif()
 
-project(ladybird
+project(webroxi
     VERSION 0.1.0
     LANGUAGES C CXX
-    DESCRIPTION "Ladybird Web Browser"
-    HOMEPAGE_URL "https://ladybird.org"
+    DESCRIPTION "webroxi Web Browser"
+    HOMEPAGE_URL "https://webroxi.org"
 )
 
 if (ANDROID OR IOS)
@@ -37,13 +37,13 @@ if (POLICY CMP0174)
     cmake_policy(SET CMP0174 NEW)
 endif()
 
-set(LADYBIRD_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-list(APPEND CMAKE_MODULE_PATH "${LADYBIRD_SOURCE_DIR}/Meta/CMake")
+set(WEBROXI_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+list(APPEND CMAKE_MODULE_PATH "${WEBROXI_SOURCE_DIR}/Meta/CMake")
 
 include(cmake_options)
 include(compile_options)
 include(check_for_dependencies)
-include(ladybird_helper_processes)
+include(webroxi_helper_processes)
 include(revision)
 
 if(ENABLE_ALL_THE_DEBUG_MACROS)
@@ -96,7 +96,7 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${LINKER_FLAGS}")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${LINKER_FLAGS}")
 set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} ${LINKER_FLAGS}")
 
-include_directories(${LADYBIRD_SOURCE_DIR})
+include_directories(${WEBROXI_SOURCE_DIR})
 include_directories(Libraries)
 include_directories(Services)
 include_directories(${CMAKE_BINARY_DIR})
@@ -135,19 +135,19 @@ if (ENABLE_GUI_TARGETS)
     add_subdirectory(UI)
 
     include(check_skia_confinement)
-    set(processes_without_skia ${ladybird_helper_processes} ladybird WebDriver)
+    set(processes_without_skia ${webroxi_helper_processes} webroxi WebDriver)
     list(REMOVE_ITEM processes_without_skia Compositor)
-    ladybird_check_skia_confinement(${processes_without_skia})
+    webroxi_check_skia_confinement(${processes_without_skia})
 endif()
 
 include(packaging)
 
 add_custom_target(lint-shell-scripts
-    COMMAND "${ladybird_SOURCE_DIR}/Meta/Linters/lint_shell_scripts.sh"
+    COMMAND "${webroxi_SOURCE_DIR}/Meta/Linters/lint_shell_scripts.sh"
     USES_TERMINAL
 )
 
 add_custom_target(check-style
-    COMMAND ${Python3_EXECUTABLE} "${ladybird_SOURCE_DIR}/Meta/Linters/check_style.py"
+    COMMAND ${Python3_EXECUTABLE} "${webroxi_SOURCE_DIR}/Meta/Linters/check_style.py"
     USES_TERMINAL
 )

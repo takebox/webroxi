@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -144,7 +144,7 @@ fn is_valid_date(result: &ParseResult<'_>) -> bool {
         return false;
     }
 
-    // 2. Let year be ℝ(StringToNumber(CodePointsToString(DateYear))).
+    // 2. Let year be â„(StringToNumber(CodePointsToString(DateYear))).
     let year_code_units: Vec<u16> = result.date_year.expect("a date has a year").code_units().collect();
     let year = string_to_number(&year_code_units);
 

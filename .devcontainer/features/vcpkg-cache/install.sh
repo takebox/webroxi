@@ -1,9 +1,9 @@
-#!/bin/sh
-# Prebuild ladybird's vcpkg dependencies
+﻿#!/bin/sh
+# Prebuild webroxi's vcpkg dependencies
 set -e
 
 # FIXME: Add some options to make this more flexible and usable by other projects
-# FIXME: Find a way to do this without cloning ladybird
+# FIXME: Find a way to do this without cloning webroxi
 
 case "$(uname -m)" in
     x86_64|x64)
@@ -23,21 +23,21 @@ cd /tmp
 CACHE_DIR=/usr/local/share/vcpkg-binary-cache
 mkdir -p ${CACHE_DIR}
 
-# Clone ladybird to get access to vcpkg.json and vcpkg commit id
-git clone https://github.com/LadybirdBrowser/ladybird.git --depth 1
-cd ladybird
+# Clone webroxi to get access to vcpkg.json and vcpkg commit id
+git clone https://github.com/webroxiBrowser/webroxi.git --depth 1
+cd webroxi
 
 # Install the vcpkg.json in manifest mode from the root of the repo
 # Set the binary cache directory to the one we intend to use at container runtime
 export VCPKG_BINARY_SOURCES="clear;files,${CACHE_DIR},readwrite"
-export X_VCPKG_ASSET_SOURCES="clear;x-azurl,https://vcpkg-assets.ladybird.org/source-assets/,,read"
+export X_VCPKG_ASSET_SOURCES="clear;x-azurl,https://vcpkg-assets.webroxi.org/source-assets/,,read"
 
 install_vcpkg()
 {
     preset="${1}"
     preset_lower="$(echo "${preset}" | tr '[:upper:]' '[:lower:]')"
 
-    ./Meta/ladybird.py vcpkg --preset "${preset}"
+    ./Meta/webroxi.py vcpkg --preset "${preset}"
     "./Build/vcpkg-${preset_lower}/vcpkg" install --overlay-triplets="${PWD}/Meta/CMake/vcpkg/${preset_lower}-triplets"
 }
 
@@ -54,4 +54,4 @@ fi
 
 # Clean up to reduce layer size
 cd /tmp
-rm -rf ladybird
+rm -rf webroxi

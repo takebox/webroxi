@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -141,43 +141,43 @@ pub const MAX_TIME_VALUE: f64 = 8.64E15;
 
 // 21.4.1.3 Day ( t ), https://tc39.es/ecma262/#sec-day
 pub fn day(time_value: f64) -> f64 {
-    // 1. Return 𝔽(floor(ℝ(t / msPerDay))).
+    // 1. Return ð”½(floor(â„(t / msPerDay))).
     (time_value / MS_PER_DAY).floor()
 }
 
 // 21.4.1.4 TimeWithinDay ( t ), https://tc39.es/ecma262/#sec-timewithinday
 pub fn time_within_day(time: f64) -> f64 {
-    // 1. Return 𝔽(ℝ(t) modulo ℝ(msPerDay)).
+    // 1. Return ð”½(â„(t) modulo â„(msPerDay)).
     modulo(time, MS_PER_DAY)
 }
 
 // 21.4.1.5 DaysInYear ( y ), https://tc39.es/ecma262/#sec-daysinyear
 pub fn days_in_year(y: i32) -> u16 {
-    // 1. Let ry be ℝ(y).
+    // 1. Let ry be â„(y).
     // NB: y is an integer, so integer remainders tell whether it is divisible.
 
-    // 2. If (ry modulo 400) = 0, return 366𝔽.
+    // 2. If (ry modulo 400) = 0, return 366ð”½.
     if y % 400 == 0 {
         return 366;
     }
 
-    // 3. If (ry modulo 100) = 0, return 365𝔽.
+    // 3. If (ry modulo 100) = 0, return 365ð”½.
     if y % 100 == 0 {
         return 365;
     }
 
-    // 4. If (ry modulo 4) = 0, return 366𝔽.
+    // 4. If (ry modulo 4) = 0, return 366ð”½.
     if y % 4 == 0 {
         return 366;
     }
 
-    // 5. Return 365𝔽.
+    // 5. Return 365ð”½.
     365
 }
 
 // 21.4.1.6 DayFromYear ( y ), https://tc39.es/ecma262/#sec-dayfromyear
 pub fn day_from_year(y: i32) -> f64 {
-    // 1. Let ry be ℝ(y).
+    // 1. Let ry be â„(y).
     let ry = f64::from(y);
 
     // 2. NOTE: In the following steps, each _numYearsN_ is the number of years divisible by N that occur between the
@@ -195,19 +195,19 @@ pub fn day_from_year(y: i32) -> f64 {
     // 6. Let numYears400 be floor((ry - 1601) / 400).
     let num_years_400 = ((ry - 1601.0) / 400.0).floor();
 
-    // 7. Return 𝔽(365 × numYears1 + numYears4 - numYears100 + numYears400).
+    // 7. Return ð”½(365 Ã— numYears1 + numYears4 - numYears100 + numYears400).
     365.0 * num_years_1 + num_years_4 - num_years_100 + num_years_400
 }
 
 // 21.4.1.7 TimeFromYear ( y ), https://tc39.es/ecma262/#sec-timefromyear
 pub fn time_from_year(y: i32) -> f64 {
-    // 1. Return msPerDay × DayFromYear(y).
+    // 1. Return msPerDay Ã— DayFromYear(y).
     MS_PER_DAY * day_from_year(y)
 }
 
 // 21.4.1.8 YearFromTime ( t ), https://tc39.es/ecma262/#sec-yearfromtime
 pub fn year_from_time(t: f64) -> i32 {
-    // 1. Return the largest integral Number y (closest to +∞) such that TimeFromYear(y) ≤ t.
+    // 1. Return the largest integral Number y (closest to +âˆž) such that TimeFromYear(y) â‰¤ t.
     if !t.is_finite() {
         return i32::MAX;
     }
@@ -248,7 +248,7 @@ pub fn day_within_year(t: f64) -> u16 {
 
 // 21.4.1.10 InLeapYear ( t ), https://tc39.es/ecma262/#sec-inleapyear
 pub fn in_leap_year(t: f64) -> bool {
-    // 1. If DaysInYear(YearFromTime(t)) is 366𝔽, return 1𝔽; else return +0𝔽.
+    // 1. If DaysInYear(YearFromTime(t)) is 366ð”½, return 1ð”½; else return +0ð”½.
     days_in_year(year_from_time(t)) == 366
 }
 
@@ -272,68 +272,68 @@ pub fn month_from_time(t: f64) -> u8 {
 
 /// Steps 3 and on of MonthFromTime(t), given inLeapYear and dayWithinYear.
 fn month_from_day_within_year(in_leap_year: u16, day_within_year: u16) -> u8 {
-    // 3. If dayWithinYear < 31𝔽, return +0𝔽.
+    // 3. If dayWithinYear < 31ð”½, return +0ð”½.
     if day_within_year < 31 {
         return 0;
     }
 
-    // 4. If dayWithinYear < 59𝔽 + inLeapYear, return 1𝔽.
+    // 4. If dayWithinYear < 59ð”½ + inLeapYear, return 1ð”½.
     if day_within_year < 59 + in_leap_year {
         return 1;
     }
 
-    // 5. If dayWithinYear < 90𝔽 + inLeapYear, return 2𝔽.
+    // 5. If dayWithinYear < 90ð”½ + inLeapYear, return 2ð”½.
     if day_within_year < 90 + in_leap_year {
         return 2;
     }
 
-    // 6. If dayWithinYear < 120𝔽 + inLeapYear, return 3𝔽.
+    // 6. If dayWithinYear < 120ð”½ + inLeapYear, return 3ð”½.
     if day_within_year < 120 + in_leap_year {
         return 3;
     }
 
-    // 7. If dayWithinYear < 151𝔽 + inLeapYear, return 4𝔽.
+    // 7. If dayWithinYear < 151ð”½ + inLeapYear, return 4ð”½.
     if day_within_year < 151 + in_leap_year {
         return 4;
     }
 
-    // 8. If dayWithinYear < 181𝔽 + inLeapYear, return 5𝔽.
+    // 8. If dayWithinYear < 181ð”½ + inLeapYear, return 5ð”½.
     if day_within_year < 181 + in_leap_year {
         return 5;
     }
 
-    // 9. If dayWithinYear < 212𝔽 + inLeapYear, return 6𝔽.
+    // 9. If dayWithinYear < 212ð”½ + inLeapYear, return 6ð”½.
     if day_within_year < 212 + in_leap_year {
         return 6;
     }
 
-    // 10. If dayWithinYear < 243𝔽 + inLeapYear, return 7𝔽.
+    // 10. If dayWithinYear < 243ð”½ + inLeapYear, return 7ð”½.
     if day_within_year < 243 + in_leap_year {
         return 7;
     }
 
-    // 11. If dayWithinYear < 273𝔽 + inLeapYear, return 8𝔽.
+    // 11. If dayWithinYear < 273ð”½ + inLeapYear, return 8ð”½.
     if day_within_year < 273 + in_leap_year {
         return 8;
     }
 
-    // 12. If dayWithinYear < 304𝔽 + inLeapYear, return 9𝔽.
+    // 12. If dayWithinYear < 304ð”½ + inLeapYear, return 9ð”½.
     if day_within_year < 304 + in_leap_year {
         return 9;
     }
 
-    // 13. If dayWithinYear < 334𝔽 + inLeapYear, return 10𝔽.
+    // 13. If dayWithinYear < 334ð”½ + inLeapYear, return 10ð”½.
     if day_within_year < 334 + in_leap_year {
         return 10;
     }
 
-    // 14. Assert: dayWithinYear < 365𝔽 + inLeapYear.
+    // 14. Assert: dayWithinYear < 365ð”½ + inLeapYear.
     assert!(
         day_within_year < 365 + in_leap_year,
         "day_within_year < (365 + in_leap_year)"
     );
 
-    // 15. Return 11𝔽.
+    // 15. Return 11ð”½.
     11
 }
 
@@ -350,33 +350,33 @@ pub fn date_from_time(t: f64) -> u8 {
     let day_within_year = i32::from(day_within_year);
 
     let date = match month {
-        // 4. If month is +0𝔽, return dayWithinYear + 1𝔽.
+        // 4. If month is +0ð”½, return dayWithinYear + 1ð”½.
         0 => day_within_year + 1,
-        // 5. If month is 1𝔽, return dayWithinYear - 30𝔽.
+        // 5. If month is 1ð”½, return dayWithinYear - 30ð”½.
         1 => day_within_year - 30,
-        // 6. If month is 2𝔽, return dayWithinYear - 58𝔽 - inLeapYear.
+        // 6. If month is 2ð”½, return dayWithinYear - 58ð”½ - inLeapYear.
         2 => day_within_year - 58 - in_leap_year,
-        // 7. If month is 3𝔽, return dayWithinYear - 89𝔽 - inLeapYear.
+        // 7. If month is 3ð”½, return dayWithinYear - 89ð”½ - inLeapYear.
         3 => day_within_year - 89 - in_leap_year,
-        // 8. If month is 4𝔽, return dayWithinYear - 119𝔽 - inLeapYear.
+        // 8. If month is 4ð”½, return dayWithinYear - 119ð”½ - inLeapYear.
         4 => day_within_year - 119 - in_leap_year,
-        // 9. If month is 5𝔽, return dayWithinYear - 150𝔽 - inLeapYear.
+        // 9. If month is 5ð”½, return dayWithinYear - 150ð”½ - inLeapYear.
         5 => day_within_year - 150 - in_leap_year,
-        // 10. If month is 6𝔽, return dayWithinYear - 180𝔽 - inLeapYear.
+        // 10. If month is 6ð”½, return dayWithinYear - 180ð”½ - inLeapYear.
         6 => day_within_year - 180 - in_leap_year,
-        // 11. If month is 7𝔽, return dayWithinYear - 211𝔽 - inLeapYear.
+        // 11. If month is 7ð”½, return dayWithinYear - 211ð”½ - inLeapYear.
         7 => day_within_year - 211 - in_leap_year,
-        // 12. If month is 8𝔽, return dayWithinYear - 242𝔽 - inLeapYear.
+        // 12. If month is 8ð”½, return dayWithinYear - 242ð”½ - inLeapYear.
         8 => day_within_year - 242 - in_leap_year,
-        // 13. If month is 9𝔽, return dayWithinYear - 272𝔽 - inLeapYear.
+        // 13. If month is 9ð”½, return dayWithinYear - 272ð”½ - inLeapYear.
         9 => day_within_year - 272 - in_leap_year,
-        // 14. If month is 10𝔽, return dayWithinYear - 303𝔽 - inLeapYear.
+        // 14. If month is 10ð”½, return dayWithinYear - 303ð”½ - inLeapYear.
         10 => day_within_year - 303 - in_leap_year,
         _ => {
-            // 15. Assert: month is 11𝔽.
+            // 15. Assert: month is 11ð”½.
             assert!(month == 11, "month == 11");
 
-            // 16. Return dayWithinYear - 333𝔽 - inLeapYear.
+            // 16. Return dayWithinYear - 333ð”½ - inLeapYear.
             day_within_year - 333 - in_leap_year
         }
     };
@@ -389,7 +389,7 @@ pub fn week_day(t: f64) -> u8 {
         return 0;
     }
 
-    // 1. Return 𝔽(ℝ(Day(t) + 4𝔽) modulo 7).
+    // 1. Return ð”½(â„(Day(t) + 4ð”½) modulo 7).
     modulo(day(t) + 4.0, 7.0) as u8
 }
 
@@ -399,7 +399,7 @@ pub fn hour_from_time(t: f64) -> u8 {
         return 0;
     }
 
-    // 1. Return 𝔽(floor(ℝ(t / msPerHour)) modulo HoursPerDay).
+    // 1. Return ð”½(floor(â„(t / msPerHour)) modulo HoursPerDay).
     modulo((t / MS_PER_HOUR).floor(), HOURS_PER_DAY) as u8
 }
 
@@ -409,7 +409,7 @@ pub fn min_from_time(t: f64) -> u8 {
         return 0;
     }
 
-    // 1. Return 𝔽(floor(ℝ(t / msPerMinute)) modulo MinutesPerHour).
+    // 1. Return ð”½(floor(â„(t / msPerMinute)) modulo MinutesPerHour).
     modulo((t / MS_PER_MINUTE).floor(), MINUTES_PER_HOUR) as u8
 }
 
@@ -419,7 +419,7 @@ pub fn sec_from_time(t: f64) -> u8 {
         return 0;
     }
 
-    // 1. Return 𝔽(floor(ℝ(t / msPerSecond)) modulo SecondsPerMinute).
+    // 1. Return ð”½(floor(â„(t / msPerSecond)) modulo SecondsPerMinute).
     modulo((t / MS_PER_SECOND).floor(), SECONDS_PER_MINUTE) as u8
 }
 
@@ -429,21 +429,21 @@ pub fn ms_from_time(t: f64) -> u16 {
         return 0;
     }
 
-    // 1. Return 𝔽(ℝ(t) modulo ℝ(msPerSecond)).
+    // 1. Return ð”½(â„(t) modulo â„(msPerSecond)).
     modulo(t, MS_PER_SECOND) as u16
 }
 
 // 21.4.1.18 GetUTCEpochNanoseconds ( year, month, day, hour, minute, second, millisecond, microsecond, nanosecond ), https://tc39.es/ecma262/#sec-getutcepochnanoseconds
 // 14.5.1 GetUTCEpochNanoseconds ( isoDateTime ), https://tc39.es/proposal-temporal/#sec-getutcepochnanoseconds
 pub fn get_utc_epoch_nanoseconds(iso_date_time: &ISODateTime) -> SignedBigInteger {
-    // 1. Let date be MakeDay(𝔽(isoDateTime.[[ISODate]].[[Year]]), 𝔽(isoDateTime.[[ISODate]].[[Month]] - 1), 𝔽(isoDateTime.[[ISODate]].[[Day]])).
+    // 1. Let date be MakeDay(ð”½(isoDateTime.[[ISODate]].[[Year]]), ð”½(isoDateTime.[[ISODate]].[[Month]] - 1), ð”½(isoDateTime.[[ISODate]].[[Day]])).
     let date = make_day(
         f64::from(iso_date_time.iso_date.year),
         f64::from(iso_date_time.iso_date.month) - 1.0,
         f64::from(iso_date_time.iso_date.day),
     );
 
-    // 2. Let time be MakeTime(𝔽(isoDateTime.[[Time]].[[Hour]]), 𝔽(isoDateTime.[[Time]].[[Minute]]), 𝔽(isoDateTime.[[Time]].[[Second]]), 𝔽(isoDateTime.[[Time]].[[Millisecond]])).
+    // 2. Let time be MakeTime(ð”½(isoDateTime.[[Time]].[[Hour]]), ð”½(isoDateTime.[[Time]].[[Minute]]), ð”½(isoDateTime.[[Time]].[[Second]]), ð”½(isoDateTime.[[Time]].[[Millisecond]])).
     let time = make_time(
         f64::from(iso_date_time.time.hour),
         f64::from(iso_date_time.time.minute),
@@ -457,7 +457,7 @@ pub fn get_utc_epoch_nanoseconds(iso_date_time: &ISODateTime) -> SignedBigIntege
     // 4. Assert: ms is an integral Number.
     assert!(ms == ms.trunc(), "ms == trunc(ms)");
 
-    // 5. Return ℤ(ℝ(ms) × 10**6 + isoDateTime.[[Time]].[[Microsecond]] × 10**3 + isoDateTime.[[Time]].[[Nanosecond]]).
+    // 5. Return â„¤(â„(ms) Ã— 10**6 + isoDateTime.[[Time]].[[Microsecond]] Ã— 10**3 + isoDateTime.[[Time]].[[Nanosecond]]).
     let ms = SignedBigInteger::from_f64(ms).expect("an integral Number is an integer");
     ms * &*NANOSECONDS_PER_MILLISECOND
         + SignedBigInteger::from(iso_date_time.time.microsecond) * &*NANOSECONDS_PER_MICROSECOND
@@ -734,19 +734,19 @@ pub fn local_time(time: f64) -> f64 {
 
         // 3. If parseResult.[[OffsetMinutes]] is not EMPTY, then
         if let Some(offset_minutes) = system_time_zone.offset_minutes {
-            // a. Let offsetNs be parseResult.[[OffsetMinutes]] × (60 × 10**9).
+            // a. Let offsetNs be parseResult.[[OffsetMinutes]] Ã— (60 Ã— 10**9).
             return offset_minutes as f64 * 60_000_000_000.0;
         }
 
         // 4. Else,
-        //     a. Let offsetNs be GetNamedTimeZoneOffsetNanoseconds(systemTimeZoneIdentifier, ℤ(ℝ(t) × 10^6)).
+        //     a. Let offsetNs be GetNamedTimeZoneOffsetNanoseconds(systemTimeZoneIdentifier, â„¤(â„(t) Ã— 10^6)).
         system_time_zone.offset_nanoseconds_at_utc_time(time as i64) as f64
     });
 
     // 5. Let offsetMs be truncate(offsetNs / 10^6).
     let offset_milliseconds = (offset_nanoseconds / 1e6).trunc();
 
-    // 6. Return t + 𝔽(offsetMs).
+    // 6. Return t + ð”½(offsetMs).
     time + offset_milliseconds
 }
 
@@ -768,7 +768,7 @@ pub fn utc_time(time: f64) -> f64 {
     let offset_nanoseconds = with_system_time_zone(|system_time_zone| {
         // 4. If parseResult.[[OffsetMinutes]] is not EMPTY, then
         if let Some(offset_minutes) = system_time_zone.offset_minutes {
-            // a. Let offsetNs be parseResult.[[OffsetMinutes]] × (60 × 10**9).
+            // a. Let offsetNs be parseResult.[[OffsetMinutes]] Ã— (60 Ã— 10**9).
             return Some(offset_minutes as f64 * 60_000_000_000.0);
         }
 
@@ -784,7 +784,7 @@ pub fn utc_time(time: f64) -> f64 {
     // 6. Let offsetMs be truncate(offsetNs / 10^6).
     let offset_milliseconds = (offset_nanoseconds / 1e6).trunc();
 
-    // 7. Return t - 𝔽(offsetMs).
+    // 7. Return t - ð”½(offsetMs).
     time - offset_milliseconds
 }
 
@@ -795,13 +795,13 @@ pub fn make_time(hour: f64, min: f64, sec: f64, ms: f64) -> f64 {
         return f64::NAN;
     }
 
-    // 2. Let h be 𝔽(! ToIntegerOrInfinity(hour)).
+    // 2. Let h be ð”½(! ToIntegerOrInfinity(hour)).
     let h = to_integer_or_infinity(hour);
-    // 3. Let m be 𝔽(! ToIntegerOrInfinity(min)).
+    // 3. Let m be ð”½(! ToIntegerOrInfinity(min)).
     let m = to_integer_or_infinity(min);
-    // 4. Let s be 𝔽(! ToIntegerOrInfinity(sec)).
+    // 4. Let s be ð”½(! ToIntegerOrInfinity(sec)).
     let s = to_integer_or_infinity(sec);
-    // 5. Let milli be 𝔽(! ToIntegerOrInfinity(ms)).
+    // 5. Let milli be ð”½(! ToIntegerOrInfinity(ms)).
     let milli = to_integer_or_infinity(ms);
     // 6. Let t be ((h * msPerHour + m * msPerMinute) + s * msPerSecond) + milli, performing the arithmetic according to IEEE 754-2019 rules (that is, as if using the ECMAScript operators * and +).
     // NOTE: Rust arithmetic abides by IEEE 754 rules
@@ -879,28 +879,28 @@ pub fn make_day(year: f64, month: f64, date: f64) -> f64 {
         return f64::NAN;
     }
 
-    // 2. Let y be 𝔽(! ToIntegerOrInfinity(year)).
+    // 2. Let y be ð”½(! ToIntegerOrInfinity(year)).
     let y = to_integer_or_infinity(year);
-    // 3. Let m be 𝔽(! ToIntegerOrInfinity(month)).
+    // 3. Let m be ð”½(! ToIntegerOrInfinity(month)).
     let m = to_integer_or_infinity(month);
-    // 4. Let dt be 𝔽(! ToIntegerOrInfinity(date)).
+    // 4. Let dt be ð”½(! ToIntegerOrInfinity(date)).
     let dt = to_integer_or_infinity(date);
-    // 5. Let ym be y + 𝔽(floor(ℝ(m) / 12)).
+    // 5. Let ym be y + ð”½(floor(â„(m) / 12)).
     let ym = y + (m / 12.0).floor();
     // 6. If ym is not finite, return NaN.
     if !ym.is_finite() {
         return f64::NAN;
     }
-    // 7. Let mn be 𝔽(ℝ(m) modulo 12).
+    // 7. Let mn be ð”½(â„(m) modulo 12).
     let mn = modulo(m, 12.0);
 
-    // 8. Find a finite time value t such that YearFromTime(t) is ym and MonthFromTime(t) is mn and DateFromTime(t) is 1𝔽; but if this is not possible (because some argument is out of range), return NaN.
+    // 8. Find a finite time value t such that YearFromTime(t) is ym and MonthFromTime(t) is mn and DateFromTime(t) is 1ð”½; but if this is not possible (because some argument is out of range), return NaN.
     if !is_within_i32_range(ym) || !is_within_i32_range(mn + 1.0) {
         return f64::NAN;
     }
     let t = days_since_epoch(ym as i32, mn as i32 + 1, 1) as f64 * MS_PER_DAY;
 
-    // 9. Return Day(t) + dt - 1𝔽.
+    // 9. Return Day(t) + dt - 1ð”½.
     day(t) + dt - 1.0
 }
 
@@ -911,7 +911,7 @@ pub fn make_date(day: f64, time: f64) -> f64 {
         return f64::NAN;
     }
 
-    // 2. Let tv be day × msPerDay + time.
+    // 2. Let tv be day Ã— msPerDay + time.
     let tv = day * MS_PER_DAY + time;
 
     // 3. If tv is not finite, return NaN.
@@ -930,12 +930,12 @@ pub fn time_clip(time: f64) -> f64 {
         return f64::NAN;
     }
 
-    // 2. If abs(ℝ(time)) > 8.64 × 10^15, return NaN.
+    // 2. If abs(â„(time)) > 8.64 Ã— 10^15, return NaN.
     if time.abs() > 8.64E15 {
         return f64::NAN;
     }
 
-    // 3. Return 𝔽(! ToIntegerOrInfinity(time)).
+    // 3. Return ð”½(! ToIntegerOrInfinity(time)).
     to_integer_or_infinity(time)
 }
 
@@ -1004,21 +1004,21 @@ pub fn parse_date_time_utc_offset_from_parse_result(parse_result: &TimeZoneOffse
 
     // 8. Assert: parseResult contains an Hour Parse Node.
     // 9. Let parsedHours be the source text matched by the Hour Parse Node contained within parseResult.
-    // 10. Let hours be ℝ(StringToNumber(CodePointsToString(parsedHours))).
+    // 10. Let hours be â„(StringToNumber(CodePointsToString(parsedHours))).
     let hours = decimal_digits_value(parse_result.hours.expect("parse_result.hours.has_value()"));
 
     // 11. If parseResult does not contain a MinuteSecond Parse Node, then
     //     a. Let minutes be 0.
     // 12. Else,
     //     a. Let parsedMinutes be the source text matched by the first MinuteSecond Parse Node contained within parseResult.
-    //     b. Let minutes be ℝ(StringToNumber(CodePointsToString(parsedMinutes))).
+    //     b. Let minutes be â„(StringToNumber(CodePointsToString(parsedMinutes))).
     let minutes = parse_result.minutes.map_or(0.0, decimal_digits_value);
 
     // 13. If parseResult does not contain two MinuteSecond Parse Nodes, then
     //     a. Let seconds be 0.
     // 14. Else,
     //     a. Let parsedSeconds be the source text matched by the second secondSecond Parse Node contained within parseResult.
-    //     b. Let seconds be ℝ(StringToNumber(CodePointsToString(parsedSeconds))).
+    //     b. Let seconds be â„(StringToNumber(CodePointsToString(parsedSeconds))).
     let seconds = parse_result.seconds.map_or(0.0, decimal_digits_value);
 
     let mut nanoseconds = 0.0;
@@ -1030,7 +1030,7 @@ pub fn parse_date_time_utc_offset_from_parse_result(parse_result: &TimeZoneOffse
         // a. Let parsedFraction be the source text matched by the TemporalDecimalFraction Parse Node contained within parseResult.
         // b. Let fraction be the string-concatenation of CodePointsToString(parsedFraction) and "000000000".
         // c. Let nanosecondsString be the substring of fraction from 1 to 10.
-        // d. Let nanoseconds be ℝ(StringToNumber(nanosecondsString)).
+        // d. Let nanoseconds be â„(StringToNumber(nanosecondsString)).
         for i in 1..10 {
             nanoseconds *= 10.0;
             if i < parsed_fraction.length_in_code_units() {
@@ -1039,6 +1039,6 @@ pub fn parse_date_time_utc_offset_from_parse_result(parse_result: &TimeZoneOffse
         }
     }
 
-    // 17. Return sign × (((hours × 60 + minutes) × 60 + seconds) × 10^9 + nanoseconds).
+    // 17. Return sign Ã— (((hours Ã— 60 + minutes) Ã— 60 + seconds) Ã— 10^9 + nanoseconds).
     sign * (((hours * 60.0 + minutes) * 60.0 + seconds) * 1e9 + nanoseconds)
 }

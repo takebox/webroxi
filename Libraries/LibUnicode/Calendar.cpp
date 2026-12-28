@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2026, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -55,7 +55,7 @@ Optional<MonthCode> parse_month_code(Utf16View month_code)
 
     // 6. Let monthCodeDigits be the substring of monthCode from 1 to 3.
 
-    // 7. Let monthNumber be ℝ(StringToNumber(monthCodeDigits)).
+    // 7. Let monthNumber be â„(StringToNumber(monthCodeDigits)).
     auto month_number = static_cast<u8>((month_code.code_unit_at(1) - '0') * 10 + (month_code.code_unit_at(2) - '0'));
 
     // 8. Return the Record { [[MonthNumber]]: monthNumber, [[IsLeapMonth]]: isLeapMonth }.

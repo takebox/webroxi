@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -112,7 +112,7 @@ impl PlainYearMonthConstructor {
 
         // 2. If referenceISODay is undefined, then
         if reference_iso_day.is_undefined() {
-            // a. Set referenceISODay to 1𝔽.
+            // a. Set referenceISODay to 1ð”½.
             reference_iso_day = Value::from_i32(1);
         }
 
@@ -170,7 +170,7 @@ impl PlainYearMonthConstructor {
         // 2. Set two to ? ToTemporalYearMonth(two).
         let two = to_temporal_year_month(vm, vm.argument(1), Value::UNDEFINED)?;
 
-        // 3. Return 𝔽(CompareISODate(one.[[ISODate]], two.[[ISODate]])).
+        // 3. Return ð”½(CompareISODate(one.[[ISODate]], two.[[ISODate]])).
         Ok(Value::from_i32(i32::from(compare_iso_date(
             one.iso_date(),
             two.iso_date(),

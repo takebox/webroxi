@@ -1,10 +1,10 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-//! The traits Ladybird's Rust GC lints (Meta/RustLints) find the types of the GC by, so that moving or renaming one
+//! The traits webroxi's Rust GC lints (Meta/RustLints) find the types of the GC by, so that moving or renaming one
 //! does not hide it from them. The lints stop with an error if one of these traits is missing. A GC pointer needs no
 //! marker: the lints count every type that implements Trace by hand as one, as Gc, Value and PropertyKey do.
 

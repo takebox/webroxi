@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -21,12 +21,12 @@ void append_accept_header_if_missing(Infrastructure::Request& request)
         // 1. Let value be `*/*`.
         auto value = "*/*"sv;
 
-        // 2. If request’s initiator is "prefetch", then set value to the document `Accept` header value.
+        // 2. If requestâ€™s initiator is "prefetch", then set value to the document `Accept` header value.
         if (request.initiator() == Infrastructure::Request::Initiator::Prefetch) {
             value = document_accept_header_value;
         }
 
-        // 3. Otherwise, the user agent should set value to the first matching statement, if any, switching on request’s destination:
+        // 3. Otherwise, the user agent should set value to the first matching statement, if any, switching on requestâ€™s destination:
         else if (request.destination().has_value()) {
             switch (*request.destination()) {
             // -> "document"
@@ -66,7 +66,7 @@ void append_accept_header_if_missing(Infrastructure::Request& request)
             }
         }
 
-        // 4. Append (`Accept`, value) to request’s header list.
+        // 4. Append (`Accept`, value) to requestâ€™s header list.
         auto header = HTTP::Header::isomorphic_encode("Accept"sv, value);
         request.header_list()->append(move(header));
     }

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -235,7 +235,7 @@ static DeclaredPolicy construct_policy_from_dictionary_and_origin(HTTP::Structur
 
     // FIXME: 2. Let reporting-config be an empty ordered map.
 
-    // 3. For each feature-name → (value, params) of dictionary:
+    // 3. For each feature-name â†’ (value, params) of dictionary:
     for (auto const& [feature_name, value] : dictionary) {
         // 1. If feature-name does not identify any recognized policy-controlled feature, then continue.
         // 2. Let feature be the policy-controlled feature identified by feature-name.
@@ -290,7 +290,7 @@ static DeclaredPolicy construct_policy_from_dictionary_and_origin(HTTP::Structur
         policy.declarations.set(*feature, move(allowlist));
     }
 
-    // 4. Return «declarations, reporting-config».
+    // 4. Return Â«declarations, reporting-configÂ».
     return policy;
 }
 
@@ -389,7 +389,7 @@ PermissionsPolicy create_a_permissions_policy_for_a_navigable(Optional<Navigable
     // 1. Assert: If not null, container is a navigable container.
 
     // 2. Let inherited policy be a new ordered map.
-    // 4. Let policy be a new permissions policy, with inherited policy inherited policy and declared policy «[], []».
+    // 4. Let policy be a new permissions policy, with inherited policy inherited policy and declared policy Â«[], []Â».
     PermissionsPolicy policy;
 
     // 3. For each feature supported,
@@ -416,7 +416,7 @@ PermissionsPolicy create_a_permissions_policy_for_a_navigable_from_response(Opti
     // 2. Let d be the result of running Process response policy given response, origin and report-only.
     auto d = process_response_policy(response_header_list, origin);
 
-    // 3. For each feature → allowlist of d's declarations:
+    // 3. For each feature â†’ allowlist of d's declarations:
     for (auto& [feature, allowlist] : d.declarations) {
         // 1. If policy's inherited policy[feature] is true, then set policy's declared policy's declarations[feature]
         //    to allowlist.

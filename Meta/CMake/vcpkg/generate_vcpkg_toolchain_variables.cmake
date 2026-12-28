@@ -1,4 +1,4 @@
-# The generated file here is read by vcpkg/base-triplets/base.cmake to ensure consistency between the project
+﻿# The generated file here is read by vcpkg/base-triplets/base.cmake to ensure consistency between the project
 # build and the vcpkg build.
 set(EXTRA_VCPKG_VARIABLES "")
 if (NOT WIN32)
@@ -15,9 +15,9 @@ elseif (CMAKE_C_COMPILER MATCHES "clang-cl")
 
     # LLVM's manifest merging produces executables that Windows refuses to load when a port provides its own manifest,
     # as Qt does: https://github.com/llvm/llvm-project/issues/57715
-    string(APPEND EXTRA_VCPKG_VARIABLES "cmake_path(SET ladybird_msvc_linker_path NORMALIZE \"\$ENV{VCToolsInstallDir}/bin/Hostx64/x64/link.exe\")\n")
-    string(APPEND EXTRA_VCPKG_VARIABLES "cmake_path(SET ladybird_windows_sdk_mt_path NORMALIZE \"\$ENV{WindowsSdkVerBinPath}/x64/mt.exe\")\n")
-    string(APPEND EXTRA_VCPKG_VARIABLES "list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS \"-DCMAKE_LINKER=\${ladybird_msvc_linker_path}\" \"-DCMAKE_MT=\${ladybird_windows_sdk_mt_path}\")\n")
+    string(APPEND EXTRA_VCPKG_VARIABLES "cmake_path(SET webroxi_msvc_linker_path NORMALIZE \"\$ENV{VCToolsInstallDir}/bin/Hostx64/x64/link.exe\")\n")
+    string(APPEND EXTRA_VCPKG_VARIABLES "cmake_path(SET webroxi_windows_sdk_mt_path NORMALIZE \"\$ENV{WindowsSdkVerBinPath}/x64/mt.exe\")\n")
+    string(APPEND EXTRA_VCPKG_VARIABLES "list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS \"-DCMAKE_LINKER=\${webroxi_msvc_linker_path}\" \"-DCMAKE_MT=\${webroxi_windows_sdk_mt_path}\")\n")
 
     # Meson looks up lld-link by name when it detects clang-cl.
     cmake_path(GET clang_cl_path PARENT_PATH llvm_bin_directory)
@@ -28,7 +28,7 @@ elseif (CMAKE_C_COMPILER MATCHES "clang-cl")
 endif()
 
 # Workaround for bad patchelf interaction with binutils 2.43.50
-# https://github.com/LadybirdBrowser/ladybird/issues/2149
+# https://github.com/webroxiBrowser/webroxi/issues/2149
 # https://github.com/microsoft/vcpkg/issues/41576
 # https://github.com/NixOS/patchelf/issues/568
 # https://bugzilla.redhat.com/show_bug.cgi?id=2319341

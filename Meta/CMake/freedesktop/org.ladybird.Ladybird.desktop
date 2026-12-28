@@ -1,12 +1,12 @@
-[Desktop Entry]
-Name=Ladybird
+﻿[Desktop Entry]
+Name=webroxi
 GenericName=Web Browser
 GenericName[eo]=Retumilo
 GenericName[fr]=Navigateur Web
-GenericName[ru]=Веб-браузер
-GenericName[sv]=Webbläsare
-Exec=ladybird %U
-Icon=org.ladybird.Ladybird
+GenericName[ru]=Ð’ÐµÐ±-Ð±Ñ€Ð°ÑƒÐ·ÐµÑ€
+GenericName[sv]=WebblÃ¤sare
+Exec=webroxi %U
+Icon=org.webroxi.webroxi
 DBusActivatable=false
 Type=Application
 Categories=Network;WebBrowser;
@@ -19,11 +19,11 @@ X-Purism-FormFactor=Workstation;
 [Desktop Action new-window]
 Name=New Window
 Name[eo]=Nova fenestro
-Name[fr]=Nouvelle Fenêtre
-Name[ru]=Новое окно
-Name[sv]=Nytt fönster
-Exec=ladybird --new-window
+Name[fr]=Nouvelle FenÃªtre
+Name[ru]=ÐÐ¾Ð²Ð¾Ðµ Ð¾ÐºÐ½Ð¾
+Name[sv]=Nytt fÃ¶nster
+Exec=webroxi --new-window
 
 [Desktop Action new-private-window]
 Name=New Private Window
-Exec=ladybird --new-window --private
+Exec=webroxi --new-window --private

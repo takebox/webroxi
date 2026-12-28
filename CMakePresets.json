@@ -1,4 +1,4 @@
-{
+﻿{
   "version": 9,
   "cmakeMinimumRequired": {
     "major": 3,
@@ -37,7 +37,7 @@
       "name": "root_base",
       "inherits": "base",
       "environment": {
-        "LADYBIRD_SOURCE_DIR": "${fileDir}"
+        "WEBROXI_SOURCE_DIR": "${fileDir}"
       }
     },
     {

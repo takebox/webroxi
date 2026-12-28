@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -414,7 +414,7 @@ impl LocaleConstructor {
         // 2. Let localeExtensionKeys be %Intl.Locale%.[[LocaleExtensionKeys]].
         let locale_extension_keys = Locale::locale_extension_keys();
 
-        // 3. Let internalSlotsList be « [[InitializedLocale]], [[Locale]], [[Calendar]], [[Collation]], [[FirstDayOfWeek]], [[HourCycle]], [[NumberingSystem]] ».
+        // 3. Let internalSlotsList be Â« [[InitializedLocale]], [[Locale]], [[Calendar]], [[Collation]], [[FirstDayOfWeek]], [[HourCycle]], [[NumberingSystem]] Â».
         // 4. If localeExtensionKeys contains "kf", then
         //     a. Append [[CaseFirst]] to internalSlotsList.
         // 5. If localeExtensionKeys contains "kn", then
@@ -525,7 +525,7 @@ impl LocaleConstructor {
         // 24. Set opt.[[fw]] to fw.
         let fw = first_day_of_week;
 
-        // 25. Let hc be ? GetOption(options, "hourCycle", STRING, « "h11", "h12", "h23", "h24" », undefined).
+        // 25. Let hc be ? GetOption(options, "hourCycle", STRING, Â« "h11", "h12", "h23", "h24" Â», undefined).
         // 26. Set opt.[[hc]] to hc.
         let hc = get_string_option(
             vm,
@@ -536,7 +536,7 @@ impl LocaleConstructor {
             None,
         )?;
 
-        // 27. Let kf be ? GetOption(options, "caseFirst", STRING, « "upper", "lower", "false" », undefined).
+        // 27. Let kf be ? GetOption(options, "caseFirst", STRING, Â« "upper", "lower", "false" Â», undefined).
         // 28. Set opt.[[kf]] to kf.
         let kf = get_string_option(vm, &options, &names.caseFirst, None, &["upper", "lower", "false"], None)?;
 

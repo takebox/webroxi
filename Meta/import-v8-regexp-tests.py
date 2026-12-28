@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
-"""Import V8 mjsunit regexp tests into Ladybird's test-js format.
+﻿#!/usr/bin/env python3
+"""Import V8 mjsunit regexp tests into webroxi's test-js format.
 
 Usage: python3 Meta/import-v8-regexp-tests.py /path/to/v8
 
 This script imports V8's regexp test files that don't depend on V8-specific
-native builtins, wrapping them in Ladybird's test()/expect() harness format
+native builtins, wrapping them in webroxi's test()/expect() harness format
 with a compatibility shim for V8's assertion functions.
 """
 
@@ -14,7 +14,7 @@ import shutil
 import sys
 
 V8_COMPAT_SHIM = """\
-// V8 assertion compatibility shim for Ladybird's test-js harness
+// V8 assertion compatibility shim for webroxi's test-js harness
 
 function assertEquals(expected, actual, msg) {
     if (Array.isArray(expected) && Array.isArray(actual)) {
@@ -204,7 +204,7 @@ def extract_body(content):
 
 
 def convert_file(subdir, src_path):
-    """Convert a V8 test file to Ladybird format."""
+    """Convert a V8 test file to webroxi format."""
     with open(src_path) as f:
         content = f.read()
 

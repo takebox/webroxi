@@ -1,7 +1,7 @@
-/*
- * Copyright (c) 2024-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2024-2026, Tim Flynn <trflynn89@webroxi.org>
  * Copyright (c) 2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -74,29 +74,29 @@ void NetworkBodyPump::handle_network_data(Requests::ResponseData data)
         return;
     }
 
-    // 1. If one or more bytes have been transmitted from response’s message body, then:
+    // 1. If one or more bytes have been transmitted from responseâ€™s message body, then:
     auto bytes = data.bytes();
     if (bytes.is_empty())
         return;
 
     // 1. Let bytes be the transmitted bytes.
 
-    // FIXME: 2. Let codings be the result of extracting header list values given `Content-Encoding` and response’s header list.
+    // FIXME: 2. Let codings be the result of extracting header list values given `Content-Encoding` and responseâ€™s header list.
     // FIXME: 3. Let filteredCoding be "@unknown".
     // FIXME: 4. If codings is null or failure, then set filteredCoding to the empty string.
-    // FIXME: 5. Otherwise, if codings’s size is greater than 1, then set filteredCoding to "multiple".
+    // FIXME: 5. Otherwise, if codingsâ€™s size is greater than 1, then set filteredCoding to "multiple".
     // FIXME: 6. Otherwise, if codings[0] is the empty string, or it is supported by the user agent, and is a
     //           byte-case-insensitive match for an entry listed in the HTTP Content Coding Registry, then set
     //           filteredCoding to the result of byte-lowercasing codings[0].
-    // FIXME: 7. Set response’s body info’s content encoding to filteredCoding.
-    // FIXME: 8. Increase response’s body info’s encoded size by bytes’s length.
+    // FIXME: 7. Set responseâ€™s body infoâ€™s content encoding to filteredCoding.
+    // FIXME: 8. Increase responseâ€™s body infoâ€™s encoded size by bytesâ€™s length.
     // FIXME: 9. Set bytes to the result of handling content codings given codings and bytes.
-    // FIXME: 11. If bytes is failure, then terminate fetchParams’s controller.
+    // FIXME: 11. If bytes is failure, then terminate fetchParamsâ€™s controller.
 
     if (m_delivery_gate->did_deliver(bytes.size()) == Engine::FetchBodyDeliveryGate::DeliveryResult::Rejected)
         return;
 
-    // 10. Increase response’s body info’s decoded size by bytes’s length.
+    // 10. Increase responseâ€™s body infoâ€™s decoded size by bytesâ€™s length.
     // NB: The response's body info is updated once the network completes.
     m_decoded_body_size += bytes.size();
 

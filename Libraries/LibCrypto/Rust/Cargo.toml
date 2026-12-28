@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "libcrypto_rust"
 version = "0.1.0"
 edition = "2024"
@@ -12,7 +12,7 @@ ak = { path = "../../../AK/Rust" }
 subtle = "2.6"
 
 [build-dependencies]
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 
 [lints]
 workspace = true

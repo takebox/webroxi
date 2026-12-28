@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -129,7 +129,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Hour]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Hour]]).
         Ok(Value::from_i32(i32::from(plain_time.time().hour)))
     }
 
@@ -139,7 +139,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Minute]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Minute]]).
         Ok(Value::from_i32(i32::from(plain_time.time().minute)))
     }
 
@@ -149,7 +149,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Second]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Second]]).
         Ok(Value::from_i32(i32::from(plain_time.time().second)))
     }
 
@@ -159,7 +159,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Millisecond]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Millisecond]]).
         Ok(Value::from_i32(i32::from(plain_time.time().millisecond)))
     }
 
@@ -169,7 +169,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Microsecond]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Microsecond]]).
         Ok(Value::from_i32(i32::from(plain_time.time().microsecond)))
     }
 
@@ -179,7 +179,7 @@ impl PlainTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainTime, [[InitializedTemporalTime]]).
         let plain_time = typed_this_plain_time(vm)?;
 
-        // 3. Return 𝔽(plainTime.[[Time]].[[Nanosecond]]).
+        // 3. Return ð”½(plainTime.[[Time]].[[Nanosecond]]).
         Ok(Value::from_i32(i32::from(plain_time.time().nanosecond)))
     }
 

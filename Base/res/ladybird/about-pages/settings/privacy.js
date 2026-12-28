@@ -1,4 +1,4 @@
-import { getByteFormatter } from "../../utils.js";
+﻿import { getByteFormatter } from "../../utils.js";
 import { registerDialogDeepLink } from "./dialog-deep-link.js";
 
 const byteFormatter = getByteFormatter(unit => {
@@ -64,7 +64,7 @@ function computeTimeRange() {
 function estimateBrowsingDataSizes() {
     const since = computeTimeRange();
 
-    ladybird.sendMessage("estimateBrowsingDataSizes", {
+    webroxi.sendMessage("estimateBrowsingDataSizes", {
         since: since?.epochMilliseconds,
     });
 }
@@ -104,7 +104,7 @@ clearBrowsingDataSiteData.addEventListener("change", setRemoveDataEnabledState);
 clearBrowsingDataRemoveData.addEventListener("click", () => {
     const since = computeTimeRange();
 
-    ladybird.sendMessage("clearBrowsingData", {
+    webroxi.sendMessage("clearBrowsingData", {
         since: since?.epochMilliseconds,
         cachedFiles: clearBrowsingDataCachedFiles.checked,
         history: clearBrowsingDataHistory.checked,
@@ -117,7 +117,7 @@ clearBrowsingDataRemoveData.addEventListener("click", () => {
 
 // NB: The list is loaded only when the user asks for it, as the platform can ask the user before it gives the passkeys.
 passkeysShow.addEventListener("click", () => {
-    ladybird.sendMessage("loadPasskeys");
+    webroxi.sendMessage("loadPasskeys");
 });
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
@@ -125,7 +125,7 @@ const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }
 function updatePasskeys(data) {
     passkeysList.replaceChildren();
     if (!data.available) {
-        passkeysDescription.textContent = "Ladybird cannot keep passkeys on this device yet.";
+        passkeysDescription.textContent = "webroxi cannot keep passkeys on this device yet.";
         passkeysShow.disabled = true;
         return;
     }
@@ -133,7 +133,7 @@ function updatePasskeys(data) {
     if (data.failed) {
         const failure = document.createElement("p");
         failure.className = "card-group description";
-        failure.textContent = "Ladybird could not read the passkeys on this device. Try again.";
+        failure.textContent = "webroxi could not read the passkeys on this device. Try again.";
         passkeysList.appendChild(failure);
         return;
     }
@@ -142,7 +142,7 @@ function updatePasskeys(data) {
     if (data.passkeys.length === 0) {
         const empty = document.createElement("p");
         empty.className = "card-group description";
-        empty.textContent = "There are no passkeys in Ladybird.";
+        empty.textContent = "There are no passkeys in webroxi.";
         passkeysList.appendChild(empty);
         return;
     }
@@ -168,7 +168,7 @@ function updatePasskeys(data) {
         if (dates.length > 0) {
             const usage = document.createElement("p");
             usage.className = "description";
-            usage.textContent = dates.join(" · ");
+            usage.textContent = dates.join(" Â· ");
             label.appendChild(usage);
         }
 
@@ -181,7 +181,7 @@ function updatePasskeys(data) {
             if (!window.confirm(`Remove the passkey for ${name}? You can then no longer sign in with it.`)) {
                 return;
             }
-            ladybird.sendMessage("removePasskey", passkey.id);
+            webroxi.sendMessage("removePasskey", passkey.id);
         });
 
         row.append(label, remove);
@@ -190,7 +190,7 @@ function updatePasskeys(data) {
 }
 
 globalPrivacyControlToggle.addEventListener("change", () => {
-    ladybird.sendMessage("setGlobalPrivacyControl", globalPrivacyControlToggle.checked);
+    webroxi.sendMessage("setGlobalPrivacyControl", globalPrivacyControlToggle.checked);
 });
 
 document.addEventListener("WebUILoaded", estimateBrowsingDataSizes);
@@ -205,6 +205,6 @@ document.addEventListener("WebUIMessage", event => {
     } else if (event.detail.name === "loadPasskeys") {
         updatePasskeys(event.detail.data);
     } else if (event.detail.name === "passkeyRemovalFailed") {
-        window.alert("Ladybird could not remove the passkey. It is still on this device.");
+        window.alert("webroxi could not remove the passkey. It is still on this device.");
     }
 });

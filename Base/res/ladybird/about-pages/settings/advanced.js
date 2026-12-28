@@ -1,10 +1,10 @@
-const configFilter = document.querySelector("#config-filter");
+﻿const configFilter = document.querySelector("#config-filter");
 const configList = document.querySelector("#config-list");
 
 const CONFIG_VARIABLES = new Map();
 
 function sendConfigVariableValue(variable, value) {
-    ladybird.sendMessage("setConfigVariable", {
+    webroxi.sendMessage("setConfigVariable", {
         name: variable.name,
         value,
     });

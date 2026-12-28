@@ -1,4 +1,4 @@
-const customDnsSettings = document.querySelector("#custom-dns-settings");
+﻿const customDnsSettings = document.querySelector("#custom-dns-settings");
 const dnsForciblyEnabled = document.querySelector("#dns-forcibly-enabled");
 const dnsProxyNote = document.querySelector("#dns-proxy-note");
 
@@ -82,7 +82,7 @@ dnsUpstream.addEventListener("change", () => {
         }
     } else {
         customDnsSettings.classList.add("hidden");
-        ladybird.sendMessage("setDNSSettings", { mode: "system" });
+        webroxi.sendMessage("setDNSSettings", { mode: "system" });
     }
 });
 
@@ -97,7 +97,7 @@ function updateDnsSettings() {
         dnsPort.value = dnsPort.placeholder;
     }
 
-    ladybird.sendMessage("setDNSSettings", {
+    webroxi.sendMessage("setDNSSettings", {
         mode: "custom",
         type: dnsType.value,
         server: dnsServer.value,

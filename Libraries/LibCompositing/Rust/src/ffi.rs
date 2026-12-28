@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -19,7 +19,7 @@ use std::sync::Arc;
 /// # Safety
 /// `samples` must point to `count` packed colors, or be null.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_web_force_dark_should_filter_image(
+pub unsafe extern "C" fn webroxi_web_force_dark_should_filter_image(
     samples: *const u32,
     count: usize,
     transparency_ratio: f32,

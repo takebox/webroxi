@@ -1,4 +1,4 @@
-diff --git a/include/gpu/ganesh/d3d/GrD3DTypes.h b/include/gpu/ganesh/d3d/GrD3DTypes.h
+﻿diff --git a/include/gpu/ganesh/d3d/GrD3DTypes.h b/include/gpu/ganesh/d3d/GrD3DTypes.h
 index 2759109..cc7ed4c 100644
 --- a/include/gpu/ganesh/d3d/GrD3DTypes.h
 +++ b/include/gpu/ganesh/d3d/GrD3DTypes.h
@@ -6,7 +6,7 @@ index 2759109..cc7ed4c 100644
      uint32_t                 fLevelCount           = 0;
      unsigned int             fSampleQualityPattern = DXGI_STANDARD_MULTISAMPLE_QUALITY_PATTERN;
      skgpu::Protected         fProtected            = skgpu::Protected::kNo;
-+    // Ladybird: The plane of a planar resource, such as NV12, that is sampled through fFormat.
++    // webroxi: The plane of a planar resource, such as NV12, that is sampled through fFormat.
 +    uint32_t                 fPlaneSlice           = 0;
  
      GrD3DTextureResourceInfo() = default;
@@ -45,7 +45,7 @@ index 8a6978b..028e3e7 100644
              fShaderViewDescriptorPool.allocateHandle(gpu);
 -    // TODO: for 4:2:0 YUV formats we'll need to map two different views, one for Y and one for UV.
 -    // For now map the entire resource.
-+    // Ladybird: A wrapped texture is viewed through the format and plane slice that its info names.
++    // webroxi: A wrapped texture is viewed through the format and plane slice that its info names.
      D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
 -    desc.Format = resource->GetDesc().Format;
 +    desc.Format = viewFormat != DXGI_FORMAT_UNKNOWN ? viewFormat : resource->GetDesc().Format;

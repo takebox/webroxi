@@ -1,11 +1,11 @@
-/*
+﻿/*
  * Copyright (c) 2026, Shannon Booth <shannon@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[path = "../../../RustDemangle.rs"]
 mod rust_demangle;

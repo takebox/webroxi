@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,7 +12,7 @@ namespace Media::FFmpeg {
 
 struct FFmpegFunctions;
 
-// The decoder as compiled against the headers of the FFmpeg that Ladybird is built with. A system FFmpeg has one only
+// The decoder as compiled against the headers of the FFmpeg that webroxi is built with. A system FFmpeg has one only
 // if it is of the same version.
 HardwareVideoDecoderBackend const& vulkan_video_decoder_backend_for_bundled_ffmpeg();
 HardwareVideoDecoderBackend const* vulkan_video_decoder_backend_for_system_ffmpeg(FFmpegFunctions const&);

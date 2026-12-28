@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -80,13 +80,13 @@ size_t system_fallback_font_cache_size()
 }
 
 extern "C" {
-void const* ladybird_gfx_system_fallback_font(u32, void const*, u16, u16, u8, bool, float, Gfx::ShapeFeature const*, size_t, bool);
-void const* ladybird_gfx_font_invisible_variant(void const*);
+void const* webroxi_gfx_system_fallback_font(u32, void const*, u16, u16, u8, bool, float, Gfx::ShapeFeature const*, size_t, bool);
+void const* webroxi_gfx_font_invisible_variant(void const*);
 }
 
 // Transfers one reference to the caller, or answers null where no installed font covers the code point. The fallback
 // fonts of the base font's family are searched first, where the platform keeps fallback fonts per family.
-extern "C" void const* ladybird_gfx_system_fallback_font(u32 code_point, void const* base_font, u16 weight, u16 width, u8 slope, bool prefer_color_emoji, float point_size, Gfx::ShapeFeature const* features, size_t feature_count, bool allows_small_caps_synthesis)
+extern "C" void const* webroxi_gfx_system_fallback_font(u32 code_point, void const* base_font, u16 weight, u16 width, u8 slope, bool prefer_color_emoji, float point_size, Gfx::ShapeFeature const* features, size_t feature_count, bool allows_small_caps_synthesis)
 {
     Gfx::ShapeFeatures shape_features;
     shape_features.append(features, feature_count);
@@ -109,7 +109,7 @@ extern "C" void const* ladybird_gfx_system_fallback_font(u32 code_point, void co
 // https://drafts.csswg.org/css-fonts-4/#invisible-fallback
 // An anonymous face with the selected face's metrics and no ink. Transfers one reference to the caller, which owns the
 // variant and memoizes it for as long as it needs it.
-extern "C" void const* ladybird_gfx_font_invisible_variant(void const* font)
+extern "C" void const* webroxi_gfx_font_invisible_variant(void const* font)
 {
     VERIFY(font);
     return &static_cast<Gfx::Font const*>(font)->invisible_variant().leak_ref();

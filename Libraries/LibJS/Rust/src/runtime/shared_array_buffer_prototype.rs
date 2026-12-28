@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -123,7 +123,7 @@ impl SharedArrayBufferPrototype {
         }
 
         // 4. Let length be O.[[ArrayBufferByteLength]].
-        // 5. Return 𝔽(length).
+        // 5. Return ð”½(length).
         Ok(Value::from_f64(array_buffer_object.byte_length() as f64))
     }
 
@@ -159,10 +159,10 @@ impl SharedArrayBufferPrototype {
         // FIXME: 8. Let isLittleEndian be AR.[[LittleEndian]].
         // FIXME: 9. Let byteLengthBlock be O.[[ArrayBufferByteLengthData]].
         // FIXME: 10. Let currentByteLengthRawBytes be GetRawBytesFromSharedBlock(byteLengthBlock, 0, biguint64, true, seq-cst).
-        // FIXME: 11. Let newByteLengthRawBytes be NumericToRawBytes(biguint64, ℤ(newByteLength), isLittleEndian).
+        // FIXME: 11. Let newByteLengthRawBytes be NumericToRawBytes(biguint64, â„¤(newByteLength), isLittleEndian).
         // FIXME: 12. Repeat,
         // FIXME:         a. NOTE: This is a compare-and-exchange loop to ensure that parallel, racing grows of the same buffer are totally ordered, are not lost, and do not silently do nothing. The loop exits if it was able to attempt to grow uncontended.
-        // FIXME:         b. Let currentByteLength be ℝ(RawBytesToNumeric(biguint64, currentByteLengthRawBytes, isLittleEndian)).
+        // FIXME:         b. Let currentByteLength be â„(RawBytesToNumeric(biguint64, currentByteLengthRawBytes, isLittleEndian)).
         let current_byte_length = array_buffer_object.byte_length();
 
         //                c. If newByteLength = currentByteLength, return undefined.
@@ -243,7 +243,7 @@ impl SharedArrayBufferPrototype {
             array_buffer_object.max_byte_length()
         };
 
-        // 6. Return 𝔽(length).
+        // 6. Return ð”½(length).
         Ok(Value::from_f64(length as f64))
     }
 
@@ -269,7 +269,7 @@ impl SharedArrayBufferPrototype {
         // 5. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 6. If relativeStart is -∞, let first be 0.
+        // 6. If relativeStart is -âˆž, let first be 0.
         let first = if relative_start == f64::NEG_INFINITY {
             0.0
         }
@@ -289,7 +289,7 @@ impl SharedArrayBufferPrototype {
             end.to_integer_or_infinity(vm)?
         };
 
-        // 10. If relativeEnd is -∞, let final be 0.
+        // 10. If relativeEnd is -âˆž, let final be 0.
         let final_ = if relative_end == f64::NEG_INFINITY {
             0.0
         }
@@ -312,7 +312,7 @@ impl SharedArrayBufferPrototype {
             realm.intrinsics().shared_array_buffer_constructor(vm),
         )?;
 
-        // 15. Let new be ? Construct(ctor, « 𝔽(newLen) »).
+        // 15. Let new be ? Construct(ctor, Â« ð”½(newLen) Â»).
         let new_array_buffer = construct(vm, constructor, &[Value::from_f64(new_length)], None)?;
 
         // 16. Perform ? RequireInternalSlot(new, [[ArrayBufferData]]).

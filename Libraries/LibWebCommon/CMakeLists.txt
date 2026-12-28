@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Clipboard/SystemClipboard.cpp
     ContentSecurityPolicy/Directives/Directive.cpp
     ContentSecurityPolicy/Directives/KeywordSources.cpp
@@ -114,25 +114,25 @@ file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/CSS")
 invoke_py_header_generator(
     "PseudoElement.h"
     "generate_libweb_css_pseudo_element.py"
-    "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/PseudoElements.json"
+    "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/PseudoElements.json"
     "CSS/PseudoElement.h"
-    arguments --enum-only -j "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/PseudoElements.json"
-    dependencies "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
+    arguments --enum-only -j "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/PseudoElements.json"
+    dependencies "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
 )
 
 invoke_py_generator(
     "PropertyList.cpp"
     "generate_libweb_css_property_id.py"
-    "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/Properties.json"
+    "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/Properties.json"
     "CSS/PropertyList.h"
     "CSS/PropertyList.cpp"
     arguments --property-list
-              -j "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/Properties.json"
-              -e "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/Enums.json"
-              -g "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/LogicalPropertyGroups.json"
-    dependencies "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/Enums.json"
-                 "${LADYBIRD_SOURCE_DIR}/Libraries/LibWeb/CSS/LogicalPropertyGroups.json"
-                 "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
+              -j "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/Properties.json"
+              -e "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/Enums.json"
+              -g "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/LogicalPropertyGroups.json"
+    dependencies "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/Enums.json"
+                 "${WEBROXI_SOURCE_DIR}/Libraries/LibWeb/CSS/LogicalPropertyGroups.json"
+                 "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
 )
 
 compile_ipc(ContentSecurityPolicy/RemoteViolationDirective.ipc ContentSecurityPolicy/RemoteViolationDirectiveCodecs.h)
@@ -158,16 +158,16 @@ compile_ipc(WebDriver/BiDi.ipc WebDriver/BiDiCodecs.h)
 #     both sides generate their endpoints from here.
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/Services/WebContent)
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/Services/WebDriver)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebContentClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentClientEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebContentServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentServerEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebContentTestClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentTestClientEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebContentTestServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentTestServerEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebDriver/WebDriverBrowserClient.ipc ${CMAKE_BINARY_DIR}/Services/WebDriver/WebDriverBrowserClientEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebDriver/WebDriverBrowserServer.ipc ${CMAKE_BINARY_DIR}/Services/WebDriver/WebDriverBrowserServerEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebUIClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebUIClientEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebUIServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebUIServerEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebWorkerClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebWorkerClientEndpoint.h)
-compile_ipc(${LADYBIRD_SOURCE_DIR}/Services/WebContent/WebWorkerServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebWorkerServerEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebContentClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentClientEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebContentServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentServerEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebContentTestClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentTestClientEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebContentTestServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebContentTestServerEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebDriver/WebDriverBrowserClient.ipc ${CMAKE_BINARY_DIR}/Services/WebDriver/WebDriverBrowserClientEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebDriver/WebDriverBrowserServer.ipc ${CMAKE_BINARY_DIR}/Services/WebDriver/WebDriverBrowserServerEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebUIClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebUIClientEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebUIServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebUIServerEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebWorkerClient.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebWorkerClientEndpoint.h)
+compile_ipc(${WEBROXI_SOURCE_DIR}/Services/WebContent/WebWorkerServer.ipc ${CMAKE_BINARY_DIR}/Services/WebContent/WebWorkerServerEndpoint.h)
 
 set(GENERATED_SOURCES
     CSS/PropertyList.cpp
@@ -185,10 +185,10 @@ set(GENERATED_SOURCES
 )
 
 if (NOT APPLE AND NOT CMAKE_INSTALL_LIBEXECDIR STREQUAL "libexec")
-    set_source_files_properties(WebView/Utilities.cpp PROPERTIES COMPILE_DEFINITIONS LADYBIRD_LIBEXECDIR="${CMAKE_INSTALL_LIBEXECDIR}")
+    set_source_files_properties(WebView/Utilities.cpp PROPERTIES COMPILE_DEFINITIONS WEBROXI_LIBEXECDIR="${CMAKE_INSTALL_LIBEXECDIR}")
 endif()
 
-ladybird_lib(LibWebCommon webcommon EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibWebCommon webcommon EXPLICIT_SYMBOL_EXPORT)
 # NB: The enumerations of LibWeb's IDL modules are generated into LibWebCommon along with LibWeb's bindings.
 add_dependencies(LibWebCommon generate_bindings)
 target_link_libraries(LibWebCommon PRIVATE LibCore LibCrypto LibGfx LibHTTP LibIPC LibRequests LibTextCodec LibURL)

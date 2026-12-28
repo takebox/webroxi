@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -171,7 +171,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Years]]).
+        // 3. Return ð”½(duration.[[Years]]).
         Ok(Value::from_f64(duration.years()))
     }
 
@@ -181,7 +181,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Months]]).
+        // 3. Return ð”½(duration.[[Months]]).
         Ok(Value::from_f64(duration.months()))
     }
 
@@ -191,7 +191,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Weeks]]).
+        // 3. Return ð”½(duration.[[Weeks]]).
         Ok(Value::from_f64(duration.weeks()))
     }
 
@@ -201,7 +201,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Days]]).
+        // 3. Return ð”½(duration.[[Days]]).
         Ok(Value::from_f64(duration.days()))
     }
 
@@ -211,7 +211,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Hours]]).
+        // 3. Return ð”½(duration.[[Hours]]).
         Ok(Value::from_f64(duration.hours()))
     }
 
@@ -221,7 +221,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Minutes]]).
+        // 3. Return ð”½(duration.[[Minutes]]).
         Ok(Value::from_f64(duration.minutes()))
     }
 
@@ -231,7 +231,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Seconds]]).
+        // 3. Return ð”½(duration.[[Seconds]]).
         Ok(Value::from_f64(duration.seconds()))
     }
 
@@ -241,7 +241,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Milliseconds]]).
+        // 3. Return ð”½(duration.[[Milliseconds]]).
         Ok(Value::from_f64(duration.milliseconds()))
     }
 
@@ -251,7 +251,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Microseconds]]).
+        // 3. Return ð”½(duration.[[Microseconds]]).
         Ok(Value::from_f64(duration.microseconds()))
     }
 
@@ -261,7 +261,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(duration.[[Nanoseconds]]).
+        // 3. Return ð”½(duration.[[Nanoseconds]]).
         Ok(Value::from_f64(duration.nanoseconds()))
     }
 
@@ -271,7 +271,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Return 𝔽(DurationSign(duration)).
+        // 3. Return ð”½(DurationSign(duration)).
         Ok(Value::from_i32(i32::from(duration_sign(&duration))))
     }
 
@@ -873,7 +873,7 @@ impl DurationPrototype {
             total_time_duration(&internal_duration.time, unit_value)
         };
 
-        // 15. Return 𝔽(total).
+        // 15. Return ð”½(total).
         Ok(Value::from_f64(total.to_double()))
     }
 
@@ -982,7 +982,7 @@ impl DurationPrototype {
         // 2. Perform ? RequireInternalSlot(duration, [[InitializedTemporalDuration]]).
         let duration = typed_this_duration(vm)?;
 
-        // 3. Let formatter be ? Construct(%Intl.DurationFormat%, « locales, options »).
+        // 3. Let formatter be ? Construct(%Intl.DurationFormat%, Â« locales, options Â»).
         let formatter = construct(
             vm,
             realm.intrinsics().intl_duration_format_constructor(vm),

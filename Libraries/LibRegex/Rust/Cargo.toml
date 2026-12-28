@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "libregex_rust"
 version = "0.1.0"
 edition = "2024"
@@ -10,7 +10,7 @@ crate-type = ["staticlib", "rlib"]
 #   python3 Meta/CMake/flatpak/generate-cargo-sources.py
 [dependencies]
 ak = { path = "../../../AK/Rust" }
-ladybird_allocator = { path = "../../RustAllocator", optional = true }
+webroxi_allocator = { path = "../../RustAllocator", optional = true }
 libregex_compiler = { path = "../Compiler/Rust" }
 libunicode_rust = { path = "../../LibUnicode/Rust", default-features = false }
 memchr = "2"
@@ -18,10 +18,10 @@ rustc-demangle = "0.1"
 
 [features]
 default = []
-allocator = ["dep:ladybird_allocator"]
+allocator = ["dep:webroxi_allocator"]
 
 [lints]
 workspace = true
 
 [build-dependencies]
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }

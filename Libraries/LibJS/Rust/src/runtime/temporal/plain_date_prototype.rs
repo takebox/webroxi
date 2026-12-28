@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -218,7 +218,7 @@ impl PlainDatePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -299,7 +299,7 @@ impl PlainDatePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(i32::from(result)))
     }
 
@@ -317,7 +317,7 @@ impl PlainDatePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -477,7 +477,7 @@ impl PlainDatePrototype {
         // 5. Let fields be ISODateToFields(calendar, plainDate.[[ISODate]], DATE).
         let fields = iso_date_to_fields(Utf16View::of_string(&calendar), plain_date.iso_date(), DateType::Date);
 
-        // 6. Let partialDate be ? PrepareCalendarFields(calendar, temporalDateLike, « YEAR, MONTH, MONTH-CODE, DAY », « », PARTIAL).
+        // 6. Let partialDate be ? PrepareCalendarFields(calendar, temporalDateLike, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« Â», PARTIAL).
         let partial_date = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -574,7 +574,7 @@ impl PlainDatePrototype {
         // 3. Set other to ? ToTemporalDate(other).
         let other = to_temporal_date(vm, vm.argument(0), Value::UNDEFINED)?;
 
-        // 4. If CompareISODate(plainDate.[[ISODate]], other.[[ISODate]]) ≠ 0, return false.
+        // 4. If CompareISODate(plainDate.[[ISODate]], other.[[ISODate]]) â‰  0, return false.
         if compare_iso_date(plain_date.iso_date(), other.iso_date()) != 0 {
             return Ok(Value::from_bool(false));
         }

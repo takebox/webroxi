@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1788,7 +1788,7 @@ impl<'s, 'o> Parser<'s, 'o> {
     }
 }
 
-/// The rules of Namespaces in XML 1.0 §3 for the reserved prefixes and namespace names, and of §6.2 that a prefix
+/// The rules of Namespaces in XML 1.0 Â§3 for the reserved prefixes and namespace names, and of Â§6.2 that a prefix
 /// can't be bound to an empty namespace name, as they apply to a declaration the DTD defaults.
 fn reserved_binding_error(prefix: Option<&[u8]>, value: &[u8]) -> Option<String> {
     let Some(prefix) = prefix else {

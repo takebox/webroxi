@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -236,7 +236,7 @@ fn parse_port(port: &str) -> Result<Option<u16>, MatchPatternError> {
 }
 
 // Percent-encodes what the URL parser percent-encodes in both paths and queries, so that a pattern can name a path
-// the way it is written in a URL, such as "/café" for "/caf%C3%A9".
+// the way it is written in a URL, such as "/cafÃ©" for "/caf%C3%A9".
 // NB: Characters that the URL parser percent-encodes in only one of the path and the query, such as "{" and "'",
 //     must be written in a pattern as they are in the URL. A "#" is left as it is, so that a pattern that has one
 //     never matches, since URLs are matched without their fragment.
@@ -657,10 +657,10 @@ mod tests {
 
     #[test]
     fn percent_encoding() {
-        assert!(matches("https://a.org/café", "https://a.org/caf%C3%A9"));
-        assert!(matches("https://a.org/café", "https://a.org/café"));
-        assert!(matches("https://a.org/caf%C3%A9", "https://a.org/café"));
-        assert!(matches("https://a.org/*?q=é", "https://a.org/x?q=é"));
+        assert!(matches("https://a.org/cafÃ©", "https://a.org/caf%C3%A9"));
+        assert!(matches("https://a.org/cafÃ©", "https://a.org/cafÃ©"));
+        assert!(matches("https://a.org/caf%C3%A9", "https://a.org/cafÃ©"));
+        assert!(matches("https://a.org/*?q=Ã©", "https://a.org/x?q=Ã©"));
         assert!(matches("https://a.org/a b", "https://a.org/a b"));
         assert!(matches("https://a.org/a%20b", "https://a.org/a b"));
         assert!(matches("https://a.org/<*>", "https://a.org/<x>"));
@@ -676,7 +676,7 @@ mod tests {
         assert!(!MatchPattern::parse("https://example.com/x*").unwrap().matches(&no_path));
 
         // Escapes are compared with uppercase hexadecimal digits, and escaped unreserved characters as themselves.
-        assert!(matches("https://a.org/caf%c3%a9", "https://a.org/café"));
+        assert!(matches("https://a.org/caf%c3%a9", "https://a.org/cafÃ©"));
         assert!(matches("https://a.org/login*", "https://a.org/%6Cogin"));
         assert!(matches("https://a.org/%6cogin", "https://a.org/login"));
         assert!(matches("https://a.org/a%2fb", "https://a.org/a%2Fb"));

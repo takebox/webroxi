@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -119,7 +119,7 @@ fn run_promise_all_resolve_element_job(
         // a. Let valuesArray be CreateArrayFromList(values).
         let values_array = values.create_array(vm, vm.current_realm().expect("there is a current realm"));
 
-        // b. Return ? Call(resultCapability.[[Resolve]], undefined, « valuesArray »).
+        // b. Return ? Call(resultCapability.[[Resolve]], undefined, Â« valuesArray Â»).
         return vm.host_call_job_callback()(
             vm,
             resolve_values_array,
@@ -295,7 +295,7 @@ fn perform_promise_common(
         // c. Append undefined to values.
         values.append(vm, Value::UNDEFINED);
 
-        // d. Let nextPromise be ? Call(promiseResolve, constructor, « next »).
+        // d. Let nextPromise be ? Call(promiseResolve, constructor, Â« next Â»).
         let next_promise = call(vm, promise_resolve, constructor, &[next])?;
 
         // e-l. are handled in `invoke_element_function`
@@ -303,7 +303,7 @@ fn perform_promise_common(
         // m. Set remainingElementsCount.[[Value]] to remainingElementsCount.[[Value]] + 1.
         remaining_elements_count.increment();
 
-        // n. Perform ? Invoke(nextPromise, "then", « ... »).
+        // n. Perform ? Invoke(nextPromise, "then", Â« ... Â»).
         invoke_element_function(values, remaining_elements_count, next_promise, index)?;
 
         // o. Set index to index + 1.
@@ -333,7 +333,7 @@ fn perform_promise_all(
             // 1. Let valuesArray be CreateArrayFromList(values).
             let values_array = values.create_array(vm, realm);
 
-            // 2. Perform ? Call(resultCapability.[[Resolve]], undefined, « valuesArray »).
+            // 2. Perform ? Call(resultCapability.[[Resolve]], undefined, Â« valuesArray Â»).
             call_function_object(
                 vm,
                 result_capability.resolve(),
@@ -392,7 +392,7 @@ fn perform_promise_all_settled(
         |values, remaining_elements_count, next_promise, index| {
             // j. Let stepsFulfilled be the algorithm steps defined in Promise.allSettled Resolve Element Functions.
             // k. Let lengthFulfilled be the number of non-optional parameters of the function definition in Promise.allSettled Resolve Element Functions.
-            // l. Let onFulfilled be CreateBuiltinFunction(stepsFulfilled, lengthFulfilled, "", « [[AlreadyCalled]], [[Index]], [[Values]], [[Capability]], [[RemainingElements]] »).
+            // l. Let onFulfilled be CreateBuiltinFunction(stepsFulfilled, lengthFulfilled, "", Â« [[AlreadyCalled]], [[Index]], [[Values]], [[Capability]], [[RemainingElements]] Â»).
             // m. Let alreadyCalled be the Record { [[Value]]: false }.
             // n. Set onFulfilled.[[AlreadyCalled]] to alreadyCalled.
             // o. Set onFulfilled.[[Index]] to index.
@@ -410,7 +410,7 @@ fn perform_promise_all_settled(
 
             // s. Let stepsRejected be the algorithm steps defined in Promise.allSettled Reject Element Functions.
             // t. Let lengthRejected be the number of non-optional parameters of the function definition in Promise.allSettled Reject Element Functions.
-            // u. Let onRejected be CreateBuiltinFunction(stepsRejected, lengthRejected, "", « [[AlreadyCalled]], [[Index]], [[Values]], [[Capability]], [[RemainingElements]] »).
+            // u. Let onRejected be CreateBuiltinFunction(stepsRejected, lengthRejected, "", Â« [[AlreadyCalled]], [[Index]], [[Values]], [[Capability]], [[RemainingElements]] Â»).
             // v. Set onRejected.[[AlreadyCalled]] to alreadyCalled.
             // w. Set onRejected.[[Index]] to index.
             // x. Set onRejected.[[Values]] to values.
@@ -425,7 +425,7 @@ fn perform_promise_all_settled(
                 remaining_elements_count,
             );
 
-            // ab. Perform ? Invoke(nextPromise, "then", « onFulfilled, onRejected »).
+            // ab. Perform ? Invoke(nextPromise, "then", Â« onFulfilled, onRejected Â»).
             invoke_then(
                 vm,
                 realm,
@@ -479,7 +479,7 @@ fn perform_promise_any(
         |errors, remaining_elements_count, next_promise, index| {
             // j. Let stepsRejected be the algorithm steps defined in Promise.any Reject Element Functions.
             // k. Let lengthRejected be the number of non-optional parameters of the function definition in Promise.any Reject Element Functions.
-            // l. Let onRejected be CreateBuiltinFunction(stepsRejected, lengthRejected, "", « [[AlreadyCalled]], [[Index]], [[Errors]], [[Capability]], [[RemainingElements]] »).
+            // l. Let onRejected be CreateBuiltinFunction(stepsRejected, lengthRejected, "", Â« [[AlreadyCalled]], [[Index]], [[Errors]], [[Capability]], [[RemainingElements]] Â»).
             // m. Set onRejected.[[AlreadyCalled]] to false.
             // n. Set onRejected.[[Index]] to index.
             // o. Set onRejected.[[Errors]] to errors.
@@ -494,7 +494,7 @@ fn perform_promise_any(
                 remaining_elements_count,
             );
 
-            // s. Perform ? Invoke(nextPromise, "then", « resultCapability.[[Resolve]], onRejected »).
+            // s. Perform ? Invoke(nextPromise, "then", Â« resultCapability.[[Resolve]], onRejected Â»).
             invoke_then(
                 vm,
                 realm,
@@ -529,7 +529,7 @@ fn perform_promise_race(
             Ok(Value::from_object(result_capability.promise()))
         },
         |_, _, next_promise, _| {
-            // i. Perform ? Invoke(nextPromise, "then", « resultCapability.[[Resolve]], resultCapability.[[Reject]] »).
+            // i. Perform ? Invoke(nextPromise, "then", Â« resultCapability.[[Resolve]], resultCapability.[[Reject]] Â»).
             invoke_then(
                 vm,
                 realm,
@@ -730,7 +730,7 @@ impl PromiseConstructor {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::PromiseExecutorNotAFunction, &[]);
         }
 
-        // 3. Let promise be ? OrdinaryCreateFromConstructor(NewTarget, "%Promise.prototype%", « [[PromiseState]], [[PromiseResult]], [[PromiseFulfillReactions]], [[PromiseRejectReactions]], [[PromiseIsHandled]] »).
+        // 3. Let promise be ? OrdinaryCreateFromConstructor(NewTarget, "%Promise.prototype%", Â« [[PromiseState]], [[PromiseResult]], [[PromiseFulfillReactions]], [[PromiseRejectReactions]], [[PromiseIsHandled]] Â»).
         // 4. Set promise.[[PromiseState]] to pending.
         // 5. Set promise.[[PromiseFulfillReactions]] to a new empty List.
         // 6. Set promise.[[PromiseRejectReactions]] to a new empty List.
@@ -746,7 +746,7 @@ impl PromiseConstructor {
         // 8. Let resolvingFunctions be CreateResolvingFunctions(promise).
         let resolving_functions = promise.create_resolving_functions(vm);
 
-        // 9. Let completion be Completion(Call(executor, undefined, « resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] »)).
+        // 9. Let completion be Completion(Call(executor, undefined, Â« resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] Â»)).
         let completion = call_function_object(
             vm,
             executor.as_function(),
@@ -759,7 +759,7 @@ impl PromiseConstructor {
 
         // 10. If completion is an abrupt completion, then
         if let Err(throw) = completion {
-            // a. Perform ? Call(resolvingFunctions.[[Reject]], undefined, « completion.[[Value]] »).
+            // a. Perform ? Call(resolvingFunctions.[[Reject]], undefined, Â« completion.[[Value]] Â»).
             call_function_object(vm, resolving_functions.reject, Value::UNDEFINED, &[throw.value()])?;
         }
 
@@ -797,7 +797,7 @@ impl PromiseConstructor {
         // 2. Let promiseCapability be ? NewPromiseCapability(C).
         let promise_capability = new_promise_capability(vm, Value::from_object(constructor))?;
 
-        // 3. Perform ? Call(promiseCapability.[[Reject]], undefined, « r »).
+        // 3. Perform ? Call(promiseCapability.[[Reject]], undefined, Â« r Â»).
         call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[reason])?;
 
         // 4. Return promiseCapability.[[Promise]].
@@ -845,7 +845,7 @@ impl PromiseConstructor {
                 // a. Let promiseCapability be ? NewPromiseCapability(ctor).
                 let promise_capability = new_promise_capability(vm, constructor)?;
 
-                // b. Perform ? Call(promiseCapability.[[Reject]], undefined, « status.[[Value]] »).
+                // b. Perform ? Call(promiseCapability.[[Reject]], undefined, Â« status.[[Value]] Â»).
                 call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[throw.value()])?;
 
                 // c. Return promiseCapability.[[Promise]].

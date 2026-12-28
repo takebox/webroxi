@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -191,7 +191,7 @@ fn increment_last_index(
     string: Utf16View<'_>,
     unicode: bool,
 ) -> ThrowCompletionOr<()> {
-    // Let thisIndex be ℝ(? ToLength(? Get(rx, "lastIndex"))).
+    // Let thisIndex be â„(? ToLength(? Get(rx, "lastIndex"))).
     let last_index_value = regexp_object.get_with_cache(
         vm,
         &vm.names.lastIndex,
@@ -202,7 +202,7 @@ fn increment_last_index(
     // Let nextIndex be AdvanceStringIndex(S, thisIndex, fullUnicode).
     last_index = advance_string_index(string, last_index, unicode);
 
-    // Perform ? Set(rx, "lastIndex", 𝔽(nextIndex), true).
+    // Perform ? Set(rx, "lastIndex", ð”½(nextIndex), true).
     regexp_object.set_with_cache(
         vm,
         &vm.names.lastIndex,
@@ -692,7 +692,7 @@ pub fn regexp_exec(vm: &Vm, regexp_object: &Object, string: Gc<PrimitiveString>)
             return regexp_builtin_exec(vm, typed_regexp_object, string);
         }
 
-        // a. Let result be ? Call(exec, R, « S »).
+        // a. Let result be ? Call(exec, R, Â« S Â»).
         let result = call_function_object(
             vm,
             exec_function,
@@ -720,7 +720,7 @@ pub fn regexp_exec(vm: &Vm, regexp_object: &Object, string: Gc<PrimitiveString>)
 
 // 22.2.7.3 AdvanceStringIndex ( S, index, unicode ), https://tc39.es/ecma262/#sec-advancestringindex
 pub fn advance_string_index(string: Utf16View<'_>, index: u64, unicode: bool) -> u64 {
-    // 1. Assert: index ≤ 2^53 - 1.
+    // 1. Assert: index â‰¤ 2^53 - 1.
 
     // 2. If unicode is false, return index + 1.
     if !unicode {
@@ -728,7 +728,7 @@ pub fn advance_string_index(string: Utf16View<'_>, index: u64, unicode: bool) ->
     }
 
     // 3. Let length be the length of S.
-    // 4. If index + 1 ≥ length, return index + 1.
+    // 4. If index + 1 â‰¥ length, return index + 1.
     if index + 1 >= string.length_in_code_units() as u64 {
         return index + 1;
     }
@@ -978,14 +978,14 @@ impl RegExpPrototype {
     }
 
     // 22.2.6.14 RegExp.prototype [ @@split ] reads flags, resolves the species constructor, and constructs a splitter
-    // from it — and that construction runs IsRegExp(rx), which reads rx[@@match].
+    // from it â€” and that construction runs IsRegExp(rx), which reads rx[@@match].
     fn split_is_fast_and_non_observable(vm: &Vm, realm: Gc<Realm>, regexp_object: &Object) -> bool {
         Self::is_unmodified_regexp_instance(vm, realm, regexp_object)
     }
 
     // 22.2.6.16 RegExp.prototype.test goes thru RegExpExec, which reads exec, and on into RegExpBuiltinExec, which coerces
     // lastIndex. Flags reach that algorithm from [[OriginalFlags]]. So an own flag property never touches it, and the fast
-    // path runs only on a pattern that's neither global nor sticky — which is exactly when lastIndex is never written back.
+    // path runs only on a pattern that's neither global nor sticky â€” which is exactly when lastIndex is never written back.
     fn test_is_fast_and_non_observable(vm: &Vm, realm: Gc<Realm>, regexp_object: &Object) -> bool {
         Self::is_unmodified_regexp_instance(vm, realm, regexp_object)
             && Self::reading_last_index_is_unobservable(regexp_object)
@@ -1058,7 +1058,7 @@ impl RegExpPrototype {
             return Ok(None);
         };
 
-        // NB: The last search of the loop fails, and that sets lastIndex back to 0 — the value step 6.b gives it, and the
+        // NB: The last search of the loop fails, and that sets lastIndex back to 0 â€” the value step 6.b gives it, and the
         //     only one a caller can observe afterward.
         let typed_regexp_object: Gc<Object> = typed_regexp.upcast();
         typed_regexp_object.set_with_cache(
@@ -1149,7 +1149,7 @@ impl RegExpPrototype {
         // a. If flags contains "u" or flags contains "v", let fullUnicode be true. Otherwise, let fullUnicode be false.
         let full_unicode = contains_code_unit(&flags, b'u') || contains_code_unit(&flags, b'v');
 
-        // b. Perform ? Set(rx, "lastIndex", +0𝔽, true).
+        // b. Perform ? Set(rx, "lastIndex", +0ð”½, true).
         regexp_object.set_with_cache(
             vm,
             &vm.names.lastIndex,
@@ -1189,7 +1189,7 @@ impl RegExpPrototype {
             let match_string = match_value.to_utf16_string(vm)?;
             let match_string_is_empty = Utf16View::of_string(&match_string).is_empty();
 
-            // 2. Perform ! CreateDataPropertyOrThrow(A, ! ToString(𝔽(n)), matchStr).
+            // 2. Perform ! CreateDataPropertyOrThrow(A, ! ToString(ð”½(n)), matchStr).
             array.indexed_put(
                 n,
                 Value::from_string(PrimitiveString::create(vm, match_string)),
@@ -1240,7 +1240,7 @@ impl RegExpPrototype {
         // 12. Else, let fullUnicode be false.
         let full_unicode = contains_code_unit(&flags, b'u') || contains_code_unit(&flags, b'v');
 
-        // 6. Let matcher be ? Construct(C, « R, flags »).
+        // 6. Let matcher be ? Construct(C, Â« R, flags Â»).
         let matcher = construct(
             vm,
             constructor,
@@ -1685,10 +1685,10 @@ impl RegExpPrototype {
             if Self::replace_is_fast_and_non_observable(vm, realm, &regexp_object) {
                 let coerced_replace_string = replace_value.to_utf16_string(vm)?;
 
-                // NB: Coercing the replacement runs user code — and that code can redefine exec, install a flag accessor,
+                // NB: Coercing the replacement runs user code â€” and that code can redefine exec, install a flag accessor,
                 // or swap out the prototype. So, ask again before choosing the fast path: V8 re-casts to FastJSRegExp
                 // after its own ToString (regexp-replace.tq), and JSC calls isSymbolReplaceFastAndNonObservable a 2nd time
-                // (StringPrototype.cpp) — while SpiderMonkey puts its single check after the coercion (RegExp.js).
+                // (StringPrototype.cpp) â€” while SpiderMonkey puts its single check after the coercion (RegExp.js).
                 // OPTIMIZATION: Coercing a primitive runs no user code, so nothing can have changed then.
                 if (!replace_value.is_object() || Self::replace_is_fast_and_non_observable(vm, realm, &regexp_object))
                     && !contains_code_unit(&coerced_replace_string, b'$')
@@ -1734,7 +1734,7 @@ impl RegExpPrototype {
 
             // 9. If global is true, then
             if global {
-                // a. Perform ? Set(rx, "lastIndex", +0𝔽, true).
+                // a. Perform ? Set(rx, "lastIndex", +0ð”½, true).
                 regexp_object.set_with_cache(
                     vm,
                     &vm.names.lastIndex,
@@ -1901,9 +1901,9 @@ impl RegExpPrototype {
                 // g. Let captures be a new empty List.
 
                 // h. Let n be 1.
-                // i. Repeat, while n ≤ nCaptures,
+                // i. Repeat, while n â‰¤ nCaptures,
                 for n in 1..=n_captures {
-                    // i. Let capN be ? Get(result, ! ToString(𝔽(n))).
+                    // i. Let capN be ? Get(result, ! ToString(ð”½(n))).
                     let mut capture = result.get(vm, &PropertyKey::from_number(n))?;
 
                     // ii. If capN is not undefined, then
@@ -1931,7 +1931,7 @@ impl RegExpPrototype {
 
             // k. If functionalReplace is true, then
             let replacement = if replace_value.is_function() {
-                // i. Let replacerArgs be the list-concatenation of « matched », captures, and « 𝔽(position), S ».
+                // i. Let replacerArgs be the list-concatenation of Â« matched Â», captures, and Â« ð”½(position), S Â».
                 replacer_args.clear();
                 replacer_args.push(Value::from_string(matched));
                 replacer_args.extend_from_slice(&captures.values());
@@ -1979,7 +1979,7 @@ impl RegExpPrototype {
                 )?
             };
 
-            // m. If position ≥ nextSourcePosition, then
+            // m. If position â‰¥ nextSourcePosition, then
             if position >= next_source_position as f64 {
                 // i. NOTE: position should not normally move backwards. If it does, it is an indication of an ill-behaving RegExp subclass or use of an access triggered side-effect to change the global flag or other characteristics of rx. In such cases, the corresponding substitution is ignored.
 
@@ -2007,7 +2007,7 @@ impl RegExpPrototype {
             }
         }
 
-        // 16. If nextSourcePosition ≥ lengthS, return accumulatedResult.
+        // 16. If nextSourcePosition â‰¥ lengthS, return accumulatedResult.
         if next_source_position >= string.length_in_utf16_code_units() {
             return Ok(Value::from_string(PrimitiveString::create(
                 vm,
@@ -2050,9 +2050,9 @@ impl RegExpPrototype {
             cache(vm, CacheSite::RegExpPrototypeSymbolSearchGetLastIndex),
         )?;
 
-        // 5. If SameValue(previousLastIndex, +0𝔽) is false, then
+        // 5. If SameValue(previousLastIndex, +0ð”½) is false, then
         if !same_value(previous_last_index, Value::from_i32(0)) {
-            // a. Perform ? Set(rx, "lastIndex", +0𝔽, true).
+            // a. Perform ? Set(rx, "lastIndex", +0ð”½, true).
             regexp_object.set_with_cache(
                 vm,
                 &vm.names.lastIndex,
@@ -2082,7 +2082,7 @@ impl RegExpPrototype {
             )?;
         }
 
-        // 9. If result is null, return -1𝔽.
+        // 9. If result is null, return -1ð”½.
         if result.is_null() {
             return Ok(Value::from_i32(-1));
         }
@@ -2333,7 +2333,7 @@ impl RegExpPrototype {
             concatenate(&[Utf16View::of_string(&flags), Utf16View::Ascii(b"y")])
         };
 
-        // 10. Let splitter be ? Construct(C, « rx, newFlags »).
+        // 10. Let splitter be ? Construct(C, Â« rx, newFlags Â»).
         let splitter = construct(
             vm,
             constructor,
@@ -2350,7 +2350,7 @@ impl RegExpPrototype {
         // 12. Let lengthA be 0.
         let mut array_length: u32 = 0;
 
-        // 13. If limit is undefined, let lim be 2^32 - 1; else let lim be ℝ(? ToUint32(limit)).
+        // 13. If limit is undefined, let lim be 2^32 - 1; else let lim be â„(? ToUint32(limit)).
         let mut limit = u32::MAX;
         if !limit_value.is_undefined() {
             limit = limit_value.to_u32(vm)?;
@@ -2391,7 +2391,7 @@ impl RegExpPrototype {
 
         // 19. Repeat, while q < size,
         while next_search_from < size {
-            // a. Perform ? Set(splitter, "lastIndex", 𝔽(q), SplitBehavior::KeepEmpty).
+            // a. Perform ? Set(splitter, "lastIndex", ð”½(q), SplitBehavior::KeepEmpty).
             splitter.set_with_cache(
                 vm,
                 &vm.names.lastIndex,
@@ -2411,7 +2411,7 @@ impl RegExpPrototype {
 
             // d. Else,
 
-            // i. Let e be ℝ(? ToLength(? Get(splitter, "lastIndex"))).
+            // i. Let e be â„(? ToLength(? Get(splitter, "lastIndex"))).
             let last_index_value = splitter.get_with_cache(
                 vm,
                 &vm.names.lastIndex,
@@ -2432,7 +2432,7 @@ impl RegExpPrototype {
             // iv. Else,
 
             // 1. Let T be the substring of S from p to q.
-            // 2. Perform ! CreateDataPropertyOrThrow(A, ! ToString(𝔽(lengthA)), T).
+            // 2. Perform ! CreateDataPropertyOrThrow(A, ! ToString(ð”½(lengthA)), T).
             array.indexed_put(
                 array_length,
                 substring(vm, string, last_match_end, next_search_from - last_match_end),
@@ -2457,12 +2457,12 @@ impl RegExpPrototype {
             number_of_captures = number_of_captures.saturating_sub(1);
 
             // 8. Let i be 1.
-            // 9. Repeat, while i ≤ numberOfCaptures,
+            // 9. Repeat, while i â‰¤ numberOfCaptures,
             for i in 1..=number_of_captures {
-                // a. Let nextCapture be ? Get(z, ! ToString(𝔽(i))).
+                // a. Let nextCapture be ? Get(z, ! ToString(ð”½(i))).
                 let next_capture = result.get(vm, &PropertyKey::from_number(i))?;
 
-                // b. Perform ! CreateDataPropertyOrThrow(A, ! ToString(𝔽(lengthA)), nextCapture).
+                // b. Perform ! CreateDataPropertyOrThrow(A, ! ToString(ð”½(lengthA)), nextCapture).
                 array.indexed_put(array_length, next_capture, DEFAULT_ATTRIBUTES);
 
                 // c. Set i to i + 1.
@@ -2481,7 +2481,7 @@ impl RegExpPrototype {
         }
 
         // 20. Let T be the substring of S from p to size.
-        // 21. Perform ! CreateDataPropertyOrThrow(A, ! ToString(𝔽(lengthA)), T).
+        // 21. Perform ! CreateDataPropertyOrThrow(A, ! ToString(ð”½(lengthA)), T).
         array.indexed_put(
             array_length,
             substring(vm, string, last_match_end, size - last_match_end),
@@ -2617,7 +2617,7 @@ impl RegExpPrototype {
         // 3. Let thisRealm be the current Realm Record.
         let this_realm = vm.current_realm();
 
-        // 4. Let oRealm be the value of O’s [[Realm]] internal slot.
+        // 4. Let oRealm be the value of Oâ€™s [[Realm]] internal slot.
         let regexp_object_realm = Some(regexp_object.realm());
 
         // 5. If SameValue(thisRealm, oRealm) is false, throw a TypeError exception.
@@ -2629,7 +2629,7 @@ impl RegExpPrototype {
             );
         }
 
-        // 6. If the value of R’s [[LegacyFeaturesEnabled]] internal slot is false, throw a TypeError exception.
+        // 6. If the value of Râ€™s [[LegacyFeaturesEnabled]] internal slot is false, throw a TypeError exception.
         if !regexp_object.legacy_features_enabled() {
             return vm.throw_completion(
                 ErrorKind::TypeError,

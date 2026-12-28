@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -129,7 +129,7 @@ impl BigIntConstructor {
         // 2. Set bigint to ? ToBigInt(bigint).
         let bigint = vm.argument(1).to_bigint(vm)?;
 
-        // 3. Return the BigInt value that represents ℝ(bigint) modulo 2^bits.
+        // 3. Return the BigInt value that represents â„(bigint) modulo 2^bits.
         match big_int_algorithms::as_uint_n(bits, bigint.big_integer()) {
             Ok(result) => Ok(Value::from_bigint(BigInt::create(vm, result))),
             Err(error) => error.throw_completion(vm),

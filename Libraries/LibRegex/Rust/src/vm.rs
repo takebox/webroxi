@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1113,7 +1113,7 @@ pub struct PatternHints {
     /// Leading alternatives that can only begin at position 0 or at one of a
     /// small set of literal code units.
     start_position_hint: Option<StartPositionHint>,
-    /// Pattern starts with ^ (AssertStart) — only try at line starts (or input start).
+    /// Pattern starts with ^ (AssertStart) â€” only try at line starts (or input start).
     starts_with_anchor: bool,
     /// Whether the anchor is multiline (^ matches at line starts, not just input start).
     anchor_multiline: bool,
@@ -2903,7 +2903,7 @@ impl<'a, I: Input> Vm<'a, I> {
 
                     // Check if we can consume one more.
                     if max.is_some_and(|m| consumed >= m) {
-                        // At max — can't consume more.
+                        // At max â€” can't consume more.
                         return self.backtrack();
                     }
 
@@ -2924,7 +2924,7 @@ impl<'a, I: Input> Vm<'a, I> {
 
                             self.pc = pc + 1; // Continue to instruction after the loop.
                         } else {
-                            // Can't match — continue backtracking.
+                            // Can't match â€” continue backtracking.
                             return self.backtrack();
                         }
                     } else {
@@ -3168,7 +3168,7 @@ impl<'a, I: Input> Vm<'a, I> {
         let start = self.registers.get(index as usize * 2).copied().unwrap_or(-1);
         let end = self.registers.get(index as usize * 2 + 1).copied().unwrap_or(-1);
         if start < 0 || end < 0 {
-            // Unmatched group — backreference succeeds matching empty string (ECMA-262).
+            // Unmatched group â€” backreference succeeds matching empty string (ECMA-262).
             return true;
         }
         let start = start as usize;
@@ -3286,12 +3286,12 @@ impl<'a, I: Input> Vm<'a, I> {
             }
         }
         if !any_group_exists {
-            // No group with this name exists at all — match empty string.
+            // No group with this name exists at all â€” match empty string.
             return true;
         }
         match captured_index {
             Some(index) => self.match_backref(index),
-            // All groups with this name are unmatched — match empty string.
+            // All groups with this name are unmatched â€” match empty string.
             None => true,
         }
     }
@@ -3491,8 +3491,8 @@ pub(crate) fn match_char_class(
         // Canonicalize is many-to-one, so we must also check the inverse:
         // other characters that share the same canonical form as cp.
         // Always use the ICU-based range matcher which correctly handles
-        // case folding outside of the ranges (e.g. U+00DF ß matches
-        // [\u{1E9E}] in unicode mode, since U+1E9E folds to ß).
+        // case folding outside of the ranges (e.g. U+00DF ÃŸ matches
+        // [\u{1E9E}] in unicode mode, since U+1E9E folds to ÃŸ).
         ranges.iter().any(|r| {
             libunicode_rust::character_types::code_point_matches_range_ignoring_case(cp, r.start, r.end, unicode_mode)
         })

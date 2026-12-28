@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -476,12 +476,12 @@ mod tests {
         let mut column = Column::new(100, c"test");
         let mut writer = TextWriter::dump(&mut column);
         assert!(write!(writer, "b0:\n").is_ok());
-        assert!(write!(writer, "{}", "ä".repeat(100)).is_err());
+        assert!(write!(writer, "{}", "Ã¤".repeat(100)).is_err());
         assert!(write!(writer, "more").is_err());
         let text = text_of(&column);
         assert!(text.len() <= 100);
-        assert!(text.starts_with("b0:\nää"), "{text}");
-        assert!(text.ends_with(&format!("ä\n{}", TextWriter::CUT)), "{text}");
+        assert!(text.starts_with("b0:\nÃ¤Ã¤"), "{text}");
+        assert!(text.ends_with(&format!("Ã¤\n{}", TextWriter::CUT)), "{text}");
     }
 
     #[test]

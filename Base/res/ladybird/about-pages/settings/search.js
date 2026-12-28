@@ -1,4 +1,4 @@
-import { registerDialogDeepLink } from "./dialog-deep-link.js";
+﻿import { registerDialogDeepLink } from "./dialog-deep-link.js";
 
 const searchClose = document.querySelector("#search-close");
 const searchCustomAdd = document.querySelector("#search-custom-add");
@@ -85,7 +85,7 @@ function renderEngineSettings() {
 }
 
 function saveSearchEngineSettings() {
-    ladybird.sendMessage("setSearchEngineSettings", {
+    webroxi.sendMessage("setSearchEngineSettings", {
         engine: selectedEngine()?.value || null,
         suggestions: searchSuggestionsEnabled.checked,
     });
@@ -117,7 +117,7 @@ function showSearchEngineSettings() {
         const url = document.createElement("span");
         url.className = "dialog-list-item-placeholder";
         url.style = "padding-left: 0";
-        url.textContent = ` · ${custom.url}`;
+        url.textContent = ` Â· ${custom.url}`;
 
         const engine = document.createElement("span");
         engine.className = "dialog-list-item-label";
@@ -130,7 +130,7 @@ function showSearchEngineSettings() {
         remove.title = `Remove ${custom.name}`;
 
         remove.addEventListener("click", () => {
-            ladybird.sendMessage("removeCustomSearchEngine", custom);
+            webroxi.sendMessage("removeCustomSearchEngine", custom);
         });
 
         const item = document.createElement("div");
@@ -182,7 +182,7 @@ function addCustomSearchEngine() {
         return;
     }
 
-    ladybird.sendMessage("addCustomSearchEngine", {
+    webroxi.sendMessage("addCustomSearchEngine", {
         name: searchCustomName.value,
         url: searchCustomURL.value,
         suggestionsUrl: searchCustomSuggestionsURL.value,
@@ -219,7 +219,7 @@ searchSettings.addEventListener("click", () => {
 });
 
 document.addEventListener("WebUILoaded", () => {
-    ladybird.sendMessage("loadAvailableEngines");
+    webroxi.sendMessage("loadAvailableEngines");
 });
 
 document.addEventListener("WebUIMessage", event => {

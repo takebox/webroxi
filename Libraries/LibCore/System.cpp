@@ -1,9 +1,9 @@
-/*
- * Copyright (c) 2021-2022, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2021-2022, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021-2022, Kenneth Myhra <kennethmyhra@serenityos.org>
  * Copyright (c) 2021-2024, Sam Atkins <atkinssj@serenityos.org>
  * Copyright (c) 2022, Matthias Zimmerman <matthias291999@gmail.com>
- * Copyright (c) 2026, Gregory Bertilson <gregory@ladybird.org>
+ * Copyright (c) 2026, Gregory Bertilson <gregory@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -259,7 +259,7 @@ ErrorOr<int> anon_create([[maybe_unused]] size_t size, [[maybe_unused]] int opti
 #elif defined(SHM_ANON)
     fd = shm_open(SHM_ANON, O_RDWR | O_CREAT | options, 0600);
 #elif defined(AK_OS_BSD_GENERIC) || defined(AK_OS_HAIKU)
-    // Create the shared memory object under an unpredictable, single-use name, and unlink it immediately — so only the
+    // Create the shared memory object under an unpredictable, single-use name, and unlink it immediately â€” so only the
     // returned fd keeps it alive. Use O_EXCL to ensure that if the name already exists, the open fails.
     static Atomic<u32> shared_memory_id = 0;
     auto name = ByteString::formatted("/shm-{:016x}-{:08x}", get_random<u64>(), shared_memory_id++);

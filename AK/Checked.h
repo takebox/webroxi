@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (C) 2011-2019 Apple Inc. All rights reserved.
- * Copyright (c) 2020-2021, Andreas Kling <andreas@ladybird.org>
+ * Copyright (c) 2020-2021, Andreas Kling <andreas@webroxi.org>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -46,7 +46,7 @@ struct TypeBoundsChecker<Destination, Source, false, false, false> {
 };
 
 // Computes 2^N as a floating-point Source value. The result is exactly representable in any IEEE floating-point type
-// for any N within that type's exponent range — since 2^N has mantissa 1.0.
+// for any N within that type's exponent range â€” since 2^N has mantissa 1.0.
 template<FloatingPoint Source>
 static constexpr Source two_to_the(size_t n)
 {
@@ -62,18 +62,18 @@ struct TypeBoundsChecker<Destination, Source, false, true, true> {
     {
         if constexpr (IsFloatingPoint<Source>) {
             // The value must lie in [Destination::min, Destination::max] *and* must be exactly representable as
-            // Destination; that is, the float must be integer-valued — with no fractional part.
+            // Destination; that is, the float must be integer-valued â€” with no fractional part.
             //
-            // First gate: the value must fit in the safe-cast window — so static_cast<Destination> below is defined.
+            // First gate: the value must fit in the safe-cast window â€” so static_cast<Destination> below is defined.
             // Comparing directly against NumericLimits<Destination>::max() doesn't work when max isn't exactly
             // representable in Source (e.g., INT_MAX = 2^31-1 in float rounds up to 2^31). Use 2^digits as a strict
-            // upper bound instead: exactly representable in any IEEE float — covering the range [-2^digits, 2^digits)
+            // upper bound instead: exactly representable in any IEEE float â€” covering the range [-2^digits, 2^digits)
             // for two's-complement signed destinations.
             auto const boundary = two_to_the<Source>(NumericLimits<Destination>::digits());
             if (!(value >= -boundary && value < boundary))
                 return false;
             // Second gate: reject fractional values (round-trip check). Values in (-boundary, boundary) with a
-            // fractional part would truncate to an in-range integer — but aren't themselves within Destination's range.
+            // fractional part would truncate to an in-range integer â€” but aren't themselves within Destination's range.
             auto const truncated = static_cast<Destination>(value);
             return static_cast<Source>(truncated) == value;
         } else {

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2024, Andrew Kaster <andrew@ladybird.org>
+﻿/*
+ * Copyright (c) 2024, Andrew Kaster <andrew@webroxi.org>
  * Copyright (c) 2026, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause

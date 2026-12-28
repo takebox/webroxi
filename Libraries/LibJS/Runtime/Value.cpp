@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2020-2025, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2020-2025, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2020-2023, Linus Groh <linusg@serenityos.org>
  * Copyright (c) 2022, David Tuin <davidot@serenityos.org>
  *
@@ -91,13 +91,13 @@ static void number_to_string_impl(Builder& builder, double d, NumberToStringMode
         return;
     }
 
-    // 2. If x is +0𝔽 or -0𝔽, return "0".
+    // 2. If x is +0ð”½ or -0ð”½, return "0".
     if (d == +0.0 || d == -0.0) {
         append_ascii_for_number(builder, "0"sv);
         return;
     }
 
-    // 4. If x is +∞𝔽, return "Infinity".
+    // 4. If x is +âˆžð”½, return "Infinity".
     if (isinf(d)) {
         if (d > 0) {
             append_ascii_for_number(builder, "Infinity"sv);
@@ -108,7 +108,7 @@ static void number_to_string_impl(Builder& builder, double d, NumberToStringMode
         return;
     }
 
-    // 5. Let n, k, and s be integers such that k ≥ 1, radix ^ (k - 1) ≤ s < radix ^ k, 𝔽(s × radix ^ (n - k)) is x, and
+    // 5. Let n, k, and s be integers such that k â‰¥ 1, radix ^ (k - 1) â‰¤ s < radix ^ k, ð”½(s Ã— radix ^ (n - k)) is x, and
     //    k is as small as possible. Note that k is the number of digits in the representation of s using radix radix,
     //    that s is not divisible by radix, and that the least significant digit of s is not necessarily uniquely
     //    determined by these criteria.
@@ -121,7 +121,7 @@ static void number_to_string_impl(Builder& builder, double d, NumberToStringMode
 
     i32 n = exponent + k; // s = mantissa
 
-    // 3. If x < -0𝔽, return the string-concatenation of "-" and Number::toString(-x, radix).
+    // 3. If x < -0ð”½, return the string-concatenation of "-" and Number::toString(-x, radix).
     if (sign)
         append_ascii_for_number(builder, '-');
 
@@ -129,9 +129,9 @@ static void number_to_string_impl(Builder& builder, double d, NumberToStringMode
     // exponential formatting, as it will handle such formatting itself in a locale-aware way.
     bool force_no_exponent = mode == NumberToStringMode::WithoutExponent;
 
-    // 6. If radix ≠ 10 or n is in the inclusive interval from -5 to 21, then
+    // 6. If radix â‰  10 or n is in the inclusive interval from -5 to 21, then
     if ((n >= -5 && n <= 21) || force_no_exponent) {
-        // a. If n ≥ k, then
+        // a. If n â‰¥ k, then
         if (n >= k) {
             // i. Return the string-concatenation of:
             // the code units of the k digits of the representation of s using radix radix
@@ -149,7 +149,7 @@ static void number_to_string_impl(Builder& builder, double d, NumberToStringMode
             append_ascii_for_number(builder, mantissa_digits.data() + n, k - n);
             // c. Else,
         } else {
-            // i. Assert: n ≤ 0.
+            // i. Assert: n â‰¤ 0.
             VERIFY(n <= 0);
             // ii. Return the string-concatenation of:
             // the code unit 0x0030 (DIGIT ZERO)

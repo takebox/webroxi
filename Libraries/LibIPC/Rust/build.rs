@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,10 +13,10 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // NB: A CMake build of the shared target directory links what it builds into libraries that link AK. Unit tests
     //     link without it.
-    println!("cargo::rustc-check-cfg=cfg(ladybird_links_ak)");
-    println!("cargo:rerun-if-env-changed=LADYBIRD_LINKS_AK");
-    if env::var_os("LADYBIRD_LINKS_AK").is_some() {
-        println!("cargo::rustc-cfg=ladybird_links_ak");
+    println!("cargo::rustc-check-cfg=cfg(webroxi_links_ak)");
+    println!("cargo:rerun-if-env-changed=WEBROXI_LINKS_AK");
+    if env::var_os("WEBROXI_LINKS_AK").is_some() {
+        println!("cargo::rustc-cfg=webroxi_links_ak");
     }
 
     // NB: Only LibIPC's copy of the crate, which C++ calls, has the C++ interface.
@@ -43,6 +43,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         println!("cargo:rerun-if-changed={source}");
     }
     let sources: Vec<PathBuf> = sources.iter().map(|source| manifest_dir.join(source)).collect();
-    ladybird_build_support::generate_ffi_header_strict(config, &sources, &out_dir, Path::new("RustFFI.h"));
+    webroxi_build_support::generate_ffi_header_strict(config, &sources, &out_dir, Path::new("RustFFI.h"));
     Ok(())
 }

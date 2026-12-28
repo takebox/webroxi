@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2024, stasoid <stasoid@yahoo.com>
  * Copyright (c) 2025, ayeteadoe <ayeteadoe@gmail.com>
  * Copyright (c) 2025, Ryszard Goc <ryszardgoc@gmail.com>
@@ -120,7 +120,7 @@ inline ErrorOr<Vector<wchar_t>> to_wide_string(StringView utf8)
     return result;
 }
 
-// Cached SYSTEM_INFO::dwAllocationGranularity — the required alignment for MapViewOfFile offsets.
+// Cached SYSTEM_INFO::dwAllocationGranularity â€” the required alignment for MapViewOfFile offsets.
 inline size_t system_allocation_granularity()
 {
     static size_t granularity = [] {
@@ -163,7 +163,7 @@ inline UINT& saved_console_output_code_page()
 
 inline void use_utf8_console_output()
 {
-    // All Ladybird output is UTF-8; make consoles interpret it as such. The code page is a property of the console
+    // All webroxi output is UTF-8; make consoles interpret it as such. The code page is a property of the console
     // itself and outlives this process, so the original one is restored in windows_shutdown(). Save it only once:
     // this runs both from AK/Format.cpp's static initializer and from windows_init(), and a later run would
     // overwrite the saved value with the already-switched CP_UTF8.

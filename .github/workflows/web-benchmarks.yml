@@ -1,11 +1,11 @@
-name: 'Web benchmarks'
+﻿name: 'Web benchmarks'
 
 on:
   push:
     branches: [master]
 
 env:
-  LADYBIRD_SOURCE_DIR: ${{ github.workspace }}
+  WEBROXI_SOURCE_DIR: ${{ github.workspace }}
   CCACHE_DIR: ${{ github.workspace }}/.ccache
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
     # each push meanwhile replaces the job waiting behind it, so the history skips every push until the job ends.
     timeout-minutes: 60
     runs-on: ${{ fromJSON(matrix.runner_labels) }}
-    if: ${{ github.repository == 'LadybirdBrowser/ladybird' }}
+    if: ${{ github.repository == 'webroxiBrowser/webroxi' }}
     name: ${{ matrix.os_name }}, ${{ matrix.arch }}
     container: ${{ fromJSON(matrix.container) }}
 
@@ -31,7 +31,7 @@ jobs:
         os_name: ['Linux']
         arch: ['x86_64']
         runner_labels: ['["ubuntu-24.04-internal", "web-benchmarks", "self-hosted"]']
-        container: ['{"image":"ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01"}']
+        container: ['{"image":"ghcr.io/webroxibrowser/webroxi-ci:2026.12.01"}']
 
         include:
           - os_name: 'macOS'
@@ -44,21 +44,21 @@ jobs:
       contents: read
 
     steps:
-      - name: 'Checkout ladybird'
+      - name: 'Checkout webroxi'
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
 
-      - name: 'Determine ladybird commit hash'
-        id: ladybird-commit
+      - name: 'Determine webroxi commit hash'
+        id: webroxi-commit
         shell: bash
         run: |
           echo "sha=${{ github.sha }}" >> "${GITHUB_OUTPUT}"
 
-      - name: 'Checkout LadybirdBrowser/web-benchmarks'
+      - name: 'Checkout webroxiBrowser/web-benchmarks'
         uses: actions/checkout@v7.0.1
         with:
-          repository: LadybirdBrowser/web-benchmarks
+          repository: webroxiBrowser/web-benchmarks
           path: web-benchmarks
           ref: master
 
@@ -112,7 +112,7 @@ jobs:
 
       - name: 'Build'
         working-directory: ${{ github.workspace }}/Build
-        run: cmake --build . --target ladybird
+        run: cmake --build . --target webroxi
 
       # vcpkg's install log names a port that failed to build, but the port's own logs hold the error.
       - name: 'Collect the logs of vcpkg ports that failed to build'
@@ -158,9 +158,9 @@ jobs:
           python3 -m pip install -r requirements.txt
 
           if [ "${{ matrix.os_name }}" = "macOS" ]; then
-            executable="${GITHUB_WORKSPACE}/Build/bin/Ladybird.app/Contents/MacOS/ladybird"
+            executable="${GITHUB_WORKSPACE}/Build/bin/webroxi.app/Contents/MacOS/webroxi"
           else
-            executable="${GITHUB_WORKSPACE}/Build/bin/ladybird"
+            executable="${GITHUB_WORKSPACE}/Build/bin/webroxi"
           fi
 
           ./run.py --iterations=3 --executable="${executable}"
@@ -176,7 +176,7 @@ jobs:
         shell: bash
         run: |
           echo '{
-              "commit": "${{ steps.ladybird-commit.outputs.sha }}",
+              "commit": "${{ steps.webroxi-commit.outputs.sha }}",
               "benchmarks_commit": "${{ steps.web-benchmarks-commit.outputs.sha }}",
               "os": "${{ matrix.os_name }}",
               "arch": "${{ matrix.arch }}",

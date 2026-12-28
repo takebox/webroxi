@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
 set -e
 
@@ -7,9 +7,9 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 # shellcheck source=/dev/null
 . "${DIR}/Utils/shell_include.sh"
 
-ensure_ladybird_source_dir
+ensure_webroxi_source_dir
 
-WPT_SOURCE_DIR=${WPT_SOURCE_DIR:-"${LADYBIRD_SOURCE_DIR}/Tests/LibWeb/WPT/wpt"}
+WPT_SOURCE_DIR=${WPT_SOURCE_DIR:-"${WEBROXI_SOURCE_DIR}/Tests/LibWeb/WPT/wpt"}
 WPT_REPOSITORY_URL=${WPT_REPOSITORY_URL:-"https://github.com/web-platform-tests/wpt.git"}
 
 BUILD_PRESET=${BUILD_PRESET:-Release}
@@ -19,7 +19,7 @@ BUILD_DIR=$(get_build_dir "$BUILD_PRESET")
 TMPDIR=${TMPDIR:-/tmp}
 
 : "${PARALLEL_INSTANCES:=1}"
-: "${BUILD_LADYBIRD:=true}"
+: "${BUILD_WEBROXI:=true}"
 : "${WPT_DURATIONS_FILE:=}"
 : "${WPT_PROCESSES_PER_INSTANCE:=4}"
 : "${WPT_SCHEDULER_ARGS:=}"
@@ -43,14 +43,14 @@ sudo_and_ask() {
 
 default_binary_path() {
     if [ "$(uname -s)" = "Darwin" ]; then
-        echo "${BUILD_DIR}/bin/Ladybird.app/Contents/MacOS"
+        echo "${BUILD_DIR}/bin/webroxi.app/Contents/MacOS"
     else
         echo "${BUILD_DIR}/bin"
     fi
 }
 
-ladybird_git_hash() {
-    pushd "${LADYBIRD_SOURCE_DIR}" > /dev/null
+webroxi_git_hash() {
+    pushd "${WEBROXI_SOURCE_DIR}" > /dev/null
         git rev-parse --short HEAD
     popd > /dev/null
 }
@@ -89,8 +89,8 @@ ensure_run_dir() {
     echo "$runpath/merged"
 }
 
-LADYBIRD_BINARY=${LADYBIRD_BINARY:-"$(default_binary_path)/ladybird"}
-WEBDRIVER_BINARY=${WEBDRIVER_BINARY:-"$(default_binary_path)/ladybird-driver"}
+WEBROXI_BINARY=${WEBROXI_BINARY:-"$(default_binary_path)/webroxi"}
+WEBDRIVER_BINARY=${WEBDRIVER_BINARY:-"$(default_binary_path)/webroxi-driver"}
 TEST_WEB_BINARY=${TEST_WEB_BINARY:-"${BUILD_DIR}/bin/test-web"}
 WPT_PROCESSES=${WPT_PROCESSES:-$(get_number_of_processing_units)}
 WPT_CERTIFICATES=(
@@ -105,7 +105,7 @@ WPT_TEST_TYPE_ARGS=(
     "test262"
 )
 WPT_ARGS=(
-    "--binary=${LADYBIRD_BINARY}"
+    "--binary=${WEBROXI_BINARY}"
     "--webdriver-binary=${WEBDRIVER_BINARY}"
     "--install-webdriver"
     "--webdriver-arg=--force-cpu-painting"
@@ -142,7 +142,7 @@ print_help() {
                       Find the first commit where a given set of tests produce unexpected results.
 
     Env vars:
-      BUILD_LADYBIRD:             Whether to build Ladybird and WebDriver before running tests; true or false, default true
+      BUILD_WEBROXI:             Whether to build webroxi and WebDriver before running tests; true or false, default true
       EXTRA_WPT_ARGS:             Extra arguments for the wpt command, placed at the end; array, default empty
       WPT_DURATIONS_FILE:         Per-test durations used to order and size batches in parallel mode; default the
                                     newest durations.json in \$BUILD_DIR/wpt-run-*.
@@ -154,7 +154,7 @@ print_help() {
       --show-window
           Disable headless mode
       --debug-process PROC_NAME
-          Enable debugging for the PROC_NAME ladybird process
+          Enable debugging for the PROC_NAME webroxi process
       --parallel-instances N
           Run tests in batches across up to N instances, each in its own network namespace. More instances are
           started while the machine has spare CPU, and fewer when it doesn't.
@@ -181,16 +181,16 @@ print_help() {
           Run the Web Platform Tests in the 'css' and 'dom' directories; save the output in wptreport format to expectations.json and save screenshots to expectations.db.
       $NAME run --parallel-instances 0 --log-wptreport expectations.json --log-wptscreenshot expectations.db css dom
           Run the Web Platform Tests in the 'css' and 'dom' directories in chunked mode; save the output in wptreport format to expectations.json and save screenshots to expectations.db.
-      $NAME run --debug-process ladybird-render http://wpt.live/dom/historical.html
-          Run the 'dom/historical.html' test, attaching the debugger to the ladybird-render process when the browser is launched.
+      $NAME run --debug-process webroxi-render http://wpt.live/dom/historical.html
+          Run the 'dom/historical.html' test, attaching the debugger to the webroxi-render process when the browser is launched.
       $NAME compare expectations.log
           Run all of the Web Platform Tests comparing the results to the expectations in before.log.
       $NAME compare --log results.log expectations.log css/CSS2
           Run the Web Platform Tests in the 'css/CSS2' directory, comparing the results to the expectations in expectations.log; output the results to results.log.
       $NAME import html/dom/aria-attribute-reflection.html
-          Import the test from https://wpt.live/html/dom/aria-attribute-reflection.html into the Ladybird test suite.
+          Import the test from https://wpt.live/html/dom/aria-attribute-reflection.html into the webroxi test suite.
       $NAME import --force html/dom/aria-attribute-reflection.html
-          Import the test from https://wpt.live/html/dom/aria-attribute-reflection.html into the Ladybird test suite, redownloading any files that already exist.
+          Import the test from https://wpt.live/html/dom/aria-attribute-reflection.html into the webroxi test suite, redownloading any files that already exist.
       $NAME import --extra-resource service-worker/resources/empty-worker.js service-workers/idlharness.https.any.html
           Import the test from https://wpt.live/service-workers/idlharness.https.any.html, with a script it loads through a URL the importer cannot find.
       $NAME list-tests css/CSS2 dom
@@ -289,11 +289,11 @@ ensure_wpt_repository() {
     popd > /dev/null
 }
 
-build_ladybird_and_webdriver() {
-    if ! "$BUILD_LADYBIRD"; then
+build_webroxi_and_webdriver() {
+    if ! "$BUILD_WEBROXI"; then
         return
     fi
-    "${LADYBIRD_SOURCE_DIR}"/Meta/ladybird.py build WebDriver
+    "${WEBROXI_SOURCE_DIR}"/Meta/webroxi.py build WebDriver
 }
 
 update_wpt() {
@@ -477,8 +477,8 @@ make_instances() {
 }
 
 run_wpt_single() {
-    command=(./wpt run -f --browser-version="1.0-$(ladybird_git_hash)" --processes="${WPT_PROCESSES}" --install-fonts \
-        "${WPT_ARGS[@]}" "${WPT_LOG_ARGS[@]}" ladybird "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}")
+    command=(./wpt run -f --browser-version="1.0-$(webroxi_git_hash)" --processes="${WPT_PROCESSES}" --install-fonts \
+        "${WPT_ARGS[@]}" "${WPT_LOG_ARGS[@]}" webroxi "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}")
     echo "${command[@]}"
     "${command[@]}"
 }
@@ -502,7 +502,7 @@ run_wpt_scheduled() {
     # This also brings the manifest up to date once, so the instances can skip that.
     echo "Preparing the venv and listing tests..."
     local listing="${run_dir}/list-tests.out"
-    if ! ./wpt --venv "$base_venv" run "${WPT_ARGS[@]}" --list-tests ladybird "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}" > "$listing"; then
+    if ! ./wpt --venv "$base_venv" run "${WPT_ARGS[@]}" --list-tests webroxi "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}" > "$listing"; then
         echo "Listing the tests to run failed" >&2
         return 1
     fi
@@ -546,8 +546,8 @@ EOF2
         --tests "${run_dir}/tests.txt" \
         --processes "$WPT_PROCESSES_PER_INSTANCE" \
         --out "$run_dir" \
-        -- --browser-version="1.0-$(ladybird_git_hash)" "${WPT_ARGS[@]}" --webdriver-binary="$webdriver_wrapper" \
-            ladybird "${WPT_TEST_TYPE_ARGS[@]}" &
+        -- --browser-version="1.0-$(webroxi_git_hash)" "${WPT_ARGS[@]}" --webdriver-binary="$webdriver_wrapper" \
+            webroxi "${WPT_TEST_TYPE_ARGS[@]}" &
     SCHEDULER_PID=$!
     wait "$SCHEDULER_PID"
 }
@@ -601,7 +601,7 @@ execute_wpt() {
 
 run_wpt() {
     ensure_wpt_repository
-    build_ladybird_and_webdriver
+    build_webroxi_and_webdriver
     update_hosts_file_if_needed
     execute_wpt "${@}"
 }
@@ -636,7 +636,7 @@ bisect_wpt()
 
     local bad="$1"; shift
     local good="$1"; shift
-    # Commits from before ladybird.py was added don't currently work with this script
+    # Commits from before webroxi.py was added don't currently work with this script
     OLDEST_COMMIT_ALLOWED="061a7f766ce"
 
     if ! git rev-parse --verify "${bad}" >/dev/null 2>&1; then
@@ -650,7 +650,7 @@ bisect_wpt()
     fi
 
     if ! git merge-base --is-ancestor ${OLDEST_COMMIT_ALLOWED} "${good}"; then
-        echo "Commits older than ${OLDEST_COMMIT_ALLOWED} aren't allowed (because ladybird.py is required)."
+        echo "Commits older than ${OLDEST_COMMIT_ALLOWED} aren't allowed (because webroxi.py is required)."
         exit 1
     fi
 
@@ -667,7 +667,7 @@ bisect_wpt()
     ensure_wpt_repository
     construct_test_list "${@}"
 
-    pushd "${LADYBIRD_SOURCE_DIR}" > /dev/null
+    pushd "${WEBROXI_SOURCE_DIR}" > /dev/null
       local temp_file_directory_base
       temp_file_directory_base="$(mktemp -p "${TMPDIR}" -d "wpt-bisect-helper-XXXXXX")"
       mkdir "${temp_file_directory_base}/Meta"
@@ -694,7 +694,7 @@ bisect_wpt()
           "wpt-bisect-helper.sh"
       )
       for file in "${required_build_files[@]}"; do
-          cp "${LADYBIRD_SOURCE_DIR}/Meta/${file}" "${temp_file_directory_base}/Meta/${file}"
+          cp "${WEBROXI_SOURCE_DIR}/Meta/${file}" "${temp_file_directory_base}/Meta/${file}"
       done
       cp "$0" "${temp_file_directory_base}/Meta/WPT.sh"
 
@@ -713,7 +713,7 @@ list_tests_wpt()
     construct_test_list "${@}"
 
     pushd "${WPT_SOURCE_DIR}" > /dev/null
-        ./wpt run --list-tests ladybird "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}"
+        ./wpt run --list-tests webroxi "${TEST_LIST[@]}" "${WPT_TEST_TYPE_ARGS[@]}"
     popd > /dev/null
 }
 
@@ -760,8 +760,8 @@ import_wpt()
         TESTS+=("$test_file")
     done < <(printf "%s\n" "${RAW_TESTS[@]}" | sort -u)
 
-    pushd "${LADYBIRD_SOURCE_DIR}" > /dev/null
-        ./Meta/ladybird.py build test-web
+    pushd "${WEBROXI_SOURCE_DIR}" > /dev/null
+        ./Meta/webroxi.py build test-web
         trap 'exit 1' EXIT INT TERM
         for path in "${TESTS[@]}"; do
             echo "Importing test from ${path}"
@@ -778,10 +778,10 @@ compare_wpt() {
     ensure_wpt_repository
     METADATA_DIR=$(mktemp -d)
     pushd "${WPT_SOURCE_DIR}" > /dev/null
-        ./wpt update-expectations --product ladybird --full --metadata="${METADATA_DIR}" "${INPUT_LOG_NAME}"
+        ./wpt update-expectations --product webroxi --full --metadata="${METADATA_DIR}" "${INPUT_LOG_NAME}"
     popd > /dev/null
     WPT_ARGS+=( "--metadata=${METADATA_DIR}" )
-    build_ladybird_and_webdriver
+    build_webroxi_and_webdriver
     update_hosts_file_if_needed
     execute_wpt "${@}"
     rm -rf "${METADATA_DIR}"

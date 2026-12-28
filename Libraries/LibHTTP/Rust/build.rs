@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -24,7 +24,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/ffi.rs");
 
     let config = cbindgen::Config::from_file(manifest_dir.join("cbindgen.toml"))?;
-    ladybird_build_support::generate_ffi_header_strict(
+    webroxi_build_support::generate_ffi_header_strict(
         config,
         &[manifest_dir.join("src/ffi.rs")],
         &out_dir,
@@ -35,15 +35,15 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 /// The libraries that link this crate link SQLite, but the crate's unit tests link no such library, so the disk cache
 /// asks for SQLite itself where it is built for them. This says where that SQLite is: the one the build system passes
-/// in LADYBIRD_SQLITE_LIBRARY, or else the one that a build directory has, or else the system's.
+/// in WEBROXI_SQLITE_LIBRARY, or else the one that a build directory has, or else the system's.
 fn find_sqlite_for_tests_if_needed() {
-    println!("cargo::rerun-if-env-changed=LADYBIRD_SQLITE_LIBRARY");
+    println!("cargo::rerun-if-env-changed=WEBROXI_SQLITE_LIBRARY");
     if env::var_os("CARGO_FEATURE_DISK_CACHE").is_none() {
         return;
     }
 
-    let library = env::var_os("LADYBIRD_SQLITE_LIBRARY").map(PathBuf::from).or_else(|| {
-        ladybird_build_support::find_in_vcpkg_dependencies(&[
+    let library = env::var_os("WEBROXI_SQLITE_LIBRARY").map(PathBuf::from).or_else(|| {
+        webroxi_build_support::find_in_vcpkg_dependencies(&[
             "lib/libsqlite3.so",
             "lib/libsqlite3.dylib",
             "lib/libsqlite3.a",
@@ -51,6 +51,6 @@ fn find_sqlite_for_tests_if_needed() {
         ])
     });
     if let Some(library) = library {
-        ladybird_build_support::place_library_for_tests(&library);
+        webroxi_build_support::place_library_for_tests(&library);
     }
 }

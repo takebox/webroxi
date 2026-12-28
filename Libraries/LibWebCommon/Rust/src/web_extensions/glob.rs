@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -277,9 +277,9 @@ mod tests {
         assert!(!glob("https://example.com/?").matches("https://example.com/ab"));
         assert!(glob("??*").matches("ab"));
         assert!(!glob("??*").matches("a"));
-        assert!(glob("?é?").matches("aéb"));
-        assert!(glob("*?é").matches("aé"));
-        assert!(!glob("*?é").matches("é"));
+        assert!(glob("?Ã©?").matches("aÃ©b"));
+        assert!(glob("*?Ã©").matches("aÃ©"));
+        assert!(!glob("*?Ã©").matches("Ã©"));
         assert!(glob("*a?c*").matches("xxabcxx"));
         assert!(glob("*a?c*a?c").matches("abcabc"));
         assert!(!glob("*a?c*a?c").matches("abc"));

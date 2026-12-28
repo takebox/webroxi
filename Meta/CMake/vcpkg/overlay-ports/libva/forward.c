@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,7 +12,7 @@
 #include <va/va_str.h>
 #include <va/va_vpp.h>
 
-// The functions that FFmpeg and Ladybird call, each with what it does when the system's libva lacks it. Like libva
+// The functions that FFmpeg and webroxi call, each with what it does when the system's libva lacks it. Like libva
 // for drivers without vaMapBuffer2, an older libva maps buffers through vaMapBuffer.
 #define ENUMERATE_LIBVA_FUNCTIONS(F) \
     F(char const*, vaErrorStr, (VAStatus a), (a), "libva is unavailable") \

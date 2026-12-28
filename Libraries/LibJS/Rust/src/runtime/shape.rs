@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -247,7 +247,7 @@ impl ShapeStorage {
     }
 
     #[cfg_attr(
-        ladybird_gc_lints,
+        webroxi_gc_lints,
         expect(
             gc_container_on_stack,
             reason = "the caller allocates nothing while it holds the box"
@@ -622,7 +622,7 @@ impl Shape {
     /// The extra of this shape, which it gets now if it had none, and which takes over its forward transition.
     fn ensure_extra(&self) -> &ShapeExtra {
         #[cfg_attr(
-            ladybird_gc_lints,
+            webroxi_gc_lints,
             expect(gc_container_on_stack, reason = "nothing is allocated before the shape owns the map")
         )]
         let mut forward_transitions = ForwardTransitionMap::default();

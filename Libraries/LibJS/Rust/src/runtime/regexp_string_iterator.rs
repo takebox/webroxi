@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -44,7 +44,7 @@ impl RegExpStringIterator {
         global: bool,
         unicode: bool,
     ) -> Gc<RegExpStringIterator> {
-        // 1. Let iterator be OrdinaryObjectCreate(%RegExpStringIteratorPrototype%, « [[IteratingRegExp]], [[IteratedString]], [[Global]], [[Unicode]], [[Done]] »).
+        // 1. Let iterator be OrdinaryObjectCreate(%RegExpStringIteratorPrototype%, Â« [[IteratingRegExp]], [[IteratedString]], [[Global]], [[Unicode]], [[Done]] Â»).
         // 2. Set iterator.[[IteratingRegExp]] to R.
         // 3. Set iterator.[[IteratedString]] to S.
         // 4. Set iterator.[[Global]] to global.

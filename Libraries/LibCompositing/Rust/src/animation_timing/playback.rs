@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -67,7 +67,7 @@ impl AnimationPlayback {
     #[must_use]
     pub fn effective_playback_rate(&self) -> f64 {
         // The effective playback rate of an animation is its pending playback rate, if set, otherwise it is the
-        // animation’s playback rate.
+        // animationâ€™s playback rate.
         self.pending_playback_rate.get().unwrap_or(self.playback_rate)
     }
 }

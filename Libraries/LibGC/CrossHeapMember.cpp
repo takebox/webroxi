@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026, Ali Mohammad Pur <ali@ladybird.org>
+﻿/*
+ * Copyright (c) 2026, Ali Mohammad Pur <ali@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

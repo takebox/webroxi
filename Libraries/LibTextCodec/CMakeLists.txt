@@ -1,9 +1,9 @@
-set(SOURCES
+﻿set(SOURCES
     Decoder.cpp
     Encoder.cpp
 )
 
-ladybird_lib(LibTextCodec textcodec EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibTextCodec textcodec EXPLICIT_SYMBOL_EXPORT)
 
 import_rust_crate(MANIFEST_PATH Rust/Cargo.toml CRATE_NAME libtextcodec_rust FEATURES allocator FFI_HEADER RustFFI.h)
 target_link_libraries(LibTextCodec PRIVATE libtextcodec_rust)

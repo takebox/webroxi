@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -156,21 +156,21 @@ impl DateConstructor {
             }
             // 5. Else,
             _ => {
-                // a. Assert: numberOfArgs ≥ 2.
+                // a. Assert: numberOfArgs â‰¥ 2.
                 // b. Let y be ? ToNumber(values[0]).
                 let mut year = vm.argument(0).to_number(vm)?.as_f64();
                 // c. Let m be ? ToNumber(values[1]).
                 let month = vm.argument(1).to_number(vm)?.as_f64();
 
-                // d. If numberOfArgs > 2, let dt be ? ToNumber(values[2]); else let dt be 1𝔽.
+                // d. If numberOfArgs > 2, let dt be ? ToNumber(values[2]); else let dt be 1ð”½.
                 let date = argument_or(vm, 2, 1.0)?;
-                // e. If numberOfArgs > 3, let h be ? ToNumber(values[3]); else let h be +0𝔽.
+                // e. If numberOfArgs > 3, let h be ? ToNumber(values[3]); else let h be +0ð”½.
                 let hours = argument_or(vm, 3, 0.0)?;
-                // f. If numberOfArgs > 4, let min be ? ToNumber(values[4]); else let min be +0𝔽.
+                // f. If numberOfArgs > 4, let min be ? ToNumber(values[4]); else let min be +0ð”½.
                 let minutes = argument_or(vm, 4, 0.0)?;
-                // g. If numberOfArgs > 5, let s be ? ToNumber(values[5]); else let s be +0𝔽.
+                // g. If numberOfArgs > 5, let s be ? ToNumber(values[5]); else let s be +0ð”½.
                 let seconds = argument_or(vm, 5, 0.0)?;
-                // h. If numberOfArgs > 6, let milli be ? ToNumber(values[6]); else let milli be +0𝔽.
+                // h. If numberOfArgs > 6, let milli be ? ToNumber(values[6]); else let milli be +0ð”½.
                 let milliseconds = argument_or(vm, 6, 0.0)?;
 
                 // i. If y is NaN, let yr be NaN.
@@ -179,7 +179,7 @@ impl DateConstructor {
                     // i. Let yi be ! ToIntegerOrInfinity(y).
                     let year_integer = to_integer_or_infinity(year);
 
-                    // ii. If 0 ≤ yi ≤ 99, let yr be 1900𝔽 + 𝔽(yi); otherwise, let yr be y.
+                    // ii. If 0 â‰¤ yi â‰¤ 99, let yr be 1900ð”½ + ð”½(yi); otherwise, let yr be y.
                     if (0.0..=99.0).contains(&year_integer) {
                         year = 1900.0 + year_integer;
                     }
@@ -195,7 +195,7 @@ impl DateConstructor {
             }
         };
 
-        // 6. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Date.prototype%", « [[DateValue]] »).
+        // 6. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Date.prototype%", Â« [[DateValue]] Â»).
         // 7. Set O.[[DateValue]] to dv.
         // 8. Return O.
         Ok(
@@ -236,17 +236,17 @@ impl DateConstructor {
     fn utc(vm: &Vm) -> ThrowCompletionOr<Value> {
         // 1. Let y be ? ToNumber(year).
         let mut year = vm.argument(0).to_number(vm)?.as_f64();
-        // 2. If month is present, let m be ? ToNumber(month); else let m be +0𝔽.
+        // 2. If month is present, let m be ? ToNumber(month); else let m be +0ð”½.
         let month = argument_or(vm, 1, 0.0)?;
-        // 3. If date is present, let dt be ? ToNumber(date); else let dt be 1𝔽.
+        // 3. If date is present, let dt be ? ToNumber(date); else let dt be 1ð”½.
         let date = argument_or(vm, 2, 1.0)?;
-        // 4. If hours is present, let h be ? ToNumber(hours); else let h be +0𝔽.
+        // 4. If hours is present, let h be ? ToNumber(hours); else let h be +0ð”½.
         let hours = argument_or(vm, 3, 0.0)?;
-        // 5. If minutes is present, let min be ? ToNumber(minutes); else let min be +0𝔽.
+        // 5. If minutes is present, let min be ? ToNumber(minutes); else let min be +0ð”½.
         let minutes = argument_or(vm, 4, 0.0)?;
-        // 6. If seconds is present, let s be ? ToNumber(seconds); else let s be +0𝔽.
+        // 6. If seconds is present, let s be ? ToNumber(seconds); else let s be +0ð”½.
         let seconds = argument_or(vm, 5, 0.0)?;
-        // 7. If ms is present, let milli be ? ToNumber(ms); else let milli be +0𝔽.
+        // 7. If ms is present, let milli be ? ToNumber(ms); else let milli be +0ð”½.
         let milliseconds = argument_or(vm, 6, 0.0)?;
 
         // 8. If y is NaN, let yr be NaN.
@@ -255,7 +255,7 @@ impl DateConstructor {
             // a. Let yi be ! ToIntegerOrInfinity(y).
             let year_integer = to_integer_or_infinity(year);
 
-            // b. If 0 ≤ yi ≤ 99, let yr be 1900𝔽 + 𝔽(yi); otherwise, let yr be y.
+            // b. If 0 â‰¤ yi â‰¤ 99, let yr be 1900ð”½ + ð”½(yi); otherwise, let yr be y.
             if (0.0..=99.0).contains(&year_integer) {
                 year = 1900.0 + year_integer;
             }

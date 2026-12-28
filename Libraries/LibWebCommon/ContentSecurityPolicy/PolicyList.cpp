@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -55,7 +55,7 @@ HTML::SandboxingFlagSet PolicyList::csp_derived_sandboxing_flags() const
     if (!sandbox_directive)
         return HTML::SandboxingFlagSet {};
 
-    // 4. Let directive be directives[directives's size − 1].
+    // 4. Let directive be directives[directives's size âˆ’ 1].
     // NOTE: Already done.
 
     // 5. Return the result of parsing the sandboxing directive directive.
@@ -65,7 +65,7 @@ HTML::SandboxingFlagSet PolicyList::csp_derived_sandboxing_flags() const
 // https://w3c.github.io/webappsec-csp/#enforced
 void PolicyList::enforce_policy(NonnullRefPtr<Policy const> policy)
 {
-    // A policy is enforced or monitored for a global object by inserting it into the global object’s CSP list.
+    // A policy is enforced or monitored for a global object by inserting it into the global objectâ€™s CSP list.
     m_policies.append(move(policy));
 }
 

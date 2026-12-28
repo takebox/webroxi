@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -62,7 +62,7 @@ pub struct Flags {
 
 /// A disjunction is a list of alternatives separated by `|`.
 ///
-/// `/a|b|c/` → `Disjunction { alternatives: [a, b, c] }`
+/// `/a|b|c/` â†’ `Disjunction { alternatives: [a, b, c] }`
 ///
 /// Spec model: `Disjunction`.
 /// <https://tc39.es/ecma262/#sec-compilesubpattern>
@@ -73,7 +73,7 @@ pub struct Disjunction<'z> {
 
 /// An alternative is a sequence of terms matched left-to-right.
 ///
-/// `/abc/` → `Alternative { terms: [a, b, c] }`
+/// `/abc/` â†’ `Alternative { terms: [a, b, c] }`
 ///
 /// Spec model: `Alternative`.
 /// <https://tc39.es/ecma262/#sec-compilesubpattern>
@@ -138,10 +138,10 @@ impl Quantifier {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Atom<'z> {
     /// A literal character (as a u32 code point, to support WTF-16 lone surrogates).
-    /// `/a/` → `Literal(0x61)`
+    /// `/a/` â†’ `Literal(0x61)`
     Literal(u32),
 
-    /// `.` — matches any character (except newline, unless `dot_all`).
+    /// `.` â€” matches any character (except newline, unless `dot_all`).
     Dot,
 
     /// A character class like `[a-z]` or `[^0-9]`.
@@ -265,17 +265,17 @@ pub enum ClassSetOperand<'z> {
 /// <https://tc39.es/ecma262/#sec-compiletocharset>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BuiltinCharacterClass {
-    /// `\d` — digits `[0-9]`.
+    /// `\d` â€” digits `[0-9]`.
     Digit,
-    /// `\D` — non-digits `[^0-9]`.
+    /// `\D` â€” non-digits `[^0-9]`.
     NonDigit,
-    /// `\w` — word chars `[a-zA-Z0-9_]`.
+    /// `\w` â€” word chars `[a-zA-Z0-9_]`.
     Word,
-    /// `\W` — non-word chars `[^a-zA-Z0-9_]`.
+    /// `\W` â€” non-word chars `[^a-zA-Z0-9_]`.
     NonWord,
-    /// `\s` — whitespace.
+    /// `\s` â€” whitespace.
     Whitespace,
-    /// `\S` — non-whitespace.
+    /// `\S` â€” non-whitespace.
     NonWhitespace,
 }
 
@@ -347,13 +347,13 @@ pub struct Lookaround<'z> {
 /// <https://tc39.es/ecma262/#sec-compileassertion>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LookaroundKind {
-    /// `(?=...)` — positive lookahead.
+    /// `(?=...)` â€” positive lookahead.
     LookaheadPositive,
-    /// `(?!...)` — negative lookahead.
+    /// `(?!...)` â€” negative lookahead.
     LookaheadNegative,
-    /// `(?<=...)` — positive lookbehind.
+    /// `(?<=...)` â€” positive lookbehind.
     LookbehindPositive,
-    /// `(?<!...)` — negative lookbehind.
+    /// `(?<!...)` â€” negative lookbehind.
     LookbehindNegative,
 }
 
@@ -364,9 +364,9 @@ pub enum LookaroundKind {
 /// - <https://tc39.es/ecma262/#sec-backreference-matcher>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Backreference<'z> {
-    /// `\1`, `\2`, etc. — numeric backreference.
+    /// `\1`, `\2`, etc. â€” numeric backreference.
     Index(u32),
-    /// `\k<name>` — named backreference.
+    /// `\k<name>` â€” named backreference.
     Named(&'z str),
 }
 
@@ -377,13 +377,13 @@ pub enum Backreference<'z> {
 /// <https://tc39.es/ecma262/#sec-compileassertion>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AssertionKind {
-    /// `^` — start of input (or line in multiline mode).
+    /// `^` â€” start of input (or line in multiline mode).
     StartOfInput,
-    /// `$` — end of input (or line in multiline mode).
+    /// `$` â€” end of input (or line in multiline mode).
     EndOfInput,
-    /// `\b` — word boundary.
+    /// `\b` â€” word boundary.
     WordBoundary,
-    /// `\B` — non-word boundary.
+    /// `\B` â€” non-word boundary.
     NonWordBoundary,
 }
 

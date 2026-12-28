@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -136,7 +136,7 @@ impl PromisePrototype {
         // 1. Let promise be the this value.
         let this_value = vm.this_value();
 
-        // 2. Return ? Invoke(promise, "then", « undefined, onRejected »).
+        // 2. Return ? Invoke(promise, "then", Â« undefined, onRejected Â»).
         this_value.invoke(vm, &vm.names.then, &[Value::UNDEFINED, on_rejected])
     }
 
@@ -172,7 +172,7 @@ impl PromisePrototype {
         // 6. Else,
         else {
             // a. Let thenFinallyClosure be a new Abstract Closure with parameters (value) that captures onFinally and C and performs the following steps when called:
-            // b. Let thenFinally be CreateBuiltinFunction(thenFinallyClosure, 1, "", « »).
+            // b. Let thenFinally be CreateBuiltinFunction(thenFinallyClosure, 1, "", Â« Â»).
             let then_finally = NativeFunction::create_anonymous(
                 vm,
                 (constructor, on_finally),
@@ -186,7 +186,7 @@ impl PromisePrototype {
                     let promise = promise_resolve(vm, constructor.upcast(), result)?;
 
                     // iii. Let returnValue be a new Abstract Closure with no parameters that captures value and performs the following steps when called:
-                    // iv. Let valueThunk be CreateBuiltinFunction(returnValue, 0, "", « »).
+                    // iv. Let valueThunk be CreateBuiltinFunction(returnValue, 0, "", Â« Â»).
                     let value_thunk = NativeFunction::create_anonymous(
                         vm,
                         value,
@@ -197,14 +197,14 @@ impl PromisePrototype {
                         0,
                     );
 
-                    // v. Return ? Invoke(promise, "then", « valueThunk »).
+                    // v. Return ? Invoke(promise, "then", Â« valueThunk Â»).
                     Value::from_object(promise).invoke(vm, &vm.names.then, &[Value::from_object(value_thunk)])
                 },
                 1,
             );
 
             // c. Let catchFinallyClosure be a new Abstract Closure with parameters (reason) that captures onFinally and C and performs the following steps when called:
-            // d. Let catchFinally be CreateBuiltinFunction(catchFinallyClosure, 1, "", « »).
+            // d. Let catchFinally be CreateBuiltinFunction(catchFinallyClosure, 1, "", Â« Â»).
             let catch_finally = NativeFunction::create_anonymous(
                 vm,
                 (constructor, on_finally),
@@ -218,7 +218,7 @@ impl PromisePrototype {
                     let promise = promise_resolve(vm, constructor.upcast(), result)?;
 
                     // iii. Let throwReason be a new Abstract Closure with no parameters that captures reason and performs the following steps when called:
-                    // iv. Let thrower be CreateBuiltinFunction(throwReason, 0, "", « »).
+                    // iv. Let thrower be CreateBuiltinFunction(throwReason, 0, "", Â« Â»).
                     let thrower = NativeFunction::create_anonymous(
                         vm,
                         reason,
@@ -230,7 +230,7 @@ impl PromisePrototype {
                         0,
                     );
 
-                    // v. Return ? Invoke(promise, "then", « thrower »).
+                    // v. Return ? Invoke(promise, "then", Â« thrower Â»).
                     Value::from_object(promise).invoke(vm, &vm.names.then, &[Value::from_object(thrower)])
                 },
                 1,
@@ -239,7 +239,7 @@ impl PromisePrototype {
             (Value::from_object(then_finally), Value::from_object(catch_finally))
         };
 
-        // 7. Return ? Invoke(promise, "then", « thenFinally, catchFinally »).
+        // 7. Return ? Invoke(promise, "then", Â« thenFinally, catchFinally Â»).
         promise.invoke(vm, &vm.names.then, &[then_finally, catch_finally])
     }
 }

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -127,7 +127,7 @@ pub fn create_temporal_date(
     // 2. If newTarget is not present, set newTarget to %Temporal.PlainDate%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_plain_date_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainDate.prototype%", « [[InitializedTemporalDate]], [[ISODate]], [[Calendar]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainDate.prototype%", Â« [[InitializedTemporalDate]], [[ISODate]], [[Calendar]] Â»).
     // 4. Set object.[[ISODate]] to isoDate.
     // 5. Set object.[[Calendar]] to calendar.
     let object = ordinary_create_from_constructor_of(
@@ -202,7 +202,7 @@ pub fn to_temporal_date(vm: &Vm, item: Value, options: Value) -> ThrowCompletion
         // d. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(item).
         let calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // e. Let fields be ? PrepareCalendarFields(calendar, item, « YEAR, MONTH, MONTH-CODE, DAY », «», «»).
+        // e. Let fields be ? PrepareCalendarFields(calendar, item, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â«Â», Â«Â»).
         let mut fields = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -235,7 +235,7 @@ pub fn to_temporal_date(vm: &Vm, item: Value, options: Value) -> ThrowCompletion
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidPlainDate, &[]);
     }
 
-    // 4. Let result be ? ParseISODateTime(item, « TemporalDateTimeString[~Zoned] »).
+    // 4. Let result be ? ParseISODateTime(item, Â« TemporalDateTimeString[~Zoned] Â»).
     let item_string = item.as_string().utf16_string();
     let result = parse_iso_date_time(
         vm,
@@ -279,9 +279,9 @@ pub fn compare_surpasses(sign: i8, year: i32, month_or_code: MonthOrCode<'_>, da
     let sign = i64::from(sign);
     let target_month_code = Utf16View::of_string(&target.month_code);
 
-    // 1. If year ≠ target.[[Year]], then
+    // 1. If year â‰  target.[[Year]], then
     if year != target.year {
-        // a. If sign × (year - target.[[Year]]) > 0, return true.
+        // a. If sign Ã— (year - target.[[Year]]) > 0, return true.
         if sign * (i64::from(year) - i64::from(target.year)) > 0 {
             return true;
         }
@@ -307,9 +307,9 @@ pub fn compare_surpasses(sign: i8, year: i32, month_or_code: MonthOrCode<'_>, da
             }
             return false;
         }
-        // 3. Else if monthOrCode is an integer and monthOrCode ≠ target.[[Month]], then
+        // 3. Else if monthOrCode is an integer and monthOrCode â‰  target.[[Month]], then
         MonthOrCode::Month(month) if month != target.month => {
-            // a. If sign × (monthOrCode - target.[[Month]]) > 0, return true.
+            // a. If sign Ã— (monthOrCode - target.[[Month]]) > 0, return true.
             if sign * (i64::from(month) - i64::from(target.month)) > 0 {
                 return true;
             }
@@ -318,9 +318,9 @@ pub fn compare_surpasses(sign: i8, year: i32, month_or_code: MonthOrCode<'_>, da
         _ => {}
     }
 
-    // 4. Else if day ≠ target.[[Day]], then
+    // 4. Else if day â‰  target.[[Day]], then
     if day != target.day {
-        // a. If sign × (day - target.[[Day]]) > 0, return true.
+        // a. If sign Ã— (day - target.[[Day]]) > 0, return true.
         if sign * (i64::from(day) - i64::from(target.day)) > 0 {
             return true;
         }
@@ -507,7 +507,7 @@ pub fn add_days_to_iso_date(iso_date: ISODate, days: f64) -> ISODate {
 
 // 3.5.9 PadISOYear ( y ), https://tc39.es/proposal-temporal/#sec-temporal-padisoyear
 pub fn pad_iso_year(year: i32) -> String {
-    // 1. If y ≥ 0 and y ≤ 9999, return ToZeroPaddedDecimalString(y, 4).
+    // 1. If y â‰¥ 0 and y â‰¤ 9999, return ToZeroPaddedDecimalString(y, 4).
     if (0..=9999).contains(&year) {
         return format!("{year:04}");
     }
@@ -605,7 +605,7 @@ pub fn difference_temporal_plain_date(
     // 3. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATE, « », DAY, DAY).
+    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATE, Â« Â», DAY, DAY).
     let settings = get_difference_settings(
         vm,
         operation,
@@ -634,7 +634,7 @@ pub fn difference_temporal_plain_date(
     // 7. Let duration be CombineDateAndTimeDuration(dateDifference, 0).
     let mut duration = combine_date_and_time_duration(date_difference, TimeDuration::default());
 
-    // 8. If settings.[[SmallestUnit]] is not DAY or settings.[[RoundingIncrement]] ≠ 1, then
+    // 8. If settings.[[SmallestUnit]] is not DAY or settings.[[RoundingIncrement]] â‰  1, then
     if settings.smallest_unit != Unit::Day || settings.rounding_increment != 1 {
         // a. Let isoDateTime be CombineISODateAndTimeRecord(temporalDate.[[ISODate]], MidnightTimeRecord()).
         let iso_date_time = combine_iso_date_and_time_record(temporal_date.iso_date(), midnight_time_record());

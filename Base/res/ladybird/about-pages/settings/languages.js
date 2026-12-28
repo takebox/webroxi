@@ -1,4 +1,4 @@
-import { registerDialogDeepLink } from "./dialog-deep-link.js";
+﻿import { registerDialogDeepLink } from "./dialog-deep-link.js";
 
 const languagesAdd = document.querySelector("#languages-add");
 const languagesClose = document.querySelector("#languages-close");
@@ -27,7 +27,7 @@ function languageDisplayName(language) {
 }
 
 function saveLanguages() {
-    ladybird.sendMessage("setLanguages", LANGUAGES);
+    webroxi.sendMessage("setLanguages", LANGUAGES);
 }
 
 function moveLanguage(from, to) {

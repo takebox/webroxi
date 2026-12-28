@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -11,7 +11,7 @@
 // its own walker.
 static AddOnlyAtomicSet<AK::StackFrameWalker, 8> s_stack_frame_walkers;
 
-extern "C" void ladybird_add_stack_frame_walker(AK::StackFrameWalker walker)
+extern "C" void webroxi_add_stack_frame_walker(AK::StackFrameWalker walker)
 {
     s_stack_frame_walkers.add(walker);
 }
@@ -19,7 +19,7 @@ extern "C" void ladybird_add_stack_frame_walker(AK::StackFrameWalker walker)
 // Each copy of a Rust crate that switches stacks adds the addresses of its own code.
 static AddOnlyAtomicSet<FlatPtr, 8> s_stack_crossings;
 
-extern "C" void ladybird_add_stack_crossing(FlatPtr return_address)
+extern "C" void webroxi_add_stack_crossing(FlatPtr return_address)
 {
     s_stack_crossings.add(return_address);
 }

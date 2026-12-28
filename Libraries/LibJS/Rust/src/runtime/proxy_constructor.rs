@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -44,7 +44,7 @@ fn proxy_create(vm: &Vm, target: Value, handler: Value) -> ThrowCompletionOr<Gc<
         );
     }
 
-    // 3. Let P be MakeBasicObject(« [[ProxyHandler]], [[ProxyTarget]] »).
+    // 3. Let P be MakeBasicObject(Â« [[ProxyHandler]], [[ProxyTarget]] Â»).
     // 4. Set P's essential internal methods, except for [[Call]] and [[Construct]], to the definitions specified in 10.5.
     // 5.  IsCallable(target) is true, then
     //    a. Set P.[[Call]] as specified in 10.5.12.
@@ -150,7 +150,7 @@ impl ProxyConstructor {
             Ok(Value::UNDEFINED)
         };
 
-        // 3. Let revoker be CreateBuiltinFunction(revokerClosure, 0, "", « [[RevocableProxy]] »).
+        // 3. Let revoker be CreateBuiltinFunction(revokerClosure, 0, "", Â« [[RevocableProxy]] Â»).
         // 4. Set revoker.[[RevocableProxy]] to p.
         let revoker = NativeFunction::create(
             vm,

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -98,7 +98,7 @@ impl RelativeTimeFormatConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let relativeTimeFormat be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.RelativeTimeFormat.prototype%", « [[InitializedRelativeTimeFormat]], [[Locale]], [[LocaleData]], [[Style]], [[Numeric]], [[NumberFormat]], [[NumberingSystem]], [[PluralRules]] »).
+        // 2. Let relativeTimeFormat be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.RelativeTimeFormat.prototype%", Â« [[InitializedRelativeTimeFormat]], [[Locale]], [[LocaleData]], [[Style]], [[Numeric]], [[NumberFormat]], [[NumberingSystem]], [[PluralRules]] Â»).
         let relative_time_format = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -107,7 +107,7 @@ impl RelativeTimeFormatConstructor {
             |_, prototype| RelativeTimeFormat::new(vm, realm, prototype),
         )?;
 
-        // 3. Let optionsResolution be ? ResolveOptions(%Intl.RelativeTimeFormat%, %Intl.RelativeTimeFormat%.[[LocaleData]], locales, options, « COERCE-OPTIONS »).
+        // 3. Let optionsResolution be ? ResolveOptions(%Intl.RelativeTimeFormat%, %Intl.RelativeTimeFormat%.[[LocaleData]], locales, options, Â« COERCE-OPTIONS Â»).
         // 4. Set options to optionsResolution.[[Options]].
         // 5. Let r be optionsResolution.[[ResolvedLocale]].
         let ResolvedOptions {
@@ -136,7 +136,7 @@ impl RelativeTimeFormatConstructor {
             relative_time_format.set_numbering_system(resolved_numbering_system);
         }
 
-        // 10. Let style be ? GetOption(options, "style", STRING, « "long", "short", "narrow" », "long").
+        // 10. Let style be ? GetOption(options, "style", STRING, Â« "long", "short", "narrow" Â», "long").
         let style = get_option(
             vm,
             &options,
@@ -149,7 +149,7 @@ impl RelativeTimeFormatConstructor {
         // 11. Set relativeTimeFormat.[[Style]] to style.
         relative_time_format.set_style(style.as_string().utf16_string_view());
 
-        // 12. Let numeric be ? GetOption(options, "numeric", STRING, « "always", "auto" », "always").
+        // 12. Let numeric be ? GetOption(options, "numeric", STRING, Â« "always", "auto" Â», "always").
         let numeric = get_option(
             vm,
             &options,
@@ -164,8 +164,8 @@ impl RelativeTimeFormatConstructor {
 
         // 14. Let nfOptions be OrdinaryObjectCreate(null).
         // 15. Perform ! CreateDataPropertyOrThrow(nfOptions, "numberingSystem", relativeTimeFormat.[[NumberingSystem]]).
-        // 16. Let relativeTimeFormat.[[NumberFormat]] be ! Construct(%Intl.NumberFormat%, « locale, nfOptions »).
-        // 17. Let relativeTimeFormat.[[PluralRules]] be ! Construct(%Intl.PluralRules%, « locale »).
+        // 16. Let relativeTimeFormat.[[NumberFormat]] be ! Construct(%Intl.NumberFormat%, Â« locale, nfOptions Â»).
+        // 17. Let relativeTimeFormat.[[PluralRules]] be ! Construct(%Intl.PluralRules%, Â« locale Â»).
         let formatter = unicode_relative_time_format::RelativeTimeFormat::create(
             Utf16View::of_string(&result.icu_locale),
             relative_time_format.style(),

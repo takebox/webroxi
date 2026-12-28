@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -134,19 +134,19 @@ impl StorageKind {
 }
 
 unsafe extern "C" {
-    fn ladybird_utf16_string_create_uninitialized(length: usize, has_latin1_storage: bool) -> usize;
-    fn ladybird_utf16_fly_string_from_utf8(data: *const u8, length: usize) -> usize;
-    fn ladybird_utf16_fly_string_from_utf16(data: *const u16, length: usize) -> usize;
-    fn ladybird_utf16_fly_string_from_utf16_string(raw: usize) -> usize;
-    fn ladybird_utf16_string_unref(raw: usize);
-    fn ladybird_utf16_validate(data: *const u16, length: usize) -> bool;
-    fn ladybird_utf16_validate_prefix(data: *const u16, length: usize, valid_code_units: *mut usize) -> bool;
-    fn ladybird_utf8_length_from_valid_utf16(data: *const u16, length: usize) -> usize;
-    fn ladybird_convert_valid_utf16_to_utf8(data: *const u16, length: usize, output: *mut u8) -> usize;
-    fn ladybird_utf16_string_from_utf8(data: *const u8, length: usize) -> usize;
-    fn ladybird_utf16_string_to_well_formed(data: *const u16, length: usize) -> usize;
-    fn ladybird_size_required_to_decode_base64(data: *const u8, length: usize, has_latin1_storage: bool) -> usize;
-    fn ladybird_decode_base64_into(
+    fn webroxi_utf16_string_create_uninitialized(length: usize, has_latin1_storage: bool) -> usize;
+    fn webroxi_utf16_fly_string_from_utf8(data: *const u8, length: usize) -> usize;
+    fn webroxi_utf16_fly_string_from_utf16(data: *const u16, length: usize) -> usize;
+    fn webroxi_utf16_fly_string_from_utf16_string(raw: usize) -> usize;
+    fn webroxi_utf16_string_unref(raw: usize);
+    fn webroxi_utf16_validate(data: *const u16, length: usize) -> bool;
+    fn webroxi_utf16_validate_prefix(data: *const u16, length: usize, valid_code_units: *mut usize) -> bool;
+    fn webroxi_utf8_length_from_valid_utf16(data: *const u16, length: usize) -> usize;
+    fn webroxi_convert_valid_utf16_to_utf8(data: *const u16, length: usize, output: *mut u8) -> usize;
+    fn webroxi_utf16_string_from_utf8(data: *const u8, length: usize) -> usize;
+    fn webroxi_utf16_string_to_well_formed(data: *const u16, length: usize) -> usize;
+    fn webroxi_size_required_to_decode_base64(data: *const u8, length: usize, has_latin1_storage: bool) -> usize;
+    fn webroxi_decode_base64_into(
         data: *const u8,
         length: usize,
         has_latin1_storage: bool,
@@ -156,17 +156,17 @@ unsafe extern "C" {
         output_length: *mut usize,
         read: *mut usize,
     ) -> u8;
-    fn ladybird_encode_base64_to_utf16(data: *const u8, length: usize, url: bool, omit_padding: bool) -> usize;
-    fn ladybird_release_unused_allocator_memory();
-    fn ladybird_add_idle_thread_memory_release(release: extern "C" fn());
-    fn ladybird_release_idle_thread_memory();
-    fn ladybird_convert_to_decimal_exponential_form(
+    fn webroxi_encode_base64_to_utf16(data: *const u8, length: usize, url: bool, omit_padding: bool) -> usize;
+    fn webroxi_release_unused_allocator_memory();
+    fn webroxi_add_idle_thread_memory_release(release: extern "C" fn());
+    fn webroxi_release_idle_thread_memory();
+    fn webroxi_convert_to_decimal_exponential_form(
         value: f64,
         sign: *mut bool,
         fraction: *mut u64,
         exponent: *mut i32,
     );
-    fn ladybird_convert_to_decimal_exponential_form_with_trailing_zeroes(
+    fn webroxi_convert_to_decimal_exponential_form_with_trailing_zeroes(
         value: f64,
         sign: *mut bool,
         fraction: *mut u64,
@@ -233,7 +233,7 @@ impl Drop for OwnedUtf16String {
     fn drop(&mut self) {
         // SAFETY: This object owns one reference to its raw string.
         unsafe {
-            release_utf16_string_with(self.raw.get(), |raw| ladybird_utf16_string_unref(raw));
+            release_utf16_string_with(self.raw.get(), |raw| webroxi_utf16_string_unref(raw));
         }
     }
 }
@@ -359,7 +359,7 @@ impl Utf16String {
         }
 
         // SAFETY: The string remains alive for the duration of the call.
-        let raw = unsafe { ladybird_utf16_string_from_utf8(string.as_ptr(), string.len()) };
+        let raw = unsafe { webroxi_utf16_string_from_utf8(string.as_ptr(), string.len()) };
         // SAFETY: The constructor transfers one ownership reference.
         unsafe { Self::from_raw_owned(raw) }
     }
@@ -733,7 +733,7 @@ impl Utf16String {
         );
         // SAFETY: C++ returns a fully initialized native string owner with trailing storage sized
         // for `length` units. The caller initializes that storage before publishing the owner.
-        let raw = unsafe { ladybird_utf16_string_create_uninitialized(length, has_latin1_storage) };
+        let raw = unsafe { webroxi_utf16_string_create_uninitialized(length, has_latin1_storage) };
         if kind == StorageKind::Latin1 {
             // SAFETY: The new string is the address of its data, which starts with this header and is not shared yet.
             let header = unsafe { &*std::ptr::with_exposed_provenance::<Utf16StringDataHeader>(raw) };
@@ -754,7 +754,7 @@ impl Utf16String {
 impl Utf16String {
     pub fn well_formed_from_utf16(string: &[u16]) -> Self {
         // SAFETY: The slice remains alive for the duration of the call.
-        let raw = unsafe { ladybird_utf16_string_to_well_formed(string.as_ptr(), string.len()) };
+        let raw = unsafe { webroxi_utf16_string_to_well_formed(string.as_ptr(), string.len()) };
         // SAFETY: The constructor transfers one ownership reference.
         unsafe { Self::from_raw_owned(raw) }
     }
@@ -764,7 +764,7 @@ impl Utf16String {
 /// allocates again, so a thread that made large transient allocations calls this once it goes idle.
 pub fn release_unused_allocator_memory() {
     // SAFETY: Takes no arguments, and any thread may call it.
-    unsafe { ladybird_release_unused_allocator_memory() }
+    unsafe { webroxi_release_unused_allocator_memory() }
 }
 
 /// Adds a function that a thread pool calls on a thread that goes idle (see `release_idle_thread_memory()`). It gives
@@ -772,13 +772,13 @@ pub fn release_unused_allocator_memory() {
 /// that keeps none. Adding a function a second time does nothing.
 pub fn add_idle_thread_memory_release(release: extern "C" fn()) {
     // SAFETY: Any thread may add a function, which stays valid for as long as the process runs.
-    unsafe { ladybird_add_idle_thread_memory_release(release) }
+    unsafe { webroxi_add_idle_thread_memory_release(release) }
 }
 
 /// Calls all the functions added with `add_idle_thread_memory_release()` on the calling thread.
 pub fn release_idle_thread_memory() {
     // SAFETY: Takes no arguments, and any thread may call it.
-    unsafe { ladybird_release_idle_thread_memory() }
+    unsafe { webroxi_release_idle_thread_memory() }
 }
 
 /// Maps in, in one go, the pages of the room `vector` has past its elements for `additional` more, for writes about to
@@ -815,13 +815,13 @@ pub fn populate_room_for_write<T>(vector: &mut Vec<T>, additional: usize) {
 
 pub fn validate_utf16(string: &[u16]) -> bool {
     // SAFETY: The slice remains alive for the duration of the call.
-    unsafe { ladybird_utf16_validate(string.as_ptr(), string.len()) }
+    unsafe { webroxi_utf16_validate(string.as_ptr(), string.len()) }
 }
 
 /// The number of bytes of the UTF-8 encoding of a well-formed UTF-16 string.
 pub fn utf8_length_from_valid_utf16(string: &[u16]) -> usize {
     // SAFETY: The slice remains alive for the duration of the call.
-    unsafe { ladybird_utf8_length_from_valid_utf16(string.as_ptr(), string.len()) }
+    unsafe { webroxi_utf8_length_from_valid_utf16(string.as_ptr(), string.len()) }
 }
 
 /// Writes the UTF-8 encoding of a well-formed UTF-16 string to the start of `output`, which need not be initialized,
@@ -835,20 +835,20 @@ pub unsafe fn convert_valid_utf16_to_utf8(string: &[u16], output: &mut [MaybeUni
     debug_assert!(validate_utf16(string));
     debug_assert!(output.len() >= utf8_length_from_valid_utf16(string));
     // SAFETY: The caller guarantees that the string is well-formed and that the output has room for its encoding.
-    unsafe { ladybird_convert_valid_utf16_to_utf8(string.as_ptr(), string.len(), output.as_mut_ptr().cast::<u8>()) }
+    unsafe { webroxi_convert_valid_utf16_to_utf8(string.as_ptr(), string.len(), output.as_mut_ptr().cast::<u8>()) }
 }
 
 pub fn append_utf16_as_utf8_up_to_unpaired_surrogate(output: &mut Vec<u8>, string: &[u16]) -> usize {
     let mut valid_code_units = 0;
     // SAFETY: The slice remains alive for the duration of the call.
-    unsafe { ladybird_utf16_validate_prefix(string.as_ptr(), string.len(), &raw mut valid_code_units) };
+    unsafe { webroxi_utf16_validate_prefix(string.as_ptr(), string.len(), &raw mut valid_code_units) };
     assert!(valid_code_units <= string.len());
 
     output.reserve(3 * valid_code_units);
     // SAFETY: The first `valid_code_units` code units are well-formed UTF-16, of which every code unit becomes at most
     // three bytes of UTF-8, and the output has room for them past its length.
     unsafe {
-        let written = ladybird_convert_valid_utf16_to_utf8(
+        let written = webroxi_convert_valid_utf16_to_utf8(
             string.as_ptr(),
             valid_code_units,
             output.as_mut_ptr().add(output.len()),
@@ -883,8 +883,8 @@ pub fn convert_to_decimal_exponential_form(
         exponent: 0,
     };
     let convert = match remove_trailing_zeroes {
-        RemoveTrailingZeroes::Yes => ladybird_convert_to_decimal_exponential_form,
-        RemoveTrailingZeroes::No => ladybird_convert_to_decimal_exponential_form_with_trailing_zeroes,
+        RemoveTrailingZeroes::Yes => webroxi_convert_to_decimal_exponential_form,
+        RemoveTrailingZeroes::No => webroxi_convert_to_decimal_exponential_form_with_trailing_zeroes,
     };
     // SAFETY: The outputs live for the duration of the call.
     unsafe {
@@ -942,7 +942,7 @@ pub fn decode_base64(
     let (data, length, has_latin1_storage) = raw_units(input);
     let capacity = max_length.unwrap_or_else(|| {
         // SAFETY: The string's storage remains alive for the duration of the call.
-        unsafe { ladybird_size_required_to_decode_base64(data, length, has_latin1_storage) }
+        unsafe { webroxi_size_required_to_decode_base64(data, length, has_latin1_storage) }
     });
 
     let mut bytes = Vec::with_capacity(capacity);
@@ -951,7 +951,7 @@ pub fn decode_base64(
     // SAFETY: The string's storage remains alive for the duration of the call, and the output has room for
     // `capacity` bytes, of which the call writes the first `output_length`.
     let error = unsafe {
-        ladybird_decode_base64_into(
+        webroxi_decode_base64_into(
             data,
             length,
             has_latin1_storage,
@@ -979,7 +979,7 @@ pub fn decode_base64(
 pub fn encode_base64(input: &[u8], alphabet: Base64Alphabet, omit_padding: bool) -> Utf16String {
     // SAFETY: The slice remains alive for the duration of the call.
     let raw = unsafe {
-        ladybird_encode_base64_to_utf16(
+        webroxi_encode_base64_to_utf16(
             input.as_ptr(),
             input.len(),
             alphabet == Base64Alphabet::Base64Url,
@@ -999,7 +999,7 @@ impl Utf16FlyString {
         }
 
         // SAFETY: The string's storage remains alive for the duration of the call.
-        let raw = unsafe { ladybird_utf16_fly_string_from_utf8(string.as_ptr(), string.len()) };
+        let raw = unsafe { webroxi_utf16_fly_string_from_utf8(string.as_ptr(), string.len()) };
         // SAFETY: The constructor transfers one ownership reference.
         unsafe { Self::from_raw_owned(raw) }
     }
@@ -1007,7 +1007,7 @@ impl Utf16FlyString {
     /// Creates a string through AK's authoritative UTF-16 fly-string table.
     pub fn from_utf16(string: &[u16]) -> Self {
         // SAFETY: The slice remains alive for the duration of the call.
-        let raw = unsafe { ladybird_utf16_fly_string_from_utf16(string.as_ptr(), string.len()) };
+        let raw = unsafe { webroxi_utf16_fly_string_from_utf16(string.as_ptr(), string.len()) };
         // SAFETY: The constructor transfers one ownership reference.
         unsafe { Self::from_raw_owned(raw) }
     }
@@ -1016,7 +1016,7 @@ impl Utf16FlyString {
     /// which is the storage of `string` itself if AK's fly-string table has no equal string yet.
     pub fn from_utf16_string(string: &Utf16String) -> Self {
         // SAFETY: The string keeps its storage alive for the duration of the call, which adds a reference of its own.
-        let raw = unsafe { ladybird_utf16_fly_string_from_utf16_string(string.raw_identity()) };
+        let raw = unsafe { webroxi_utf16_fly_string_from_utf16_string(string.raw_identity()) };
         // SAFETY: The constructor transfers one ownership reference.
         unsafe { Self::from_raw_owned(raw) }
     }

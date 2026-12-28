@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -128,7 +128,7 @@ impl NumberFormatConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let numberFormat be ? OrdinaryCreateFromConstructor(newTarget, "%Intl.NumberFormat.prototype%", « [[InitializedNumberFormat]], [[Locale]], [[LocaleData]], [[NumberingSystem]], [[Style]], [[Unit]], [[UnitDisplay]], [[Currency]], [[CurrencyDisplay]], [[CurrencySign]], [[MinimumIntegerDigits]], [[MinimumFractionDigits]], [[MaximumFractionDigits]], [[MinimumSignificantDigits]], [[MaximumSignificantDigits]], [[RoundingType]], [[Notation]], [[CompactDisplay]], [[UseGrouping]], [[SignDisplay]], [[RoundingIncrement]], [[RoundingMode]], [[ComputedRoundingPriority]], [[TrailingZeroDisplay]], [[BoundFormat]] »).
+        // 2. Let numberFormat be ? OrdinaryCreateFromConstructor(newTarget, "%Intl.NumberFormat.prototype%", Â« [[InitializedNumberFormat]], [[Locale]], [[LocaleData]], [[NumberingSystem]], [[Style]], [[Unit]], [[UnitDisplay]], [[Currency]], [[CurrencyDisplay]], [[CurrencySign]], [[MinimumIntegerDigits]], [[MinimumFractionDigits]], [[MaximumFractionDigits]], [[MinimumSignificantDigits]], [[MaximumSignificantDigits]], [[RoundingType]], [[Notation]], [[CompactDisplay]], [[UseGrouping]], [[SignDisplay]], [[RoundingIncrement]], [[RoundingMode]], [[ComputedRoundingPriority]], [[TrailingZeroDisplay]], [[BoundFormat]] Â»).
         let number_format = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -137,7 +137,7 @@ impl NumberFormatConstructor {
             |_, prototype| NumberFormat::new(vm, realm, prototype),
         )?;
 
-        // 3. Let optionsResolution be ? ResolveOptions(%Intl.NumberFormat%, %Intl.NumberFormat%.[[LocaleData]], locales, options, « COERCE-OPTIONS »).
+        // 3. Let optionsResolution be ? ResolveOptions(%Intl.NumberFormat%, %Intl.NumberFormat%.[[LocaleData]], locales, options, Â« COERCE-OPTIONS Â»).
         // 4. Set options to optionsResolution.[[Options]].
         // 5. Let r be optionsResolution.[[ResolvedLocale]].
         let ResolvedOptions {
@@ -169,7 +169,7 @@ impl NumberFormatConstructor {
         // 10. Let style be numberFormat.[[Style]].
         let style = number_format.style();
 
-        // 11. Let notation be ? GetOption(options, "notation", STRING, « "standard", "scientific", "engineering", "compact" », "standard").
+        // 11. Let notation be ? GetOption(options, "notation", STRING, Â« "standard", "scientific", "engineering", "compact" Â», "standard").
         let notation = get_option(
             vm,
             &options,
@@ -215,7 +215,7 @@ impl NumberFormatConstructor {
             number_format.notation(),
         )?;
 
-        // 16. Let compactDisplay be ? GetOption(options, "compactDisplay", STRING, « "short", "long" », "short").
+        // 16. Let compactDisplay be ? GetOption(options, "compactDisplay", STRING, Â« "short", "long" Â», "short").
         let compact_display = get_option(
             vm,
             &options,
@@ -238,7 +238,7 @@ impl NumberFormatConstructor {
         }
 
         // 19. NOTE: For historical reasons, the strings "true" and "false" are accepted and replaced with the default value.
-        // 20. Let useGrouping be ? GetBooleanOrStringNumberFormatOption(options, "useGrouping", « "min2", "auto", "always", "true", "false" », defaultUseGrouping).
+        // 20. Let useGrouping be ? GetBooleanOrStringNumberFormatOption(options, "useGrouping", Â« "min2", "auto", "always", "true", "false" Â», defaultUseGrouping).
         let mut use_grouping = get_boolean_or_string_number_format_option(
             vm,
             &options,
@@ -262,7 +262,7 @@ impl NumberFormatConstructor {
         // 23. Set numberFormat.[[UseGrouping]] to useGrouping.
         number_format.set_use_grouping(use_grouping);
 
-        // 24. Let signDisplay be ? GetOption(options, "signDisplay", STRING, « "auto", "never", "always", "exceptZero", "negative" », "auto").
+        // 24. Let signDisplay be ? GetOption(options, "signDisplay", STRING, Â« "auto", "never", "always", "exceptZero", "negative" Â», "auto").
         let sign_display = get_option(
             vm,
             &options,
@@ -371,7 +371,7 @@ pub fn set_number_format_digit_options(
     let rounding_increment = get_number_option(vm, options, &names.roundingIncrement, 1, 5000, Some(1))?
         .expect("GetNumberOption with a fallback returns a number");
 
-    // 8. If roundingIncrement is not in « 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000 », throw a RangeError exception.
+    // 8. If roundingIncrement is not in Â« 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000 Â», throw a RangeError exception.
     const SANCTIONED_ROUNDING_INCREMENTS: [i32; 15] =
         [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000];
 
@@ -383,7 +383,7 @@ pub fn set_number_format_digit_options(
         );
     }
 
-    // 9. Let roundingMode be ? GetOption(options, "roundingMode", STRING, « "ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand", "halfTrunc", "halfEven" », "halfExpand").
+    // 9. Let roundingMode be ? GetOption(options, "roundingMode", STRING, Â« "ceil", "floor", "expand", "trunc", "halfCeil", "halfFloor", "halfExpand", "halfTrunc", "halfEven" Â», "halfExpand").
     let rounding_mode = get_option(
         vm,
         options,
@@ -403,7 +403,7 @@ pub fn set_number_format_digit_options(
         OptionDefault::string("halfExpand"),
     )?;
 
-    // 10. Let roundingPriority be ? GetOption(options, "roundingPriority", STRING, « "auto", "morePrecision", "lessPrecision" », "auto").
+    // 10. Let roundingPriority be ? GetOption(options, "roundingPriority", STRING, Â« "auto", "morePrecision", "lessPrecision" Â», "auto").
     let rounding_priority_option = get_option(
         vm,
         options,
@@ -415,7 +415,7 @@ pub fn set_number_format_digit_options(
     let rounding_priority_string = rounding_priority_option.as_string().utf16_string();
     let rounding_priority = Utf16View::of_string(&rounding_priority_string);
 
-    // 11. Let trailingZeroDisplay be ? GetOption(options, "trailingZeroDisplay", STRING, « "auto", "stripIfInteger" », "auto").
+    // 11. Let trailingZeroDisplay be ? GetOption(options, "trailingZeroDisplay", STRING, Â« "auto", "stripIfInteger" Â», "auto").
     let trailing_zero_display = get_option(
         vm,
         options,
@@ -615,7 +615,7 @@ pub fn set_number_format_digit_options(
 pub fn set_number_format_unit_options(vm: &Vm, intl_object: &NumberFormat, options: &Object) -> ThrowCompletionOr<()> {
     let names = &vm.names;
 
-    // 1. Let style be ? GetOption(options, "style", STRING, « "decimal", "percent", "currency", "unit" », "decimal").
+    // 1. Let style be ? GetOption(options, "style", STRING, Â« "decimal", "percent", "currency", "unit" Â», "decimal").
     let style = get_option(
         vm,
         options,
@@ -656,7 +656,7 @@ pub fn set_number_format_unit_options(vm: &Vm, intl_object: &NumberFormat, optio
         return throw_option_is_not_valid_value(vm, Utf16View::of_string(&currency_string), &names.currency);
     }
 
-    // 6. Let currencyDisplay be ? GetOption(options, "currencyDisplay", STRING, « "code", "symbol", "narrowSymbol", "name" », "symbol").
+    // 6. Let currencyDisplay be ? GetOption(options, "currencyDisplay", STRING, Â« "code", "symbol", "narrowSymbol", "name" Â», "symbol").
     let currency_display = get_option(
         vm,
         options,
@@ -666,7 +666,7 @@ pub fn set_number_format_unit_options(vm: &Vm, intl_object: &NumberFormat, optio
         OptionDefault::string("symbol"),
     )?;
 
-    // 7. Let currencySign be ? GetOption(options, "currencySign", STRING, « "standard", "accounting" », "standard").
+    // 7. Let currencySign be ? GetOption(options, "currencySign", STRING, Â« "standard", "accounting" Â», "standard").
     let currency_sign = get_option(
         vm,
         options,
@@ -697,7 +697,7 @@ pub fn set_number_format_unit_options(vm: &Vm, intl_object: &NumberFormat, optio
         return throw_option_is_not_valid_value(vm, Utf16View::of_string(&unit_string), &names.unit);
     }
 
-    // 11. Let unitDisplay be ? GetOption(options, "unitDisplay", STRING, « "short", "narrow", "long" », "short").
+    // 11. Let unitDisplay be ? GetOption(options, "unitDisplay", STRING, Â« "short", "narrow", "long" Â», "short").
     let unit_display = get_option(
         vm,
         options,

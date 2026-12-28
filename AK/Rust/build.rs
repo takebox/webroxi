@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,11 +13,11 @@ use std::path::{Path, PathBuf};
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-env-changed=LADYBIRD_LINKS_AK");
+    println!("cargo:rerun-if-env-changed=WEBROXI_LINKS_AK");
     println!("cargo:rerun-if-env-changed=LLVM_LIBC_INCLUDE_DIR");
-    println!("cargo::rustc-check-cfg=cfg(ladybird_links_ak)");
-    if env::var_os("LADYBIRD_LINKS_AK").is_some() {
-        println!("cargo::rustc-cfg=ladybird_links_ak");
+    println!("cargo::rustc-check-cfg=cfg(webroxi_links_ak)");
+    if env::var_os("WEBROXI_LINKS_AK").is_some() {
+        println!("cargo::rustc-cfg=webroxi_links_ak");
         return;
     }
 
@@ -50,11 +50,11 @@ fn main() {
         .flag_if_supported("-fno-exceptions")
         .flag_if_supported("-fno-rtti");
     if env::var("CARGO_CFG_TARGET_OS").is_ok_and(|os| os == "macos")
-        && let Some(deployment_target) = ladybird_build_support::macos_deployment_target()
+        && let Some(deployment_target) = webroxi_build_support::macos_deployment_target()
     {
         build.flag(format!("-mmacosx-version-min={deployment_target}"));
     }
-    build.compile("ladybird_math");
+    build.compile("webroxi_math");
 }
 
 /// The headers of LLVM libc that vcpkg installs. A CMake build passes their directory, and a build on its own takes them
@@ -63,6 +63,6 @@ fn llvm_libc_include_directory() -> Option<PathBuf> {
     if let Some(directory) = env::var_os("LLVM_LIBC_INCLUDE_DIR") {
         return Some(PathBuf::from(directory));
     }
-    let header = ladybird_build_support::find_in_vcpkg_dependencies(&["include/llvm-libc/shared/math.h"])?;
+    let header = webroxi_build_support::find_in_vcpkg_dependencies(&["include/llvm-libc/shared/math.h"])?;
     header.ancestors().nth(2).map(Path::to_path_buf)
 }

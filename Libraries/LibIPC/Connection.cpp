@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2021-2024, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2021-2024, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
  * Copyright (c) 2022, the SerenityOS developers.
  *
@@ -324,7 +324,7 @@ ConnectionBase::PeerEOF ConnectionBase::drain_messages_from_peer()
         schedule_shutdown = Transport::ShouldShutdown::Yes;
     }
 
-    // NB: Once a peer that owns this process has closed the connection, whatever it sent before closing is moot — and
+    // NB: Once a peer that owns this process has closed the connection, whatever it sent before closing is moot â€” and
     // dispatching that would run handlers on a connection that's closed under them. So, drop it all and shut down now,
     // rather than after one last dispatch; see set_peer_owns_this_process().
     if (schedule_shutdown == Transport::ShouldShutdown::Yes && m_peer_owns_this_process) {
@@ -435,13 +435,13 @@ OwnPtr<IPC::Message> ConnectionBase::wait_for_specific_endpoint_message_impl(u32
 
     if (peer_disconnected_during_wait) {
         // shutdown() discards any remaining queued messages. wait_for_specific_endpoint_message_impl can be entered
-        // from any sync IPC call — including from inside a constructor whose members are still being initialized. (See
+        // from any sync IPC call â€” including from inside a constructor whose members are still being initialized. (See
         // issue #9582. PageHost's constructor issues a sync IPC before ConnectionFromClient::m_page_host has been
         // assigned.) Re-entering arbitrary handlers from here can hit uninitialized state and crash. shutdown() closes
-        // the transport and calls die(). That exits processes cleanly — the same as queued close_server message would.
+        // the transport and calls die(). That exits processes cleanly â€” the same as queued close_server message would.
         did_lose_peer_during_sync_request();
     } else if (!is_open()) {
-        // NB: The peer may also have been found gone before the wait began — e.g. by the transport's IO thread, right
+        // NB: The peer may also have been found gone before the wait began â€” e.g. by the transport's IO thread, right
         // after the request was posted; see set_peer_owns_this_process(). A transport whose send failed is closed as
         // well, even while the peer keeps writing, and no response can come then either.
         did_find_transport_closed_during_sync_request();

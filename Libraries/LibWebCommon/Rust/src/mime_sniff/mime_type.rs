@@ -1,9 +1,9 @@
-/*
+﻿/*
  * Copyright (c) 2022, Luke Wilde <lukew@serenityos.org>
  * Copyright (c) 2022-2023, Linus Groh <linusg@serenityos.org>
  * Copyright (c) 2022, networkException <networkexception@serenityos.org>
  * Copyright (c) 2024, Jamie Mansfield <jmansfield@cadixdev.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -36,7 +36,7 @@ const JAVASCRIPT_MIME_TYPE_ESSENCE_STRINGS: [&str; 16] = [
 
 // https://mimesniff.spec.whatwg.org/#http-quoted-string-token-code-point
 // An HTTP quoted-string token code point is U+0009 TAB, a code point in the range U+0020 SPACE to U+007E (~), inclusive,
-// or a code point in the range U+0080 through U+00FF (ÿ), inclusive.
+// or a code point in the range U+0080 through U+00FF (Ã¿), inclusive.
 fn is_http_quoted_string_token_code_point(code_point: char) -> bool {
     matches!(code_point, '\t' | '\u{20}'..='\u{7E}' | '\u{80}'..='\u{FF}')
 }
@@ -139,7 +139,7 @@ impl Essence<'_> {
             return "application/json".to_owned();
         }
 
-        // 3. If mimeType’s essence is "image/svg+xml", then return "image/svg+xml".
+        // 3. If mimeTypeâ€™s essence is "image/svg+xml", then return "image/svg+xml".
         if self.is("image/svg+xml") {
             return "image/svg+xml".to_owned();
         }
@@ -149,7 +149,7 @@ impl Essence<'_> {
             return "application/xml".to_owned();
         }
 
-        // 5. If mimeType is supported by the user agent, then return mimeType’s essence.
+        // 5. If mimeType is supported by the user agent, then return mimeTypeâ€™s essence.
         if is_supported_by_the_user_agent {
             return format!("{}/{}", self.type_, self.subtype);
         }
@@ -175,15 +175,15 @@ pub fn is_javascript_mime_type_essence_match(string: &[char]) -> bool {
 #[derive(Clone)]
 pub struct MimeType {
     // https://mimesniff.spec.whatwg.org/#type
-    // A MIME type’s type is a non-empty ASCII string.
+    // A MIME typeâ€™s type is a non-empty ASCII string.
     type_: String,
 
     // https://mimesniff.spec.whatwg.org/#subtype
-    // A MIME type’s subtype is a non-empty ASCII string.
+    // A MIME typeâ€™s subtype is a non-empty ASCII string.
     subtype: String,
 
     // https://mimesniff.spec.whatwg.org/#parameters
-    // A MIME type’s parameters is an ordered map whose keys are ASCII strings and values are strings limited to HTTP quoted-string token code points. It is initially empty.
+    // A MIME typeâ€™s parameters is an ordered map whose keys are ASCII strings and values are strings limited to HTTP quoted-string token code points. It is initially empty.
     parameters: Vec<(String, String)>,
 }
 
@@ -341,8 +341,8 @@ impl MimeType {
             //     - parameterName is not the empty string
             //     - parameterName solely contains HTTP token code points
             //     - parameterValue solely contains HTTP quoted-string token code points
-            //     - mimeType’s parameters[parameterName] does not exist
-            //     then set mimeType’s parameters[parameterName] to parameterValue.
+            //     - mimeTypeâ€™s parameters[parameterName] does not exist
+            //     then set mimeTypeâ€™s parameters[parameterName] to parameterValue.
             if !parameter_name.is_empty()
                 && solely_contains_http_token_code_points(&parameter_name)
                 && parameter_value.chars().all(is_http_quoted_string_token_code_point)
@@ -358,10 +358,10 @@ impl MimeType {
 
     // https://mimesniff.spec.whatwg.org/#serialize-a-mime-type
     pub fn serialize(&self) -> String {
-        // 1. Let serialization be the concatenation of mimeType’s type, U+002F (/), and mimeType’s subtype.
+        // 1. Let serialization be the concatenation of mimeTypeâ€™s type, U+002F (/), and mimeTypeâ€™s subtype.
         let mut serialization = format!("{}/{}", self.type_, self.subtype);
 
-        // 2. For each name → value of mimeType’s parameters:
+        // 2. For each name â†’ value of mimeTypeâ€™s parameters:
         for (name, value) in &self.parameters {
             // 1. Append U+003B (;) to serialization.
             serialization.push(';');

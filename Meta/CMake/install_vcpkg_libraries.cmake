@@ -1,12 +1,12 @@
-include_guard()
+﻿include_guard()
 
 # CMake collects runtime dependencies only on Windows, Linux and macOS.
-set(LADYBIRD_INSTALLS_VCPKG_LIBRARIES OFF)
+set(WEBROXI_INSTALLS_VCPKG_LIBRARIES OFF)
 if (CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin|Windows)$" AND NOT "${VCPKG_INSTALLED_DIR}" STREQUAL "")
-    set(LADYBIRD_INSTALLS_VCPKG_LIBRARIES ON)
+    set(WEBROXI_INSTALLS_VCPKG_LIBRARIES ON)
 endif()
 
-function(ladybird_vcpkg_library_directory output_variable)
+function(webroxi_vcpkg_library_directory output_variable)
     set(shared_library_subdirectory lib)
     if (WIN32)
         set(shared_library_subdirectory bin)
@@ -18,10 +18,10 @@ function(ladybird_vcpkg_library_directory output_variable)
     set(${output_variable} "${vcpkg_library_dir}" PARENT_SCOPE)
 endfunction()
 
-function(ladybird_install_vcpkg_dlls dependency_set)
+function(webroxi_install_vcpkg_dlls dependency_set)
     cmake_parse_arguments(PARSE_ARGV 1 ARG "" "DESTINATION;COMPONENT" "")
 
-    ladybird_vcpkg_library_directory(vcpkg_dll_dir)
+    webroxi_vcpkg_library_directory(vcpkg_dll_dir)
     file(GLOB vcpkg_dll_names LIST_DIRECTORIES false RELATIVE "${vcpkg_dll_dir}" "${vcpkg_dll_dir}/*.dll")
     list(TRANSFORM vcpkg_dll_names TOLOWER)
     list(TRANSFORM vcpkg_dll_names REPLACE "([][+.*()^$?|\\\\])" "\\\\\\1")
@@ -49,15 +49,15 @@ endfunction()
 
 # Installs the shared libraries from vcpkg that the binaries in the runtime dependency set link. Call it after every
 # install() that adds to the set.
-function(ladybird_install_vcpkg_libraries dependency_set)
+function(webroxi_install_vcpkg_libraries dependency_set)
     if (WIN32)
-        ladybird_install_vcpkg_dlls(${dependency_set} ${ARGN})
+        webroxi_install_vcpkg_dlls(${dependency_set} ${ARGN})
         return()
     endif()
 
     cmake_parse_arguments(PARSE_ARGV 1 ARG "" "DESTINATION;COMPONENT" "")
 
-    ladybird_vcpkg_library_directory(vcpkg_library_dir)
+    webroxi_vcpkg_library_directory(vcpkg_library_dir)
     file(GLOB vcpkg_shared_libraries LIST_DIRECTORIES false
         "${vcpkg_library_dir}/*.dylib" "${vcpkg_library_dir}/*.so" "${vcpkg_library_dir}/*.so.*")
 

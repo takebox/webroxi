@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -86,12 +86,12 @@ impl AsyncIteratorPrototype {
         match return_method {
             // 5. If return is undefined, then
             None => {
-                // a. Perform ! Call(promiseCapability.[[Resolve]], undefined, « undefined »).
+                // a. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« undefined Â»).
                 call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED]).must();
             }
             // 6. Else,
             Some(return_method) => {
-                // a. Let result be Completion(Call(return, obj, « »)).
+                // a. Let result be Completion(Call(return, obj, Â« Â»)).
                 // b. IfAbruptRejectPromise(result, promiseCapability).
                 let result = try_or_reject!(
                     vm,
@@ -109,7 +109,7 @@ impl AsyncIteratorPrototype {
 
                 // e. Let unwrap be a new Abstract Closure with no parameters that captures nothing and performs the
                 //    following steps when called:
-                // f. Let onFulfilled be CreateBuiltinFunction(unwrap, 1, "", « »).
+                // f. Let onFulfilled be CreateBuiltinFunction(unwrap, 1, "", Â« Â»).
                 let on_fulfilled = NativeFunction::create_anonymous(
                     vm,
                     (),

@@ -1,12 +1,12 @@
-# Participating in Ladybird
+﻿# Participating in webroxi
 
-Ladybird is developed by a group of project maintainers, who introduce all changes to the codebase. We do not accept
+webroxi is developed by a group of project maintainers, who introduce all changes to the codebase. We do not accept
 pull requests from non-maintainers and do not allow code change proposals through any other route.
 
 Your involvement still matters: clear bug reports, reductions, website testing, standards discussion, design discussion,
 security reports, and technical feedback all help move the project forward.
 
-Read [the Ladybird documentation](https://github.com/LadybirdBrowser/ladybird/tree/master/Documentation) if you'd like to understand how Ladybird works.
+Read [the webroxi documentation](https://github.com/webroxiBrowser/webroxi/tree/master/Documentation) if you'd like to understand how webroxi works.
 
 ## Communication
 
@@ -23,11 +23,11 @@ Please file any bugs you find, keeping the following in mind:
 
 ## Project governance
 
-The Ladybird project is driven by the [Ladybird Browser Initiative](https://ladybird.org/), a 501(c)(3) non-profit organization.
+The webroxi project is driven by the [webroxi Browser Initiative](https://webroxi.org/), a 501(c)(3) non-profit organization.
 
 ## Human language policy
 
-In Ladybird, we treat human language as seriously as we do programming language.
+In webroxi, we treat human language as seriously as we do programming language.
 
 The following applies to all user-facing strings, code, comments, and commit messages:
 
@@ -57,4 +57,4 @@ We encourage everyone to share their personal views and opinions outside project
 
 We reserve the right to reject issues and other interactions that appear to be motivated by bad faith.
 
-Additionally, anyone found participating in social media brigading of Ladybird will be permanently banned from the project.
+Additionally, anyone found participating in social media brigading of webroxi will be permanently banned from the project.

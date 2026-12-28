@@ -1,4 +1,4 @@
-ffmpeg provides CMake integration:
+﻿ffmpeg provides CMake integration:
 
   find_package(FFMPEG REQUIRED)
   target_include_directories(main PRIVATE ${FFMPEG_INCLUDE_DIRS})
@@ -8,22 +8,22 @@ ffmpeg provides CMake integration:
 ffmpeg provides pkg-config modules:
 
   # FFmpeg codec library
-  libavcodec-ladybird
+  libavcodec-webroxi
 
   # FFmpeg device handling library
-  libavdevice-ladybird
+  libavdevice-webroxi
 
   # FFmpeg audio/video filtering library
-  libavfilter-ladybird
+  libavfilter-webroxi
 
   # FFmpeg container format library
-  libavformat-ladybird
+  libavformat-webroxi
 
   # FFmpeg utility library
-  libavutil-ladybird
+  libavutil-webroxi
 
   # FFmpeg audio resampling library
-  libswresample-ladybird
+  libswresample-webroxi
 
   # FFmpeg image rescaling library
-  libswscale-ladybird
+  libswscale-webroxi

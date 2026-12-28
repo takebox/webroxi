@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2021, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2021, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -36,7 +36,7 @@ int main(int argc, char** argv)
     windows_init();
 #else
     // Raise the open file limit well above the platform default. Each decoded image is backed by its own shared-memory
-    // file descriptor — so a document with thousands of images (or many open tabs) otherwise exhausts the descriptor
+    // file descriptor â€” so a document with thousands of images (or many open tabs) otherwise exhausts the descriptor
     // table, and aborts when the next descriptor is sent over IPC.
     if (auto result = Core::System::set_resource_limits(RLIMIT_NOFILE, 65536); result.is_error())
         warnln("Unable to increase open file limit: {}", result.error());
@@ -47,7 +47,7 @@ int main(int argc, char** argv)
     for (int i = 0; i < argc; ++i)
         arguments.unchecked_append({ argv[i], strlen(argv[i]) });
 
-    auto result = ladybird_main({
+    auto result = webroxi_main({
         .argc = argc,
         .argv = argv,
         .strings = arguments.span(),

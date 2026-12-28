@@ -1,4 +1,4 @@
-# Flags shared by Lagom and Ladybird.
+﻿# Flags shared by Lagom and webroxi.
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -57,7 +57,7 @@ function(add_cxx_link_option_if_supported option)
 endfunction()
 
 # RUSTC_TARGET_CPU_FLAGS names the same CPU for rustc, so that Rust code runs on the instruction set C++ code does.
-if (LADYBIRD_BASELINE_CPU_TARGET)
+if (WEBROXI_BASELINE_CPU_TARGET)
     # Binaries that run on other machines, and ccache caches that different runners share, need a common architecture.
     if (APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
         add_cxx_compile_options(-mcpu=apple-m1)
@@ -247,7 +247,7 @@ if (APPLE)
 
     # The debug info of LTO code lives in the objects the linker generates, which it deletes after linking unless told
     # where to keep them; dsymutil reads it from there.
-    if (LADYBIRD_GENERATE_SYMBOL_FILES)
+    if (WEBROXI_GENERATE_SYMBOL_FILES)
         file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/lto")
         add_cxx_link_options("LINKER:-object_path_lto,${CMAKE_BINARY_DIR}/lto/$<TARGET_PROPERTY:NAME>")
     endif()
@@ -309,7 +309,7 @@ elseif (CMAKE_BUILD_TYPE STREQUAL "Release")
         add_cxx_compile_options(-O3)
 
         # Line tables, inlined frames included, are what symbolicating a crash report needs.
-        if (LADYBIRD_GENERATE_SYMBOL_FILES)
+        if (WEBROXI_GENERATE_SYMBOL_FILES)
             add_cxx_compile_options(-g1)
         endif()
     else()
@@ -317,14 +317,14 @@ elseif (CMAKE_BUILD_TYPE STREQUAL "Release")
     endif()
 endif()
 
-if (MSVC AND LADYBIRD_GENERATE_SYMBOL_FILES)
+if (MSVC AND WEBROXI_GENERATE_SYMBOL_FILES)
     add_cxx_link_options(/DEBUG /PDBALTPATH:%_PDB%)
     if (NOT ENABLE_ADDRESS_SANITIZER)
         add_cxx_link_options(/OPT:REF,ICF)
     endif()
 endif()
 
-if (LADYBIRD_ENABLE_LTO)
+if (WEBROXI_ENABLE_LTO)
     include(CheckIPOSupported)
     check_ipo_supported(RESULT IPO_AVAILABLE OUTPUT output)
     if(IPO_AVAILABLE)

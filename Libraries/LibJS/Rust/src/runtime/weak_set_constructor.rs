@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -77,7 +77,7 @@ impl WeakSetConstructor {
         let realm = vm.current_realm().expect("a constructor runs in a realm");
         let iterable = vm.argument(0);
 
-        // 2. Let set be ? OrdinaryCreateFromConstructor(NewTarget, "%WeakSet.prototype%", « [[WeakSetData]] »).
+        // 2. Let set be ? OrdinaryCreateFromConstructor(NewTarget, "%WeakSet.prototype%", Â« [[WeakSetData]] Â»).
         // 3. Set set.[[WeakSetData]] to a new empty List.
         let set = ordinary_create_from_constructor_of(
             vm,
@@ -110,7 +110,7 @@ impl WeakSetConstructor {
         get_iterator_values(vm, iterable, |next| {
             // a. Let next be ? IteratorStepValue(iteratorRecord).
             // c. If next is DONE, return set.
-            // c. Let status be Completion(Call(adder, set, « nextValue »)).
+            // c. Let status be Completion(Call(adder, set, Â« nextValue Â»)).
             // d. IfAbruptCloseIterator(status, iteratorRecord).
             call_function_object(vm, adder, Value::from_object(set), &[next])
                 .err()

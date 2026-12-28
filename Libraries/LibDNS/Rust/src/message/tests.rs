@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -300,7 +300,7 @@ fn sample_message() -> Message {
                 ResourceType::HINFO,
                 RecordData::Hinfo(Hinfo {
                     cpu: b"x86".to_vec(),
-                    os: b"Ladybird".to_vec(),
+                    os: b"webroxi".to_vec(),
                 }),
             ),
             record(
@@ -1008,7 +1008,7 @@ fn record_presentation() {
         "[IN TXT Text: 'v=spf1 -all' | ttl=300, name=example.com.]",
         "[IN MX MX Preference: 10, Exchange: 'mail.example.com.' | ttl=300, name=example.com.]",
         "[IN SRV SRV Priority: 1, Weight: 2, Port: 5060, Target: 'sip.example.com.' | ttl=300, name=_sip._tcp.example.com.]",
-        "[IN HINFO HINFO CPU: 'x86', OS: 'Ladybird' | ttl=300, name=example.com.]",
+        "[IN HINFO HINFO CPU: 'x86', OS: 'webroxi' | ttl=300, name=example.com.]",
         "[IN TLSA TLSA Usage: 3, Selector: 1, Matching: 1, Data: abababababababababababababababababababababababababababababababab | ttl=300, name=_443._tcp.example.com.]",
         "[IN UNKNOWN 090807 | ttl=300, name=example.com.]",
         "[IN SOA SOA MName: 'ns1.example.com.', RName: 'hostmaster.example.com.', Serial: 2026112401, Refresh: 7200, Retry: 3600, Expire: 1209600, Minimum: 300 | ttl=300, name=example.com.]",

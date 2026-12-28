@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
 import argparse
 import json
@@ -372,8 +372,8 @@ def parse_args(argv):
     parser.add_argument(
         "--source-dir",
         type=Path,
-        default=Path(os.environ.get("LADYBIRD_SOURCE_DIR", ".")),
-        help="Repository root of the working tree (default: LADYBIRD_SOURCE_DIR or .)",
+        default=Path(os.environ.get("WEBROXI_SOURCE_DIR", ".")),
+        help="Repository root of the working tree (default: WEBROXI_SOURCE_DIR or .)",
     )
     parser.add_argument(
         "--repeat", type=int, default=100, help="Number of times to repeat each candidate (default: 100)"

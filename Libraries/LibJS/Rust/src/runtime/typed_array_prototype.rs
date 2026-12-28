@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -109,7 +109,7 @@ fn typed_array_species_create(
     };
 
     // 4. Assert: result has [[TypedArrayName]] and [[ContentType]] internal slots.
-    // 5. If result.[[ContentType]] ≠ exemplar.[[ContentType]], throw a TypeError exception.
+    // 5. If result.[[ContentType]] â‰  exemplar.[[ContentType]], throw a TypeError exception.
     if result.content_type() != exemplar.content_type() {
         return vm.throw_completion(
             ErrorKind::TypeError,
@@ -172,7 +172,7 @@ fn find_via_predicate(
 
     // 4. For each integer k of indices, do
     for k in indices {
-        // a. Let Pk be ! ToString(𝔽(k)).
+        // a. Let Pk be ! ToString(ð”½(k)).
         let property_key = PropertyKey::from_number(k as u64);
 
         // b. NOTE: If O is a TypedArray, the following invocation of Get will return a normal completion.
@@ -180,7 +180,7 @@ fn find_via_predicate(
         // c. Let kValue be ? Get(O, Pk).
         let value = typed_array.get(vm, &property_key)?;
 
-        // d. Let testResult be ? Call(predicate, thisArg, « kValue, 𝔽(k), O »).
+        // d. Let testResult be ? Call(predicate, thisArg, Â« kValue, ð”½(k), O Â»).
         let test_result = call_function_object(
             vm,
             predicate,
@@ -188,13 +188,13 @@ fn find_via_predicate(
             &[value, index_value(k), Value::from_object(typed_array)],
         )?;
 
-        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: 𝔽(k), [[Value]]: kValue }.
+        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: ð”½(k), [[Value]]: kValue }.
         if test_result.to_boolean() {
             return Ok(FoundValue { index: Some(k), value });
         }
     }
 
-    // 5. Return the Record { [[Index]]: -1𝔽, [[Value]]: undefined }.
+    // 5. Return the Record { [[Index]]: -1ð”½, [[Value]]: undefined }.
     Ok(FoundValue {
         index: None,
         value: Value::UNDEFINED,
@@ -228,7 +228,7 @@ fn fast_typed_array_fill(typed_array: &TypedArrayBase, begin: usize, end: usize,
     }
 
     // This fast path is only taken for a non-shared buffer (fill() routes a shared buffer through the per-element
-    // SetValueInBuffer path — so a bulk memcpy never races another agent's access).
+    // SetValueInBuffer path â€” so a bulk memcpy never races another agent's access).
     let mut byte_index = computed_begin;
     const PATTERN_BYTE_SIZE: usize = 256;
     let pattern_element_count = (PATTERN_BYTE_SIZE / element_size).max(1);
@@ -312,7 +312,7 @@ fn set_typed_array_from_typed_array(
     // 12. Let sourceByteOffset be source.[[ByteOffset]].
     let source_byte_offset = source.byte_offset();
 
-    // 13. If targetOffset = +∞, throw a RangeError exception.
+    // 13. If targetOffset = +âˆž, throw a RangeError exception.
     if target_offset == f64::INFINITY {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -377,7 +377,7 @@ fn set_typed_array_from_typed_array(
         source_byte_index = source_byte_offset;
     }
 
-    // 19. Let targetByteIndex be (targetOffset × targetElementSize) + targetByteOffset.
+    // 19. Let targetByteIndex be (targetOffset Ã— targetElementSize) + targetByteOffset.
     let Some(mut target_byte_index) = (target_offset as usize)
         .checked_mul(target_element_size)
         .and_then(|byte_index| byte_index.checked_add(target_byte_offset))
@@ -389,7 +389,7 @@ fn set_typed_array_from_typed_array(
         );
     };
 
-    // 20. Let limit be targetByteIndex + (targetElementSize × sourceLength).
+    // 20. Let limit be targetByteIndex + (targetElementSize Ã— sourceLength).
     let Some(limit) = source_length
         .checked_mul(target_element_size)
         .and_then(|limit| limit.checked_add(target_byte_index))
@@ -408,7 +408,7 @@ fn set_typed_array_from_typed_array(
         // OPTIMIZATION: If neither buffer is shared, a single bulk copy realizes the byte-granular Unordered events
         //               above. A shared buffer instead uses per-byte relaxed-atomic accesses so the copy never races
         //               another agent with a non-atomic memcpy. (Step 17 above cloned sourceBuffer if it aliased
-        //               targetBuffer — so the two never overlap here.)
+        //               targetBuffer â€” so the two never overlap here.)
         if !source_buffer.is_shared_array_buffer() && !target_buffer.is_shared_array_buffer() {
             source_buffer.copy_data_to(
                 &target_buffer,
@@ -493,7 +493,7 @@ fn set_typed_array_from_array_like(
     // 5. Let srcLength be ? LengthOfArrayLike(src).
     let source_length = crate::runtime::abstract_operations::length_of_array_like(vm, &source_object)? as usize;
 
-    // 6. If targetOffset = +∞, throw a RangeError exception.
+    // 6. If targetOffset = +âˆž, throw a RangeError exception.
     if target_offset == f64::INFINITY {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -525,13 +525,13 @@ fn set_typed_array_from_array_like(
 
     // 9. Repeat, while k < srcLength,
     while k < source_length {
-        // a. Let Pk be ! ToString(𝔽(k)).
+        // a. Let Pk be ! ToString(ð”½(k)).
         let property_key = PropertyKey::from_number(k as u64);
 
         // b. Let value be ? Get(src, Pk).
         let value = source_object.get(vm, &property_key)?;
 
-        // c. Let targetIndex be 𝔽(targetOffset + k).
+        // c. Let targetIndex be ð”½(targetOffset + k).
         // NOTE: We verify above that target_offset + source_length is valid, so this cannot fail.
         let target_index = canonical_index_from_double(vm, CanonicalIndexType::Index, target_offset + k as f64).must();
 
@@ -662,7 +662,7 @@ impl TypedArrayPrototype {
             return Ok(Value::UNDEFINED);
         }
 
-        // 5. If relativeIndex ≥ 0, then
+        // 5. If relativeIndex â‰¥ 0, then
         let k = if relative_index >= 0.0 {
             // a. Let k be relativeIndex.
             relative_index
@@ -673,12 +673,12 @@ impl TypedArrayPrototype {
             length + relative_index
         };
 
-        // 7. If k < 0 or k ≥ len, return undefined.
+        // 7. If k < 0 or k â‰¥ len, return undefined.
         if k < 0.0 || k >= length {
             return Ok(Value::UNDEFINED);
         }
 
-        // 8. Return ! Get(O, ! ToString(𝔽(k))).
+        // 8. Return ! Get(O, ! ToString(ð”½(k))).
         Ok(typed_array.get(vm, &PropertyKey::from_number(k as u64)).must())
     }
 
@@ -709,7 +709,7 @@ impl TypedArrayPrototype {
         // 5. Let size be TypedArrayByteLength(taRecord).
         let size = typed_array_byte_length(&typed_array_record);
 
-        // 6. Return 𝔽(size).
+        // 6. Return ð”½(size).
         Ok(index_value(size))
     }
 
@@ -723,7 +723,7 @@ impl TypedArrayPrototype {
         // 4. Let taRecord be MakeTypedArrayWithBufferWitnessRecord(O, seq-cst).
         let typed_array_record = make_typed_array_with_buffer_witness_record(&typed_array, Order::SeqCst);
 
-        // 5. If IsTypedArrayOutOfBounds(taRecord) is true, return +0𝔽.
+        // 5. If IsTypedArrayOutOfBounds(taRecord) is true, return +0ð”½.
         if is_typed_array_out_of_bounds(&typed_array_record) {
             return Ok(Value::from_i32(0));
         }
@@ -731,7 +731,7 @@ impl TypedArrayPrototype {
         // 6. Let offset be O.[[ByteOffset]].
         let offset = typed_array.byte_offset();
 
-        // 7. Return 𝔽(offset).
+        // 7. Return ð”½(offset).
         Ok(index_value(offset))
     }
 
@@ -753,7 +753,7 @@ impl TypedArrayPrototype {
         // 4. Let relativeTarget be ? ToIntegerOrInfinity(target).
         let relative_target = target.to_integer_or_infinity(vm)?;
 
-        // 5. If relativeTarget = -∞, let targetIndex be 0.
+        // 5. If relativeTarget = -âˆž, let targetIndex be 0.
         let target_index = if relative_target == f64::NEG_INFINITY {
             0.0
         }
@@ -769,7 +769,7 @@ impl TypedArrayPrototype {
         // 8. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 9. If relativeStart = -∞, let startIndex be 0.
+        // 9. If relativeStart = -âˆž, let startIndex be 0.
         let start_index = if relative_start == f64::NEG_INFINITY {
             0.0
         }
@@ -789,7 +789,7 @@ impl TypedArrayPrototype {
             end.to_integer_or_infinity(vm)?
         };
 
-        // 13. If relativeEnd = -∞, let endIndex be 0.
+        // 13. If relativeEnd = -âˆž, let endIndex be 0.
         let end_index = if relative_end == f64::NEG_INFINITY {
             0.0
         }
@@ -841,13 +841,13 @@ impl TypedArrayPrototype {
             // i. Let byteOffset be O.[[ByteOffset]].
             let byte_offset = typed_array.byte_offset();
 
-            // j. Let toByteIndex be (targetIndex × elementSize) + byteOffset.
+            // j. Let toByteIndex be (targetIndex Ã— elementSize) + byteOffset.
             let mut to_byte_index = target_index as usize * element_size + byte_offset;
 
-            // k. Let fromByteIndex be (startIndex × elementSize) + byteOffset.
+            // k. Let fromByteIndex be (startIndex Ã— elementSize) + byteOffset.
             let mut from_byte_index = start_index as usize * element_size + byte_offset;
 
-            // l. Let countBytes be count × elementSize.
+            // l. Let countBytes be count Ã— elementSize.
             let mut count_bytes = count as usize * element_size;
 
             if !buffer.is_shared_array_buffer() {
@@ -943,13 +943,13 @@ impl TypedArrayPrototype {
         // 5. Let k be 0.
         // 6. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Let testResult be ToBoolean(? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »)).
+            // c. Let testResult be ToBoolean(? Call(callbackfn, thisArg, Â« kValue, ð”½(k), O Â»)).
             let test_result = call_function_object(
                 vm,
                 callback_function,
@@ -997,7 +997,7 @@ impl TypedArrayPrototype {
         // 6. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 7. If relativeStart = -∞, let k be 0.
+        // 7. If relativeStart = -âˆž, let k be 0.
         let mut k: usize = if relative_start == f64::NEG_INFINITY {
             0
         }
@@ -1017,7 +1017,7 @@ impl TypedArrayPrototype {
             end.to_integer_or_infinity(vm)?
         };
 
-        // 11. If relativeEnd = -∞, let final be 0.
+        // 11. If relativeEnd = -âˆž, let final be 0.
         let mut final_: usize = if relative_end == f64::NEG_INFINITY {
             0
         }
@@ -1044,7 +1044,7 @@ impl TypedArrayPrototype {
         // 17. Set final to min(final, len).
         final_ = final_.min(length);
 
-        // The int32 fast path uses a bulk memcpy — so it's only safe for a non-shared buffer; a shared buffer falls through
+        // The int32 fast path uses a bulk memcpy â€” so it's only safe for a non-shared buffer; a shared buffer falls through
         // to the per-element SetValueInBuffer loop below (a tear-free relaxed-atomic write per element).
         if value.is_int32() && !typed_array.viewed_array_buffer().is_shared_array_buffer() {
             let int_value = value.as_i32();
@@ -1085,7 +1085,7 @@ impl TypedArrayPrototype {
 
         // 18. Repeat, while k < final,
         while k < final_ {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             // b. Perform ! Set(O, Pk, value, true).
             // NB: A CanonicalIndex holds a u32, which indexes every element except those of a view over a wasm
             //     memory64 buffer larger than 4 GiB.
@@ -1128,13 +1128,13 @@ impl TypedArrayPrototype {
         // 7. Let k be 0.
         // 8. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Let selected be ToBoolean(? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »)).
+            // c. Let selected be ToBoolean(? Call(callbackfn, thisArg, Â« kValue, ð”½(k), O Â»)).
             let selected = call_function_object(
                 vm,
                 callback_function,
@@ -1155,7 +1155,7 @@ impl TypedArrayPrototype {
             // e. Set k to k + 1.
         }
 
-        // 9. Let A be ? TypedArraySpeciesCreate(O, « 𝔽(captured) »).
+        // 9. Let A be ? TypedArraySpeciesCreate(O, Â« ð”½(captured) Â»).
         let realm = vm.current_realm().expect("a builtin runs in a realm");
         let filter_array = typed_array_species_create(
             vm,
@@ -1167,7 +1167,7 @@ impl TypedArrayPrototype {
         // 10. Let n be 0.
         // 11. For each element e of kept, do
         for index in 0..kept.len() {
-            // a. Perform ! Set(A, ! ToString(𝔽(n)), e, true).
+            // a. Perform ! Set(A, ! ToString(ð”½(n)), e, true).
             let value = kept.get(index).expect("the index is in bounds");
             filter_array.set(
                 vm,
@@ -1289,13 +1289,13 @@ impl TypedArrayPrototype {
         // 5. Let k be 0.
         // 6. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Perform ? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »).
+            // c. Perform ? Call(callbackfn, thisArg, Â« kValue, ð”½(k), O Â»).
             call_function_object(
                 vm,
                 callback_function,
@@ -1337,17 +1337,17 @@ impl TypedArrayPrototype {
             assert!(n == 0.0);
         }
 
-        // 7. If n = +∞, return false.
+        // 7. If n = +âˆž, return false.
         if n == f64::INFINITY {
             return Ok(Value::FALSE);
         }
-        // 8. Else if n = -∞, set n to 0.
+        // 8. Else if n = -âˆž, set n to 0.
         else if n == f64::NEG_INFINITY {
             n = 0.0;
         }
 
         let mut k: usize;
-        // 9. If n ≥ 0, then
+        // 9. If n â‰¥ 0, then
         if n >= 0.0 {
             // AD-HOC: A fromIndex at or beyond len matches nothing. Return before converting it to an unsigned type.
             if n >= length as f64 {
@@ -1372,7 +1372,7 @@ impl TypedArrayPrototype {
 
         // 11. Repeat, while k < len,
         while k < length {
-            // a. Let elementK be ! Get(O, ! ToString(𝔽(k))).
+            // a. Let elementK be ! Get(O, ! ToString(ð”½(k))).
             let element_k = typed_array.get(vm, &PropertyKey::from_number(k as u64)).must();
 
             // b. If SameValueZero(searchElement, elementK) is true, return true.
@@ -1402,7 +1402,7 @@ impl TypedArrayPrototype {
         // 3. Let len be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // 4. If len = 0, return -1𝔽.
+        // 4. If len = 0, return -1ð”½.
         if length == 0 {
             return Ok(Value::from_i32(-1));
         }
@@ -1415,17 +1415,17 @@ impl TypedArrayPrototype {
             assert!(n == 0.0);
         }
 
-        // 7. If n = +∞, return -1𝔽.
+        // 7. If n = +âˆž, return -1ð”½.
         if n == f64::INFINITY {
             return Ok(Value::from_i32(-1));
         }
-        // 8. Else if n = -∞, set n to 0.
+        // 8. Else if n = -âˆž, set n to 0.
         else if n == f64::NEG_INFINITY {
             n = 0.0;
         }
 
         let mut k: usize;
-        // 9. If n ≥ 0, then
+        // 9. If n â‰¥ 0, then
         if n >= 0.0 {
             // AD-HOC: A fromIndex at or beyond len matches nothing. Return before converting it to an unsigned type.
             if n >= length as f64 {
@@ -1450,15 +1450,15 @@ impl TypedArrayPrototype {
 
         // 11. Repeat, while k < len,
         while k < length {
-            // a. Let kPresent be ! HasProperty(O, ! ToString(𝔽(k))).
+            // a. Let kPresent be ! HasProperty(O, ! ToString(ð”½(k))).
             let k_present = typed_array.has_property(vm, &PropertyKey::from_number(k as u64)).must();
 
             // b. If kPresent is true, then
             if k_present {
-                // i. Let elementK be ! Get(O, ! ToString(𝔽(k))).
+                // i. Let elementK be ! Get(O, ! ToString(ð”½(k))).
                 let element_k = typed_array.get(vm, &PropertyKey::from_number(k as u64)).must();
 
-                // ii. If IsStrictlyEqual(searchElement, elementK) is true, return 𝔽(k).
+                // ii. If IsStrictlyEqual(searchElement, elementK) is true, return ð”½(k).
                 if is_strictly_equal(search_element, element_k) {
                     return Ok(index_value(k));
                 }
@@ -1468,7 +1468,7 @@ impl TypedArrayPrototype {
             k += 1;
         }
 
-        // 12. Return -1𝔽.
+        // 12. Return -1ð”½.
         Ok(Value::from_i32(-1))
     }
 
@@ -1512,7 +1512,7 @@ impl TypedArrayPrototype {
                 builder.append(Utf16View::of_string(&sep));
             }
 
-            // b. Let element be ! Get(O, ! ToString(𝔽(k))).
+            // b. Let element be ! Get(O, ! ToString(ð”½(k))).
             let element = typed_array.get(vm, &PropertyKey::from_number(k as u64)).must();
 
             // c. If element is undefined, let next be the empty String; otherwise, let next be ! ToString(element).
@@ -1574,7 +1574,7 @@ impl TypedArrayPrototype {
         // 3. Let len be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // 4. If len = 0, return -1𝔽.
+        // 4. If len = 0, return -1ð”½.
         if length == 0 {
             return Ok(Value::from_i32(-1));
         }
@@ -1586,12 +1586,12 @@ impl TypedArrayPrototype {
             (length - 1) as f64
         };
 
-        // 6. If n = -∞, return -1𝔽.
+        // 6. If n = -âˆž, return -1ð”½.
         if n == f64::NEG_INFINITY {
             return Ok(Value::from_i32(-1));
         }
 
-        // 7. If n ≥ 0, then
+        // 7. If n â‰¥ 0, then
         let k = if n >= 0.0 {
             // a. Let k be min(n, len - 1).
             n.min((length - 1) as f64) as usize
@@ -1609,19 +1609,19 @@ impl TypedArrayPrototype {
             relative_k as usize
         };
 
-        // 9. Repeat, while k ≥ 0,
+        // 9. Repeat, while k â‰¥ 0,
         for k in (0..=k).rev() {
             let property_key = PropertyKey::from_number(k as u64);
 
-            // a. Let kPresent be ! HasProperty(O, ! ToString(𝔽(k))).
+            // a. Let kPresent be ! HasProperty(O, ! ToString(ð”½(k))).
             let k_present = typed_array.has_property(vm, &property_key).must();
 
             // b. If kPresent is true, then
             if k_present {
-                // i. Let elementK be ! Get(O, ! ToString(𝔽(k))).
+                // i. Let elementK be ! Get(O, ! ToString(ð”½(k))).
                 let element_k = typed_array.get(vm, &property_key).must();
 
-                // ii. If IsStrictlyEqual(searchElement, elementK) is true, return 𝔽(k).
+                // ii. If IsStrictlyEqual(searchElement, elementK) is true, return ð”½(k).
                 if is_strictly_equal(search_element, element_k) {
                     return Ok(index_value(k));
                 }
@@ -1630,7 +1630,7 @@ impl TypedArrayPrototype {
             // c. Set k to k - 1.
         }
 
-        // 10. Return -1𝔽.
+        // 10. Return -1ð”½.
         Ok(Value::from_i32(-1))
     }
 
@@ -1644,7 +1644,7 @@ impl TypedArrayPrototype {
         // 4. Let taRecord be MakeTypedArrayWithBufferWitnessRecord(O, seq-cst).
         let typed_array_record = make_typed_array_with_buffer_witness_record(&typed_array, Order::SeqCst);
 
-        // 5. If IsTypedArrayOutOfBounds(taRecord) is true, return +0𝔽.
+        // 5. If IsTypedArrayOutOfBounds(taRecord) is true, return +0ð”½.
         if is_typed_array_out_of_bounds(&typed_array_record) {
             return Ok(Value::from_i32(0));
         }
@@ -1652,7 +1652,7 @@ impl TypedArrayPrototype {
         // 6. Let length be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // 7. Return 𝔽(length).
+        // 7. Return ð”½(length).
         Ok(index_value(length))
     }
 
@@ -1672,7 +1672,7 @@ impl TypedArrayPrototype {
         // 4. If IsCallable(callbackfn) is false, throw a TypeError exception.
         let callback_function = callback_from_args(vm, "map")?;
 
-        // 5. Let A be ? TypedArraySpeciesCreate(O, « 𝔽(len) »).
+        // 5. Let A be ? TypedArraySpeciesCreate(O, Â« ð”½(len) Â»).
         let realm = vm.current_realm().expect("a builtin runs in a realm");
         let array = typed_array_species_create(
             vm,
@@ -1684,13 +1684,13 @@ impl TypedArrayPrototype {
         // 6. Let k be 0.
         // 7. Repeat, while k < len,
         for k in 0..length as usize {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Let mappedValue be ? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »).
+            // c. Let mappedValue be ? Call(callbackfn, thisArg, Â« kValue, ð”½(k), O Â»).
             let mapped_value = call_function_object(
                 vm,
                 callback_function,
@@ -1742,7 +1742,7 @@ impl TypedArrayPrototype {
         }
         // 9. Else,
         else {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Set accumulator to ! Get(O, Pk).
@@ -1754,13 +1754,13 @@ impl TypedArrayPrototype {
 
         // 10. Repeat, while k < len,
         while k < length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Set accumulator to ? Call(callbackfn, undefined, « accumulator, kValue, 𝔽(k), O »).
+            // c. Set accumulator to ? Call(callbackfn, undefined, Â« accumulator, kValue, ð”½(k), O Â»).
             accumulator = call_function_object(
                 vm,
                 callback_function,
@@ -1811,7 +1811,7 @@ impl TypedArrayPrototype {
         }
         // 9. Else,
         else {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number((end - 1) as u64);
 
             // b. Set accumulator to ! Get(O, Pk).
@@ -1821,15 +1821,15 @@ impl TypedArrayPrototype {
             end -= 1;
         }
 
-        // 10. Repeat, while k ≥ 0,
+        // 10. Repeat, while k â‰¥ 0,
         for k in (0..end).rev() {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Set accumulator to ? Call(callbackfn, undefined, « accumulator, kValue, 𝔽(k), O »).
+            // c. Set accumulator to ? Call(callbackfn, undefined, Â« accumulator, kValue, ð”½(k), O Â»).
             accumulator = call_function_object(
                 vm,
                 callback_function,
@@ -1859,15 +1859,15 @@ impl TypedArrayPrototype {
         let middle = length / 2;
 
         // 5. Let lower be 0.
-        // 6. Repeat, while lower ≠ middle,
+        // 6. Repeat, while lower â‰  middle,
         for lower in 0..middle {
             // a. Let upper be len - lower - 1.
             let upper = length - lower - 1;
 
-            // b. Let upperP be ! ToString(𝔽(upper)).
+            // b. Let upperP be ! ToString(ð”½(upper)).
             let upper_property_key = PropertyKey::from_number(upper as u64);
 
-            // c. Let lowerP be ! ToString(𝔽(lower)).
+            // c. Let lowerP be ! ToString(ð”½(lower)).
             let lower_property_key = PropertyKey::from_number(lower as u64);
 
             // d. Let lowerValue be ! Get(O, lowerP).
@@ -1948,7 +1948,7 @@ impl TypedArrayPrototype {
         // 4. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 5. If relativeStart = -∞, let k be 0.
+        // 5. If relativeStart = -âˆž, let k be 0.
         let mut k: usize = if relative_start == f64::NEG_INFINITY {
             0
         }
@@ -1968,7 +1968,7 @@ impl TypedArrayPrototype {
             end.to_integer_or_infinity(vm)?
         };
 
-        // 9. If relativeEnd is -∞, let final be 0.
+        // 9. If relativeEnd is -âˆž, let final be 0.
         let mut final_: usize = if relative_end == f64::NEG_INFINITY {
             0
         }
@@ -1984,7 +1984,7 @@ impl TypedArrayPrototype {
         // 12. Let count be max(final - k, 0).
         let mut count = final_.saturating_sub(k);
 
-        // 13. Let A be ? TypedArraySpeciesCreate(O, « 𝔽(count) »).
+        // 13. Let A be ? TypedArraySpeciesCreate(O, Â« ð”½(count) Â»).
         let realm = vm.current_realm().expect("a builtin runs in a realm");
         let array = typed_array_species_create(
             vm,
@@ -2041,13 +2041,13 @@ impl TypedArrayPrototype {
                 // v. Let srcByteOffset be O.[[ByteOffset]].
                 let source_byte_offset = typed_array.byte_offset();
 
-                // vi. Let srcByteIndex be (k × elementSize) + srcByteOffset.
+                // vi. Let srcByteIndex be (k Ã— elementSize) + srcByteOffset.
                 let mut source_byte_index = k * element_size + source_byte_offset;
 
                 // vii. Let targetByteIndex be A.[[ByteOffset]].
                 let mut target_byte_index = array.byte_offset();
 
-                // viii. Let limit be targetByteIndex + (count × elementSize).
+                // viii. Let limit be targetByteIndex + (count Ã— elementSize).
                 let limit = target_byte_index + count * element_size;
 
                 // OPTIMIZATION: If the buffers are not detached and not shared, we can do a single bulk copy.
@@ -2102,13 +2102,13 @@ impl TypedArrayPrototype {
 
                 // ii. Repeat, while k < final,
                 while k < final_ {
-                    // 1. Let Pk be ! ToString(𝔽(k)).
+                    // 1. Let Pk be ! ToString(ð”½(k)).
                     let property_key = PropertyKey::from_number(k as u64);
 
                     // 2. Let kValue be ! Get(O, Pk).
                     let value = typed_array.get(vm, &property_key).must();
 
-                    // 3. Perform ! Set(A, ! ToString(𝔽(n)), kValue, true).
+                    // 3. Perform ! Set(A, ! ToString(ð”½(n)), kValue, true).
                     array
                         .set(
                             vm,
@@ -2150,13 +2150,13 @@ impl TypedArrayPrototype {
         // 5. Let k be 0.
         // 6. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. Let kValue be ! Get(O, Pk).
             let value = typed_array.get(vm, &property_key).must();
 
-            // c. Let testResult be ToBoolean(? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »)).
+            // c. Let testResult be ToBoolean(? Call(callbackfn, thisArg, Â« kValue, ð”½(k), O Â»)).
             let test_result = call_function_object(
                 vm,
                 callback_function,
@@ -2210,7 +2210,7 @@ impl TypedArrayPrototype {
         // 8. Let j be 0.
         // 9. Repeat, while j < len,
         for j in 0..length as usize {
-            // a. Perform ! Set(obj, ! ToString(𝔽(j)), sortedList[j], true).
+            // a. Perform ! Set(obj, ! ToString(ð”½(j)), sortedList[j], true).
             typed_array
                 .set(
                     vm,
@@ -2257,7 +2257,7 @@ impl TypedArrayPrototype {
         // 8. Let relativeBegin be ? ToIntegerOrInfinity(begin).
         let relative_begin = begin.to_integer_or_infinity(vm)?;
 
-        // 7. If relativeBegin = -∞, let beginIndex be 0.
+        // 7. If relativeBegin = -âˆž, let beginIndex be 0.
         let begin_index: usize = if relative_begin == f64::NEG_INFINITY {
             0
         }
@@ -2276,7 +2276,7 @@ impl TypedArrayPrototype {
         // 13. Let srcByteOffset be O.[[ByteOffset]].
         let source_byte_offset = typed_array.byte_offset();
 
-        // 14. Let beginByteOffset be srcByteOffset + beginIndex × elementSize.
+        // 14. Let beginByteOffset be srcByteOffset + beginIndex Ã— elementSize.
         let begin_byte_offset = source_byte_offset + begin_index * element_size;
 
         // NB: The arguments live on the stack, where the collector sees them.
@@ -2286,7 +2286,7 @@ impl TypedArrayPrototype {
 
         // 15. If O.[[ArrayLength]] is auto and end is undefined, then
         if typed_array.array_length().is_auto() && end.is_undefined() {
-            // a. Let argumentsList be « buffer, 𝔽(beginByteOffset) ».
+            // a. Let argumentsList be Â« buffer, ð”½(beginByteOffset) Â».
             arguments = [
                 Value::from_object(buffer),
                 index_value(begin_byte_offset),
@@ -2303,7 +2303,7 @@ impl TypedArrayPrototype {
                 end.to_integer_or_infinity(vm)?
             };
 
-            // 11. If relativeEnd = -∞, let endIndex be 0.
+            // 11. If relativeEnd = -âˆž, let endIndex be 0.
             let end_index: usize = if relative_end == f64::NEG_INFINITY {
                 0
             }
@@ -2320,7 +2320,7 @@ impl TypedArrayPrototype {
             let length = end_index.saturating_sub(begin_index);
             new_length = Some(length);
 
-            // f. Let argumentsList be « buffer, 𝔽(beginByteOffset), 𝔽(newLength) ».
+            // f. Let argumentsList be Â« buffer, ð”½(beginByteOffset), ð”½(newLength) Â».
             arguments = [
                 Value::from_object(buffer),
                 index_value(begin_byte_offset),
@@ -2392,7 +2392,7 @@ impl TypedArrayPrototype {
 
             // c. If nextElement is not undefined or null, then
             if !next_element.is_nullish() {
-                // i. Let S be ? ToString(? Invoke(nextElement, "toLocaleString", « locales, options »)).
+                // i. Let S be ? ToString(? Invoke(nextElement, "toLocaleString", Â« locales, options Â»)).
                 let locale_string_value = next_element.invoke(vm, &vm.names.toLocaleString, &[locales, options])?;
                 let locale_string = locale_string_value.to_utf16_string(vm)?;
 
@@ -2427,16 +2427,16 @@ impl TypedArrayPrototype {
         // 3. Let length be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // 4. Let A be ? TypedArrayCreateSameType(O, « 𝔽(length) »).
+        // 4. Let A be ? TypedArrayCreateSameType(O, Â« ð”½(length) Â»).
         let array = typed_array_create_same_type(vm, &typed_array, &[index_value(length)])?;
 
         // 5. Let k be 0.
         // 6. Repeat, while k < length,
         for k in 0..length {
-            // a. Let from be ! ToString(𝔽(length - k - 1)).
+            // a. Let from be ! ToString(ð”½(length - k - 1)).
             let from = PropertyKey::from_number((length - k - 1) as u64);
 
-            // b. Let Pk be ! ToString(𝔽(k)).
+            // b. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // c. Let fromValue be ! Get(O, from).
@@ -2472,7 +2472,7 @@ impl TypedArrayPrototype {
         // 4. Let len be TypedArrayLength(taRecord).
         let length = typed_array_length(&typed_array_record);
 
-        // 5. Let A be ? TypedArrayCreateSameType(O, « 𝔽(len) »).
+        // 5. Let A be ? TypedArrayCreateSameType(O, Â« ð”½(len) Â»).
         let array = typed_array_create_same_type(vm, &typed_array, &[index_value(length)])?;
 
         // 6. NOTE: The following closure performs a numeric comparison rather than the string comparison used in 23.1.3.34.
@@ -2489,7 +2489,7 @@ impl TypedArrayPrototype {
         // 9. Let j be 0.
         // 10. Repeat, while j < len,
         for j in 0..length as usize {
-            // a. Perform ! Set(A, ! ToString(𝔽(j)), sortedList[j], true).
+            // a. Perform ! Set(A, ! ToString(ð”½(j)), sortedList[j], true).
             array
                 .set(
                     vm,
@@ -2542,7 +2542,7 @@ impl TypedArrayPrototype {
         // 4. Let relativeIndex be ? ToIntegerOrInfinity(index).
         let relative_index = index.to_integer_or_infinity(vm)?;
 
-        // 5. If relativeIndex ≥ 0, let actualIndex be relativeIndex.
+        // 5. If relativeIndex â‰¥ 0, let actualIndex be relativeIndex.
         let actual_index = if relative_index >= 0.0 {
             relative_index
         }
@@ -2560,7 +2560,7 @@ impl TypedArrayPrototype {
             value.to_number(vm)?
         };
 
-        // 9. If IsValidIntegerIndex(O, 𝔽(actualIndex)) is false, throw a RangeError exception.
+        // 9. If IsValidIntegerIndex(O, ð”½(actualIndex)) is false, throw a RangeError exception.
         if !is_valid_integer_index(
             &typed_array,
             canonical_index_from_double(vm, CanonicalIndexType::Index, actual_index)?,
@@ -2572,13 +2572,13 @@ impl TypedArrayPrototype {
             );
         }
 
-        // 10. Let A be ? TypedArrayCreateSameType(O, « 𝔽(len) »).
+        // 10. Let A be ? TypedArrayCreateSameType(O, Â« ð”½(len) Â»).
         let array = typed_array_create_same_type(vm, &typed_array, &[index_value(length)])?;
 
         // 11. Let k be 0.
         // 12. Repeat, while k < len,
         for k in 0..length as usize {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // b. If k is actualIndex, let fromValue be numericValue.

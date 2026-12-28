@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -157,7 +157,7 @@ impl PlainMonthDayPrototype {
         // 2. Perform ? RequireInternalSlot(plainMonthDay, [[InitializedTemporalMonthDay]]).
         let plain_month_day = typed_this_plain_month_day(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainMonthDay.[[Calendar]], plainMonthDay.[[ISODate]]).[[Day]]).
+        // 3. Return ð”½(CalendarISOToDate(plainMonthDay.[[Calendar]], plainMonthDay.[[ISODate]]).[[Day]]).
         let day = calendar_iso_to_date(
             Utf16View::of_string(&plain_month_day.calendar()),
             plain_month_day.iso_date(),
@@ -191,7 +191,7 @@ impl PlainMonthDayPrototype {
         // 5. Let fields be ISODateToFields(calendar, plainMonthDay.[[ISODate]], MONTH-DAY).
         let fields = iso_date_to_fields(calendar, plain_month_day.iso_date(), DateType::MonthDay);
 
-        // 6. Let partialMonthDay be ? PrepareCalendarFields(calendar, temporalMonthDayLike, « YEAR, MONTH, MONTH-CODE, DAY », « », PARTIAL).
+        // 6. Let partialMonthDay be ? PrepareCalendarFields(calendar, temporalMonthDayLike, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« Â», PARTIAL).
         let partial_month_day = prepare_calendar_fields(
             vm,
             calendar,
@@ -233,7 +233,7 @@ impl PlainMonthDayPrototype {
         // 3. Set other to ? ToTemporalMonthDay(other).
         let other = to_temporal_month_day(vm, vm.argument(0), Value::UNDEFINED)?;
 
-        // 4. If CompareISODate(plainMonthDay.[[ISODate]], other.[[ISODate]]) ≠ 0, return false.
+        // 4. If CompareISODate(plainMonthDay.[[ISODate]], other.[[ISODate]]) â‰  0, return false.
         if compare_iso_date(plain_month_day.iso_date(), other.iso_date()) != 0 {
             return Ok(Value::from_bool(false));
         }
@@ -335,7 +335,7 @@ impl PlainMonthDayPrototype {
         // 5. Let fields be ISODateToFields(calendar, plainMonthDay.[[ISODate]], MONTH-DAY).
         let fields = iso_date_to_fields(calendar, plain_month_day.iso_date(), DateType::MonthDay);
 
-        // 6. Let inputFields be ? PrepareCalendarFields(calendar, item, « YEAR », « », « »).
+        // 6. Let inputFields be ? PrepareCalendarFields(calendar, item, Â« YEAR Â», Â« Â», Â« Â»).
         let input_fields = prepare_calendar_fields(
             vm,
             calendar,

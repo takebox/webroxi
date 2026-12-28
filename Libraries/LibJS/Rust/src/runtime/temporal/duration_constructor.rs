@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -195,7 +195,7 @@ impl DurationConstructor {
         //    one.[[Seconds]] = two.[[Seconds]], and one.[[Milliseconds]] = two.[[Milliseconds]], and
         //    one.[[Microseconds]] = two.[[Microseconds]], and one.[[Nanoseconds]] = two.[[Nanoseconds]], then
         if one.fields() == two.fields() {
-            // a. Return +0𝔽.
+            // a. Return +0ð”½.
             return Ok(Value::from_i32(0));
         }
 
@@ -248,17 +248,17 @@ impl DurationConstructor {
                 Overflow::Constrain,
             )?;
 
-            // e. If after1 > after2, return 1𝔽.
+            // e. If after1 > after2, return 1ð”½.
             if after1 > after2 {
                 return Ok(Value::from_i32(1));
             }
 
-            // f. If after1 < after2, return -1𝔽.
+            // f. If after1 < after2, return -1ð”½.
             if after1 < after2 {
                 return Ok(Value::from_i32(-1));
             }
 
-            // g. Return +0𝔽.
+            // g. Return +0ð”½.
             return Ok(Value::from_i32(0));
         }
 
@@ -294,7 +294,7 @@ impl DurationConstructor {
         // 16. Let timeDuration2 be ? Add24HourDaysToTimeDuration(duration2.[[Time]], days2).
         let time_duration2 = add_24_hour_days_to_time_duration(vm, &duration2.time, days2)?;
 
-        // 17. Return 𝔽(CompareTimeDuration(timeDuration1, timeDuration2)).
+        // 17. Return ð”½(CompareTimeDuration(timeDuration1, timeDuration2)).
         Ok(Value::from_i32(i32::from(compare_time_duration(
             &time_duration1,
             &time_duration2,

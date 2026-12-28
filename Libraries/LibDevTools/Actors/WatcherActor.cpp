@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -179,7 +179,7 @@ void WatcherActor::handle_message(Message const& message)
                            "document-event"sv,
                            "jstracer-state"sv,
                            "jstracer-trace"sv)) {
-                // These resource types are part of Firefox's Debugger startup sequence. Ladybird either sends them from
+                // These resource types are part of Firefox's Debugger startup sequence. webroxi either sends them from
                 // FrameActor when they happen, or does not produce them yet, so watching them only needs to opt out of
                 // Firefox's legacy listeners.
             }

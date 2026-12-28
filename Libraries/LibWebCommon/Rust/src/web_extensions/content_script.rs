@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -303,7 +303,7 @@ mod tests {
         });
         assert!(!top_level(&script, "https://bank.example/login"));
         assert!(!top_level(&script, "https://bank.example/%6Cogin"));
-        assert!(!top_level(&script, "https://example.com/café"));
+        assert!(!top_level(&script, "https://example.com/cafÃ©"));
         assert!(top_level(&script, "https://example.com/cafe"));
 
         // Globs see the URL without its username and password, which cannot keep an exclude glob from matching.
@@ -516,9 +516,9 @@ mod tests {
         };
 
         // Non-ASCII characters are percent-encoded as in a path.
-        assert!(globs_match("*café*", "https://example.com/caf%C3%A9"));
-        assert!(globs_match("*café*", "https://example.com/café"));
-        assert!(globs_match("*/caf%c3%a9", "https://example.com/café"));
+        assert!(globs_match("*cafÃ©*", "https://example.com/caf%C3%A9"));
+        assert!(globs_match("*cafÃ©*", "https://example.com/cafÃ©"));
+        assert!(globs_match("*/caf%c3%a9", "https://example.com/cafÃ©"));
 
         // A glob may name the default port of the scheme, and a glob without a port matches every port.
         assert!(globs_match("https://bank.example:443/*", "https://bank.example/"));
@@ -531,7 +531,7 @@ mod tests {
         assert!(!globs_match("https://Bank.Example/*", "https://bank.example/"));
         assert!(!globs_match("https://bank.example./*", "https://bank.example./"));
         assert!(globs_match("https://bank.example/*", "https://bank.example./"));
-        assert!(!globs_match("https://bücher.de/*", "https://xn--bcher-kva.de/"));
+        assert!(!globs_match("https://bÃ¼cher.de/*", "https://xn--bcher-kva.de/"));
         assert!(globs_match("https://xn--bcher-kva.de/*", "https://xn--bcher-kva.de/"));
     }
 

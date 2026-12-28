@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -185,7 +185,7 @@ impl IndexedDictionary {
             //     and again would pile up dead tables. Nothing allocates meanwhile, so the elements need no tracing
             //     while they wait outside the table.
             #[cfg_attr(
-                ladybird_gc_lints,
+                webroxi_gc_lints,
                 expect(
                     gc_container_on_stack,
                     reason = "nothing allocates, so nothing collects, until the table holds them again"

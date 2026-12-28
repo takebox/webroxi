@@ -1,9 +1,9 @@
-<!-- Copyright (c) 2026-present, the Ladybird developers. -->
+﻿<!-- Copyright (c) 2026-present, the webroxi developers. -->
 <!-- SPDX-License-Identifier: BSD-2-Clause -->
 
 # Investigating websites with WebDriver
 
-Ladybird's WebDriver service can launch a browser, navigate pages, evaluate
+webroxi's WebDriver service can launch a browser, navigate pages, evaluate
 JavaScript, and capture screenshots. It also accepts `--resource-map` to
 substitute local files for HTTP or HTTPS resources while retaining their URLs.
 
@@ -34,9 +34,9 @@ import time
 from pathlib import Path
 
 build = Path.cwd()
-webdriver = build / "bin/ladybird-driver"
+webdriver = build / "bin/webroxi-driver"
 if not webdriver.is_file():
-    webdriver = build / "bin/Ladybird.app/Contents/MacOS/ladybird-driver"
+    webdriver = build / "bin/webroxi.app/Contents/MacOS/webroxi-driver"
 
 with socket.socket() as listener:
     listener.bind(("127.0.0.1", 0))
@@ -58,7 +58,7 @@ def request(method, path, body=None):
     finally:
         connection.close()
 
-with tempfile.TemporaryDirectory(prefix="ladybird-webdriver-example-") as temporary:
+with tempfile.TemporaryDirectory(prefix="webroxi-webdriver-example-") as temporary:
     root = Path(temporary)
     page = root / "index.html"
     script = root / "probe.js"
@@ -74,8 +74,8 @@ with tempfile.TemporaryDirectory(prefix="ladybird-webdriver-example-") as tempor
     )
     resource_map = root / "resources.json"
     resource_map.write_text(json.dumps({"substitutions": [
-        {"url": "https://ladybird.example/", "file": str(page), "content_type": "text/html"},
-        {"url": "https://ladybird.example/probe.js", "file": str(script), "content_type": "text/javascript"},
+        {"url": "https://webroxi.example/", "file": str(page), "content_type": "text/html"},
+        {"url": "https://webroxi.example/probe.js", "file": str(script), "content_type": "text/javascript"},
     ]}), encoding="utf-8")
 
     with (build / "webdriver-example.log").open("w") as log:
@@ -98,11 +98,11 @@ with tempfile.TemporaryDirectory(prefix="ladybird-webdriver-example-") as tempor
                     time.sleep(0.05)
 
             session = request("POST", "/session", {
-                "capabilities": {"alwaysMatch": {"ladybird:headless": True}}
+                "capabilities": {"alwaysMatch": {"webroxi:headless": True}}
             })["sessionId"]
             endpoint = f"/session/{session}"
             request("POST", endpoint + "/timeouts", {"pageLoad": 30000, "script": 30000})
-            request("POST", endpoint + "/url", {"url": "https://ladybird.example/"})
+            request("POST", endpoint + "/url", {"url": "https://webroxi.example/"})
             result = request("POST", endpoint + "/execute/sync", {
                 "script": "return {url: location.href, text: document.getElementById('result').textContent};",
                 "args": [],
@@ -166,11 +166,11 @@ application event or promise and call the callback supplied as the last script
 argument. Avoid fixed sleeps to decide when a page is ready. The example's short
 startup polling interval only waits for the WebDriver listening socket.
 
-To inspect a visible browser, remove `--headless` and set `ladybird:headless` to
+To inspect a visible browser, remove `--headless` and set `webroxi:headless` to
 `false`. For a browser process waiting for a debugger, add, for example,
-`--debug-process ladybird-render` and allow enough request time to attach. Use
+`--debug-process webroxi-render` and allow enough request time to attach. Use
 `--force-cpu-painting` when investigating differences involving GPU painting.
 
 For authenticated investigations, `--profile-path /absolute/path/to/profile`
 selects a persistent profile. WebDriver otherwise uses its own temporary profile.
-See `./bin/ladybird-driver --help` (or the bundle path above on macOS) for other options.
+See `./bin/webroxi-driver --help` (or the bundle path above on macOS) for other options.

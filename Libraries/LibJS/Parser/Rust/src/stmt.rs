@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -794,7 +794,7 @@ impl<'a: 'k, 'k, U: Unit> Parser<'a, 'k, U> {
         self.cover_error = NONE;
         let init = if await_at != NONE {
             // 14.7.5 The for-in, for-of, and for-await-of Statements, https://tc39.es/ecma262/#sec-for-in-and-for-of-statements
-            // ForInOfStatement : for await ( [lookahead ≠ let] LeftHandSideExpression of AssignmentExpression ) Statement
+            // ForInOfStatement : for await ( [lookahead â‰  let] LeftHandSideExpression of AssignmentExpression ) Statement
             // NB: `async of` at the start of a LeftHandSideExpression is the name `async`.
             self.parse_left_hand_side(false)
         } else {

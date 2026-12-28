@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -145,13 +145,13 @@ impl RelativeTimeFormat {
 impl IntlObject for RelativeTimeFormat {
     // 18.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.RelativeTimeFormat-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « "nu" ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« "nu" Â».
         &["nu"]
     }
 
     // 18.2.3 Internal slots, https://tc39.es/ecma402/#sec-Intl.RelativeTimeFormat-internal-slots
     fn resolution_option_descriptors<'vm>(&self, vm: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « { [[Key]]: "nu", [[Property]]: "numberingSystem" } ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« { [[Key]]: "nu", [[Property]]: "numberingSystem" } Â».
         vec![ResolutionOptionDescriptor::string("nu", &vm.names.numberingSystem)]
     }
 }
@@ -201,7 +201,7 @@ pub fn singular_relative_time_unit(vm: &Vm, unit: Utf16View<'_>) -> ThrowComplet
 
 /// The first steps of PartitionRelativeTimePattern, which FormatRelativeTime performs as well.
 fn validate_relative_time_value_and_unit(vm: &Vm, value: f64, unit: Utf16View<'_>) -> ThrowCompletionOr<TimeUnit> {
-    // 1. If value is NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+    // 1. If value is NaN, +âˆžð”½, or -âˆžð”½, throw a RangeError exception.
     if !value.is_finite() {
         return vm.throw_completion(ErrorKind::RangeError, ErrorType::NumberIsNaNOrInfinity, &[]);
     }
@@ -217,7 +217,7 @@ pub fn partition_relative_time_pattern(
     value: f64,
     unit: Utf16View<'_>,
 ) -> ThrowCompletionOr<Vec<RelativeTimeFormatPartition>> {
-    // 1. If value is NaN, +∞𝔽, or -∞𝔽, throw a RangeError exception.
+    // 1. If value is NaN, +âˆžð”½, or -âˆžð”½, throw a RangeError exception.
     // 2. Let unit be ? SingularRelativeTimeUnit(unit).
     let time_unit = validate_relative_time_value_and_unit(vm, value, unit)?;
 

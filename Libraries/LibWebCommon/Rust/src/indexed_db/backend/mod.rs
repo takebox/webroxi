@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -900,7 +900,7 @@ impl Backend {
                                 name: database.name.clone(),
                                 version: committed_version(database),
                             })
-                            // 4.3.1. If db’s version is 0, then continue.
+                            // 4.3.1. If dbâ€™s version is 0, then continue.
                             .filter(|info| info.version > 0)
                             .collect()
                     })
@@ -1250,11 +1250,11 @@ impl Backend {
         // 10.1. Let openConnections be the set of all connections, except connection, associated with db.
         // 10.2. For each entry of openConnections that does not have its close pending flag set to true,
         //       queue a database task to fire a version change event named versionchange at entry with
-        //       db’s version and version.
+        //       dbâ€™s version and version.
         // https://w3c.github.io/IndexedDB/#delete-a-database
         // 5. Let openConnections be the set of all connections associated with db.
         // 6. For each entry of openConnections that does not have its close pending flag set to true, queue a database
-        //    task to fire a version change event named versionchange at entry with db’s version and null.
+        //    task to fire a version change event named versionchange at entry with dbâ€™s version and null.
         // NB: The agent queues and fires the versionchange events.
         let mut unhandled = HashSet::new();
         for connection in self.other_open_connections(key, except) {
@@ -1345,11 +1345,11 @@ impl Backend {
 
         // https://w3c.github.io/IndexedDB/#open-a-database-connection
         // 10.4. If any of the connections in openConnections are still not closed, queue a database task to fire a
-        //       version change event named blocked at request with db’s version and version.
+        //       version change event named blocked at request with dbâ€™s version and version.
         // 10.5. Wait until all connections in openConnections are closed.
         // https://w3c.github.io/IndexedDB/#delete-a-database
         // 8. If any of the connections in openConnections are still not closed, queue a database task to fire a version
-        //    change event named blocked at request with db’s version and null.
+        //    change event named blocked at request with dbâ€™s version and null.
         // 9. Wait until all connections in openConnections are closed.
         // NB: The agent queues and fires the blocked event.
         let others = self.other_open_connections(key, except);
@@ -1421,17 +1421,17 @@ impl Backend {
     ) {
         self.next_upgrade_transaction_id += 1;
         let transaction = self.next_upgrade_transaction_id;
-        // 1. Let db be connection’s database.
+        // 1. Let db be connectionâ€™s database.
         let database = self.database_mut(&key.0, &key.1).expect("the database exists");
 
         let snapshot = UpgradeSnapshot {
             version: database.version,
             object_stores: database.object_stores.clone(),
         };
-        // 7. Let old version be db’s version.
+        // 7. Let old version be dbâ€™s version.
         let old_version = database.version;
 
-        // 8. Set db’s version to version. This change is considered part of the transaction, and so if the transaction
+        // 8. Set dbâ€™s version to version. This change is considered part of the transaction, and so if the transaction
         //    is aborted, this change is reverted.
         database.version = version;
         let metadata = database.metadata();
@@ -1508,7 +1508,7 @@ impl Backend {
         }
 
         // https://w3c.github.io/IndexedDB/#open-a-database-connection
-        // 10.8. If request’s error is set, run the steps to close a database connection with connection, return a newly
+        // 10.8. If requestâ€™s error is set, run the steps to close a database connection with connection, return a newly
         //       created "AbortError" DOMException and abort these steps.
         self.close_connection(connection);
         self.events.push((
@@ -1736,7 +1736,7 @@ impl Backend {
                 return;
             };
             // https://w3c.github.io/IndexedDB/#asynchronously-execute-a-request
-            // 5.1. Wait until request is the first item in transaction’s request list that is not processed.
+            // 5.1. Wait until request is the first item in transactionâ€™s request list that is not processed.
             // 5.2. Let result be the result of performing operation.
             // NB: The agent creates requests in steps 1 to 4 and processes their results in steps 5.3 to 6.
             let event = match self.perform(client, id, operation) {
@@ -1761,7 +1761,7 @@ impl Backend {
 
         // NB: The agent sets the committing state and waits for requests in steps 1 to 2.2.
         // 2.3. Attempt to write any outstanding changes made by transaction to the database, considering
-        //      transaction’s durability hint.
+        //      transactionâ€™s durability hint.
         // 2.4. If an error occurs while writing the changes to the database, then run abort a transaction with
         //      transaction and an appropriate type for the error, for example a QuotaExceededError or an "UnknownError"
         //      DOMException, and terminate these steps.
@@ -1785,7 +1785,7 @@ impl Backend {
 
     // https://w3c.github.io/IndexedDB/#abort-a-transaction
     fn abort_transaction(&mut self, client: ClientId, id: TransactionId, error: Error) {
-        // 1. If transaction’s state is finished, abort these steps.
+        // 1. If transactionâ€™s state is finished, abort these steps.
         let Some(mut transaction) = self.transactions.remove(&(client, id)) else {
             return;
         };
@@ -2118,10 +2118,10 @@ impl Backend {
             let store = database.store(source.store_name())?;
             // https://w3c.github.io/IndexedDB/#retrieve-a-value-from-an-object-store
             // https://w3c.github.io/IndexedDB/#retrieve-a-key-from-an-object-store
-            // 1. Let record be the first record in store’s list of records whose key is in range, if any.
+            // 1. Let record be the first record in storeâ€™s list of records whose key is in range, if any.
             // https://w3c.github.io/IndexedDB/#retrieve-a-referenced-value-from-an-index
             // https://w3c.github.io/IndexedDB/#retrieve-a-value-from-an-index
-            // 1. Let record be the first record in index’s list of records whose key is in range, if any.
+            // 1. Let record be the first record in indexâ€™s list of records whose key is in range, if any.
             // NB: The agent returns undefined in step 2, deserializes values in step 4, or converts keys in step 3.
             Ok(records_from(store, source, range, false)?
                 .next()
@@ -2129,10 +2129,10 @@ impl Backend {
                     key: key.key().as_ref().clone(),
                     primary_key: referenced.key().as_ref().clone(),
                     // https://w3c.github.io/IndexedDB/#retrieve-a-value-from-an-object-store
-                    // 3. Let serialized be record’s value. If an error occurs while reading the value from the
+                    // 3. Let serialized be recordâ€™s value. If an error occurs while reading the value from the
                     //    underlying storage, return a newly created "NotReadableError" DOMException.
                     // https://w3c.github.io/IndexedDB/#retrieve-a-referenced-value-from-an-index
-                    // 3. Let serialized be record’s referenced value.
+                    // 3. Let serialized be recordâ€™s referenced value.
                     // NB: The agent reports unreadable serialized values in deserialize_a_stored_record().
                     value: store.records.get(referenced).map(|value| value.as_ref().clone()),
                 }))
@@ -2184,22 +2184,22 @@ impl Backend {
                 let mut records: Vec<FoundRecord> = Vec::new();
                 // https://w3c.github.io/IndexedDB/#retrieve-multiple-items-from-an-index
                 // "nextunique", "prevunique":
-                // 3.1. Let rangeRecords be a list containing the index’s list of records whose key is in range.
-                // 3.2. Let rangeRecordsLength be rangeRecords’s size.
+                // 3.1. Let rangeRecords be a list containing the indexâ€™s list of records whose key is in range.
+                // 3.2. Let rangeRecordsLength be rangeRecordsâ€™s size.
                 // 3.3. Let i be 0.
                 // NB: The iterator supplies rangeRecords and i for both unique directions.
                 let mut previous_key: Option<OrderedKey> = None;
                 // https://w3c.github.io/IndexedDB/#retrieve-multiple-items-from-an-object-store
-                // 3. If direction is "next" or "nextunique", set records to the first count of store’s list of
+                // 3. If direction is "next" or "nextunique", set records to the first count of storeâ€™s list of
                 //    records whose key is in range.
-                // 4. If direction is "prev" or "prevunique", set records to the last count of store’s list of
+                // 4. If direction is "prev" or "prevunique", set records to the last count of storeâ€™s list of
                 //    records whose key is in range.
                 // https://w3c.github.io/IndexedDB/#retrieve-multiple-items-from-an-index
                 // 3. Switching on direction:
                 // "next"
-                // 3.1. Set records to the first count of index’s list of records whose key is in range.
+                // 3.1. Set records to the first count of indexâ€™s list of records whose key is in range.
                 // "prev"
-                // 3.1. Set records to the last count of index’s list of records whose key is in range.
+                // 3.1. Set records to the last count of indexâ€™s list of records whose key is in range.
                 for (key, referenced) in records_from(store, &source, &range, reverse)? {
                     // INTEROP: With prevunique and a count, the spec's steps walk forward and prepend, which gives the
                     //          first keys; this gives the last keys first, as the WPT tests expect.
@@ -2208,7 +2208,7 @@ impl Backend {
                     // "nextunique", "prevunique":
                     // 3.4. While i is less than rangeRecordsLength, then:
                     // 3.4.1. Increase i by 1.
-                    // 3.4.2. if record’s size is equal to count, then break.
+                    // 3.4.2. if recordâ€™s size is equal to count, then break.
                     let new_key = !unique || previous_key.as_ref() != Some(key);
                     if new_key && records.len() >= limit {
                         break;
@@ -2250,7 +2250,7 @@ impl Backend {
             // https://w3c.github.io/IndexedDB/#count-the-records-in-a-range
             Operation::Count { source, range } => {
                 let store = database.store(source.store_name())?;
-                // 1. Let count be the number of records, if any, in source’s list of records with key in range.
+                // 1. Let count be the number of records, if any, in sourceâ€™s list of records with key in range.
                 // 2. Return count.
                 // NB: The agent converts the count to a JavaScript number.
                 Ok(OperationResult::Count(
@@ -2314,9 +2314,9 @@ impl Backend {
                         "An object store with this name already exists",
                     ));
                 }
-                // 9. Let store be a new object store in database. Set the created object store’s name to name. If
+                // 9. Let store be a new object store in database. Set the created object storeâ€™s name to name. If
                 //    autoIncrement is true, then the created object store uses a key generator. If keyPath is not null,
-                //    set the created object store’s key path to keyPath.
+                //    set the created object storeâ€™s key path to keyPath.
                 // NB: The agent validates arguments and creates the handle in steps 1 to 8 and 10.
                 let id = database.take_id();
                 database
@@ -2342,7 +2342,7 @@ impl Backend {
                         "An object store with this name already exists",
                     ));
                 }
-                // 9. Set store’s name to name.
+                // 9. Set storeâ€™s name to name.
                 // NB: The agent validates the setter and renames its handle in steps 1 to 8 and 10.
                 database.store_mut(&name)?.name = new_name.clone();
                 for cursor in cursors.values_mut() {
@@ -2372,7 +2372,7 @@ impl Backend {
                         "An index with this name already exists",
                     ));
                 }
-                // 11. Let index be a new index in store. Set index’s name to name, key path to keyPath, unique flag to
+                // 11. Let index be a new index in store. Set indexâ€™s name to name, key path to keyPath, unique flag to
                 //     unique, and multiEntry flag to multiEntry.
                 // NB: The agent validates arguments and updates its handles in steps 1 to 10, 12 and 13.
                 store.indexes.push(Index::new(id, name, key_path, unique, multi_entry));
@@ -2404,7 +2404,7 @@ impl Backend {
                         "An index with this name already exists",
                     ));
                 }
-                // 9. Set index’s name to name.
+                // 9. Set indexâ€™s name to name.
                 // NB: The agent validates the setter and renames its handle in steps 1 to 8 and 10.
                 store
                     .index_mut(&name)

@@ -1,4 +1,4 @@
-// Copyright (c) 2026-present, the Ladybird developers.
+﻿// Copyright (c) 2026-present, the webroxi developers.
 
 // NB: The IPC compiler cannot check that this lists every field of TextEditingCommand. A field left out here
 //     does not cross IPC.

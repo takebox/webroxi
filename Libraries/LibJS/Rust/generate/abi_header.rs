@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -37,7 +37,7 @@ fn configuration() -> cbindgen::Config {
         language: cbindgen::Language::C,
         cpp_compat: true,
         header: Some(
-            "/*\n * Copyright (c) 2026-present, the Ladybird developers.\n *\n * SPDX-License-Identifier: BSD-2-Clause\n */"
+            "/*\n * Copyright (c) 2026-present, the webroxi developers.\n *\n * SPDX-License-Identifier: BSD-2-Clause\n */"
                 .to_string(),
         ),
         include_guard: Some("LIBJS_EMBEDDING_ABI_H".to_string()),

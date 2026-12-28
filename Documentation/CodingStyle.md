@@ -1,4 +1,4 @@
-# Ladybird C++ coding style
+﻿# webroxi C++ coding style
 
 For low-level styling (spaces, parentheses, brace placement, etc), all code should follow the format specified in `.clang-format` in the project root.
 
@@ -9,7 +9,7 @@ See [lint_clang_format.py](../Meta/Linters/lint_clang_format.py) for the version
 See [AdvancedBuildInstructions.md](AdvancedBuildInstructions.md#clang-format-updates) for instructions on how to get an
 up-to-date version if your OS distribution does not ship the correct version.
 
-This document describes the coding style used for C++ code in the Ladybird Browser project. All new code should conform to this style.
+This document describes the coding style used for C++ code in the webroxi Browser project. All new code should conform to this style.
 
 We'll definitely be tweaking and amending this over time, so let's consider it a living document. :)
 
@@ -42,7 +42,7 @@ String MIME_Type();
 
 When implementing spec algorithms and other constructs that a spec explicitly names, prefer closely matching the same names the spec uses, whenever possible.
 
-Given the construct at https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#suffering-from-being-missing which has the literal name _“Suffering from being missing”_ in the spec, for example:
+Given the construct at https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#suffering-from-being-missing which has the literal name _â€œSuffering from being missingâ€_ in the spec, for example:
 
 ###### Right:
 

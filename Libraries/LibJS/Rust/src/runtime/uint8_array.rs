@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -323,7 +323,7 @@ impl Uint8ArrayPrototypeHelpers {
         let written = bytes.len();
 
         // 17. NOTE: FromBase64 does not invoke any user code, so the ArrayBuffer backing into cannot have been detached or shrunk.
-        // 18. Assert: written ≤ byteLength.
+        // 18. Assert: written â‰¤ byteLength.
         assert!(written <= byte_length);
 
         // 19. Perform SetUint8ArrayBytes(into, bytes).
@@ -338,12 +338,12 @@ impl Uint8ArrayPrototypeHelpers {
         // 21. Let resultObject be OrdinaryObjectCreate(%Object.prototype%).
         let result_object = Object::create(vm, realm, Some(realm.object_prototype()));
 
-        // 22. Perform ! CreateDataPropertyOrThrow(resultObject, "read", 𝔽(result.[[Read]])).
+        // 22. Perform ! CreateDataPropertyOrThrow(resultObject, "read", ð”½(result.[[Read]])).
         result_object
             .create_data_property(vm, &vm.names.read, Value::from_f64(result.read as f64), None, None)
             .must();
 
-        // 23. Perform ! CreateDataPropertyOrThrow(resultObject, "written", 𝔽(written)).
+        // 23. Perform ! CreateDataPropertyOrThrow(resultObject, "written", ð”½(written)).
         result_object
             .create_data_property(vm, &vm.names.written, Value::from_f64(written as f64), None, None)
             .must();
@@ -389,7 +389,7 @@ impl Uint8ArrayPrototypeHelpers {
         let written = bytes.len();
 
         // 10. NOTE: FromHex does not invoke any user code, so the ArrayBuffer backing into cannot have been detached or shrunk.
-        // 11. Assert: written ≤ byteLength.
+        // 11. Assert: written â‰¤ byteLength.
         assert!(written <= byte_length);
 
         // 12. Perform SetUint8ArrayBytes(into, bytes).
@@ -404,12 +404,12 @@ impl Uint8ArrayPrototypeHelpers {
         // 14. Let resultObject be OrdinaryObjectCreate(%Object.prototype%).
         let result_object = Object::create(vm, realm, Some(realm.object_prototype()));
 
-        // 15. Perform ! CreateDataPropertyOrThrow(resultObject, "read", 𝔽(result.[[Read]])).
+        // 15. Perform ! CreateDataPropertyOrThrow(resultObject, "read", ð”½(result.[[Read]])).
         result_object
             .create_data_property(vm, &vm.names.read, Value::from_f64(result.read as f64), None, None)
             .must();
 
-        // 16. Perform ! CreateDataPropertyOrThrow(resultObject, "written", 𝔽(written)).
+        // 16. Perform ! CreateDataPropertyOrThrow(resultObject, "written", ð”½(written)).
         result_object
             .create_data_property(vm, &vm.names.written, Value::from_f64(written as f64), None, None)
             .must();
@@ -511,7 +511,7 @@ impl Uint8ArrayPrototypeHelpers {
 
         // 5. For each byte byte of toEncode, do
         for byte in to_encode {
-            // a. Let hex be Number::toString(𝔽(byte), 16).
+            // a. Let hex be Number::toString(ð”½(byte), 16).
             // b. Set hex to StringPad(hex, 2, "0", START).
             // c. Set out to the string-concatenation of out and hex.
             append_lowercase_hex_byte(&mut out, byte);
@@ -559,7 +559,7 @@ pub fn set_uint8_array_bytes(vm: &Vm, into: &TypedArrayBase, bytes: &[u8]) {
         // b. Let byteIndexInBuffer be index + offset.
         let byte_index_in_buffer = index + offset;
 
-        // c. Perform SetValueInBuffer(into.[[ViewedArrayBuffer]], byteIndexInBuffer, uint8, 𝔽(byte), true, unordered).
+        // c. Perform SetValueInBuffer(into.[[ViewedArrayBuffer]], byteIndexInBuffer, uint8, ð”½(byte), true, unordered).
         into.set_value_in_buffer(
             vm,
             byte_index_in_buffer,
@@ -583,7 +583,7 @@ pub fn from_base64(
 ) -> DecodeResult {
     // 3. If maxLength = 0, then
     if max_length == Some(0) {
-        // a. Return the Record { [[Read]]: 0, [[Bytes]]: « », [[Error]]: NONE }.
+        // a. Return the Record { [[Read]]: 0, [[Bytes]]: Â« Â», [[Error]]: NONE }.
         return DecodeResult {
             read: 0,
             bytes: Vec::new(),
@@ -618,7 +618,7 @@ pub fn from_hex(vm: &Vm, string: Utf16View<'_>, max_length: Option<usize>) -> De
     // 4. Let read be 0.
     let mut read = 0;
 
-    // 5. If length modulo 2 ≠ 0, then
+    // 5. If length modulo 2 â‰  0, then
     if !length.is_multiple_of(2) {
         // a. Let error be a newly created SyntaxError object.
         let error = vm

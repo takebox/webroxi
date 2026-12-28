@@ -1,5 +1,5 @@
-{
-  "app-id": "org.ladybird.Ladybird",
+﻿{
+  "app-id": "org.webroxi.webroxi",
   "runtime": "org.kde.Platform",
   "runtime-version": "6.10",
   "sdk": "org.kde.Sdk",
@@ -7,7 +7,7 @@
     "org.freedesktop.Sdk.Extension.llvm20",
     "org.freedesktop.Sdk.Extension.rust-stable"
   ],
-  "command": "ladybird",
+  "command": "webroxi",
   "finish-args": [
     "--device=dri",
     "--device=input",
@@ -497,7 +497,7 @@
       "name": "ffmpeg",
       "buildsystem": "simple",
       "build-commands": [
-        "./configure --prefix=/app --libdir=/app/lib --enable-shared --disable-static --enable-pic --disable-doc --enable-debug --enable-runtime-cpudetect --disable-autodetect --build-suffix=-ladybird --disable-everything --disable-network --disable-ffmpeg --disable-ffplay --disable-ffprobe --enable-avcodec --disable-avdevice --disable-avformat --disable-avfilter --enable-swresample --disable-swscale --enable-libdav1d --enable-libopus --enable-zlib --enable-vulkan --enable-vaapi --enable-libdrm --enable-decoder=vp8,vp9,av1,libdav1d,theora,vorbis,opus,flac,mp3float,pcm_u8,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw --enable-encoder=libopus --enable-hwaccel=vp9_vulkan,av1_vulkan,vp9_vaapi,av1_vaapi --enable-parser=vp8,vp9,av1,mpegaudio --disable-optimizations",
+        "./configure --prefix=/app --libdir=/app/lib --enable-shared --disable-static --enable-pic --disable-doc --enable-debug --enable-runtime-cpudetect --disable-autodetect --build-suffix=-webroxi --disable-everything --disable-network --disable-ffmpeg --disable-ffplay --disable-ffprobe --enable-avcodec --disable-avdevice --disable-avformat --disable-avfilter --enable-swresample --disable-swscale --enable-libdav1d --enable-libopus --enable-zlib --enable-vulkan --enable-vaapi --enable-libdrm --enable-decoder=vp8,vp9,av1,libdav1d,theora,vorbis,opus,flac,mp3float,pcm_u8,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw --enable-encoder=libopus --enable-hwaccel=vp9_vulkan,av1_vulkan,vp9_vaapi,av1_vaapi --enable-parser=vp8,vp9,av1,mpegaudio --disable-optimizations",
         "make -j$(nproc) V=1",
         "make install"
       ],
@@ -510,7 +510,7 @@
         },
         {
           "type": "patch",
-          "path": "../vcpkg/overlay-ports/ffmpeg/0100-ladybird-symbol-version-nodes.patch"
+          "path": "../vcpkg/overlay-ports/ffmpeg/0100-webroxi-symbol-version-nodes.patch"
         },
         {
           "type": "patch",
@@ -573,7 +573,7 @@
       "name": "pdfjs",
       "buildsystem": "simple",
       "build-commands": [
-        "patch -p1 -i 0001-ladybird-embed.patch",
+        "patch -p1 -i 0001-webroxi-embed.patch",
         "install -d /app/share/pdfjs/build /app/share/pdfjs/web/images /app/share/pdfjs/web/wasm /app/share/pdfjs/web/locale/en-US",
         "install -m644 build/*.mjs /app/share/pdfjs/build/",
         "install -m644 web/viewer.html web/viewer.mjs web/viewer.css /app/share/pdfjs/web/",
@@ -598,7 +598,7 @@
         },
         {
           "type": "file",
-          "path": "../vcpkg/overlay-ports/pdfjs/0001-ladybird-embed.patch"
+          "path": "../vcpkg/overlay-ports/pdfjs/0001-webroxi-embed.patch"
         }
       ]
     },
@@ -711,7 +711,7 @@
       ]
     },
     {
-      "name": "Ladybird",
+      "name": "webroxi",
       "buildsystem": "cmake-ninja",
       "sources": [
         {
@@ -742,7 +742,7 @@
           "type": "shell",
           "commands": [
             "# FIXME Is there an easier way to set an absolute path in config-opts?",
-            "echo set\\(LADYBIRD_CACHE_DIR \"$PWD/Caches\" CACHE STRING \\\"\\\"\\) > Cache.cmake",
+            "echo set\\(WEBROXI_CACHE_DIR \"$PWD/Caches\" CACHE STRING \\\"\\\"\\) > Cache.cmake",
             "echo set\\(FETCHCONTENT_SOURCE_DIR_CORROSION \"$PWD/corrosion\" CACHE STRING \\\"\\\"\\) >> Cache.cmake"
           ]
         },
@@ -767,9 +767,9 @@
         "-DCMAKE_BUILD_TYPE=Release",
         "-DCMAKE_C_COMPILER=clang",
         "-DCMAKE_CXX_COMPILER=clang++",
-        "-DLADYBIRD_BASELINE_CPU_TARGET=ON",
-        "-DLADYBIRD_ENABLE_LTO=ON",
-        "-DLADYBIRD_GENERATE_SYMBOL_FILES=ON",
+        "-DWEBROXI_BASELINE_CPU_TARGET=ON",
+        "-DWEBROXI_ENABLE_LTO=ON",
+        "-DWEBROXI_GENERATE_SYMBOL_FILES=ON",
         "-DENABLE_INSTALL_HEADERS=OFF",
         "-DBUILD_TESTING=OFF",
         "-DICU_ROOT=/app"

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -114,7 +114,7 @@ impl DurationFormatPrototype {
         //     c. If v is not undefined, then
         //         i. If there is a Conversion value in the current row, let conversion be that value; else let conversion be empty.
         //         ii. If conversion is number, then
-        //             1. Set v to 𝔽(v).
+        //             1. Set v to ð”½(v).
         // NOTE: This case is for fractionalDigits and is handled separately below.
         //         iv. Perform ! CreateDataPropertyOrThrow(options, p, v).
         let create_string_option = |property: &PropertyKey, value: Value| {

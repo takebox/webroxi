@@ -1,6 +1,6 @@
-include(${CMAKE_CURRENT_LIST_DIR}/utils.cmake)
+﻿include(${CMAKE_CURRENT_LIST_DIR}/utils.cmake)
 
-set(HSTS_PRELOAD_PATH "${LADYBIRD_CACHE_DIR}/HSTSPreload" CACHE PATH "Download location for HSTS preload files")
+set(HSTS_PRELOAD_PATH "${WEBROXI_CACHE_DIR}/HSTSPreload" CACHE PATH "Download location for HSTS preload files")
 set(HSTS_PRELOAD_DATA_URL "https://raw.githubusercontent.com/chromium/chromium/main/net/http/transport_security_state_static.json")
 set(HSTS_PRELOAD_DATA_PATH "${HSTS_PRELOAD_PATH}/transport_security_state_static.json")
 set(HSTS_PRELOAD_DATA_HEADER HSTSPreloadData.h)

@@ -1,4 +1,4 @@
-const enableAutoscroll = document.querySelector("#enable-autoscroll");
+﻿const enableAutoscroll = document.querySelector("#enable-autoscroll");
 const enablePrimaryPaste = document.querySelector("#enable-primary-paste");
 const enablePrimaryPasteGroup = document.querySelector("#enable-primary-paste-group");
 
@@ -22,7 +22,7 @@ const loadSettings = settings => {
 function addChangeHandler(input, name) {
     input.addEventListener("change", () => {
         BROWSING_BEHAVIOR[name] = input.checked;
-        ladybird.sendMessage("setBrowsingBehavior", BROWSING_BEHAVIOR);
+        webroxi.sendMessage("setBrowsingBehavior", BROWSING_BEHAVIOR);
     });
 }
 

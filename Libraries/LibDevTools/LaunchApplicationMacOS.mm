@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -48,7 +48,7 @@ ErrorOr<pid_t> launch_macos_application(StringView bundle_path, Vector<ByteStrin
                                             dispatch_semaphore_signal(semaphore);
                                         }];
 
-        // The completion handler arrives on a queue of its own — so waiting here is safe. LaunchServices answers
+        // The completion handler arrives on a queue of its own â€” so waiting here is safe. LaunchServices answers
         // promptly; the deadline is only so that a launch which never comes back can't wedge the caller for good.
         auto deadline = dispatch_time(DISPATCH_TIME_NOW, 30 * NSEC_PER_SEC);
         if (dispatch_semaphore_wait(semaphore, deadline) != 0)

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -93,10 +93,10 @@ fn validate_atomic_access(
     let length = typed_array_length(typed_array_record);
 
     // 2. Let accessIndex be ? ToIndex(requestIndex).
-    // 3. Assert: accessIndex ≥ 0.
+    // 3. Assert: accessIndex â‰¥ 0.
     let access_index = request_index.to_index(vm)? as usize;
 
-    // 4. If accessIndex ≥ length, throw a RangeError exception.
+    // 4. If accessIndex â‰¥ length, throw a RangeError exception.
     if access_index >= length {
         return vm.throw_completion(
             ErrorKind::RangeError,
@@ -114,7 +114,7 @@ fn validate_atomic_access(
     // 7. Let offset be typedArray.[[ByteOffset]].
     let offset = typed_array.byte_offset();
 
-    // 8. Return (accessIndex × elementSize) + offset.
+    // 8. Return (accessIndex Ã— elementSize) + offset.
     Ok((access_index * element_size) + offset)
 }
 
@@ -149,15 +149,15 @@ fn revalidate_atomic_access(
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::BufferOutOfBounds, &[&"TypedArray"]);
     }
 
-    // 4. Assert: byteIndexInBuffer ≥ typedArray.[[ByteOffset]].
+    // 4. Assert: byteIndexInBuffer â‰¥ typedArray.[[ByteOffset]].
     assert!(byte_index_in_buffer >= typed_array.byte_offset());
 
-    // 5. If byteIndexInBuffer ≥ taRecord.[[CachedBufferByteLength]], throw a RangeError exception.
+    // 5. If byteIndexInBuffer â‰¥ taRecord.[[CachedBufferByteLength]], throw a RangeError exception.
     // AD-HOC: The spec step strictly only bounds-checks the element's first byte. A length-tracking element whose start
     //         is in bounds but end is past a buffer shrunk during argument coercion would otherwise reach the buffer
     //         accessors and read/write out of bounds, violating their sufficient-bytes assertion. Bound-check the whole
     //         element instead. That aligns with what V8, JSC, and SpiderMonkey already are all also functionally doing.
-    //         (The OOB access from #10759 isn’t reproducible in any of those engines.)
+    //         (The OOB access from #10759 isnâ€™t reproducible in any of those engines.)
     //         https://github.com/tc39/ecma262/issues/3924
     let buffer_byte_length = typed_array_record.cached_buffer_byte_length.length();
     if byte_index_in_buffer + typed_array.element_size() > buffer_byte_length {
@@ -214,15 +214,15 @@ fn do_wait(
     // 8. Let timeoutNumber be ? ToNumber(timeout).
     let timeout_number = timeout_value.to_number(vm)?;
 
-    // 9. If timeoutNumber is either NaN or +∞𝔽, let realTimeout be +∞.
+    // 9. If timeoutNumber is either NaN or +âˆžð”½, let realTimeout be +âˆž.
     let timeout = if timeout_number.is_nan() || timeout_number.is_positive_infinity() {
         f64::INFINITY
     }
-    // 10. Else if timeoutNumber is -∞𝔽, let realTimeout be 0.
+    // 10. Else if timeoutNumber is -âˆžð”½, let realTimeout be 0.
     else if timeout_number.is_negative_infinity() {
         0.0
     }
-    // 11. Else, let realTimeout be max(ℝ(timeoutNumber), 0).
+    // 11. Else, let realTimeout be max(â„(timeoutNumber), 0).
     else {
         timeout_number.as_f64().max(0.0)
     };
@@ -243,8 +243,8 @@ fn do_wait(
         ));
     }
 
-    // t is in milliseconds. Convert to nanoseconds in floating point — so sub-millisecond timeouts survive, and guard
-    // the cast: A value too large for i64 nanoseconds (or a non-finite t) means an infinite wait — rather than the UB
+    // t is in milliseconds. Convert to nanoseconds in floating point â€” so sub-millisecond timeouts survive, and guard
+    // the cast: A value too large for i64 nanoseconds (or a non-finite t) means an infinite wait â€” rather than the UB
     // of an out-of-range double-to-integer conversion.
     let mut wait_timeout = None;
     if timeout.is_finite() {
@@ -286,7 +286,7 @@ fn atomic_read_modify_write(
     let value_to_set = if typed_array.content_type() == ContentType::BigInt {
         Value::from_bigint(value.to_bigint(vm)?)
     }
-    // 3. Otherwise, let v be 𝔽(? ToIntegerOrInfinity(value)).
+    // 3. Otherwise, let v be ð”½(? ToIntegerOrInfinity(value)).
     else {
         Value::from_f64(value.to_integer_or_infinity(vm)?)
     };
@@ -383,9 +383,9 @@ impl AtomicsObject {
         // 5. Else,
         else {
             (
-                // a. Let expected be 𝔽(? ToIntegerOrInfinity(expectedValue)).
+                // a. Let expected be ð”½(? ToIntegerOrInfinity(expectedValue)).
                 Value::from_f64(expected_value.to_integer_or_infinity(vm)?),
-                // b. Let replacement be 𝔽(? ToIntegerOrInfinity(replacementValue)).
+                // b. Let replacement be ð”½(? ToIntegerOrInfinity(replacementValue)).
                 Value::from_f64(replacement_value.to_integer_or_infinity(vm)?),
             )
         };
@@ -422,7 +422,7 @@ impl AtomicsObject {
         //        i. Store the individual bytes of replacementBytes into block, starting at block[byteIndexInBuffer].
         // AD-HOC: A single sequentially-consistent compare-exchange on the live block implements both branches: for a
         //         shared block, it's the required atomic operation (step 12.a); for a non-shared block, there's no
-        //         concurrency — so it's equivalent to the plain read-compare-store (steps 13.a-b).
+        //         concurrency â€” so it's equivalent to the plain read-compare-store (steps 13.a-b).
         let mut raw_bytes_read =
             buffer.atomic_compare_exchange(byte_index_in_buffer, element_size, expected_bytes, replacement_bytes);
 
@@ -486,7 +486,7 @@ impl AtomicsObject {
 
         // 2. If count is undefined, then
         let count = if count_value.is_undefined() {
-            // a. Let c be +∞.
+            // a. Let c be +âˆž.
             f64::INFINITY
         }
         // 3. Else,
@@ -501,7 +501,7 @@ impl AtomicsObject {
         // 4. Let buffer be typedArray.[[ViewedArrayBuffer]].
         let buffer = typed_array.viewed_array_buffer();
 
-        // 6. If IsSharedArrayBuffer(buffer) is false, return +0𝔽.
+        // 6. If IsSharedArrayBuffer(buffer) is false, return +0ð”½.
         if !buffer.is_shared_array_buffer() {
             return Ok(Value::from_i32(0));
         }
@@ -516,7 +516,7 @@ impl AtomicsObject {
         };
         let woken = buffer.atomic_notify(byte_index_in_buffer, max_count);
 
-        // 16. Return 𝔽(n).
+        // 16. Return ð”½(n).
         Ok(Value::from_f64(woken as f64))
     }
 
@@ -549,7 +549,7 @@ impl AtomicsObject {
         if typed_array.content_type() == ContentType::BigInt {
             value = Value::from_bigint(value.to_bigint(vm)?);
         }
-        // 3. Otherwise, let v be 𝔽(? ToIntegerOrInfinity(value)).
+        // 3. Otherwise, let v be ð”½(? ToIntegerOrInfinity(value)).
         else {
             value = Value::from_f64(value.to_integer_or_infinity(vm)?);
         }

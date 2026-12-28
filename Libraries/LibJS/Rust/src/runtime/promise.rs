@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -64,7 +64,7 @@ pub fn promise_resolve(vm: &Vm, constructor: Gc<Object>, value: Value) -> ThrowC
     // 2. Let promiseCapability be ? NewPromiseCapability(C).
     let promise_capability = new_promise_capability(vm, Value::from_object(constructor))?;
 
-    // 3. Perform ? Call(promiseCapability.[[Resolve]], undefined, « x »).
+    // 3. Perform ? Call(promiseCapability.[[Resolve]], undefined, Â« x Â»).
     call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[value])?;
 
     // 4. Return promiseCapability.[[Promise]].
@@ -185,7 +185,7 @@ pub fn safe_promise_resolve(
 ) -> ThrowCompletionOr<Value> {
     // 1. If RequiresDeferredPromiseResolution(resolution) is false, then
     if !requires_deferred_promise_resolution(vm, resolution) {
-        // a. Return ? Call(promiseCapability.[[Resolve]], undefined, « resolution »).
+        // a. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« resolution Â»).
         return call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[resolution]);
     }
 
@@ -204,10 +204,10 @@ pub fn safe_promise_resolve(
         Ok(Value::UNDEFINED)
     });
 
-    // 4. Let deferredThen be CreateBuiltinFunction(deferredSteps, 0, "", « »).
+    // 4. Let deferredThen be CreateBuiltinFunction(deferredSteps, 0, "", Â« Â»).
     // 5. Let wrapper be OrdinaryObjectCreate(null).
     // 6. Perform ! CreateDataPropertyOrThrow(wrapper, "then", deferredThen).
-    // 7. Return ? Call(promiseCapability.[[Resolve]], undefined, « wrapper »).
+    // 7. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« wrapper Â»).
     // AD-HOC: Resolving promise with wrapper marks promiseCapability as already resolved and enqueues a job that
     //         performs deferredSteps. We do both directly, because an embedder may resolve a promise outside of script,
     //         where there is no current realm and HostMakeJobCallback has no state to capture.
@@ -370,7 +370,7 @@ impl Promise {
 
         // 2. Let stepsResolve be the algorithm steps defined in Promise Resolve Functions.
         // 3. Let lengthResolve be the number of non-optional parameters of the function definition in Promise Resolve Functions.
-        // 4. Let resolve be CreateBuiltinFunction(stepsResolve, lengthResolve, "", « [[Promise]], [[AlreadyResolved]] »).
+        // 4. Let resolve be CreateBuiltinFunction(stepsResolve, lengthResolve, "", Â« [[Promise]], [[AlreadyResolved]] Â»).
         // 5. Set resolve.[[Promise]] to promise.
         // 6. Set resolve.[[AlreadyResolved]] to alreadyResolved.
 
@@ -379,7 +379,7 @@ impl Promise {
 
         // 7. Let stepsReject be the algorithm steps defined in Promise Reject Functions.
         // 8. Let lengthReject be the number of non-optional parameters of the function definition in Promise Reject Functions.
-        // 9. Let reject be CreateBuiltinFunction(stepsReject, lengthReject, "", « [[Promise]], [[AlreadyResolved]] »).
+        // 9. Let reject be CreateBuiltinFunction(stepsReject, lengthReject, "", Â« [[Promise]], [[AlreadyResolved]] Â»).
         // 10. Set reject.[[Promise]] to promise.
         // 11. Set reject.[[AlreadyResolved]] to alreadyResolved.
 

@@ -1,4 +1,4 @@
-const showFeedbackButtonGroup = document.querySelector("#show-feedback-button-group");
+﻿const showFeedbackButtonGroup = document.querySelector("#show-feedback-button-group");
 const showFeedbackButton = document.querySelector("#show-feedback-button");
 const crashModes = [...document.querySelectorAll("input[name=crash-report-sending]")];
 const crashReportsWaitingGroup = document.querySelector("#crash-reports-waiting-group");
@@ -22,14 +22,14 @@ function loadSettings(settings) {
 }
 
 showFeedbackButton.addEventListener("change", () => {
-    ladybird.sendMessage("setConfigVariable", {
+    webroxi.sendMessage("setConfigVariable", {
         name: "ui.toolbar.show_feedback_button",
         value: showFeedbackButton.checked,
     });
 });
 
 crashModes.forEach(mode => {
-    mode.addEventListener("change", () => ladybird.sendMessage("setCrashReportSending", mode.value));
+    mode.addEventListener("change", () => webroxi.sendMessage("setCrashReportSending", mode.value));
 });
 
 document.querySelector("#review-crash-reports").addEventListener("click", () => {
@@ -38,11 +38,11 @@ document.querySelector("#review-crash-reports").addEventListener("click", () => 
 
 document.querySelector("#open-crash-reports").addEventListener("click", () => {
     crashReportsStatus.hidden = true;
-    ladybird.sendMessage("showCrashReports");
+    webroxi.sendMessage("showCrashReports");
 });
 
 document.addEventListener("WebUILoaded", () => {
-    ladybird.sendMessage("loadCrashReportsWaiting");
+    webroxi.sendMessage("loadCrashReportsWaiting");
 });
 
 document.addEventListener("WebUIMessage", event => {

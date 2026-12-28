@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <title>Crash Reports</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/about-pages/webui.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/about-pages/webui.css" />
         <style>
             body {
                 max-width: 728px;
@@ -352,7 +352,7 @@
                     <pre class="report-text hidden"></pre>
                     <div class="report-footer">
                         <span class="report-included">
-                            Crash details, Ladybird version and the kind of system it runs on.
+                            Crash details, webroxi version and the kind of system it runs on.
                             <button class="report-show">Show report</button>
                         </span>
                         <button class="quiet-button report-delete">Delete</button>
@@ -410,7 +410,7 @@
                 const when = describeTime(group.lastCrashedAt);
                 if (group.names.length === 1) return when;
                 if (!when) return `${group.names.length} times`;
-                return `${group.names.length} times · last ${when.charAt(0).toLowerCase()}${when.slice(1)}`;
+                return `${group.names.length} times Â· last ${when.charAt(0).toLowerCase()}${when.slice(1)}`;
             }
 
             function tickedWebsites(card) {
@@ -489,16 +489,16 @@
                     toggle.setAttribute("aria-expanded", card.classList.contains("expanded"));
                 });
                 card.querySelectorAll(".report-delete").forEach(button => {
-                    button.addEventListener("click", () => ladybird.sendMessage("deleteReports", group().names));
+                    button.addEventListener("click", () => webroxi.sendMessage("deleteReports", group().names));
                 });
                 card.querySelectorAll(".report-send").forEach(button => {
                     button.addEventListener("click", () => {
-                        ladybird.sendMessage("sendReports", reportsToSend(group(), card));
+                        webroxi.sendMessage("sendReports", reportsToSend(group(), card));
                     });
                 });
                 showButton.addEventListener("click", () => {
                     if (reportText.classList.contains("hidden")) {
-                        ladybird.sendMessage("showReport", group().names[0]);
+                        webroxi.sendMessage("showReport", group().names[0]);
                     } else {
                         reportText.classList.add("hidden");
                         showButton.textContent = "Show report";
@@ -520,7 +520,7 @@
                 reportTextNote.classList.toggle("hidden", reportIsHidden || group.names.length === 1);
 
                 const status = card.querySelector(".report-status");
-                status.textContent = group.isSending ? "Sending…" : group.couldNotSend ? "Couldn’t send" : "";
+                status.textContent = group.isSending ? "Sendingâ€¦" : group.couldNotSend ? "Couldnâ€™t send" : "";
                 status.classList.toggle("failed", !group.isSending && group.couldNotSend);
 
                 card.querySelectorAll(".report-delete, .report-send").forEach(button => {
@@ -566,7 +566,7 @@
 
             deleteAllButton.addEventListener("click", () => {
                 const idle = groups.filter(group => !group.isSending);
-                ladybird.sendMessage(
+                webroxi.sendMessage(
                     "deleteReports",
                     idle.flatMap(group => group.names)
                 );
@@ -574,7 +574,7 @@
 
             sendAllButton.addEventListener("click", () => {
                 const idle = groups.filter(group => !group.isSending);
-                ladybird.sendMessage(
+                webroxi.sendMessage(
                     "sendReports",
                     idle.flatMap(group => reportsToSend(group, cards.get(group.id)))
                 );
@@ -600,10 +600,10 @@
 
             // The times on the page age, and a report can be answered from a crashed tab's own screen.
             document.addEventListener("visibilitychange", () => {
-                if (!document.hidden) ladybird.sendMessage("loadReports");
+                if (!document.hidden) webroxi.sendMessage("loadReports");
             });
 
-            document.addEventListener("WebUILoaded", () => ladybird.sendMessage("loadReports"));
+            document.addEventListener("WebUILoaded", () => webroxi.sendMessage("loadReports"));
         </script>
     </body>
 </html>

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -226,7 +226,7 @@ pub fn interpret_iso_date_time_offset(
 
         // c. If matchBehaviour is MATCH-MINUTES, then
         if match_behavior == MatchBehavior::MatchMinutes {
-            // i. Let roundedCandidateNanoseconds be RoundNumberToIncrement(candidateOffset, 60 × 10**9, HALF-EXPAND).
+            // i. Let roundedCandidateNanoseconds be RoundNumberToIncrement(candidateOffset, 60 Ã— 10**9, HALF-EXPAND).
             let rounded_candidate_nanoseconds =
                 round_big_number_to_increment(&candidate_offset, &NANOSECONDS_PER_MINUTE, RoundingMode::HalfExpand);
 
@@ -314,7 +314,7 @@ pub fn to_temporal_zoned_date_time(vm: &Vm, item: Value, options: Value) -> Thro
         // b. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(item).
         calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // c. Let fields be ? PrepareCalendarFields(calendar, item, « YEAR, MONTH, MONTH-CODE, DAY », « HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET, TIME-ZONE », « TIME-ZONE »).
+        // c. Let fields be ? PrepareCalendarFields(calendar, item, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND, OFFSET, TIME-ZONE Â», Â« TIME-ZONE Â»).
         let mut fields = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -376,7 +376,7 @@ pub fn to_temporal_zoned_date_time(vm: &Vm, item: Value, options: Value) -> Thro
             );
         }
 
-        // b. Let result be ? ParseISODateTime(item, « TemporalDateTimeString[+Zoned] »).
+        // b. Let result be ? ParseISODateTime(item, Â« TemporalDateTimeString[+Zoned] Â»).
         let item_string = item.as_string().utf16_string();
         let result = parse_iso_date_time(
             vm,
@@ -513,7 +513,7 @@ pub fn create_temporal_zoned_date_time(
     // 2. If newTarget is not present, set newTarget to %Temporal.ZonedDateTime%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_zoned_date_time_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.ZonedDateTime.prototype%", « [[InitializedTemporalZonedDateTime]], [[EpochNanoseconds]], [[TimeZone]], [[Calendar]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.ZonedDateTime.prototype%", Â« [[InitializedTemporalZonedDateTime]], [[EpochNanoseconds]], [[TimeZone]], [[Calendar]] Â»).
     // 4. Set object.[[EpochNanoseconds]] to epochNanoseconds.
     // 5. Set object.[[TimeZone]] to timeZone.
     // 6. Set object.[[Calendar]] to calendar.
@@ -700,9 +700,9 @@ pub fn difference_zoned_date_time(
 
     let mut intermediate_date_time = ISODateTime::default();
 
-    // 11. Repeat, while dayCorrection ≤ maxDayCorrection and success is false,
+    // 11. Repeat, while dayCorrection â‰¤ maxDayCorrection and success is false,
     while day_correction <= max_day_correction && !success {
-        // a. Let intermediateDate be AddDaysToISODate(endDateTime.[[ISODate]], dayCorrection × sign).
+        // a. Let intermediateDate be AddDaysToISODate(endDateTime.[[ISODate]], dayCorrection Ã— sign).
         let intermediate_date = add_days_to_iso_date(end_date_time.iso_date, day_correction * sign);
 
         // b. Let intermediateDateTime be CombineISODateAndTimeRecord(intermediateDate, startDateTime.[[Time]]).
@@ -718,7 +718,7 @@ pub fn difference_zoned_date_time(
         // e. Let timeSign be TimeDurationSign(timeDuration).
         let time_sign = f64::from(time_duration_sign(&time_duration));
 
-        // f. If sign ≠ timeSign, then
+        // f. If sign â‰  timeSign, then
         if sign != time_sign {
             // i. Set success to true.
             success = true;
@@ -857,7 +857,7 @@ pub fn difference_temporal_zoned_date_time(
     // 3. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATETIME, « », NANOSECOND, HOUR).
+    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATETIME, Â« Â», NANOSECOND, HOUR).
     let settings = get_difference_settings(
         vm,
         operation,

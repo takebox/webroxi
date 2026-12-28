@@ -1,4 +1,4 @@
-name: Push notes
+﻿name: Push notes
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v7.0.1

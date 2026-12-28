@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -55,14 +55,14 @@ pub const UTC_TIME_ZONE: &str = "UTC";
 
 // 11.1.2 GetISOPartsFromEpoch ( epochNanoseconds ), https://tc39.es/proposal-temporal/#sec-temporal-getisopartsfromepoch
 pub fn get_iso_parts_from_epoch(epoch_nanoseconds: &SignedBigInteger) -> ISODateTime {
-    // 1. Assert: IsValidEpochNanoseconds(ℤ(epochNanoseconds)) is true.
+    // 1. Assert: IsValidEpochNanoseconds(â„¤(epochNanoseconds)) is true.
     assert!(is_valid_epoch_nanoseconds(epoch_nanoseconds));
 
     // 2. Let remainderNs be epochNanoseconds modulo 10**6.
     let remainder_nanoseconds = big_modulo(epoch_nanoseconds, &NANOSECONDS_PER_MILLISECOND);
     let remainder_nanoseconds_value = big_int_algorithms::to_double(&remainder_nanoseconds);
 
-    // 3. Let epochMilliseconds be 𝔽((epochNanoseconds - remainderNs) / 10**6).
+    // 3. Let epochMilliseconds be ð”½((epochNanoseconds - remainderNs) / 10**6).
     let epoch_milliseconds =
         big_int_algorithms::to_double(&((epoch_nanoseconds - &remainder_nanoseconds) / &*NANOSECONDS_PER_MILLISECOND));
 
@@ -75,16 +75,16 @@ pub fn get_iso_parts_from_epoch(epoch_nanoseconds: &SignedBigInteger) -> ISODate
     // 6. Let day be EpochTimeToDate(epochMilliseconds).
     let day = epoch_time_to_date(epoch_milliseconds);
 
-    // 7. Let hour be ℝ(HourFromTime(epochMilliseconds)).
+    // 7. Let hour be â„(HourFromTime(epochMilliseconds)).
     let hour = hour_from_time(epoch_milliseconds);
 
-    // 8. Let minute be ℝ(MinFromTime(epochMilliseconds)).
+    // 8. Let minute be â„(MinFromTime(epochMilliseconds)).
     let minute = min_from_time(epoch_milliseconds);
 
-    // 9. Let second be ℝ(SecFromTime(epochMilliseconds)).
+    // 9. Let second be â„(SecFromTime(epochMilliseconds)).
     let second = sec_from_time(epoch_milliseconds);
 
-    // 10. Let millisecond be ℝ(msFromTime(epochMilliseconds)).
+    // 10. Let millisecond be â„(msFromTime(epochMilliseconds)).
     let millisecond = ms_from_time(epoch_milliseconds);
 
     // 11. Let microsecond be floor(remainderNs / 1000).
@@ -173,7 +173,7 @@ pub fn get_named_time_zone_previous_transition(
 
 // 11.1.5 FormatOffsetTimeZoneIdentifier ( offsetMinutes [ , style ] ), https://tc39.es/proposal-temporal/#sec-temporal-formatoffsettimezoneidentifier
 pub fn format_offset_time_zone_identifier(offset_minutes: i64, style: Option<TimeStyle>) -> String {
-    // 1. If offsetMinutes ≥ 0, let sign be the code unit 0x002B (PLUS SIGN); else, let sign be the code unit 0x002D (HYPHEN-MINUS).
+    // 1. If offsetMinutes â‰¥ 0, let sign be the code unit 0x002B (PLUS SIGN); else, let sign be the code unit 0x002D (HYPHEN-MINUS).
     let sign = if offset_minutes >= 0 { '+' } else { '-' };
 
     // 2. Let absoluteMinutes be abs(offsetMinutes).
@@ -194,16 +194,16 @@ pub fn format_offset_time_zone_identifier(offset_minutes: i64, style: Option<Tim
 
 // 11.1.6 FormatUTCOffsetNanoseconds ( offsetNanoseconds ), https://tc39.es/proposal-temporal/#sec-temporal-formatutcoffsetnanoseconds
 pub fn format_utc_offset_nanoseconds(offset_nanoseconds: i64) -> String {
-    // 1. If offsetNanoseconds ≥ 0, let sign be the code unit 0x002B (PLUS SIGN); else, let sign be the code unit 0x002D (HYPHEN-MINUS).
+    // 1. If offsetNanoseconds â‰¥ 0, let sign be the code unit 0x002B (PLUS SIGN); else, let sign be the code unit 0x002D (HYPHEN-MINUS).
     let sign = if offset_nanoseconds >= 0 { '+' } else { '-' };
 
     // 2. Let absoluteNanoseconds be abs(offsetNanoseconds).
     let absolute_nanoseconds = offset_nanoseconds.unsigned_abs() as f64;
 
-    // 3. Let hour be floor(absoluteNanoseconds / (3600 × 10**9)).
+    // 3. Let hour be floor(absoluteNanoseconds / (3600 Ã— 10**9)).
     let hour = (absolute_nanoseconds / 3_600_000_000_000.0).floor();
 
-    // 4. Let minute be floor(absoluteNanoseconds / (60 × 10**9)) modulo 60.
+    // 4. Let minute be floor(absoluteNanoseconds / (60 Ã— 10**9)) modulo 60.
     let minute = modulo((absolute_nanoseconds / 60_000_000_000.0).floor(), 60.0);
 
     // 5. Let second be floor(absoluteNanoseconds / 10**9) modulo 60.
@@ -235,11 +235,11 @@ pub fn format_utc_offset_nanoseconds(offset_nanoseconds: i64) -> String {
 
 // 11.1.7 FormatDateTimeUTCOffsetRounded ( offsetNanoseconds ), https://tc39.es/proposal-temporal/#sec-temporal-formatdatetimeutcoffsetrounded
 pub fn format_date_time_utc_offset_rounded(offset_nanoseconds: i64) -> String {
-    // 1. Set offsetNanoseconds to RoundNumberToIncrement(offsetNanoseconds, 60 × 10**9, HALF-EXPAND).
+    // 1. Set offsetNanoseconds to RoundNumberToIncrement(offsetNanoseconds, 60 Ã— 10**9, HALF-EXPAND).
     let offset_nanoseconds_value =
         round_number_to_increment(offset_nanoseconds as f64, 60_000_000_000, RoundingMode::HalfExpand);
 
-    // 2. Let offsetMinutes be offsetNanoseconds / (60 × 10**9).
+    // 2. Let offsetMinutes be offsetNanoseconds / (60 Ã— 10**9).
     let offset_minutes = offset_nanoseconds_value / 60_000_000_000.0;
 
     // 3. Assert: offsetMinutes is an integer.
@@ -315,7 +315,7 @@ pub fn get_offset_nanoseconds_for(time_zone: Utf16View<'_>, epoch_nanoseconds: &
     // 1. Let parseResult be ! ParseTimeZoneIdentifier(timeZone).
     let parse_result = parse_time_zone_identifier(time_zone);
 
-    // 2. If parseResult.[[OffsetMinutes]] is not empty, return parseResult.[[OffsetMinutes]] × (60 × 10**9).
+    // 2. If parseResult.[[OffsetMinutes]] is not empty, return parseResult.[[OffsetMinutes]] Ã— (60 Ã— 10**9).
     if let Some(offset_minutes) = parse_result.offset_minutes {
         return offset_minutes * 60_000_000_000;
     }
@@ -332,7 +332,7 @@ pub fn get_iso_date_time_for(time_zone: Utf16View<'_>, epoch_nanoseconds: &Signe
     // 1. Let offsetNanoseconds be GetOffsetNanosecondsFor(timeZone, epochNs).
     let offset_nanoseconds = get_offset_nanoseconds_for(time_zone, epoch_nanoseconds);
 
-    // 2. Let result be GetISOPartsFromEpoch(ℝ(epochNs)).
+    // 2. Let result be GetISOPartsFromEpoch(â„(epochNs)).
     let result = get_iso_parts_from_epoch(epoch_nanoseconds);
 
     // 3. Return BalanceISODateTime(result.[[ISODate]].[[Year]], result.[[ISODate]].[[Month]], result.[[ISODate]].[[Day]], result.[[Time]].[[Hour]], result.[[Time]].[[Minute]], result.[[Time]].[[Second]], result.[[Time]].[[Millisecond]], result.[[Time]].[[Microsecond]], result.[[Time]].[[Nanosecond]] + offsetNanoseconds).
@@ -379,7 +379,7 @@ pub fn disambiguate_possible_epoch_nanoseconds(
         return Ok(possible_epoch_ns.swap_remove(0));
     }
 
-    // 3. If n ≠ 0, then
+    // 3. If n â‰  0, then
     if n != 0 {
         // a. If disambiguation is either EARLIER or COMPATIBLE, return possibleEpochNs[0].
         if disambiguation == Disambiguation::Earlier || disambiguation == Disambiguation::Compatible {
@@ -436,7 +436,7 @@ pub fn disambiguate_possible_epoch_nanoseconds(
     // 14. Let nanoseconds be offsetAfter - offsetBefore.
     let nanoseconds = offset_after - offset_before;
 
-    // 15. Assert: abs(nanoseconds) ≤ nsPerDay.
+    // 15. Assert: abs(nanoseconds) â‰¤ nsPerDay.
 
     // 16. If disambiguation is EARLIER, then
     if disambiguation == Disambiguation::Earlier {
@@ -483,7 +483,7 @@ pub fn disambiguate_possible_epoch_nanoseconds(
     // 23. Set n to the number of elements in possibleEpochNs.
     let n = possible_epoch_ns.len();
 
-    // 24. Assert: n ≠ 0.
+    // 24. Assert: n â‰  0.
     assert!(n != 0);
 
     // 25. Return possibleEpochNs[n - 1].
@@ -520,7 +520,7 @@ pub fn get_possible_epoch_nanoseconds(
         // c. Let epochNanoseconds be GetUTCEpochNanoseconds(balanced).
         let epoch_nanoseconds = get_utc_epoch_nanoseconds(&balanced);
 
-        // d. Let possibleEpochNanoseconds be « epochNanoseconds ».
+        // d. Let possibleEpochNanoseconds be Â« epochNanoseconds Â».
         vec![epoch_nanoseconds]
     }
     // 3. Else,
@@ -703,7 +703,7 @@ pub fn parse_time_zone_identifier_from_parse_result(parse_result: &ParseResult<'
     // 6. Let offsetNanoseconds be ! ParseDateTimeUTCOffset(CodePointsToString(offset)).
     let offset_nanoseconds = parse_date_time_utc_offset_from_parse_result(time_zone_offset);
 
-    // 7. Let offsetMinutes be offsetNanoseconds / (60 × 10**9).
+    // 7. Let offsetMinutes be offsetNanoseconds / (60 Ã— 10**9).
     let offset_minutes = offset_nanoseconds / 60_000_000_000.0;
 
     // 8. Return Time Zone Identifier Parse Record { [[Name]]: empty, [[OffsetMinutes]]: offsetMinutes }.

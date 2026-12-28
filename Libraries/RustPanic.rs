@@ -1,12 +1,12 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 #[cfg(not(test))]
 unsafe extern "C" {
-    fn ladybird_rust_panic(
+    fn webroxi_rust_panic(
         message: *const u8,
         message_length: usize,
         filename: *const u8,
@@ -15,10 +15,10 @@ unsafe extern "C" {
         column: u32,
         is_panicking: extern "C" fn() -> bool,
     );
-    fn ladybird_rust_panic_hook_returned();
+    fn webroxi_rust_panic_hook_returned();
     #[cfg(panic = "abort")]
-    fn ladybird_rust_panic_may_abort();
-    fn ladybird_rust_panic_will_abort();
+    fn webroxi_rust_panic_may_abort();
+    fn webroxi_rust_panic_will_abort();
 }
 
 #[cfg(not(test))]
@@ -28,7 +28,7 @@ extern "C" fn is_panicking() -> bool {
 }
 
 #[cfg(not(test))]
-#[unsafe(export_name = concat!("ladybird_init_rust_panic_", env!("CARGO_PKG_NAME")))]
+#[unsafe(export_name = concat!("webroxi_init_rust_panic_", env!("CARGO_PKG_NAME")))]
 pub(crate) extern "C" fn initialize() {
     static INITIALIZE: std::sync::Once = std::sync::Once::new();
     INITIALIZE.call_once(|| {
@@ -45,7 +45,7 @@ pub(crate) extern "C" fn initialize() {
             });
             // SAFETY: The bridge copies these borrowed strings before returning.
             unsafe {
-                ladybird_rust_panic(
+                webroxi_rust_panic(
                     message.as_ptr(),
                     message.len(),
                     filename.as_ptr(),
@@ -60,12 +60,12 @@ pub(crate) extern "C" fn initialize() {
             #[cfg(panic = "abort")]
             // SAFETY: The bridge only reads the message stored above.
             unsafe {
-                ladybird_rust_panic_may_abort();
+                webroxi_rust_panic_may_abort();
             }
             previous(info);
             // SAFETY: The bridge only updates its own per-thread state.
             unsafe {
-                ladybird_rust_panic_hook_returned();
+                webroxi_rust_panic_hook_returned();
             }
         }));
     });
@@ -79,7 +79,7 @@ pub fn abort_on_panic<F: FnOnce() -> R, R>(f: F) -> R {
             // Unwinding has ended, so explicitly mark this panic as fatal.
             #[cfg(not(test))]
             unsafe {
-                ladybird_rust_panic_will_abort();
+                webroxi_rust_panic_will_abort();
             }
             std::process::abort();
         }

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -474,7 +474,7 @@ pub fn canonicalize_locale_list(vm: &Vm, locales: Value) -> ThrowCompletionOr<Ve
 
     // 3. If Type(locales) is String or Type(locales) is Object and locales has an [[InitializedLocale]] internal slot, then
     let object: Gc<Object> = if locales.is_string() || as_locale(locales).is_some() {
-        // a. Let O be CreateArrayFromList(« locales »).
+        // a. Let O be CreateArrayFromList(Â« locales Â»).
         Array::create_from(vm, realm, &[locales]).upcast()
     }
     // 4. Else,
@@ -594,7 +594,7 @@ pub fn lookup_matching_locale_by_prefix(requested_locales: &[Utf16String]) -> Op
             //     occurrence of "-"; else let pos be 0.
             let mut position = find_last_hyphen(prefix).unwrap_or(0);
 
-            // iii. Repeat, while pos ≥ 2 and the substring of prefix from pos - 2 to pos - 1 is "-",
+            // iii. Repeat, while pos â‰¥ 2 and the substring of prefix from pos - 2 to pos - 1 is "-",
             while position >= 2 && prefix.code_unit_at(position - 2) == u16::from(b'-') {
                 // 1. Set pos to pos - 2.
                 position -= 2;
@@ -669,7 +669,7 @@ fn available_keyword_values(locale: Utf16View<'_>, key: &str) -> Vec<LocaleKey> 
 
     if key == "hc" {
         // https://tc39.es/ecma402/#sec-intl.datetimeformat-internal-slots
-        // [[LocaleData]].[[<locale>]].[[hc]] must be « null, "h11", "h12", "h23", "h24" ».
+        // [[LocaleData]].[[<locale>]].[[hc]] must be Â« null, "h11", "h12", "h23", "h24" Â».
         result.push(LocaleKey::Empty);
     }
 
@@ -901,7 +901,7 @@ pub fn resolve_options(
         get_options_object(vm, options_value)?
     };
 
-    // 4. Let matcher be ? GetOption(options, "localeMatcher", STRING, « "lookup", "best fit" », "best fit").
+    // 4. Let matcher be ? GetOption(options, "localeMatcher", STRING, Â« "lookup", "best fit" Â», "best fit").
     let matcher = get_option(
         vm,
         &options,
@@ -981,7 +981,7 @@ pub fn filter_locales(
     // 1. Set options to ? CoerceOptionsToObject(options).
     let options = coerce_options_to_object(vm, options_value)?;
 
-    // 2. Let matcher be ? GetOption(options, "localeMatcher", string, « "lookup", "best fit" », "best fit").
+    // 2. Let matcher be ? GetOption(options, "localeMatcher", string, Â« "lookup", "best fit" Â», "best fit").
     let matcher = get_option(
         vm,
         &options,
@@ -1000,12 +1000,12 @@ pub fn filter_locales(
 
         // a. If matcher is "lookup", then
         let match_ = if matcher.as_string().utf16_string_view() == "lookup" {
-            // i. Let match be LookupMatchingLocaleByPrefix(availableLocales, « locale »).
+            // i. Let match be LookupMatchingLocaleByPrefix(availableLocales, Â« locale Â»).
             lookup_matching_locale_by_prefix(locale_list)
         }
         // b. Else,
         else {
-            // i. Let match be LookupMatchingLocaleByBestFit(availableLocales, « locale »).
+            // i. Let match be LookupMatchingLocaleByBestFit(availableLocales, Â« locale Â»).
             lookup_matching_locale_by_best_fit(locale_list)
         };
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -135,12 +135,12 @@ impl Array {
         // 2. If proto is not present, set proto to %Array.prototype%.
         let prototype = prototype.unwrap_or_else(|| realm.intrinsics().array_prototype(vm));
 
-        // 3. Let A be MakeBasicObject(« [[Prototype]], [[Extensible]] »).
+        // 3. Let A be MakeBasicObject(Â« [[Prototype]], [[Extensible]] Â»).
         // 4. Set A.[[Prototype]] to proto.
         // 5. Set A.[[DefineOwnProperty]] as specified in 10.4.2.1.
         let array = allocate_object(vm, |_| Self::new(vm, realm, prototype));
 
-        // 6. Perform ! OrdinaryDefineOwnProperty(A, "length", PropertyDescriptor { [[Value]]: 𝔽(length), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: false }).
+        // 6. Perform ! OrdinaryDefineOwnProperty(A, "length", PropertyDescriptor { [[Value]]: ð”½(length), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: false }).
         // OPTIMIZATION: The length of an array is the size of its indexed storage, and a new array's length is already
         //               writable, so this only sets that size.
         array.set_indexed_array_like_size(length as usize);
@@ -182,7 +182,7 @@ impl Array {
 
         // 2. Let n be 0.
         // 3. For each element e of elements, do
-        // a. Perform ! CreateDataPropertyOrThrow(array, ! ToString(𝔽(n)), e).
+        // a. Perform ! CreateDataPropertyOrThrow(array, ! ToString(ð”½(n)), e).
         // b. Set n to n + 1.
         // OPTIMIZATION: These are consecutive default data properties, so initialize the packed
         //               indexed storage in one allocation instead of defining them individually.
@@ -248,7 +248,7 @@ impl Array {
         // 8. Assert: IsDataDescriptor(oldLenDesc) is true.
         // 9. Assert: oldLenDesc.[[Configurable]] is false.
         // 10. Let oldLen be oldLenDesc.[[Value]].
-        // 11. If newLen ≥ oldLen, then
+        // 11. If newLen â‰¥ oldLen, then
         // a. Return ! OrdinaryDefineOwnProperty(A, "length", newLenDesc).
         // 12. If oldLenDesc.[[Writable]] is false, return false.
         // NOTE: Handled by step 16
@@ -296,7 +296,7 @@ impl Array {
         // 17. For each own property key P of A that is an array index, whose numeric value is greater than or equal to newLen, in descending numeric index order, do
         // a. Let deleteSucceeded be ! A.[[Delete]](P).
         // b. If deleteSucceeded is false, then
-        // i. Set newLenDesc.[[Value]] to ! ToUint32(P) + 1𝔽.
+        // i. Set newLenDesc.[[Value]] to ! ToUint32(P) + 1ð”½.
         let success = self.set_indexed_array_like_size(new_length);
 
         // ii. If newWritable is false, set newLenDesc.[[Writable]] to false.
@@ -448,7 +448,7 @@ impl Array {
             // e. Assert: oldLen is a non-negative integral Number.
             // f. Let index be ! ToUint32(P).
 
-            // g. If index ≥ oldLen and oldLenDesc.[[Writable]] is false, return false.
+            // g. If index â‰¥ oldLen and oldLenDesc.[[Writable]] is false, return false.
             if property_key.as_number() >= array.indexed_array_like_size() && !array.length_is_writable() {
                 return Ok(false);
             }
@@ -481,8 +481,8 @@ impl Array {
                 return Ok(false);
             }
 
-            // j. If index ≥ oldLen, then
-            // i. Set oldLenDesc.[[Value]] to index + 1𝔽.
+            // j. If index â‰¥ oldLen, then
+            // i. Set oldLenDesc.[[Value]] to index + 1ð”½.
             // ii. Set succeeded to ! OrdinaryDefineOwnProperty(A, "length", oldLenDesc).
             // iii. Assert: succeeded is true.
 
@@ -549,7 +549,7 @@ pub fn sort_indexed_properties<'vm>(
     // 2. Let k be 0.
     // 3. Repeat, while k < len,
     for k in 0..length {
-        // a. Let Pk be ! ToString(𝔽(k)).
+        // a. Let Pk be ! ToString(ð”½(k)).
         let property_key = PropertyKey::from_number(k);
 
         // b. If holes is skip-holes, then
@@ -615,28 +615,28 @@ pub fn compare_array_elements(
     y: Value,
     comparefn: Option<Gc<FunctionObject>>,
 ) -> ThrowCompletionOr<f64> {
-    // 1. If x and y are both undefined, return +0𝔽.
+    // 1. If x and y are both undefined, return +0ð”½.
     if x.is_undefined() && y.is_undefined() {
         return Ok(0.0);
     }
 
-    // 2. If x is undefined, return 1𝔽.
+    // 2. If x is undefined, return 1ð”½.
     if x.is_undefined() {
         return Ok(1.0);
     }
 
-    // 3. If y is undefined, return -1𝔽.
+    // 3. If y is undefined, return -1ð”½.
     if y.is_undefined() {
         return Ok(-1.0);
     }
 
     // 4. If comparefn is not undefined, then
     if let Some(comparefn) = comparefn {
-        // a. Let v be ? ToNumber(? Call(comparefn, undefined, « x, y »)).
+        // a. Let v be ? ToNumber(? Call(comparefn, undefined, Â« x, y Â»)).
         let value = call_function_object(vm, comparefn, Value::UNDEFINED, &[x, y])?;
         let value_number = value.to_number(vm)?;
 
-        // b. If v is NaN, return +0𝔽.
+        // b. If v is NaN, return +0ð”½.
         if value_number.is_nan() {
             return Ok(0.0);
         }
@@ -666,7 +666,7 @@ pub fn compare_array_elements(
     // 7. Let xSmaller be ! IsLessThan(xString, yString, true).
     let x_smaller = is_less_than(vm, Value::from_string(x_string), Value::from_string(y_string), true).must();
 
-    // 8. If xSmaller is true, return -1𝔽.
+    // 8. If xSmaller is true, return -1ð”½.
     if x_smaller == TriState::True {
         return Ok(-1.0);
     }
@@ -674,12 +674,12 @@ pub fn compare_array_elements(
     // 9. Let ySmaller be ! IsLessThan(yString, xString, true).
     let y_smaller = is_less_than(vm, Value::from_string(y_string), Value::from_string(x_string), true).must();
 
-    // 10. If ySmaller is true, return 1𝔽.
+    // 10. If ySmaller is true, return 1ð”½.
     if y_smaller == TriState::True {
         return Ok(1.0);
     }
 
-    // 11. Return +0𝔽.
+    // 11. Return +0ð”½.
     Ok(0.0)
 }
 

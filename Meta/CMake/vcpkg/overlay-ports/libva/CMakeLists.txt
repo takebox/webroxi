@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.25)
-project(libva-ladybird LANGUAGES C)
+﻿cmake_minimum_required(VERSION 3.25)
+project(libva-webroxi LANGUAGES C)
 
 file(READ "${LIBVA_SOURCE_DIR}/meson.build" meson_build)
 foreach(part major minor micro)
@@ -46,12 +46,12 @@ list(TRANSFORM headers PREPEND "${LIBVA_SOURCE_DIR}/va/")
 list(APPEND headers "${generated_include_dir}/va/va_drm.h" "${generated_include_dir}/va/va_version.h")
 install(FILES ${headers} DESTINATION include/va)
 
-add_library(va-ladybird forward.c)
-target_include_directories(va-ladybird PRIVATE "${LIBVA_SOURCE_DIR}" "${generated_include_dir}")
+add_library(va-webroxi forward.c)
+target_include_directories(va-webroxi PRIVATE "${LIBVA_SOURCE_DIR}" "${generated_include_dir}")
 find_package(Threads REQUIRED)
-target_link_libraries(va-ladybird PRIVATE ${CMAKE_DL_LIBS} Threads::Threads)
-set_target_properties(va-ladybird PROPERTIES C_VISIBILITY_PRESET hidden POSITION_INDEPENDENT_CODE ON)
-install(TARGETS va-ladybird LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
+target_link_libraries(va-webroxi PRIVATE ${CMAKE_DL_LIBS} Threads::Threads)
+set_target_properties(va-webroxi PROPERTIES C_VISIBILITY_PRESET hidden POSITION_INDEPENDENT_CODE ON)
+install(TARGETS va-webroxi LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
 
 # FFmpeg finds libva and libva-drm by these names, and both are this library.
 foreach(module libva libva-drm)

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -92,7 +92,7 @@ impl SetConstructor {
         let realm = vm.current_realm().expect("a constructor runs in a realm");
         let iterable = vm.argument(0);
 
-        // 2. Let set be ? OrdinaryCreateFromConstructor(NewTarget, "%Set.prototype%", « [[SetData]] »).
+        // 2. Let set be ? OrdinaryCreateFromConstructor(NewTarget, "%Set.prototype%", Â« [[SetData]] Â»).
         let set = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -128,7 +128,7 @@ impl SetConstructor {
         get_iterator_values(vm, iterable, |next| {
             // a. Let next be ? IteratorStepValue(iteratorRecord).
             // b. If next is DONE, return set.
-            // c. Let status be Completion(Call(adder, set, « nextValue »)).
+            // c. Let status be Completion(Call(adder, set, Â« nextValue Â»)).
             // d. IfAbruptCloseIterator(status, iteratorRecord).
             if adder_is_intrinsic {
                 set.set_add(vm, canonicalize_keyed_collection_key(next));

@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -19,7 +19,7 @@ namespace Web::ContentSecurityPolicy::Directives {
 
 // https://w3c.github.io/webappsec-csp/#directives
 // Each policy contains an ordered set of directives (its directive set), each of which controls a specific behavior.
-// The directives defined in this document are described in detail in § 6 Content Security Policy Directives.
+// The directives defined in this document are described in detail in Â§ 6 Content Security Policy Directives.
 class WEBCOMMON_API Directive {
 public:
     using NavigationType = Directives::NavigationType;

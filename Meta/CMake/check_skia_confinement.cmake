@@ -1,13 +1,13 @@
-# Only the Compositor process links Skia. ladybird_check_skia_confinement() walks the link dependencies of the given
+﻿# Only the Compositor process links Skia. webroxi_check_skia_confinement() walks the link dependencies of the given
 # targets, through the shared libraries that they load and the static libraries that they take in, and fails the
 # configuration if any of them reaches Skia.
 
-function(_ladybird_skia_link_path target chain output)
-    get_property(visited GLOBAL PROPERTY _LADYBIRD_SKIA_CHECK_VISITED)
+function(_webroxi_skia_link_path target chain output)
+    get_property(visited GLOBAL PROPERTY _WEBROXI_SKIA_CHECK_VISITED)
     if ("${target}" IN_LIST visited)
         return()
     endif()
-    set_property(GLOBAL APPEND PROPERTY _LADYBIRD_SKIA_CHECK_VISITED "${target}")
+    set_property(GLOBAL APPEND PROPERTY _WEBROXI_SKIA_CHECK_VISITED "${target}")
 
     get_target_property(aliased_target "${target}" ALIASED_TARGET)
     if (aliased_target)
@@ -38,7 +38,7 @@ function(_ladybird_skia_link_path target chain output)
         if (dependency MATCHES "^\\$<" OR NOT TARGET "${dependency}")
             continue()
         endif()
-        _ladybird_skia_link_path("${dependency}" "${chain} -> ${dependency}" found_chain)
+        _webroxi_skia_link_path("${dependency}" "${chain} -> ${dependency}" found_chain)
         if (found_chain)
             set("${output}" "${found_chain}" PARENT_SCOPE)
             return()
@@ -46,13 +46,13 @@ function(_ladybird_skia_link_path target chain output)
     endforeach()
 endfunction()
 
-function(ladybird_check_skia_confinement)
+function(webroxi_check_skia_confinement)
     foreach (target IN LISTS ARGN)
         if (NOT TARGET "${target}")
             continue()
         endif()
-        set_property(GLOBAL PROPERTY _LADYBIRD_SKIA_CHECK_VISITED "")
-        _ladybird_skia_link_path("${target}" "${target}" chain)
+        set_property(GLOBAL PROPERTY _WEBROXI_SKIA_CHECK_VISITED "")
+        _webroxi_skia_link_path("${target}" "${target}" chain)
         if (chain)
             message(FATAL_ERROR "Only the Compositor may link Skia, but ${target} reaches it: ${chain}")
         endif()

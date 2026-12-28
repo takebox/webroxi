@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -346,10 +346,10 @@ FFmpegVulkanVideoDecoderImplementation::~FFmpegVulkanVideoDecoderImplementation(
 
 void FFmpegVulkanVideoDecoderImplementation::configure_codec_context(AVCodecContext& codec_context)
 {
-#ifdef AV_HWACCEL_FLAG_LADYBIRD_CLEAR_UNUSED_REF_FRAME_MVS
+#ifdef AV_HWACCEL_FLAG_WEBROXI_CLEAR_UNUSED_REF_FRAME_MVS
     // Only the bundled FFmpeg decodes AV1, and it is patched to know this flag.
     if (codec_id() == CodecID::AV1 && !PlatformFeatures::ProcessFeatures::the().is_enabled(PlatformFeatures::Feature::VulkanVideoBundledFFmpegAV1KeepSequenceHeaderEnableRefMVsFlag))
-        codec_context.hwaccel_flags |= AV_HWACCEL_FLAG_LADYBIRD_CLEAR_UNUSED_REF_FRAME_MVS;
+        codec_context.hwaccel_flags |= AV_HWACCEL_FLAG_WEBROXI_CLEAR_UNUSED_REF_FRAME_MVS;
 #else
     (void)codec_context;
 #endif
@@ -641,7 +641,7 @@ private:
 
 }
 
-#ifdef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifdef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 
 }
 

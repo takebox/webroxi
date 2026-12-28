@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -220,7 +220,7 @@ impl Reference {
         if self.is_unresolvable() {
             // a. If V.[[Strict]] is true, throw a ReferenceError exception.
             // AD-HOC: Other engines store the value if the global object has the property by then. Microsoft Entra
-            //         relies on that: https://github.com/LadybirdBrowser/ladybird/issues/17687
+            //         relies on that: https://github.com/webroxiBrowser/webroxi/issues/17687
             //         A broader change to the spec is proposed, but not agreed on yet:
             //         https://github.com/tc39/ecma262/pull/2205
             if self.strict == Strict::Yes {

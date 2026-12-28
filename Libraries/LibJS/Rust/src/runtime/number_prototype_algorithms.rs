@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -182,7 +182,7 @@ fn compute_to_fixed_scaled_integer(number: f64, fraction_digits: u32) -> BigUint
     quotient
 }
 
-// OPTIMIZATION: For f ≤ 27, 5^f fits in a u64, so binary_significand * 5^f fits in 116 bits, and n can be computed exactly
+// OPTIMIZATION: For f â‰¤ 27, 5^f fits in a u64, so binary_significand * 5^f fits in 116 bits, and n can be computed exactly
 //               with 128-bit arithmetic instead of arbitrary-precision integers. Returns None when n doesn't
 //               fit in a u64, or when the double is large enough to need a left shift; the caller falls back to
 //               compute_to_fixed_scaled_integer() in those cases.
@@ -211,7 +211,7 @@ fn try_compute_to_fixed_scaled_integer_in_u64(number: f64, fraction_digits: u32)
     }
 
     // n = round(numerator / 2^shift), picking the larger integer on a tie. Since numerator < 2^116, n is 0 whenever
-    // shift ≥ 117. Otherwise, adding one at the bit below the cut and then dropping it rounds ties upward.
+    // shift â‰¥ 117. Otherwise, adding one at the bit below the cut and then dropping it rounds ties upward.
     let shift = binary_scale.unsigned_abs();
     if shift >= 117 {
         return Some(0);
@@ -238,7 +238,7 @@ pub fn to_exponential(number: f64, fraction_digits: Option<u32>) -> String {
 
     let mut fraction_digit_count = fraction_digits.unwrap_or(0);
 
-    // 6. Set x to ℝ(x).
+    // 6. Set x to â„(x).
     let mut number = number;
 
     // 7. Let s be the empty String.
@@ -270,8 +270,8 @@ pub fn to_exponential(number: f64, fraction_digits: Option<u32>) -> String {
 
         // a. If fractionDigits is not undefined, then
         if fraction_digits.is_some() {
-            // i. Let e and n be integers such that 10^f ≤ n < 10^(f+1) and for which n × 10^(e-f) - x is as close to
-            //    zero as possible. If there are two such sets of e and n, pick the e and n for which n × 10^(e-f) is
+            // i. Let e and n be integers such that 10^f â‰¤ n < 10^(f+1) and for which n Ã— 10^(e-f) - x is as close to
+            //    zero as possible. If there are two such sets of e and n, pick the e and n for which n Ã— 10^(e-f) is
             //    larger.
             let result = compute_significand_and_exponent_with_precision(number, fraction_digit_count as i32 + 1);
 
@@ -280,7 +280,7 @@ pub fn to_exponential(number: f64, fraction_digits: Option<u32>) -> String {
         }
         // b. Else,
         else {
-            // i. Let e, n, and f be integers such that f ≥ 0, 10^f ≤ n < 10^(f+1), 𝔽(n × 10^(e-f)) is 𝔽(x), and f is
+            // i. Let e, n, and f be integers such that f â‰¥ 0, 10^f â‰¤ n < 10^(f+1), ð”½(n Ã— 10^(e-f)) is ð”½(x), and f is
             //    as small as possible. Note that the decimal representation of n has f + 1 digits, n is not divisible
             //    by 10, and the least significant digit of n is not necessarily uniquely determined by these criteria.
             let result = convert_to_decimal_exponential_form(number);
@@ -294,7 +294,7 @@ pub fn to_exponential(number: f64, fraction_digits: Option<u32>) -> String {
         number_string = significand.to_str_radix(10);
     }
 
-    // 11. If f ≠ 0, then
+    // 11. If f â‰  0, then
     if fraction_digit_count != 0 {
         // a. Let a be the first code unit of m.
         // b. Let b be the other f code units of m.
@@ -320,13 +320,13 @@ pub fn to_exponential(number: f64, fraction_digits: Option<u32>) -> String {
 }
 
 /// 21.1.3.3 Number.prototype.toFixed ( fractionDigits ), https://tc39.es/ecma262/#sec-number.prototype.tofixed
-/// Steps 7-12, for a finite x and an f of at most 100. Returns None for step 10, where x ≥ 10^21 and the result is
+/// Steps 7-12, for a finite x and an f of at most 100. Returns None for step 10, where x â‰¥ 10^21 and the result is
 /// ToString of the original x.
 pub fn to_fixed(number: f64, fraction_digits: u32) -> Option<FixedPointString> {
     debug_assert!(number.is_finite());
     debug_assert!(fraction_digits <= 100);
 
-    // 7. Set x to ℝ(x).
+    // 7. Set x to â„(x).
     let mut number = number;
 
     // 8. Let s be the empty String.
@@ -338,8 +338,8 @@ pub fn to_fixed(number: f64, fraction_digits: u32) -> Option<FixedPointString> {
         number = -number;
     }
 
-    // 10. If x ≥ 10^21, then
-    //     a. Let m be ! ToString(𝔽(x)).
+    // 10. If x â‰¥ 10^21, then
+    //     a. Let m be ! ToString(ð”½(x)).
     if number >= 1e+21 {
         return None;
     }
@@ -347,9 +347,9 @@ pub fn to_fixed(number: f64, fraction_digits: u32) -> Option<FixedPointString> {
     // 11. Else,
     //     a. Let n be an integer for which n / (10^f) - x is as close to zero as possible. If there are two such n, pick the larger n.
     //     b. If n = 0, let m be the String "0". Otherwise, let m be the String value consisting of the digits of the decimal representation of n (in order, with no leading zeroes).
-    //     c. If f ≠ 0, then
+    //     c. If f â‰  0, then
     //         i. Let k be the length of m.
-    //         ii. If k ≤ f, then
+    //         ii. If k â‰¤ f, then
     //             1. Let z be the String value consisting of f + 1 - k occurrences of the code unit 0x0030 (DIGIT ZERO).
     //             2. Set m to the string-concatenation of z and m.
     //             3. Set k to f + 1.
@@ -370,7 +370,7 @@ pub fn to_fixed(number: f64, fraction_digits: u32) -> Option<FixedPointString> {
         }
     };
 
-    // NB: Build the result in a single pass: the sign, then m zero-padded to at least f + 1 digits (if f ≠ 0), with "."
+    // NB: Build the result in a single pass: the sign, then m zero-padded to at least f + 1 digits (if f â‰  0), with "."
     //     inserted before the last f digits.
     let k = digits.len();
     let padded_length = if fraction_digit_count != 0 {
@@ -450,7 +450,7 @@ pub fn to_precision(number: f64, precision: u32) -> String {
 
     let precision_as_exponent = precision as i32;
 
-    // 6. Set x to ℝ(x).
+    // 6. Set x to â„(x).
     let mut number = number;
 
     // 7. Let s be the empty String.
@@ -478,8 +478,8 @@ pub fn to_precision(number: f64, precision: u32) -> String {
     }
     // 10. Else,
     else {
-        // a. Let e and n be integers such that 10^(p-1) ≤ n < 10^p and for which n × 10^(e-p+1) - x is as close to zero
-        //    as possible. If there are two such sets of e and n, pick the e and n for which n × 10^(e-p+1) is larger.
+        // a. Let e and n be integers such that 10^(p-1) â‰¤ n < 10^p and for which n Ã— 10^(e-p+1) - x is as close to zero
+        //    as possible. If there are two such sets of e and n, pick the e and n for which n Ã— 10^(e-p+1) is larger.
         let result = compute_significand_and_exponent_with_precision(number, precision_as_exponent);
         exponent = result.exponent;
 
@@ -487,12 +487,12 @@ pub fn to_precision(number: f64, precision: u32) -> String {
         //    leading zeroes).
         number_string = result.significand.to_str_radix(10);
 
-        // c. If e < -6 or e ≥ p, then
+        // c. If e < -6 or e â‰¥ p, then
         if exponent < -6 || exponent >= precision_as_exponent {
-            // i. Assert: e ≠ 0.
+            // i. Assert: e â‰  0.
             assert!(exponent != 0);
 
-            // ii. If p ≠ 1, then
+            // ii. If p â‰  1, then
             if precision != 1 {
                 // 1. Let a be the first code unit of m.
                 // 2. Let b be the other p - 1 code units of m.
@@ -519,7 +519,7 @@ pub fn to_precision(number: f64, precision: u32) -> String {
         return format!("{sign}{number_string}");
     }
 
-    // 12. If e ≥ 0, then
+    // 12. If e â‰¥ 0, then
     if exponent >= 0 {
         // a. Set m to the string-concatenation of the first e + 1 code units of m, the code unit 0x002E (FULL STOP), and the remaining p - (e + 1) code units of m.
         number_string.insert(exponent.unsigned_abs() as usize + 1, '.');

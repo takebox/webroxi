@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -60,9 +60,9 @@ impl WorldTransformsCache {
 // (index, offset) pairs.
 //
 // The dense store must never grow past the spatial node count. A compromised WebContent renderer controls the
-// indices that reach it — both as decoded wire pairs and as scroll-node indices replayed from the display list. So,
+// indices that reach it â€” both as decoded wire pairs and as scroll-node indices replayed from the display list. So,
 // set_device_offset_for_index() drops any index at or past m_node_count. The compositor supplies that bound from the
-// visual context tree that owns these nodes. Until it does, the bound is unlimited — which is what the
+// visual context tree that owns these nodes. Until it does, the bound is unlimited â€” which is what the
 // trusted in-process snapshot built from live scroll nodes needs.
 #[derive(Clone)]
 pub struct ScrollStateSnapshot {
@@ -164,7 +164,7 @@ impl ScrollStateSnapshot {
     }
 }
 
-// A sparse wire pair captured by the decoder before the node count is known. Held apart from the dense store — so
+// A sparse wire pair captured by the decoder before the node count is known. Held apart from the dense store â€” so
 // that a single decoded pair cannot grow the store to an arbitrary size.
 #[derive(Clone)]
 struct StagedOffset {

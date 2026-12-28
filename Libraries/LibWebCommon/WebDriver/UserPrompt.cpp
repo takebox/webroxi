@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -93,7 +93,7 @@ PromptHandlerConfiguration PromptHandlerConfiguration::deserialize(JsonValue con
 StringView PromptHandlerConfiguration::serialize() const
 {
     // 1. Let serialized be configuration's handler.
-    // 2. If «"dismiss", "accept"» contains serialized, and configuration's notify is true, append " and notify" to serialized.
+    // 2. If Â«"dismiss", "accept"Â» contains serialized, and configuration's notify is true, append " and notify" to serialized.
     // 3. Return serialized.
     switch (handler) {
     case PromptHandler::Dismiss:
@@ -156,7 +156,7 @@ Response deserialize_as_an_unhandled_prompt_behavior(JsonValue value)
     // 3. Let is string value be false.
     bool is_string_value = false;
 
-    // 3. If value is a string set value to the map «["fallbackDefault" → value]» and set is string value to true.
+    // 3. If value is a string set value to the map Â«["fallbackDefault" â†’ value]Â» and set is string value to true.
     if (value.is_string()) {
         JsonObject map;
         map.set("fallbackDefault"sv, move(value));
@@ -172,7 +172,7 @@ Response deserialize_as_an_unhandled_prompt_behavior(JsonValue value)
     // 5. Let user prompt handler be an empty map.
     JsonObject user_prompt_handler;
 
-    // 6. For each prompt type → handler in value:
+    // 6. For each prompt type â†’ handler in value:
     TRY(value.as_object().try_for_each_member([&](String const& prompt_type, JsonValue const& handler_value) -> ErrorOr<void, WebDriver::Error> {
         // 1. If is string value is false and valid prompt types does not contain prompt type return error with error code invalid argument.
         if (!is_string_value && !valid_prompt_types.contains_slow(prompt_type))
@@ -229,7 +229,7 @@ bool check_user_prompt_handler_matches(JsonObject const& requested_prompt_handle
     if (!user_prompt_handler_storage().has_value())
         return true;
 
-    // 2. For each request prompt type → request handler in requested prompt handler:
+    // 2. For each request prompt type â†’ request handler in requested prompt handler:
     auto result = requested_prompt_handler.try_for_each_member([&](String const& request_prompt_type, JsonValue const& request_handler) -> ErrorOr<void> {
         // 1. If the user prompt handler contains request prompt type:
         if (auto handler = user_prompt_handler_storage()->get(prompt_type_from_string(request_prompt_type)); handler.has_value()) {
@@ -252,7 +252,7 @@ void update_the_user_prompt_handler(JsonObject const& requested_prompt_handler)
     if (!user_prompt_handler_storage().has_value())
         user_prompt_handler_storage() = UserPromptHandler::ValueType {};
 
-    // 2. For each request prompt type → request handler in requested prompt handler:
+    // 2. For each request prompt type â†’ request handler in requested prompt handler:
     requested_prompt_handler.for_each_member([&](String const& request_prompt_type, JsonValue const& request_handler) {
         // 1. Set user prompt handler[request prompt type] to request handler.
         user_prompt_handler_storage()->set(
@@ -278,7 +278,7 @@ JsonValue serialize_the_user_prompt_handler()
     // 3. Let serialized be an empty map.
     JsonObject serialized;
 
-    // 4. For each key → value of user prompt handler:
+    // 4. For each key â†’ value of user prompt handler:
     for (auto const& [key, value] : *user_prompt_handler_storage()) {
         // 1. Set serialized[key] to serialize a prompt handler configuration with value.
         serialized.set(prompt_type_to_string(key), value.serialize());

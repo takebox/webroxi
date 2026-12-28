@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021, the SerenityOS developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -7,7 +7,7 @@
 //! The WebAssembly module decoder and validator, for FuzzWasmParser.
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[path = "../../../../Libraries/RustDemangle.rs"]
 mod rust_demangle;

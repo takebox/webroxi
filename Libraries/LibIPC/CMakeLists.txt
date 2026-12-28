@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Connection.cpp
     Decoder.cpp
     Encoder.cpp
@@ -33,7 +33,7 @@ else()
         RustHandleBroker.cpp)
 endif()
 
-ladybird_lib(LibIPC ipc)
+webroxi_lib(LibIPC ipc)
 target_link_libraries(LibIPC PRIVATE LibCore LibThreading LibURL libipc_rust)
 if ((LINUX OR BSD) AND BUILD_SHARED_LIBS)
     # NB: The crate is an implementation detail of this library, and other libraries carry their own copies of it. Keep

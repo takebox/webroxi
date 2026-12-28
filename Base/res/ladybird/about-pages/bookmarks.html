@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html>
     <head>
         <title>Bookmarks</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/about-pages/webui.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/about-pages/webui.css" />
         <style>
             body {
                 display: flex;
@@ -309,8 +309,8 @@
                         </svg>
                     </button>
                     <div class="menu-dropdown hidden" id="menu-dropdown">
-                        <button class="menu-item" id="import-button">Import from HTML…</button>
-                        <button class="menu-item" id="export-button">Export to HTML…</button>
+                        <button class="menu-item" id="import-button">Import from HTMLâ€¦</button>
+                        <button class="menu-item" id="export-button">Export to HTMLâ€¦</button>
                     </div>
                 </div>
                 <input type="file" id="import-file" accept=".html,text/html" hidden />
@@ -412,7 +412,7 @@
                     clientY = Math.round(rect.bottom + 4);
                 }
 
-                ladybird.sendMessage("showContextMenu", {
+                webroxi.sendMessage("showContextMenu", {
                     clientX,
                     clientY,
                     id: item.id,
@@ -423,7 +423,7 @@
 
             function moveDraggedItem(targetFolderId, targetIndex) {
                 if (!DRAGGED_ITEM_ID || DRAGGED_ITEM_ID === targetFolderId) return;
-                ladybird.sendMessage("moveItem", { id: DRAGGED_ITEM_ID, index: targetIndex, targetFolderId });
+                webroxi.sendMessage("moveItem", { id: DRAGGED_ITEM_ID, index: targetIndex, targetFolderId });
                 DRAGGED_ITEM_ID = null;
             }
 
@@ -606,7 +606,7 @@
             document.querySelector("main").addEventListener("contextmenu", event => {
                 if (event.defaultPrevented) return;
                 event.preventDefault();
-                ladybird.sendMessage("showContextMenu", {
+                webroxi.sendMessage("showContextMenu", {
                     clientX: event.clientX,
                     clientY: event.clientY,
                     targetFolderId: CURRENT_FOLDER_ID,
@@ -614,11 +614,11 @@
             });
 
             document.getElementById("new-folder-button").addEventListener("click", () => {
-                ladybird.sendMessage("newFolder", { targetFolderId: CURRENT_FOLDER_ID });
+                webroxi.sendMessage("newFolder", { targetFolderId: CURRENT_FOLDER_ID });
             });
 
             document.addEventListener("WebUILoaded", () => {
-                ladybird.sendMessage("loadBookmarks");
+                webroxi.sendMessage("loadBookmarks");
             });
 
             document.addEventListener("WebUIMessage", event => {
@@ -747,7 +747,7 @@
                 reader.onload = () => {
                     const items = parseNetscapeBookmarks(reader.result);
                     if (items.length > 0) {
-                        ladybird.sendMessage("importBookmarks", items);
+                        webroxi.sendMessage("importBookmarks", items);
                     }
                 };
                 reader.readAsText(file);
@@ -808,8 +808,8 @@
                 html += generateBookmarkHtml(BOOKMARKS, 0);
 
                 // FIXME: Route bookmark export through a web platform save/download API
-                //        once one is implemented in Ladybird.
-                ladybird.sendMessage("exportBookmarks", html);
+                //        once one is implemented in webroxi.
+                webroxi.sendMessage("exportBookmarks", html);
             });
         </script>
     </body>

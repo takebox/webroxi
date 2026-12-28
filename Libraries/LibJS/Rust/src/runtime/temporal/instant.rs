@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -89,17 +89,17 @@ fn big_integer_constant(digits: &str) -> SignedBigInteger {
     digits.parse().expect("a valid integer")
 }
 
-// nsMaxInstant = 10**8 × nsPerDay = 8.64 × 10**21
+// nsMaxInstant = 10**8 Ã— nsPerDay = 8.64 Ã— 10**21
 // https://tc39.es/proposal-temporal/#eqn-nsMaxInstant
 pub static NANOSECONDS_MAX_INSTANT: LazyLock<SignedBigInteger> =
     LazyLock::new(|| big_integer_constant("8640000000000000000000"));
 
-// nsMinInstant = -nsMaxInstant = -8.64 × 10**21
+// nsMinInstant = -nsMaxInstant = -8.64 Ã— 10**21
 // https://tc39.es/proposal-temporal/#eqn-nsMinInstant
 pub static NANOSECONDS_MIN_INSTANT: LazyLock<SignedBigInteger> =
     LazyLock::new(|| big_integer_constant("-8640000000000000000000"));
 
-// nsPerDay = 10**6 × ℝ(msPerDay) = 8.64 × 10**13
+// nsPerDay = 10**6 Ã— â„(msPerDay) = 8.64 Ã— 10**13
 // https://tc39.es/proposal-temporal/#eqn-nsPerDay
 pub static NANOSECONDS_PER_DAY: LazyLock<SignedBigInteger> =
     LazyLock::new(|| SignedBigInteger::from(86_400_000_000_000_i64));
@@ -126,7 +126,7 @@ pub static HOURS_PER_DAY: LazyLock<SignedBigInteger> = LazyLock::new(|| SignedBi
 
 // 8.5.1 IsValidEpochNanoseconds ( epochNanoseconds ), https://tc39.es/proposal-temporal/#sec-temporal-isvalidepochnanoseconds
 pub fn is_valid_epoch_nanoseconds(epoch_nanoseconds: &SignedBigInteger) -> bool {
-    // 1. If ℝ(epochNanoseconds) < nsMinInstant or ℝ(epochNanoseconds) > nsMaxInstant, return false; else return true.
+    // 1. If â„(epochNanoseconds) < nsMinInstant or â„(epochNanoseconds) > nsMaxInstant, return false; else return true.
     *epoch_nanoseconds >= *NANOSECONDS_MIN_INSTANT && *epoch_nanoseconds <= *NANOSECONDS_MAX_INSTANT
 }
 
@@ -144,7 +144,7 @@ pub fn create_temporal_instant(
     // 2. If newTarget is not present, set newTarget to %Temporal.Instant%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_instant_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.Instant.prototype%", « [[InitializedTemporalInstant]], [[EpochNanoseconds]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.Instant.prototype%", Â« [[InitializedTemporalInstant]], [[EpochNanoseconds]] Â»).
     // 4. Set object.[[EpochNanoseconds]] to epochNanoseconds.
     let object = ordinary_create_from_constructor_of(
         vm,
@@ -183,7 +183,7 @@ pub fn to_temporal_instant(vm: &Vm, mut item: Value) -> ThrowCompletionOr<Gc<Ins
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidInstantString, &[&item]);
     }
 
-    // 3. Let parsed be ? ParseISODateTime(item, « TemporalInstantString »).
+    // 3. Let parsed be ? ParseISODateTime(item, Â« TemporalInstantString Â»).
     let item_string = item.as_string().utf16_string();
     let parsed = parse_iso_date_time(
         vm,
@@ -312,10 +312,10 @@ pub fn round_temporal_instant(
     // 1. Let unitLength be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains unit.
     let unit_length = temporal_unit_length_in_nanoseconds(unit);
 
-    // 2. Let incrementNs be increment × unitLength.
+    // 2. Let incrementNs be increment Ã— unitLength.
     let increment_nanoseconds = SignedBigInteger::from(increment) * unit_length;
 
-    // 3. Return ℤ(RoundNumberToIncrementAsIfPositive(ℝ(ns), incrementNs, roundingMode)).
+    // 3. Return â„¤(RoundNumberToIncrementAsIfPositive(â„(ns), incrementNs, roundingMode)).
     round_number_to_increment_as_if_positive(nanoseconds, &increment_nanoseconds, rounding_mode)
 }
 
@@ -376,7 +376,7 @@ pub fn difference_temporal_instant(
     // 2. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 3. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, TIME, « », NANOSECOND, SECOND).
+    // 3. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, TIME, Â« Â», NANOSECOND, SECOND).
     let settings = get_difference_settings(
         vm,
         operation,

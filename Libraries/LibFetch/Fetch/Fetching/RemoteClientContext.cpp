@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,24 +13,24 @@ namespace Web::Fetch::Fetching {
 // NB: The steps of the "client" case that read environment, for a client another process hosts.
 static Optional<URL::URL> referrer_source_of_client(HTML::SerializedEnvironmentSettingsObject const& settings)
 {
-    // 2. If environment’s global object is a Window object, then
+    // 2. If environmentâ€™s global object is a Window object, then
     if (auto const* window = settings.global.get_pointer<HTML::SerializedWindow>()) {
-        // 1. Let document be the associated Document of environment’s global object.
+        // 1. Let document be the associated Document of environmentâ€™s global object.
         auto const& document = window->associated_document;
 
-        // 2. If document’s origin is an opaque origin, return no referrer.
+        // 2. If documentâ€™s origin is an opaque origin, return no referrer.
         // NB: document's origin is environment's origin.
         if (settings.origin.is_opaque())
             return {};
 
-        // FIXME: 3. While document is an iframe srcdoc document, let document be document’s browsing context’s
-        //           browsing context container’s node document.
+        // FIXME: 3. While document is an iframe srcdoc document, let document be documentâ€™s browsing contextâ€™s
+        //           browsing context containerâ€™s node document.
 
-        // 4. Let referrerSource be document’s URL.
+        // 4. Let referrerSource be documentâ€™s URL.
         return document.url;
     }
 
-    // 3. Otherwise, let referrerSource be environment’s creation URL.
+    // 3. Otherwise, let referrerSource be environmentâ€™s creation URL.
     return settings.environment.creation_url;
 }
 

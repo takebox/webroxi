@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -308,7 +308,7 @@ impl Vm {
             },
         );
         // https://tc39.es/ecma262/#sec-notifywaiter
-        // 3.b. Perform ! Call(promiseCapability.[[Resolve]], undefined, « waiterRecord.[[Result]] »).
+        // 3.b. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« waiterRecord.[[Result]] Â»).
         call_function_object(self, wait.resolve, Value::UNDEFINED, &[Value::from_string(result)]).must();
     }
 

@@ -1,7 +1,7 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, Sam Atkins <atkinssj@serenityos.org>
- * Copyright (c) 2022, Filiph Sandström <filiph.sandstrom@filfatstudios.com>
+ * Copyright (c) 2022, Filiph SandstrÃ¶m <filiph.sandstrom@filfatstudios.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

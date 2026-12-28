@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2022, Linus Groh <linusg@serenityos.org>
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

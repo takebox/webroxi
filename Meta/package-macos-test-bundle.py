@@ -1,25 +1,25 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 #
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
-"""Pack an installed Ladybird.app into a tarball such that it's runnable on a machine other than the one which built it.
+"""Pack an installed webroxi.app into a tarball such that it's runnable on a machine other than the one which built it.
 
 Copy the Qt platform plugin the app loads at run time into the bundle; give every executable bundle-relative rpaths;
 drop absolute ones; copy in the libraries the bundle actually links, Qt included (resolving each @rpath reference the
 way dyld does); re-sign the executables with the entitlements the build gave them; check that nothing still points
 outside the bundle; and tar the result.
 
-CI invokes this on the macOS Sanitizer build machine to produce a Ladybird with which we can run the macOS AX tests,
-but on a different machine — without needing to re-build Ladybird on that other machine.
+CI invokes this on the macOS Sanitizer build machine to produce a webroxi with which we can run the macOS AX tests,
+but on a different machine â€” without needing to re-build webroxi on that other machine.
 
 Otherwise, without this, the bundle runs only on the machine which built it. That's because "cmake --install" on its own
-leaves every binary with only the absolute rpaths it was built with (the vcpkg library directory, the build's lib/ — and
+leaves every binary with only the absolute rpaths it was built with (the vcpkg library directory, the build's lib/ â€” and
 for a sanitizer build, the compiler's runtime directory); leaves behind the dylibs it links from those directories; and
-"--strip" rewrites every executable after the build signed it — invalidating signatures.
+"--strip" rewrites every executable after the build signed it â€” invalidating signatures.
 
-    Meta/package-macos-test-bundle.py --build-dir Build/release --install-dir /tmp/Install --output /tmp/Ladybird.tar.gz
+    Meta/package-macos-test-bundle.py --build-dir Build/release --install-dir /tmp/Install --output /tmp/webroxi.tar.gz
 """
 
 from __future__ import annotations
@@ -122,7 +122,7 @@ def resolve_in_bundle(binary: Path, app: Path, name: str) -> Optional[Path]:
 
     An @rpath reference is resolved the way dyld resolves it, against the rpath stack of the process: the executable's
     own entries, then those of each dylib on the load chain. An executable in Contents/MacOS is its own process, so it
-    gets only its own rpaths — a helper inherits nothing from the main executable. A dylib is loaded by one of those
+    gets only its own rpaths â€” a helper inherits nothing from the main executable. A dylib is loaded by one of those
     executables, every one of which carries BUNDLE_RPATHS once fix_rpaths() has run, so it resolves against those plus
     its own. An absolute rpath never counts, and neither does an absolute reference outside the bundle: both name the
     build tree, which the machine that unpacks the tarball doesn't have."""
@@ -189,7 +189,7 @@ def fix_rpaths(app: Path) -> list[Path]:
     "cmake --install" leaves each binary with only the absolute rpaths it was built with, which is why the installed
     bundle runs on the machine that built it and nowhere else. dyld resolves @rpath against the rpaths of the process's
     executable and of the dylibs on its load chain, so a helper process sees nothing of the main executable's rpaths:
-    every executable needs the relative entries itself. The absolute entries go, too — so that a bundle missing a
+    every executable needs the relative entries itself. The absolute entries go, too â€” so that a bundle missing a
     library fails on the machine that built it, rather than only on the one that unpacks the tarball. Returns the
     binaries install_name_tool rewrote; their signatures are stale until resign() runs."""
     executables_directory = app / "Contents" / "MacOS"
@@ -252,11 +252,11 @@ def copy_linked_libraries(app: Path, search_directories: list[Path]) -> list[str
 def resign(app: Path, build_directory: Path) -> list[str]:
     """Re-sign every library and plugin in the bundle ad hoc (install_name_tool rewrote most of them, which invalidated
     their signatures), then the helpers ad hoc with the entitlements the build gave them (see
-    ladybird_helper_process), then the bundle as a whole, which signs the main executable with the entitlements it
+    webroxi_helper_process), then the bundle as a whole, which signs the main executable with the entitlements it
     already has and reseals the bundle over everything copied in. Code in nested bundles keeps the signatures the build
     gave it, since signing its files one by one would break the seals of those bundles; verify() checks them."""
     executables_directory = app / "Contents" / "MacOS"
-    main_executable = executables_directory / "ladybird"
+    main_executable = executables_directory / "webroxi"
     resigned = []
     for library in bundle_binaries(app):
         if library.parent != executables_directory and not is_in_nested_bundle(app, library):
@@ -305,12 +305,12 @@ def main() -> int:
     parser.add_argument(
         "--install-dir", required=True, type=Path, help="the prefix `cmake --install --strip` installed into"
     )
-    parser.add_argument("--output", required=True, type=Path, help="the .tar.gz to write, holding Ladybird.app")
+    parser.add_argument("--output", required=True, type=Path, help="the .tar.gz to write, holding webroxi.app")
     args = parser.parse_args()
 
-    app = args.install_dir / "bundle" / "Ladybird.app"
-    built_app_binary = args.build_dir / "bin" / "Ladybird.app" / "Contents" / "MacOS" / "ladybird"
-    if not (app / "Contents" / "MacOS" / "ladybird").is_file():
+    app = args.install_dir / "bundle" / "webroxi.app"
+    built_app_binary = args.build_dir / "bin" / "webroxi.app" / "Contents" / "MacOS" / "webroxi"
+    if not (app / "Contents" / "MacOS" / "webroxi").is_file():
         sys.exit(f"error: no installed app bundle at {app}")
     if not built_app_binary.is_file():
         sys.exit(f"error: no built app binary at {built_app_binary}")

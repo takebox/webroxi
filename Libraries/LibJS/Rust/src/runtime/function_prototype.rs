@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -339,12 +339,12 @@ impl FunctionPrototype {
 
             // b. If targetLen is a Number, then
             if target_length.is_number() {
-                // i. If targetLen is +∞𝔽, then
+                // i. If targetLen is +âˆžð”½, then
                 if target_length.is_positive_infinity() {
-                    // 1. Set L to +∞.
+                    // 1. Set L to +âˆž.
                     length = target_length.as_f64();
                 }
-                // ii. Else if targetLen is -∞𝔽, then
+                // ii. Else if targetLen is -âˆžð”½, then
                 else if target_length.is_negative_infinity() {
                     // 1. Set L to 0.
                     length = 0.0;

@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -28,7 +28,7 @@ from typing import Any
 from typing import Optional
 
 META_SOURCE_DIR = pathlib.Path(__file__).resolve().parent
-LADYBIRD_SOURCE_DIR = META_SOURCE_DIR.parent
+WEBROXI_SOURCE_DIR = META_SOURCE_DIR.parent
 
 SEPARATOR = "=" * 80
 
@@ -45,10 +45,10 @@ LGPL_MARKER = "GNU LESSER GENERAL PUBLIC LICENSE"
 LGPL_LIBRARIES_PATH = pathlib.PurePosixPath("Meta/CMake/lgpl-libraries.txt")
 
 # Release-tools publishes the source archives of the LGPL ports there, for every release that ships them.
-THIRD_PARTY_SOURCES_URL = "https://download.ladybird.org/third-party"
+THIRD_PARTY_SOURCES_URL = "https://download.webroxi.org/third-party"
 
-# Ladybird's vcpkg asset cache, which holds the source downloads of the ports by their SHA-512.
-VCPKG_ASSET_CACHE_URL = "https://vcpkg-assets.ladybird.org/source-assets"
+# webroxi's vcpkg asset cache, which holds the source downloads of the ports by their SHA-512.
+VCPKG_ASSET_CACHE_URL = "https://vcpkg-assets.webroxi.org/source-assets"
 
 GITHUB_SOURCE_PATTERN = re.compile(r"^git\+https://github\.com/(?P<repository>[^/@]+/[^/@]+)@(?P<ref>.+)$")
 UNSAFE_NAME_CHARACTERS = re.compile(r"[^A-Za-z0-9._+-]")
@@ -380,7 +380,7 @@ def write_port_archive(
     root = source.archive_name().removesuffix(".tar")
     readme = "\n".join(
         [
-            f"The source code of {source.port.name} {source.port.version}, as Ladybird builds it with vcpkg.",
+            f"The source code of {source.port.name} {source.port.version}, as webroxi builds it with vcpkg.",
             "",
             "port/ holds the vcpkg port of the library: its build scripts and our patches. The other files are the",
             "source archives that the port downloads, unchanged:",
@@ -491,7 +491,7 @@ def collect_flatpak_modules(
         if isinstance(module, str):
             raise RuntimeError(f"The Flatpak manifest includes the module file {module}, which this script cannot read")
         pending += module.get("modules", [])
-        if module["name"] == "Ladybird" or module.get("cleanup") == ["*"]:
+        if module["name"] == "webroxi" or module.get("cleanup") == ["*"]:
             continue
         directory = licenses_dir / module["name"]
         files = sorted(path for path in directory.iterdir() if path.is_file()) if directory.is_dir() else []
@@ -578,7 +578,7 @@ def write_flatpak_module_archive(
     root = destination.name.removesuffix(".tar")
     readme = "\n".join(
         [
-            f"The source code of {module['name']}, as the Ladybird Flatpak builds it with flatpak-builder.",
+            f"The source code of {module['name']}, as the webroxi Flatpak builds it with flatpak-builder.",
             "",
             "flatpak-module.json is the module of the Flatpak manifest that builds the library, and patches/ holds",
             "our patches, which it applies in order. The other files are the sources that it fetches:",
@@ -740,13 +740,13 @@ def generate(args: argparse.Namespace) -> str:
     ]
 
     introduction = [
-        "Ladybird is distributed under the BSD 2-Clause License below. It includes the third-party software listed",
+        "webroxi is distributed under the BSD 2-Clause License below. It includes the third-party software listed",
         "after that, under the licenses reproduced with each of them.",
     ]
     if lgpl and args.release:
         introduction += [
             "",
-            "This release of Ladybird uses the following libraries under the GNU Lesser General Public License. The",
+            "This release of webroxi uses the following libraries under the GNU Lesser General Public License. The",
             "source code of each, with our patches and build scripts, is at the address below it:",
             "",
         ]
@@ -754,23 +754,23 @@ def generate(args: argparse.Namespace) -> str:
             introduction += [f"  {library}", f"    {THIRD_PARTY_SOURCES_URL}/{archive_name()}"]
         introduction += [
             "",
-            "The source code of Ladybird at https://github.com/LadybirdBrowser/ladybird contains everything needed to",
+            "The source code of webroxi at https://github.com/webroxiBrowser/webroxi contains everything needed to",
             "build it against modified versions of these libraries.",
         ]
     elif lgpl:
         introduction += [
             "",
-            "This build of Ladybird uses the following libraries under the GNU Lesser General Public License:",
+            "This build of webroxi uses the following libraries under the GNU Lesser General Public License:",
             "",
             *[f"  {library}" for library, _ in lgpl],
             "",
-            "The source code of Ladybird at https://github.com/LadybirdBrowser/ladybird contains everything needed to",
+            "The source code of webroxi at https://github.com/webroxiBrowser/webroxi contains everything needed to",
             "build it against modified versions of these libraries, and the build downloads the source code of each",
             "of them in the version listed here.",
         ]
 
     output = ["\n".join(introduction) + "\n"]
-    output.append(section("Ladybird", read_text(args.source_dir / "LICENSE")))
+    output.append(section("webroxi", read_text(args.source_dir / "LICENSE")))
 
     for port in ports:
         output.append(section(f"{port.name} {port.version}", port.copyright))
@@ -787,10 +787,10 @@ def generate(args: argparse.Namespace) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Collects the licenses of Ladybird and of the third-party software a build of it includes"
+        description="Collects the licenses of webroxi and of the third-party software a build of it includes"
     )
     parser.add_argument("--output", "-o", type=pathlib.Path)
-    parser.add_argument("--source-dir", type=pathlib.Path, default=LADYBIRD_SOURCE_DIR)
+    parser.add_argument("--source-dir", type=pathlib.Path, default=WEBROXI_SOURCE_DIR)
     parser.add_argument("--vcpkg-installed-dir", type=pathlib.Path)
     parser.add_argument("--vcpkg-triplet")
     parser.add_argument("--cargo", default="cargo")

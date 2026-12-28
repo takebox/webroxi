@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -204,7 +204,7 @@ impl Backend {
                 };
                 match database_from_metadata(name_value.clone(), metadata) {
                     Some(database) => databases.push((name.to_vec(), database)),
-                    // NB: A database that another version of Ladybird wrote, in a format this one can't read, stays
+                    // NB: A database that another version of webroxi wrote, in a format this one can't read, stays
                     //     where it is: Opening it fails, so nothing here replaces it, though deleting it removes its rows.
                     None => unreadable.push(name_value),
                 }

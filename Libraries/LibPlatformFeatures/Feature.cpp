@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -174,11 +174,11 @@ StringView process_name(FeatureProcess process)
 {
     switch (process) {
     case FeatureProcess::Compositor:
-        return "ladybird-gpu"sv;
+        return "webroxi-gpu"sv;
     case FeatureProcess::VideoDecoderServer:
-        return "ladybird-video"sv;
+        return "webroxi-video"sv;
     case FeatureProcess::MediaServer:
-        return "ladybird-media"sv;
+        return "webroxi-media"sv;
     }
     VERIFY_NOT_REACHED();
 }

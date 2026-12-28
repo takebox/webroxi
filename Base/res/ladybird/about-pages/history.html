@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <title>History</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/about-pages/webui.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/about-pages/webui.css" />
         <style>
             body {
                 max-width: 908px;
@@ -242,10 +242,10 @@
                 </svg>
                 <input id="history-search" type="search" placeholder="Search history" spellcheck="false" autofocus />
             </label>
-            <button id="clear-history" class="secondary-button">Clear history…</button>
+            <button id="clear-history" class="secondary-button">Clear historyâ€¦</button>
         </div>
 
-        <div id="history-status" class="history-status">Loading history…</div>
+        <div id="history-status" class="history-status">Loading historyâ€¦</div>
         <div id="history-empty" class="history-empty hidden"></div>
         <div id="history-groups" class="history-groups"></div>
         <div id="history-actions" class="history-actions hidden">
@@ -292,7 +292,7 @@
                 const entryDay = startOfDay(entryDate);
                 const dayDelta = Math.round((today.getTime() - entryDay.getTime()) / 86400000);
 
-                if (dayDelta === 0) return `Today · ${todayFormatter.format(entryDate)}`;
+                if (dayDelta === 0) return `Today Â· ${todayFormatter.format(entryDate)}`;
                 if (dayDelta === 1) return "Yesterday";
 
                 return dateFormatter.format(entryDate);
@@ -342,7 +342,7 @@
                 const name = entry.title || entry.url;
                 if (!window.confirm(`Remove ${name} from browsing history?`)) return;
 
-                ladybird.sendMessage("removeHistoryEntry", { url: entry.url });
+                webroxi.sendMessage("removeHistoryEntry", { url: entry.url });
                 refreshHistory();
             }
 
@@ -351,7 +351,7 @@
 
                 if (!window.confirm(`Forget all history from ${entry.siteKey}?`)) return;
 
-                ladybird.sendMessage("forgetHistorySite", { url: entry.url });
+                webroxi.sendMessage("forgetHistorySite", { url: entry.url });
                 refreshHistory();
             }
 
@@ -479,13 +479,13 @@
 
             function renderStatus() {
                 if (state.isLoading && state.entries.length === 0) {
-                    historyStatus.textContent = "Loading history…";
+                    historyStatus.textContent = "Loading historyâ€¦";
                     return;
                 }
 
                 if (state.query) {
                     if (state.isLoading) {
-                        historyStatus.textContent = `Searching for "${state.query}"…`;
+                        historyStatus.textContent = `Searching for "${state.query}"â€¦`;
                         return;
                     }
 
@@ -494,7 +494,7 @@
                 }
 
                 if (state.isLoading) {
-                    historyStatus.textContent = "Loading more history…";
+                    historyStatus.textContent = "Loading more historyâ€¦";
                     return;
                 }
 
@@ -517,7 +517,7 @@
                 const shouldShowLoadMore = state.hasMore || state.isLoading;
                 historyActions.classList.toggle("hidden", !shouldShowLoadMore);
                 loadMoreButton.disabled = state.isLoading;
-                loadMoreButton.textContent = state.isLoading ? "Loading…" : "Load more";
+                loadMoreButton.textContent = state.isLoading ? "Loadingâ€¦" : "Load more";
             }
 
             function render() {
@@ -536,7 +536,7 @@
                 state.query = query;
                 render();
 
-                ladybird.sendMessage("loadHistoryEntries", {
+                webroxi.sendMessage("loadHistoryEntries", {
                     requestId,
                     query,
                     offset,

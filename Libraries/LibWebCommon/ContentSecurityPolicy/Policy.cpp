@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -19,7 +19,7 @@ NonnullRefPtr<Policy> Policy::parse_a_serialized_csp(Variant<ByteString, String>
 {
     // To parse a serialized CSP, given a byte sequence or string serialized, a source source, and a disposition disposition,
     // execute the following steps.
-    // This algorithm returns a Content Security Policy object. If serialized could not be parsed, the object’s directive
+    // This algorithm returns a Content Security Policy object. If serialized could not be parsed, the objectâ€™s directive
     // set will be empty.
 
     // 1. If serialized is a byte sequence, then set serialized to be the result of isomorphic decoding serialized.
@@ -54,7 +54,7 @@ NonnullRefPtr<Policy> Policy::parse_a_serialized_csp(Variant<ByteString, String>
         //            equivalent.
         auto lowercase_directive_name = Utf16FlyString::from_utf8(directive_name.to_ascii_lowercase_string());
 
-        // 5. If policy’s directive set contains a directive whose name is directive name, continue.
+        // 5. If policyâ€™s directive set contains a directive whose name is directive name, continue.
         if (policy->contains_directive_with_name(lowercase_directive_name)) {
             // Spec Note: In this case, the user agent SHOULD notify developers that a duplicate directive was
             //            ignored. A console warning might be appropriate, for example.
@@ -75,7 +75,7 @@ NonnullRefPtr<Policy> Policy::parse_a_serialized_csp(Variant<ByteString, String>
         // 7. Let directive be a new directive whose name is directive name, and value is directive value.
         auto directive = Directives::Directive::create(move(lowercase_directive_name), move(directive_value));
 
-        // 8. Append directive to policy’s directive set.
+        // 8. Append directive to policyâ€™s directive set.
         policy->m_directives.append(move(directive));
     }
 

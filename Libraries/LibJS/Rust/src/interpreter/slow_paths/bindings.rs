@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -956,7 +956,7 @@ pub fn set_global(vm: &Vm, pc: u32, instruction: &op::SetGlobal, values: &mut op
                     let this_value = accessor_this_value(&setter, Value::from_object(binding_object));
                     let setter = Value::from_object(setter);
 
-                    // 6. Perform ? Call(setter, Receiver, « V »).
+                    // 6. Perform ? Call(setter, Receiver, Â« V Â»).
                     asm_try!(vm, pc, call(vm, setter, this_value, &[src]));
 
                     // 7. Return true.

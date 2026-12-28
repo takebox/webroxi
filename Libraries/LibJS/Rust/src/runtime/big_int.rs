@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -91,7 +91,7 @@ pub fn number_to_bigint(vm: &Vm, number: Value) -> ThrowCompletionOr<Gc<BigInt>>
         return vm.throw_completion(ErrorKind::RangeError, ErrorType::BigIntFromNonIntegral, &[]);
     }
 
-    // 2. Return the BigInt value that represents ℝ(number).
+    // 2. Return the BigInt value that represents â„(number).
     let big_integer = SignedBigInteger::from_f64(number.as_f64()).expect("an integral number is finite");
     Ok(BigInt::create(vm, big_integer))
 }

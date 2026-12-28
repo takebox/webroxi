@@ -1,6 +1,6 @@
-set(SOURCES
+﻿set(SOURCES
     Document.cpp
     Highlighter.cpp
 )
 
-ladybird_lib(LibSyntax syntax)
+webroxi_lib(LibSyntax syntax)

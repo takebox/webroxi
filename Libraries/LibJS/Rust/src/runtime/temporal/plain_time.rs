@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -273,7 +273,7 @@ pub fn to_temporal_time(vm: &Vm, item: Value, options: Value) -> ThrowCompletion
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidPlainTime, &[]);
         }
 
-        // b. Let parseResult be ? ParseISODateTime(item, « TemporalTimeString »).
+        // b. Let parseResult be ? ParseISODateTime(item, Â« TemporalTimeString Â»).
         let item_string = item.as_string().utf16_string();
         let parse_result = parse_iso_date_time(
             vm,
@@ -532,7 +532,7 @@ pub fn create_temporal_time(
     // 1. If newTarget is not present, set newTarget to %Temporal.PlainTime%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_plain_time_constructor(vm));
 
-    // 2. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainTime.prototype%", « [[InitializedTemporalTime]], [[Time]] »).
+    // 2. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainTime.prototype%", Â« [[InitializedTemporalTime]], [[Time]] Â»).
     // 3. Set object.[[Time]] to time.
     let object = ordinary_create_from_constructor_of(
         vm,
@@ -632,7 +632,7 @@ pub fn to_temporal_time_record(
 
 // 4.5.13 TimeRecordToString ( time, precision ), https://tc39.es/proposal-temporal/#sec-temporal-timerecordtostring
 pub fn time_record_to_string(time: &Time, precision: SecondsPrecision) -> String {
-    // 1. Let subSecondNanoseconds be time.[[Millisecond]] × 10**6 + time.[[Microsecond]] × 10**3 + time.[[Nanosecond]].
+    // 1. Let subSecondNanoseconds be time.[[Millisecond]] Ã— 10**6 + time.[[Microsecond]] Ã— 10**3 + time.[[Nanosecond]].
     let sub_second_nanoseconds =
         u64::from(time.millisecond) * 1_000_000 + u64::from(time.microsecond) * 1000 + u64::from(time.nanosecond);
 
@@ -712,32 +712,32 @@ pub fn round_time(time: &Time, increment: u64, unit: Unit, rounding_mode: Roundi
     let quantity = match unit {
         // 1. If unit is either DAY or HOUR, then
         Unit::Day | Unit::Hour => {
-            // a. Let quantity be ((((time.[[Hour]] × 60 + time.[[Minute]]) × 60 + time.[[Second]]) × 1000 + time.[[Millisecond]]) × 1000 + time.[[Microsecond]]) × 1000 + time.[[Nanosecond]].
+            // a. Let quantity be ((((time.[[Hour]] Ã— 60 + time.[[Minute]]) Ã— 60 + time.[[Second]]) Ã— 1000 + time.[[Millisecond]]) Ã— 1000 + time.[[Microsecond]]) Ã— 1000 + time.[[Nanosecond]].
             ((((hour * 60.0 + minute) * 60.0 + second) * 1000.0 + millisecond) * 1000.0 + microsecond) * 1000.0
                 + nanosecond
         }
 
         // 2. Else if unit is MINUTE, then
         Unit::Minute => {
-            // a. Let quantity be (((time.[[Minute]] × 60 + time.[[Second]]) × 1000 + time.[[Millisecond]]) × 1000 + time.[[Microsecond]]) × 1000 + time.[[Nanosecond]].
+            // a. Let quantity be (((time.[[Minute]] Ã— 60 + time.[[Second]]) Ã— 1000 + time.[[Millisecond]]) Ã— 1000 + time.[[Microsecond]]) Ã— 1000 + time.[[Nanosecond]].
             (((minute * 60.0 + second) * 1000.0 + millisecond) * 1000.0 + microsecond) * 1000.0 + nanosecond
         }
 
         // 3. Else if unit is SECOND, then
         Unit::Second => {
-            // a. Let quantity be ((time.[[Second]] × 1000 + time.[[Millisecond]]) × 1000 + time.[[Microsecond]]) × 1000 + time.[[Nanosecond]].
+            // a. Let quantity be ((time.[[Second]] Ã— 1000 + time.[[Millisecond]]) Ã— 1000 + time.[[Microsecond]]) Ã— 1000 + time.[[Nanosecond]].
             ((second * 1000.0 + millisecond) * 1000.0 + microsecond) * 1000.0 + nanosecond
         }
 
         // 4. Else if unit is MILLISECOND, then
         Unit::Millisecond => {
-            // a. Let quantity be (time.[[Millisecond]] × 1000 + time.[[Microsecond]]) × 1000 + time.[[Nanosecond]].
+            // a. Let quantity be (time.[[Millisecond]] Ã— 1000 + time.[[Microsecond]]) Ã— 1000 + time.[[Nanosecond]].
             (millisecond * 1000.0 + microsecond) * 1000.0 + nanosecond
         }
 
         // 5. Else if unit is MICROSECOND, then
         Unit::Microsecond => {
-            // a. Let quantity be time.[[Microsecond]] × 1000 + time.[[Nanosecond]].
+            // a. Let quantity be time.[[Microsecond]] Ã— 1000 + time.[[Nanosecond]].
             microsecond * 1000.0 + nanosecond
         }
 
@@ -754,7 +754,7 @@ pub fn round_time(time: &Time, increment: u64, unit: Unit, rounding_mode: Roundi
     // 7. Let unitLength be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains unit.
     let unit_length = big_int_algorithms::to_u64(temporal_unit_length_in_nanoseconds(unit));
 
-    // 8. Let result be RoundNumberToIncrement(quantity, increment × unitLength, roundingMode) / unitLength.
+    // 8. Let result be RoundNumberToIncrement(quantity, increment Ã— unitLength, roundingMode) / unitLength.
     let result =
         round_number_to_increment(quantity, increment.wrapping_mul(unit_length), rounding_mode) / unit_length as f64;
 
@@ -799,7 +799,7 @@ pub fn difference_temporal_plain_time(
     // 2. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 3. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, TIME, « », NANOSECOND, HOUR).
+    // 3. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, TIME, Â« Â», NANOSECOND, HOUR).
     let settings = get_difference_settings(
         vm,
         operation,

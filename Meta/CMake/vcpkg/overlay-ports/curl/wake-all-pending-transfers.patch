@@ -1,4 +1,4 @@
-diff --git a/include/curl/curlver.h b/include/curl/curlver.h
+﻿diff --git a/include/curl/curlver.h b/include/curl/curlver.h
 index ca371de..80812f5 100644
 --- a/include/curl/curlver.h
 +++ b/include/curl/curlver.h
@@ -6,7 +6,7 @@ index ca371de..80812f5 100644
     Note: This define is the full hex number and _does not_ use the
     CURL_VERSION_BITS() macro since curl's own configure script greps for it
     and needs it to contain the full number. */
-+/* Tells Ladybird that CURLOPT_PIPEWAIT cannot hold a transfer back forever. */
++/* Tells webroxi that CURLOPT_PIPEWAIT cannot hold a transfer back forever. */
 +#define LIBCURL_WAKES_ALL_PENDING_TRANSFERS 1
 +
  #define LIBCURL_VERSION_NUM 0x081700

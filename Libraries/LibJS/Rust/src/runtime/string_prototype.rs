@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -100,7 +100,7 @@ pub fn string_index_of(string: Utf16View<'_>, search_value: Utf16View<'_>, from_
     // 3. Let searchLen be the length of searchValue.
     let search_length = search_value.length_in_code_units();
 
-    // 2. If searchValue is the empty String and fromIndex ≤ len, return fromIndex.
+    // 2. If searchValue is the empty String and fromIndex â‰¤ len, return fromIndex.
     if search_length == 0 && from_index <= string_length {
         return Some(from_index);
     }
@@ -110,7 +110,7 @@ pub fn string_index_of(string: Utf16View<'_>, search_value: Utf16View<'_>, from_
         return None;
     }
 
-    // 4. For each integer i such that fromIndex ≤ i ≤ len - searchLen, in ascending order, do
+    // 4. For each integer i such that fromIndex â‰¤ i â‰¤ len - searchLen, in ascending order, do
     //    a. Let candidate be the substring of string from i to i + searchLen.
     //    b. If candidate is searchValue, return i.
     // 5. Return -1.
@@ -125,10 +125,10 @@ pub fn string_last_index_of(string: Utf16View<'_>, search_value: Utf16View<'_>, 
     // 2. Let searchLen be the length of searchValue.
     let search_length = search_value.length_in_code_units();
 
-    // 3. Assert: fromIndex + searchLen ≤ len.
+    // 3. Assert: fromIndex + searchLen â‰¤ len.
     assert!(from_index + search_length <= string_length);
 
-    // 4. For each integer i such that 0 ≤ i ≤ fromIndex, in descending order, do
+    // 4. For each integer i such that 0 â‰¤ i â‰¤ fromIndex, in descending order, do
     for i in (1..=from_index + 1).rev() {
         // a. Let candidate be the substring of string from i to i + searchLen.
         let candidate = string.substring_view(i - 1, search_length);
@@ -152,7 +152,7 @@ fn is_string_well_formed_unicode(string: Utf16View<'_>) -> bool {
 // 11.1.4 CodePointAt ( string, position ), https://tc39.es/ecma262/#sec-codepointat
 pub fn code_point_at(string: Utf16View<'_>, position: usize) -> CodePoint {
     // 1. Let size be the length of string.
-    // 2. Assert: position ≥ 0 and position < size.
+    // 2. Assert: position â‰¥ 0 and position < size.
     assert!(position < string.length_in_code_units());
 
     // 3. Let first be the code unit at index position within string.
@@ -246,7 +246,7 @@ impl StringPrototype {
         // 7. Let start be the result of clamping pos between 0 and len.
         let start = clamp_to_index(position, string.length_in_utf16_code_units());
 
-        // 8. Return 𝔽(StringIndexOf(S, searchStr, start)).
+        // 8. Return ð”½(StringIndexOf(S, searchStr, start)).
         let index = string_index_of(string.utf16_string_view(), search_string.utf16_string_view(), start);
         index.map_or(Value::from_i32(-1), |index| Value::from_f64(index as f64))
     }
@@ -415,7 +415,7 @@ impl StringPrototype {
             return Ok(Value::UNDEFINED);
         }
 
-        // 4. If relativeIndex ≥ 0, then
+        // 4. If relativeIndex â‰¥ 0, then
         let index = if relative_index >= 0.0 {
             // a. Let k be relativeIndex.
             relative_index
@@ -426,12 +426,12 @@ impl StringPrototype {
             length as f64 + relative_index
         };
 
-        // 6. If k < 0 or k ≥ len, return undefined.
+        // 6. If k < 0 or k â‰¥ len, return undefined.
         if index < 0.0 || index >= length as f64 {
             return Ok(Value::UNDEFINED);
         }
 
-        // 7. Return ? Get(O, ! ToString(𝔽(k))).
+        // 7. Return ? Get(O, ! ToString(ð”½(k))).
         Ok(substring_value(vm, string, index as usize, 1))
     }
 
@@ -445,7 +445,7 @@ impl StringPrototype {
         let position = vm.argument(0).to_integer_or_infinity(vm)?;
 
         // 4. Let size be the length of S.
-        // 5. If position < 0 or position ≥ size, return the empty String.
+        // 5. If position < 0 or position â‰¥ size, return the empty String.
         if position < 0.0 || position >= string.length_in_utf16_code_units() as f64 {
             return Ok(empty_string_value(vm));
         }
@@ -464,7 +464,7 @@ impl StringPrototype {
         let position = vm.argument(0).to_integer_or_infinity(vm)?;
 
         // 4. Let size be the length of S.
-        // 5. If position < 0 or position ≥ size, return NaN.
+        // 5. If position < 0 or position â‰¥ size, return NaN.
         if position < 0.0 || position >= string.length_in_utf16_code_units() as f64 {
             return Ok(Value::from_f64(f64::NAN));
         }
@@ -483,7 +483,7 @@ impl StringPrototype {
         let position = vm.argument(0).to_integer_or_infinity(vm)?;
 
         // 4. Let size be the length of S.
-        // 5. If position < 0 or position ≥ size, return undefined.
+        // 5. If position < 0 or position â‰¥ size, return undefined.
         if position < 0.0 || position >= string.length_in_utf16_code_units() as f64 {
             return Ok(Value::UNDEFINED);
         }
@@ -491,7 +491,7 @@ impl StringPrototype {
         // 6. Let cp be CodePointAt(S, position).
         let code_point = code_point_at(string.utf16_string_view(), position as usize);
 
-        // 7. Return 𝔽(cp.[[CodePoint]]).
+        // 7. Return ð”½(cp.[[CodePoint]]).
         Ok(Value::from_f64(f64::from(code_point.code_point)))
     }
 
@@ -558,7 +558,7 @@ impl StringPrototype {
         )))
     }
 
-    /// `S.endsWith(searchStr, pos)` of the string `S`, a string `searchStr` and an integral `pos` (∞ for none), which
+    /// `S.endsWith(searchStr, pos)` of the string `S`, a string `searchStr` and an integral `pos` (âˆž for none), which
     /// runs no code.
     pub fn ends_with_string(string: Gc<PrimitiveString>, search_string: Gc<PrimitiveString>, position: f64) -> bool {
         // 6. Let len be the length of S.
@@ -632,7 +632,7 @@ impl StringPrototype {
         // 10. Let index be StringIndexOf(S, searchStr, start).
         let index = string_index_of(string.utf16_string_view(), search_string.utf16_string_view(), start);
 
-        // 11. If index ≠ -1, return true.
+        // 11. If index â‰  -1, return true.
         // 12. Return false.
         index.is_some()
     }
@@ -679,7 +679,7 @@ impl StringPrototype {
         // 6. Assert: If position is undefined, then numPos is NaN.
         let position = vm.argument(1).to_number(vm)?;
 
-        // 7. If numPos is NaN, let pos be +∞; otherwise let pos be ! ToIntegerOrInfinity(numPos).
+        // 7. If numPos is NaN, let pos be +âˆž; otherwise let pos be ! ToIntegerOrInfinity(numPos).
         let pos = if position.is_nan() {
             f64::INFINITY
         } else {
@@ -689,7 +689,7 @@ impl StringPrototype {
         Ok(Self::last_index_of_string(string, search_string, pos))
     }
 
-    /// `S.lastIndexOf(searchStr, pos)` of the string `S`, a string `searchStr` and an integral `pos` (∞ for none),
+    /// `S.lastIndexOf(searchStr, pos)` of the string `S`, a string `searchStr` and an integral `pos` (âˆž for none),
     /// which runs no code.
     pub fn last_index_of_string(string: Gc<PrimitiveString>, search_string: Gc<PrimitiveString>, pos: f64) -> Value {
         // 8. Let len be the length of S.
@@ -699,7 +699,7 @@ impl StringPrototype {
         let search_view = search_string.utf16_string_view();
         let search_length = search_view.length_in_code_units();
 
-        // 10. If len < searchLen, return -1𝔽.
+        // 10. If len < searchLen, return -1ð”½.
         if string_length < search_length {
             return Value::from_i32(-1);
         }
@@ -710,8 +710,8 @@ impl StringPrototype {
         // 12. Let result be StringLastIndexOf(S, searchStr, start).
         let result = string_last_index_of(string.utf16_string_view(), search_view, start);
 
-        // 13. If result is NOT-FOUND, return -1𝔽.
-        // 14. Return 𝔽(result).
+        // 13. If result is NOT-FOUND, return -1ð”½.
+        // 14. Return ð”½(result).
         result.map_or(Value::from_i32(-1), |result| Value::from_f64(result as f64))
     }
 
@@ -756,7 +756,7 @@ impl StringPrototype {
         // 3. Let thatValue be ? ToString(that).
         let that_value = vm.argument(0).to_utf16_string(vm)?;
 
-        // 4. Let collator be ? Construct(%Collator%, « locales, options »).
+        // 4. Let collator be ? Construct(%Collator%, Â« locales, options Â»).
         let locales = vm.argument(1);
         let options = vm.argument(2);
 
@@ -810,7 +810,7 @@ impl StringPrototype {
 
             // b. If matcher is not undefined, then
             if let Some(matcher) = matcher {
-                // i. Return ? Call(matcher, regexp, « O »).
+                // i. Return ? Call(matcher, regexp, Â« O Â»).
                 return call_function_object(vm, matcher, regexp, &[this_object]);
             }
         }
@@ -821,7 +821,7 @@ impl StringPrototype {
         // 4. Let rx be ? RegExpCreate(regexp, undefined).
         let rx = regexp_create(vm, regexp, Value::UNDEFINED)?;
 
-        // 5. Return ? Invoke(rx, @@match, « S »).
+        // 5. Return ? Invoke(rx, @@match, Â« S Â»).
         Value::from_object(rx).invoke(
             vm,
             &PropertyKey::from(vm.well_known_symbols().match_),
@@ -868,7 +868,7 @@ impl StringPrototype {
 
             // d. If matcher is not undefined, then
             if let Some(matcher) = matcher {
-                // i. Return ? Call(matcher, regexp, « O »).
+                // i. Return ? Call(matcher, regexp, Â« O Â»).
                 return call_function_object(vm, matcher, regexp, &[this_object]);
             }
         }
@@ -883,7 +883,7 @@ impl StringPrototype {
         ));
         let rx = regexp_create(vm, regexp, flags)?;
 
-        // 5. Return ? Invoke(rx, @@matchAll, « S »).
+        // 5. Return ? Invoke(rx, @@matchAll, Â« S Â»).
         Value::from_object(rx).invoke(
             vm,
             &PropertyKey::from(vm.well_known_symbols().match_all),
@@ -963,7 +963,7 @@ impl StringPrototype {
         // 3. Let n be ? ToIntegerOrInfinity(count).
         let n = vm.argument(0).to_integer_or_infinity(vm)?;
 
-        // 4. If n < 0 or n = +∞, throw a RangeError exception.
+        // 4. If n < 0 or n = +âˆž, throw a RangeError exception.
         if n < 0.0 {
             return vm.throw_completion(
                 ErrorKind::RangeError,
@@ -1032,7 +1032,7 @@ impl StringPrototype {
                     let string = this_object.to_primitive_string(vm)?;
                     return RegExpPrototype::symbol_replace_impl(vm, rx, string, replace_value);
                 }
-                // i. Return ? Call(replacer, searchValue, « O, replaceValue »).
+                // i. Return ? Call(replacer, searchValue, Â« O, replaceValue Â»).
                 return call_function_object(vm, replacer, search_value, &[this_object, replace_value]);
             }
         }
@@ -1065,7 +1065,7 @@ impl StringPrototype {
 
         // 12. If functionalReplace is true, then
         if replace_value.is_function() {
-            // a. Let replacement be ? ToString(? Call(replaceValue, undefined, « searchString, 𝔽(position), string »)).
+            // a. Let replacement be ? ToString(? Call(replaceValue, undefined, Â« searchString, ð”½(position), string Â»)).
             let result = call(
                 vm,
                 replace_value,
@@ -1207,7 +1207,7 @@ impl StringPrototype {
                     let string = this_object.to_primitive_string(vm)?;
                     return RegExpPrototype::symbol_replace_impl(vm, rx, string, replace_value);
                 }
-                // i. Return ? Call(replacer, searchValue, « O, replaceValue »).
+                // i. Return ? Call(replacer, searchValue, Â« O, replaceValue Â»).
                 return call_function_object(vm, replacer, search_value, &[this_object, replace_value]);
             }
         }
@@ -1248,7 +1248,7 @@ impl StringPrototype {
             first_position + advance_by,
         );
 
-        // 11. Repeat, while position ≠ -1,
+        // 11. Repeat, while position â‰  -1,
         while let Some(match_position) = position {
             // a. Append position to matchPositions.
             match_positions.push(match_position);
@@ -1332,7 +1332,7 @@ impl StringPrototype {
 
             // b. If functionalReplace is true, then
             let replacement = if replace_value.is_function() {
-                // i. Let replacement be ? ToString(? Call(replaceValue, undefined, « searchString, 𝔽(p), string »)).
+                // i. Let replacement be ? ToString(? Call(replaceValue, undefined, Â« searchString, ð”½(p), string Â»)).
                 call(
                     vm,
                     replace_value,
@@ -1402,7 +1402,7 @@ impl StringPrototype {
 
             // b. If searcher is not undefined, then
             if let Some(searcher) = searcher {
-                // i. Return ? Call(searcher, regexp, « O »).
+                // i. Return ? Call(searcher, regexp, Â« O Â»).
                 return call_function_object(vm, searcher, regexp, &[this_object]);
             }
         }
@@ -1413,7 +1413,7 @@ impl StringPrototype {
         // 4. Let rx be ? RegExpCreate(regexp, undefined).
         let rx = regexp_create(vm, regexp, Value::UNDEFINED)?;
 
-        // 5. Return ? Invoke(rx, @@search, « string »).
+        // 5. Return ? Invoke(rx, @@search, Â« string Â»).
         Value::from_object(rx).invoke(
             vm,
             &PropertyKey::from(vm.well_known_symbols().search),
@@ -1434,7 +1434,7 @@ impl StringPrototype {
         let int_start = start.to_integer_or_infinity(vm)?;
 
         // 8. If end is undefined, let intEnd be len; else let intEnd be ? ToIntegerOrInfinity(end).
-        // NB: An intEnd of +∞ ends at len too.
+        // NB: An intEnd of +âˆž ends at len too.
         let int_end = if end.is_undefined() {
             f64::INFINITY
         } else {
@@ -1444,13 +1444,13 @@ impl StringPrototype {
         Ok(Self::slice_string(vm, string, int_start, int_end))
     }
 
-    /// `S.slice(intStart, intEnd)` of the string `S` and integral `intStart` and `intEnd` (∞ for none), which runs no
+    /// `S.slice(intStart, intEnd)` of the string `S` and integral `intStart` and `intEnd` (âˆž for none), which runs no
     /// code.
     pub fn slice_string(vm: &Vm, string: Gc<PrimitiveString>, int_start: f64, int_end: f64) -> Value {
         // 3. Let len be the length of S.
         let string_length = string.length_in_utf16_code_units() as f64;
 
-        // 5. If intStart = -∞, let from be 0.
+        // 5. If intStart = -âˆž, let from be 0.
         // 6. Else if intStart < 0, let from be max(len + intStart, 0).
         // 7. Else, let from be min(intStart, len).
         let from = if int_start == f64::NEG_INFINITY {
@@ -1461,7 +1461,7 @@ impl StringPrototype {
             int_start.min(string_length)
         };
 
-        // 9. If intEnd = -∞, let to be 0.
+        // 9. If intEnd = -âˆž, let to be 0.
         // 10. Else if intEnd < 0, let to be max(len + intEnd, 0).
         // 11. Else, let to be min(intEnd, len).
         let to = if int_end == f64::NEG_INFINITY {
@@ -1472,7 +1472,7 @@ impl StringPrototype {
             int_end.min(string_length)
         };
 
-        // 12. If from ≥ to, return the empty String.
+        // 12. If from â‰¥ to, return the empty String.
         if from >= to {
             return empty_string_value(vm);
         }
@@ -1509,7 +1509,7 @@ impl StringPrototype {
                     let string = this_value.to_primitive_string(vm)?;
                     return RegExpPrototype::symbol_split_impl(vm, rx, string, limit_argument);
                 }
-                // i. Return ? Call(splitter, separator, « thisValue, limit »).
+                // i. Return ? Call(splitter, separator, Â« thisValue, limit Â»).
                 return call_function_object(vm, splitter, separator_argument, &[this_value, limit_argument]);
             }
         }
@@ -1521,7 +1521,7 @@ impl StringPrototype {
         // NB: The list is made before the steps that need it, since the ones before them return lists of their own.
         let mut substrings = SubstringList::new(vm);
 
-        // 5. If limit is undefined, let lim be 232 - 1; else let lim be ℝ(? ToUint32(limit)).
+        // 5. If limit is undefined, let lim be 232 - 1; else let lim be â„(? ToUint32(limit)).
         let mut limit = u32::MAX;
         if !limit_argument.is_undefined() {
             limit = limit_argument.to_u32(vm)?;
@@ -1532,7 +1532,7 @@ impl StringPrototype {
 
         // 7. If lim = 0, then
         if limit == 0 {
-            // a. Return CreateArrayFromList(« »).
+            // a. Return CreateArrayFromList(Â« Â»).
             return Ok(substrings.into_array(vm, realm));
         }
 
@@ -1540,7 +1540,7 @@ impl StringPrototype {
 
         // 8. If separator is undefined, then
         if separator_argument.is_undefined() {
-            // a. Return CreateArrayFromList(« S »).
+            // a. Return CreateArrayFromList(Â« S Â»).
             substrings.push(string);
             return Ok(substrings.into_array(vm, realm));
         }
@@ -1563,7 +1563,7 @@ impl StringPrototype {
             return Ok(substrings.into_array(vm, realm));
         }
 
-        // 11. If str is the empty String, return CreateArrayFromList(« str »).
+        // 11. If str is the empty String, return CreateArrayFromList(Â« str Â»).
         if string_length == 0 {
             substrings.push(string);
             return Ok(substrings.into_array(vm, realm));
@@ -1693,7 +1693,7 @@ impl StringPrototype {
         let start = vm.argument(0).to_integer_or_infinity(vm)?;
 
         // 5. If end is undefined, let intEnd be len; else let intEnd be ? ToIntegerOrInfinity(end).
-        // NB: An intEnd of +∞ clamps to len too.
+        // NB: An intEnd of +âˆž clamps to len too.
         let end = if vm.argument(1).is_undefined() {
             f64::INFINITY
         } else {
@@ -1703,7 +1703,7 @@ impl StringPrototype {
         Ok(Self::substring_string(vm, string, start, end))
     }
 
-    /// `S.substring(intStart, intEnd)` of the string `S` and integral `intStart` and `intEnd` (∞ for none), which
+    /// `S.substring(intStart, intEnd)` of the string `S` and integral `intStart` and `intEnd` (âˆž for none), which
     /// runs no code.
     pub fn substring_string(vm: &Vm, string: Gc<PrimitiveString>, start: f64, end: f64) -> Value {
         // 3. Let len be the length of S.
@@ -1856,7 +1856,7 @@ impl StringPrototype {
         // 4. Let intStart be ? ToIntegerOrInfinity(start).
         let mut int_start = vm.argument(0).to_integer_or_infinity(vm)?;
 
-        // 5. If intStart is -∞, set intStart to 0.
+        // 5. If intStart is -âˆž, set intStart to 0.
         if int_start == f64::NEG_INFINITY {
             int_start = 0.0;
         }
@@ -2095,13 +2095,13 @@ fn pad_string(
 ) -> ThrowCompletionOr<Value> {
     // 1. Let S be ? ToString(O).
 
-    // 2. Let intMaxLength be ℝ(? ToLength(maxLength)).
+    // 2. Let intMaxLength be â„(? ToLength(maxLength)).
     let int_max_length = max_length.to_length(vm)?;
 
     // 3. Let stringLength be the length of S.
     let string_length = string.length_in_utf16_code_units() as u64;
 
-    // 4. If intMaxLength ≤ stringLength, return S.
+    // 4. If intMaxLength â‰¤ stringLength, return S.
     if int_max_length <= string_length {
         return Ok(Value::from_string(string));
     }
@@ -2174,7 +2174,7 @@ fn transform_case(
         .unwrap_or_else(unicode_intl::default_locale);
 
     // 4. Let availableLocales be an Available Locales List which includes the language tags for which the Unicode Character Database contains language-sensitive case mappings. If the implementation supports additional locale-sensitive case mappings, availableLocales should also include their corresponding language tags.
-    // 5. Let match be LookupMatchingLocaleByPrefix(availableLocales, « requestedLocale »).
+    // 5. Let match be LookupMatchingLocaleByPrefix(availableLocales, Â« requestedLocale Â»).
     let match_ = lookup_matching_locale_by_prefix(core::slice::from_ref(&requested_locale));
 
     // 6. If match is not undefined, let locale be match.[[locale]]; else let locale be "und".

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2021-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2021-2026, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -729,7 +729,7 @@ u32 canonicalize(u32 code_point, bool unicode_mode)
     // 4. Let cp be the code point whose numeric value is the numeric value of ch.
     // NOTE: We already have a code point.
 
-    // 5. Let u be toUppercase(« cp »), according to the Unicode Default Case Conversion algorithm.
+    // 5. Let u be toUppercase(Â« cp Â»), according to the Unicode Default Case Conversion algorithm.
     // 6. Let uStr be CodePointsToString(u).
 
     // OPTIMIZATION: For ASCII characters, toUppercase is just to_ascii_uppercase.
@@ -744,7 +744,7 @@ u32 canonicalize(u32 code_point, bool unicode_mode)
 
     auto code_points = uppercased.value().code_points();
 
-    // 7. If the length of uStr ≠ 1, return ch.
+    // 7. If the length of uStr â‰  1, return ch.
     if (code_points.length() != 1)
         return code_point;
 
@@ -752,7 +752,7 @@ u32 canonicalize(u32 code_point, bool unicode_mode)
     auto it = code_points.begin();
     auto uppercased_code_point = *it;
 
-    // 9. If the numeric value of ch ≥ 128 and the numeric value of cu < 128, return ch.
+    // 9. If the numeric value of ch â‰¥ 128 and the numeric value of cu < 128, return ch.
     if (code_point >= 128 && uppercased_code_point < 128)
         return code_point;
 

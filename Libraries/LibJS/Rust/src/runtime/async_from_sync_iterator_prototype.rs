@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -96,7 +96,7 @@ fn async_from_sync_iterator_continuation(
     let value_wrapper = try_or_must_reject!(vm, promise_capability, value_wrapper_completion);
 
     // 9. Let unwrap be a new Abstract Closure with parameters (value) that captures done and performs the following steps when called:
-    // 10. Let onFulfilled be CreateBuiltinFunction(unwrap, 1, "", « »).
+    // 10. Let onFulfilled be CreateBuiltinFunction(unwrap, 1, "", Â« Â»).
     // 11. NOTE: onFulfilled is used when processing the "value" property of an IteratorResult object in order to wait for its value if it is a promise and re-package the result in a new "unwrapped" IteratorResult object.
     let on_fulfilled = NativeFunction::create_anonymous(
         vm,
@@ -122,7 +122,7 @@ fn async_from_sync_iterator_continuation(
     // 13. Else,
     else {
         // a. Let closeIterator be a new Abstract Closure with parameters (error) that captures syncIteratorRecord and performs the following steps when called:
-        // b. Let onRejected be CreateBuiltinFunction(closeIterator, 1, "", « »).
+        // b. Let onRejected be CreateBuiltinFunction(closeIterator, 1, "", Â« Â»).
         // c. NOTE: onRejected is used to close the Iterator when the "value" property of an IteratorResult object it
         //    yields is a rejected promise.
         Value::from_object(NativeFunction::create_anonymous(
@@ -260,7 +260,7 @@ impl AsyncFromSyncIteratorPrototype {
             // a. Let iteratorResult be CreateIteratorResultObject(value, true).
             let iterator_result = create_iterator_result_object(vm, realm, vm.argument(0), true);
 
-            // b. Perform ! Call(promiseCapability.[[Resolve]], undefined, « iteratorResult »).
+            // b. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« iteratorResult Â»).
             call_function_object(
                 vm,
                 promise_capability.resolve(),
@@ -274,7 +274,7 @@ impl AsyncFromSyncIteratorPrototype {
         };
 
         // 9. If value is present, then
-        //     a. Let result be Completion(Call(return, syncIterator, « value »)).
+        //     a. Let result be Completion(Call(return, syncIterator, Â« value Â»)).
         // 10. Else,
         //     a. Let result be Completion(Call(return, syncIterator)).
         // 11. IfAbruptRejectPromise(result, promiseCapability).
@@ -288,7 +288,7 @@ impl AsyncFromSyncIteratorPrototype {
         // 12. If Type(result) is not Object, then
         if !result.is_object() {
             let error = new_type_error(vm, ErrorType::NotAnObject, "SyncIteratorReturnResult");
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error]).must();
 
             // b. Return promiseCapability.[[Promise]].
@@ -345,7 +345,7 @@ impl AsyncFromSyncIteratorPrototype {
             // e. NOTE: The next step throws a TypeError to indicate that there was a protocol violation: syncIterator does not have a throw method.
             // f. NOTE: If closing syncIterator does not throw then the result of that operation is ignored, even if it yields a rejected promise.
 
-            // g. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // g. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             let error = new_type_error(vm, ErrorType::IsUndefined, "throw method");
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error]).must();
 
@@ -354,7 +354,7 @@ impl AsyncFromSyncIteratorPrototype {
         };
 
         // 9. If value is present, then
-        //     a. Let result be Completion(Call(throw, syncIterator, « value »)).
+        //     a. Let result be Completion(Call(throw, syncIterator, Â« value Â»)).
         // 10. Else,
         //     a. Let result be Completion(Call(throw, syncIterator)).
         // 11. IfAbruptRejectPromise(result, promiseCapability).
@@ -367,7 +367,7 @@ impl AsyncFromSyncIteratorPrototype {
 
         // 12. If result is not an Object, then
         if !result.is_object() {
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             let error = new_type_error(vm, ErrorType::NotAnObject, "SyncIteratorThrowResult");
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error]).must();
 
@@ -390,7 +390,7 @@ impl AsyncFromSyncIteratorPrototype {
 pub fn create_async_from_sync_iterator(vm: &Vm, sync_iterator_record: Gc<IteratorRecord>) -> IteratorRecordImpl {
     let realm = vm.current_realm().expect("there is a current realm");
 
-    // 1. Let asyncIterator be OrdinaryObjectCreate(%AsyncFromSyncIteratorPrototype%, « [[SyncIteratorRecord]] »).
+    // 1. Let asyncIterator be OrdinaryObjectCreate(%AsyncFromSyncIteratorPrototype%, Â« [[SyncIteratorRecord]] Â»).
     // 2. Set asyncIterator.[[SyncIteratorRecord]] to syncIteratorRecord.
     let async_iterator = AsyncFromSyncIterator::create(vm, realm, sync_iterator_record);
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -191,7 +191,7 @@ impl DateTimeFormatPrototype {
         //                a. If v is "h11" or "h12", set v to true. Otherwise, set v to false.
         //            3. Else,
         //                a. Assert: conversion is number.
-        //                b. Set v to 𝔽(v).
+        //                b. Set v to ð”½(v).
         //        ii. Perform ! CreateDataPropertyOrThrow(options, p, v).
         create_data_property(
             &names.locale,

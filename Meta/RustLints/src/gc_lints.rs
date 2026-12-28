@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -30,7 +30,7 @@ declare_lint! {
     ///
     /// Use `MarkedVec` (or a `Root`) for such temporaries, or keep them in a traced cell. When the GC pointers are
     /// kept alive some other way, say so:
-    /// `#[cfg_attr(ladybird_gc_lints, expect(gc_container_on_stack, reason = "..."))]`.
+    /// `#[cfg_attr(webroxi_gc_lints, expect(gc_container_on_stack, reason = "..."))]`.
     pub GC_CONTAINER_ON_STACK,
     Deny,
     "GC pointers kept in heap memory that is not scanned for roots"

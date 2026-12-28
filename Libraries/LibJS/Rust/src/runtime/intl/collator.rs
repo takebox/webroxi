@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -186,7 +186,7 @@ impl IntlObject for Collator {
 
     // 10.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl-collator-internal-slots
     fn resolution_option_descriptors<'vm>(&self, vm: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « { [[Key]]: "co", [[Property]]: "collation" }, { [[Key]]: "kn", [[Property]]: "numeric", [[Type]]: boolean }, { [[Key]]: "kf", [[Property]]: "caseFirst", [[Values]]: « "upper", "lower", "false" » } ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« { [[Key]]: "co", [[Property]]: "collation" }, { [[Key]]: "kn", [[Property]]: "numeric", [[Type]]: boolean }, { [[Key]]: "kf", [[Property]]: "caseFirst", [[Values]]: Â« "upper", "lower", "false" Â» } Â».
         vec![
             ResolutionOptionDescriptor::string("co", &vm.names.collation),
             ResolutionOptionDescriptor {

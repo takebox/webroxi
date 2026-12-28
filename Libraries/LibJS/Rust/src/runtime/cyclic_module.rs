@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -188,7 +188,7 @@ impl CyclicModule {
         let realm = vm.current_realm().expect("LoadRequestedModules runs in a realm");
         let promise_capability = new_intrinsic_promise_capability(vm, realm);
 
-        // 3. Let state be the GraphLoadingState Record { [[IsLoading]]: true, [[PendingModulesCount]]: 1, [[Visited]]: « », [[PromiseCapability]]: pc, [[HostDefined]]: hostDefined }.
+        // 3. Let state be the GraphLoadingState Record { [[IsLoading]]: true, [[PendingModulesCount]]: 1, [[Visited]]: Â« Â», [[PromiseCapability]]: pc, [[HostDefined]]: hostDefined }.
         let state = GraphLoadingState::create(vm, promise_capability, true, 1, host_defined);
 
         // 4. Perform InnerModuleLoading(state, module).
@@ -318,7 +318,7 @@ impl CyclicModule {
         // 11. Assert: module occurs exactly once in stack.
         assert_eq!(self.occurrences_in_stack(stack), 1);
 
-        // 12. Assert: module.[[DFSAncestorIndex]] ≤ module.[[DFSIndex]].
+        // 12. Assert: module.[[DFSAncestorIndex]] â‰¤ module.[[DFSIndex]].
         assert!(self.dfs_ancestor_index() <= self.dfs_index());
 
         // 13. If module.[[DFSAncestorIndex]] = module.[[DFSIndex]], then
@@ -436,7 +436,7 @@ impl CyclicModule {
             let evaluation_error = self.evaluation_error.get().expect("the module has an evaluation error");
             assert!(same_value(evaluation_error, error.value()));
 
-            // d. Perform ! Call(capability.[[Reject]], undefined, « result.[[Value]] »).
+            // d. Perform ! Call(capability.[[Reject]], undefined, Â« result.[[Value]] Â»).
             call_function_object(vm, capability.reject(), Value::UNDEFINED, &[error.value()]).must();
         }
         // 10. Else,
@@ -457,7 +457,7 @@ impl CyclicModule {
                 // ii. NOTE: _module_.[[AsyncEvaluationOrder]] is ~done~ if and only if _module_ had already been evaluated and
                 //     that evaluation was asynchronous.
 
-                // iii. Perform ! Call(_capability_.[[Resolve]], *undefined*, « *undefined* »).
+                // iii. Perform ! Call(_capability_.[[Resolve]], *undefined*, Â« *undefined* Â»).
                 call_function_object(vm, capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED]).must();
             }
 
@@ -597,7 +597,7 @@ impl CyclicModule {
         // 14. Assert: module occurs exactly once in stack.
         assert_eq!(self.occurrences_in_stack(stack), 1);
 
-        // 15. Assert: module.[[DFSAncestorIndex]] ≤ module.[[DFSIndex]].
+        // 15. Assert: module.[[DFSAncestorIndex]] â‰¤ module.[[DFSIndex]].
         assert!(self.dfs_ancestor_index() <= self.dfs_index());
 
         // 16. If module.[[DFSAncestorIndex]] = module.[[DFSIndex]], then
@@ -670,7 +670,7 @@ impl CyclicModule {
         let capability = new_intrinsic_promise_capability(vm, realm);
 
         // 4. Let fulfilledClosure be a new Abstract Closure with no parameters that captures module and performs the following steps when called:
-        // 5. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 0, "", « »).
+        // 5. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 0, "", Â« Â»).
         let on_fulfilled = NativeFunction::create_anonymous(
             vm,
             self.as_cyclic_module_gc(),
@@ -685,7 +685,7 @@ impl CyclicModule {
         );
 
         // 6. Let rejectedClosure be a new Abstract Closure with parameters (error) that captures module and performs the following steps when called:
-        // 7. Let onRejected be CreateBuiltinFunction(rejectedClosure, 0, "", « »).
+        // 7. Let onRejected be CreateBuiltinFunction(rejectedClosure, 0, "", Â« Â»).
         let on_rejected = NativeFunction::create_anonymous(
             vm,
             self.as_cyclic_module_gc(),
@@ -798,7 +798,7 @@ impl CyclicModule {
             // a. Assert: module.[[CycleRoot]] is module.
             assert!(self.cycle_root.get() == Some(self.as_cyclic_module_gc()));
 
-            // b. Perform ! Call(module.[[TopLevelCapability]].[[Resolve]], undefined, « undefined »).
+            // b. Perform ! Call(module.[[TopLevelCapability]].[[Resolve]], undefined, Â« undefined Â»).
             call_function_object(
                 vm,
                 top_level_capability.resolve(),
@@ -868,7 +868,7 @@ impl CyclicModule {
                         // a. Assert: _m_.[[CycleRoot]] and _m_ are the same Module Record.
                         assert!(module.cycle_root.get() == Some(module));
 
-                        // b. Perform ! Call(m.[[TopLevelCapability]].[[Resolve]], undefined, « undefined »).
+                        // b. Perform ! Call(m.[[TopLevelCapability]].[[Resolve]], undefined, Â« undefined Â»).
                         call_function_object(
                             vm,
                             top_level_capability.resolve(),
@@ -923,7 +923,7 @@ impl CyclicModule {
             // a. Assert: module.[[CycleRoot]] and module are the same Module Record.
             assert!(self.cycle_root.get() == Some(self.as_cyclic_module_gc()));
 
-            // b. Perform ! Call(module.[[TopLevelCapability]].[[Reject]], undefined, « error »).
+            // b. Perform ! Call(module.[[TopLevelCapability]].[[Reject]], undefined, Â« error Â»).
             call_function_object(vm, top_level_capability.reject(), Value::UNDEFINED, &[error]).must();
         }
 
@@ -1017,7 +1017,7 @@ pub fn inner_module_loading(vm: &Vm, state: Gc<GraphLoadingState>, module: Gc<Mo
         }
     }
 
-    // 3. Assert: state.[[PendingModulesCount]] ≥ 1.
+    // 3. Assert: state.[[PendingModulesCount]] â‰¥ 1.
     assert!(state.pending_module_count() >= 1);
 
     // 4. Set state.[[PendingModulesCount]] to state.[[PendingModulesCount]] - 1.
@@ -1038,7 +1038,7 @@ pub fn inner_module_loading(vm: &Vm, state: Gc<GraphLoadingState>, module: Gc<Mo
             }
         }
 
-        // c. Perform ! Call(state.[[PromiseCapability]].[[Resolve]], undefined, « undefined »).
+        // c. Perform ! Call(state.[[PromiseCapability]].[[Resolve]], undefined, Â« undefined Â»).
         call_function_object(
             vm,
             state.promise_capability().resolve(),
@@ -1073,7 +1073,7 @@ pub fn continue_module_loading(
             // a. Set state.[[IsLoading]] to false.
             state.set_is_loading(false);
 
-            // b. Perform ! Call(state.[[PromiseCapability]].[[Reject]], undefined, « moduleCompletion.[[Value]] »).
+            // b. Perform ! Call(state.[[PromiseCapability]].[[Reject]], undefined, Â« moduleCompletion.[[Value]] Â»).
             call_function_object(
                 vm,
                 state.promise_capability().reject(),
@@ -1096,7 +1096,7 @@ pub fn continue_dynamic_import(
     // 1. If moduleCompletion is an abrupt completion, then
     let module = match module_completion {
         Err(error) => {
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « moduleCompletion.[[Value]] »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« moduleCompletion.[[Value]] Â»).
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error.value()]).must();
 
             // b. Return unused.
@@ -1111,14 +1111,14 @@ pub fn continue_dynamic_import(
 
     // 4. Let rejectedClosure be a new Abstract Closure with parameters (reason) that captures promiseCapability and performs the
     //    following steps when called:
-    // 5. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+    // 5. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
     let on_rejected = NativeFunction::create_anonymous(
         vm,
         promise_capability,
         |vm, &promise_capability: &Gc<PromiseCapability>| {
             let reason = vm.argument(0);
 
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « reason »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« reason Â»).
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[reason]).must();
 
             // b. Return unused.
@@ -1129,7 +1129,7 @@ pub fn continue_dynamic_import(
 
     // 6. Let linkAndEvaluateClosure be a new Abstract Closure with no parameters that captures module, promiseCapability,
     //    and onRejected and performs the following steps when called:
-    // 7. Let linkAndEvaluate be CreateBuiltinFunction(linkAndEvaluateClosure, 0, "", « »).
+    // 7. Let linkAndEvaluate be CreateBuiltinFunction(linkAndEvaluateClosure, 0, "", Â« Â»).
     let link_and_evaluate = NativeFunction::create_anonymous(
         vm,
         (module, promise_capability, on_rejected),
@@ -1139,7 +1139,7 @@ pub fn continue_dynamic_import(
 
             // b. If link is an abrupt completion, then
             if let Err(error) = link {
-                // i. Perform ! Call(promiseCapability.[[Reject]], undefined, « link.[[Value]] »).
+                // i. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« link.[[Value]] Â»).
                 call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[error.value()]).must();
 
                 // ii. Return unused.
@@ -1151,7 +1151,7 @@ pub fn continue_dynamic_import(
 
             // d. Let fulfilledClosure be a new Abstract Closure with no parameters that captures module and
             //    promiseCapability and performs the following steps when called:
-            // e. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 0, "", « »).
+            // e. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 0, "", Â« Â»).
             let on_fulfilled = NativeFunction::create_anonymous(
                 vm,
                 (module, promise_capability),
@@ -1159,7 +1159,7 @@ pub fn continue_dynamic_import(
                     // i. Let namespace be GetModuleNamespace(module).
                     let namespace = module.get_module_namespace(vm);
 
-                    // ii. Perform ! Call(promiseCapability.[[Resolve]], undefined, « namespace »).
+                    // ii. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« namespace Â»).
                     call_function_object(
                         vm,
                         promise_capability.resolve(),

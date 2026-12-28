@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Actor.cpp
     Actors/AccessibilityActor.cpp
     Actors/AccessibilityNodeActor.cpp
@@ -49,7 +49,7 @@ if (APPLE)
     set_source_files_properties(LaunchApplicationMacOS.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc")
 endif()
 
-ladybird_lib(LibDevTools devtools EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibDevTools devtools EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibDevTools PRIVATE LibCore LibFileSystem LibHTTP LibTextCodec LibURL LibWebCommon)
 
 if (APPLE)

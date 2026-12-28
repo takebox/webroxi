@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -14,9 +14,9 @@ pub fn mathematical_days_in_year(year: i32) -> u16 {
     let year = i64::from(year);
 
     // MathematicalDaysInYear(y)
-    //     = 365 if ((y) modulo 4) ≠ 0
-    //     = 366 if ((y) modulo 4) = 0 and ((y) modulo 100) ≠ 0
-    //     = 365 if ((y) modulo 100) = 0 and ((y) modulo 400) ≠ 0
+    //     = 365 if ((y) modulo 4) â‰  0
+    //     = 366 if ((y) modulo 4) = 0 and ((y) modulo 100) â‰  0
+    //     = 365 if ((y) modulo 100) = 0 and ((y) modulo 400) â‰  0
     //     = 366 if ((y) modulo 400) = 0
     if integer_modulo(year, 4) != 0 {
         return 365;
@@ -51,26 +51,26 @@ pub fn mathematical_in_leap_year(time: f64) -> u8 {
 
 // https://tc39.es/proposal-temporal/#eqn-EpochTimeToDayNumber
 pub fn epoch_time_to_day_number(time: f64) -> f64 {
-    // EpochTimeToDayNumber(t) = floor(t / ℝ(msPerDay))
+    // EpochTimeToDayNumber(t) = floor(t / â„(msPerDay))
     (time / MS_PER_DAY).floor()
 }
 
 // https://tc39.es/proposal-temporal/#eqn-epochdaynumberforyear
 pub fn epoch_day_number_for_year(year: f64) -> f64 {
-    // EpochDayNumberForYear(y) = 365 × (y - 1970) + floor((y - 1969) / 4) - floor((y - 1901) / 100) + floor((y - 1601) / 400)
+    // EpochDayNumberForYear(y) = 365 Ã— (y - 1970) + floor((y - 1969) / 4) - floor((y - 1901) / 100) + floor((y - 1601) / 400)
     365.0 * (year - 1970.0) + ((year - 1969.0) / 4.0).floor() - ((year - 1901.0) / 100.0).floor()
         + ((year - 1601.0) / 400.0).floor()
 }
 
 // https://tc39.es/proposal-temporal/#eqn-epochtimeforyear
 pub fn epoch_time_for_year(year: f64) -> f64 {
-    // EpochTimeForYear(y) = ℝ(msPerDay) × EpochDayNumberForYear(y)
+    // EpochTimeForYear(y) = â„(msPerDay) Ã— EpochDayNumberForYear(y)
     MS_PER_DAY * epoch_day_number_for_year(year)
 }
 
 // https://tc39.es/proposal-temporal/#eqn-epochtimetoepochyear
 pub fn epoch_time_to_epoch_year(time: f64) -> i32 {
-    // EpochTimeToEpochYear(t) = the largest integral Number y (closest to +∞) such that EpochTimeForYear(y) ≤ t
+    // EpochTimeToEpochYear(t) = the largest integral Number y (closest to +âˆž) such that EpochTimeForYear(y) â‰¤ t
     year_from_time(time)
 }
 
@@ -86,18 +86,18 @@ pub fn epoch_time_to_month_in_year(time: f64) -> u8 {
     let in_leap_year = u16::from(mathematical_in_leap_year(time));
 
     // EpochTimeToMonthInYear(t)
-    //     = 0 if 0 ≤ EpochTimeToDayInYear(t) < 31
-    //     = 1 if 31 ≤ EpochTimeToDayInYear(t) < 59 + MathematicalInLeapYear(t)
-    //     = 2 if 59 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 90 + MathematicalInLeapYear(t)
-    //     = 3 if 90 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 120 + MathematicalInLeapYear(t)
-    //     = 4 if 120 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 151 + MathematicalInLeapYear(t)
-    //     = 5 if 151 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 181 + MathematicalInLeapYear(t)
-    //     = 6 if 181 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 212 + MathematicalInLeapYear(t)
-    //     = 7 if 212 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 243 + MathematicalInLeapYear(t)
-    //     = 8 if 243 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 273 + MathematicalInLeapYear(t)
-    //     = 9 if 273 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 304 + MathematicalInLeapYear(t)
-    //     = 10 if 304 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 334 + MathematicalInLeapYear(t)
-    //     = 11 if 334 + MathematicalInLeapYear(t) ≤ EpochTimeToDayInYear(t) < 365 + MathematicalInLeapYear(t)
+    //     = 0 if 0 â‰¤ EpochTimeToDayInYear(t) < 31
+    //     = 1 if 31 â‰¤ EpochTimeToDayInYear(t) < 59 + MathematicalInLeapYear(t)
+    //     = 2 if 59 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 90 + MathematicalInLeapYear(t)
+    //     = 3 if 90 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 120 + MathematicalInLeapYear(t)
+    //     = 4 if 120 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 151 + MathematicalInLeapYear(t)
+    //     = 5 if 151 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 181 + MathematicalInLeapYear(t)
+    //     = 6 if 181 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 212 + MathematicalInLeapYear(t)
+    //     = 7 if 212 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 243 + MathematicalInLeapYear(t)
+    //     = 8 if 243 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 273 + MathematicalInLeapYear(t)
+    //     = 9 if 273 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 304 + MathematicalInLeapYear(t)
+    //     = 10 if 304 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 334 + MathematicalInLeapYear(t)
+    //     = 11 if 334 + MathematicalInLeapYear(t) â‰¤ EpochTimeToDayInYear(t) < 365 + MathematicalInLeapYear(t)
     if day_in_year < 31 {
         return 0;
     }

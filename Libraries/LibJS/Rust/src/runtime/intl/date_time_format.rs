@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -372,13 +372,13 @@ impl DateTimeFormat {
 impl IntlObject for DateTimeFormat {
     // 11.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.datetimeformat-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « "ca", "hc", "nu" ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« "ca", "hc", "nu" Â».
         &["ca", "hc", "nu"]
     }
 
     // 11.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.datetimeformat-internal-slots
     fn resolution_option_descriptors<'vm>(&self, vm: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « { [[Key]]: "ca", [[Property]]: "calendar" }, { [[Key]]: "nu", [[Property]]: "numberingSystem" }, { [[Key]]: "hour12", [[Property]]: "hour12", [[Type]]: boolean }, { [[Key]]: "hc", [[Property]]: "hourCycle", [[Values]]: « "h11", "h12", "h23", "h24" » } ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« { [[Key]]: "ca", [[Property]]: "calendar" }, { [[Key]]: "nu", [[Property]]: "numberingSystem" }, { [[Key]]: "hour12", [[Property]]: "hour12", [[Type]]: boolean }, { [[Key]]: "hc", [[Property]]: "hourCycle", [[Values]]: Â« "h11", "h12", "h23", "h24" Â» } Â».
         vec![
             ResolutionOptionDescriptor::string("ca", &vm.names.calendar),
             ResolutionOptionDescriptor::string("nu", &vm.names.numberingSystem),
@@ -733,28 +733,28 @@ pub fn get_date_time_format(
     let required_options: &[CalendarPatternField] = match required {
         // 1. If required is DATE, then
         OptionRequired::Date => {
-            // a. Let requiredOptions be « "weekday", "year", "month", "day" ».
+            // a. Let requiredOptions be Â« "weekday", "year", "month", "day" Â».
             &[Weekday, Year, Month, Day]
         }
         // 2. Else if required is TIME, then
         OptionRequired::Time => {
-            // a. Let requiredOptions be « "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" ».
+            // a. Let requiredOptions be Â« "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" Â».
             &[DayPeriod, Hour, Minute, Second, FractionalSecondDigits]
         }
         // 3. Else if required is YEAR-MONTH, then
         OptionRequired::YearMonth => {
-            // a. Let requiredOptions be « "year", "month" ».
+            // a. Let requiredOptions be Â« "year", "month" Â».
             &[Year, Month]
         }
         // 4. Else if required is MONTH-DAY, then
         OptionRequired::MonthDay => {
-            // a. Let requiredOptions be « "month", "day" ».
+            // a. Let requiredOptions be Â« "month", "day" Â».
             &[Month, Day]
         }
         // 5. Else,
         OptionRequired::Any => {
             // a. Assert: required is ANY.
-            // b. Let requiredOptions be « "weekday", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" ».
+            // b. Let requiredOptions be Â« "weekday", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" Â».
             &[
                 Weekday,
                 Year,
@@ -772,28 +772,28 @@ pub fn get_date_time_format(
     let default_options: &[CalendarPatternField] = match defaults {
         // 6. If defaults is DATE, then
         OptionDefaults::Date => {
-            // a. Let defaultOptions be « "year", "month", "day" ».
+            // a. Let defaultOptions be Â« "year", "month", "day" Â».
             &[Year, Month, Day]
         }
         // 7. Else if defaults is TIME, then
         OptionDefaults::Time => {
-            // a. Let defaultOptions be « "hour", "minute", "second" ».
+            // a. Let defaultOptions be Â« "hour", "minute", "second" Â».
             &[Hour, Minute, Second]
         }
         // 8. Else if defaults is YEAR-MONTH, then
         OptionDefaults::YearMonth => {
-            // a. Let defaultOptions be « "year", "month" ».
+            // a. Let defaultOptions be Â« "year", "month" Â».
             &[Year, Month]
         }
         // 9. Else if defaults is MONTH-DAY, then
         OptionDefaults::MonthDay => {
-            // a. Let defaultOptions be « "month", "day" ».
+            // a. Let defaultOptions be Â« "month", "day" Â».
             &[Month, Day]
         }
         // 10. Else,
         OptionDefaults::ZonedDateTime | OptionDefaults::All => {
             // a. Assert: defaults is ZONED-DATE-TIME or ALL.
-            // b. Let defaultOptions be « "year", "month", "day", "hour", "minute", "second" ».
+            // b. Let defaultOptions be Â« "year", "month", "day", "hour", "minute", "second" Â».
             &[Year, Month, Day, Hour, Minute, Second]
         }
     };
@@ -827,7 +827,7 @@ pub fn get_date_time_format(
     }
 
     // 13. Let anyPresent be false.
-    // 14. For each property name prop of « "weekday", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" », do
+    // 14. For each property name prop of Â« "weekday", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" Â», do
     //     a. If options.[[<prop>]] is not undefined, set anyPresent to true.
     let any_present = [
         Weekday,
@@ -1209,7 +1209,7 @@ pub fn handle_date_time_others(
         return vm.throw_completion(ErrorKind::RangeError, ErrorType::IntlInvalidTime, &[]);
     }
 
-    // 3. Let epochNanoseconds be ℤ(ℝ(x) × 10**6).
+    // 3. Let epochNanoseconds be â„¤(â„(x) Ã— 10**6).
 
     // 4. Let format be dateTimeFormat.[[DateTimeFormat]].
     // 5. Return Value Format Record { [[Format]]: format, [[EpochNanoseconds]]: epochNanoseconds, [[IsPlain]]: false  }.

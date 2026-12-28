@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -155,7 +155,7 @@ impl TypedArrayConstructor {
             // b. Let len be the number of elements in values.
             let length = values.len();
 
-            // c. Let targetObj be ? TypedArrayCreate(C, « 𝔽(len) »).
+            // c. Let targetObj be ? TypedArrayCreate(C, Â« ð”½(len) Â»).
             let target_object = typed_array_create(vm, constructor.as_function(), &[Value::from_f64(length as f64)])?;
 
             if map_fn.is_none() && set_elements_to_numbers_if_unobservable(&target_object, &values.values()) {
@@ -165,7 +165,7 @@ impl TypedArrayConstructor {
             // d. Let k be 0.
             // e. Repeat, while k < len,
             for k in 0..length {
-                // i. Let Pk be ! ToString(𝔽(k)).
+                // i. Let Pk be ! ToString(ð”½(k)).
                 // NB: TypedArrayCreate made targetObj at least len elements long, which fits an index.
                 let index = CanonicalIndex::new(CanonicalIndexType::Index, k as u32);
 
@@ -175,7 +175,7 @@ impl TypedArrayConstructor {
 
                 // iv. If mapping is true, then
                 let mapped_value = if let Some(map_fn) = map_fn {
-                    // 1. Let mappedValue be ? Call(mapfn, thisArg, « kValue, 𝔽(k) »).
+                    // 1. Let mappedValue be ? Call(mapfn, thisArg, Â« kValue, ð”½(k) Â»).
                     call_function_object(vm, map_fn, this_arg, &[k_value, Value::from_f64(k as f64)])?
                 }
                 // v. Else, let mappedValue be kValue.
@@ -205,13 +205,13 @@ impl TypedArrayConstructor {
         // 9. Let len be ? LengthOfArrayLike(arrayLike).
         let length = length_of_array_like(vm, &array_like)?;
 
-        // 10. Let targetObj be ? TypedArrayCreate(C, « 𝔽(len) »).
+        // 10. Let targetObj be ? TypedArrayCreate(C, Â« ð”½(len) Â»).
         let target_object = typed_array_create(vm, constructor.as_function(), &[Value::from_f64(length as f64)])?;
 
         // 11. Let k be 0.
         // 12. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k);
 
             // b. Let kValue be ? Get(arrayLike, Pk).
@@ -219,7 +219,7 @@ impl TypedArrayConstructor {
 
             // c. If mapping is true, then
             let mapped_value = if let Some(map_fn) = map_fn {
-                // i. Let mappedValue be ? Call(mapfn, thisArg, « kValue, 𝔽(k) »).
+                // i. Let mappedValue be ? Call(mapfn, thisArg, Â« kValue, ð”½(k) Â»).
                 call_function_object(vm, map_fn, this_arg, &[k_value, Value::from_f64(k as f64)])?
             }
             // d. Else, let mappedValue be kValue.
@@ -252,7 +252,7 @@ impl TypedArrayConstructor {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::NotAConstructor, &[&constructor]);
         }
 
-        // 4. Let newObj be ? TypedArrayCreate(C, « 𝔽(len) »).
+        // 4. Let newObj be ? TypedArrayCreate(C, Â« ð”½(len) Â»).
         let new_object = typed_array_create(vm, constructor.as_function(), &[Value::from_f64(length as f64)])?;
 
         // 5. Let k be 0.
@@ -261,7 +261,7 @@ impl TypedArrayConstructor {
             // a. Let kValue be items[k].
             let k_value = vm.argument(k);
 
-            // b. Let Pk be ! ToString(𝔽(k)).
+            // b. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // c. Perform ? Set(newObj, Pk, kValue, true).

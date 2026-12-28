@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -127,7 +127,7 @@ impl InstantConstructor {
         // 2. Set epochMilliseconds to ? NumberToBigInt(epochMilliseconds).
         let epoch_milliseconds = number_to_bigint(vm, epoch_milliseconds_value)?;
 
-        // 3. Let epochNanoseconds be epochMilliseconds × ℤ(10**6).
+        // 3. Let epochNanoseconds be epochMilliseconds Ã— â„¤(10**6).
         let epoch_nanoseconds = epoch_milliseconds.big_integer() * &*NANOSECONDS_PER_MILLISECOND;
 
         // 4. If IsValidEpochNanoseconds(epochNanoseconds) is false, throw a RangeError exception.
@@ -165,7 +165,7 @@ impl InstantConstructor {
         // 2. Set two to ? ToTemporalInstant(two).
         let two = to_temporal_instant(vm, vm.argument(1))?;
 
-        // 3. Return 𝔽(CompareEpochNanoseconds(one.[[EpochNanoseconds]], two.[[EpochNanoseconds]])).
+        // 3. Return ð”½(CompareEpochNanoseconds(one.[[EpochNanoseconds]], two.[[EpochNanoseconds]])).
         Ok(Value::from_i32(i32::from(compare_epoch_nanoseconds(
             one.epoch_nanoseconds().big_integer(),
             two.epoch_nanoseconds().big_integer(),

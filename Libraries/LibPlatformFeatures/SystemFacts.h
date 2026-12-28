@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -71,9 +71,9 @@ struct FFmpegFacts {
     bool operator==(FFmpegFacts const&) const = default;
 };
 
-// The OpenSSL that Ladybird links, and the one that curl uses. RequestServer configures curl's SSL_CTX through its own
+// The OpenSSL that webroxi links, and the one that curl uses. RequestServer configures curl's SSL_CTX through its own
 // OpenSSL, which is only sound when the two are the same library: a system curl can load another one, for instance once
-// the system has moved on to a newer OpenSSL than the one Ladybird was built against.
+// the system has moved on to a newer OpenSSL than the one webroxi was built against.
 struct OpenSSLFacts {
     // As major.minor.patch, which is how curl names the OpenSSL it uses.
     String linked_version;

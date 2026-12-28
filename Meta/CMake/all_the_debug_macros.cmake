@@ -1,4 +1,4 @@
-set(AK_STRINGBASE_VERIFY_LAUNDER_DEBUG ON)
+﻿set(AK_STRINGBASE_VERIFY_LAUNDER_DEBUG ON)
 set(AUDIO_DEBUG ON)
 set(CACHE_DEBUG ON)
 set(CALLBACK_MACHINE_DEBUG ON)
@@ -25,7 +25,7 @@ set(IMAGE_LOADER_DEBUG ON)
 set(ISOBMFF_DEBUG ON)
 set(ISOBMFF_TRACE_DEBUG ON)
 set(JS_MODULE_DEBUG ON)
-set(LADYBIRD_SESSION_HISTORY_DEBUG ON)
+set(WEBROXI_SESSION_HISTORY_DEBUG ON)
 set(LEXER_DEBUG ON)
 set(WEBVIEW_HISTORY_DEBUG ON)
 set(LIBWEB_CSS_DEBUG ON)
@@ -69,8 +69,8 @@ set(XML_PARSER_DEBUG ON)
 
 # False positive: ANDROID_LOG_DEBUG is a log level, not a debug flag
 # set(ANDROID_LOG_DEBUG ON)
-# False positive: LADYBIRD_SANDBOX_DEBUG is an environment variable, not a debug flag
-# set(LADYBIRD_SANDBOX_DEBUG ON)
+# False positive: WEBROXI_SANDBOX_DEBUG is an environment variable, not a debug flag
+# set(WEBROXI_SANDBOX_DEBUG ON)
 # Third-party: skia vcpkg port overlay
 # set(gn_defines_DEBUG ON)
 # set(gn_include_dirs_DEBUG ON)

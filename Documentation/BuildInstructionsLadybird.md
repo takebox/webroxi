@@ -1,11 +1,11 @@
-# Ladybird browser build instructions
+﻿# webroxi browser build instructions
 
 ## Build Prerequisites
 
 Qt6.10+ development packages, nasm, additional build tools, and a C++23 capable compiler are required.
 
 > [!NOTE]
-> Some distributions still package a Qt6 older than 6.10; for example, Debian 13 (trixie) ships Qt 6.8 — so configuring against it fails. If your Qt6 is older than 6.10, install a newer one from a newer distribution release, or directly from the [Qt online installer](https://www.qt.io/download-open-source), and then point the build to it using `CMAKE_PREFIX_PATH`.
+> Some distributions still package a Qt6 older than 6.10; for example, Debian 13 (trixie) ships Qt 6.8Â â€” so configuring against it fails. If your Qt6 is older than 6.10, install a newer one from a newer distribution release, or directly from the [Qt online installer](https://www.qt.io/download-open-source), and then point the build to it using `CMAKE_PREFIX_PATH`.
 
 A Rust toolchain is also required. You can install it via [rustup](https://rustup.rs/).
 
@@ -28,7 +28,7 @@ sudo apt install autoconf autoconf-archive automake build-essential ccache cmake
 - Recommendation: Install `CMake 3.30` or newer from [Kitware's apt repository](https://apt.kitware.com/):
 
 > [!NOTE]
-> Kitware’s apt repository is Ubuntu-only.
+> Kitwareâ€™s apt repository is Ubuntu-only.
 
 ```bash
 # Add Kitware GPG signing key
@@ -127,13 +127,13 @@ sudo xbps-install -S git bash gcc python3 curl cmake libtool zip unzip linux-hea
 
 ### NixOS or with Nix:
 
-A Nix development shell is maintained [here](https://github.com/nix-community/nix-environments/tree/master/envs/ladybird),
+A Nix development shell is maintained [here](https://github.com/nix-community/nix-environments/tree/master/envs/webroxi),
 in the [nix-environments](https://github.com/nix-community/nix-environments/) repository. If you encounter any problems
 building with Nix, please create an issue there.
 
 ### macOS:
 
-Xcode 26 or newer is required to build Ladybird. Install it from the App Store, open it once to finish its setup, and
+Xcode 26 or newer is required to build webroxi. Install it from the App Store, open it once to finish its setup, and
 then install the other dependencies:
 
 ```
@@ -152,7 +152,7 @@ brew install llvm@22
 
 ### Windows:
 
-WSL2 is the supported way to build Ladybird on Windows. A native build is also possible, however it is still experimental,
+WSL2 is the supported way to build webroxi on Windows. A native build is also possible, however it is still experimental,
 and there are several issues.
 
 #### WSL2
@@ -176,13 +176,13 @@ Then Install pkg-config using chocolatey.
 ```
 choco install pkgconfiglite -y
 ```
-In a VS command prompt build using ladybird.py:
+In a VS command prompt build using webroxi.py:
 ```
-py Meta\ladybird.py build
+py Meta\webroxi.py build
 ```
 
 Windows gives the browser no console, so one that is started directly prints nothing to the terminal it was started
-from. `ladybird.py run` has it print there by setting `LADYBIRD_ATTACH_CONSOLE` for it. To see the output of a browser
+from. `webroxi.py run` has it print there by setting `WEBROXI_ATTACH_CONSOLE` for it. To see the output of a browser
 that is started another way, set that variable as well, or redirect the output to a file or a pipe.
 
 ### FreeBSD
@@ -196,43 +196,43 @@ pkg install autoconf-archive automake autoconf bash cmake ccache curl gmake gn l
 
 ## Build steps
 
-### Using ladybird.py
+### Using webroxi.py
 
-The simplest way to build and run ladybird is via the ladybird.py script:
+The simplest way to build and run webroxi is via the webroxi.py script:
 
 ```bash
-# From /path/to/ladybird
-./Meta/ladybird.py run
+# From /path/to/webroxi
+./Meta/webroxi.py run
 ```
 
 On macOS, to build using clang from homebrew:
 ```bash
-CC=$(brew --prefix llvm)/bin/clang CXX=$(brew --prefix llvm)/bin/clang++ ./Meta/ladybird.py run
+CC=$(brew --prefix llvm)/bin/clang CXX=$(brew --prefix llvm)/bin/clang++ ./Meta/webroxi.py run
 ```
 
 You may also choose to start it in `gdb` using:
 ```bash
-./Meta/ladybird.py gdb ladybird
+./Meta/webroxi.py gdb webroxi
 ```
 
-The above commands will build a Release version of Ladybird. To instead build a Debug version, run the
-`Meta/ladybird.py` script with the value of the `BUILD_PRESET` environment variable set to `Debug`, like this:
+The above commands will build a Release version of webroxi. To instead build a Debug version, run the
+`Meta/webroxi.py` script with the value of the `BUILD_PRESET` environment variable set to `Debug`, like this:
 
 ```bash
-BUILD_PRESET=Debug ./Meta/ladybird.py run
+BUILD_PRESET=Debug ./Meta/webroxi.py run
 ```
 
 Note that debug symbols are available in both Release and Debug builds.
 
 If you want to run other applications, such as the JS REPL or the WebAssembly REPL, specify an executable with
-`./Meta/ladybird.py run <executable_name>`.
+`./Meta/webroxi.py run <executable_name>`.
 
 To launch an existing binary without configuring, preparing dependencies, or building, use `--no-build`:
 
 ```bash
-./Meta/ladybird.py run --no-build
-./Meta/ladybird.py run --no-build js --evaluate 'console.log(1 + 1)'
-./Meta/ladybird.py run --no-build --preset Debug js
+./Meta/webroxi.py run --no-build
+./Meta/webroxi.py run --no-build js --evaluate 'console.log(1 + 1)'
+./Meta/webroxi.py run --no-build --preset Debug js
 ```
 
 Put `--no-build` before the executable name; arguments after the name are passed to the executable.
@@ -241,7 +241,7 @@ including sanitizer options. It does not update the binary or change its build c
 
 ### The User Interfaces
 
-Ladybird is built with a [Qt](https://doc.qt.io/qt-6/) browser frontend on all platforms.
+webroxi is built with a [Qt](https://doc.qt.io/qt-6/) browser frontend on all platforms.
 
 ### Build error messages you may encounter
 
@@ -275,7 +275,7 @@ for more information.
 
 ### Resource files
 
-Ladybird requires resource files from the ladybird/Base/res directory in order to properly load
+webroxi requires resource files from the webroxi/Base/res directory in order to properly load
 icons, fonts, and other theming information. These files are copied into the build directory by
 special CMake rules. The expected location of resource files can be tweaked by packagers using
 the standard CMAKE_INSTALL_DATADIR variable. CMAKE_INSTALL_DATADIR is expected to be a path relative
@@ -283,7 +283,7 @@ to CMAKE_INSTALL_PREFIX. If it is not, things will break.
 
 PDF viewing also requires the PDF.js distribution. The vcpkg port and Flatpak module provide it.
 For other builds, use the version pinned in `vcpkg.json` and apply
-[`0001-ladybird-embed.patch`](../Meta/CMake/vcpkg/overlay-ports/pdfjs/0001-ladybird-embed.patch).
+[`0001-webroxi-embed.patch`](../Meta/CMake/vcpkg/overlay-ports/pdfjs/0001-webroxi-embed.patch).
 Install the patched distribution under `<prefix>/share/pdfjs` and add that prefix to `CMAKE_PREFIX_PATH`,
 or set `PDFJS_DIR` directly to the directory containing `build/pdf.mjs` and `web/`.
 If PDF.js is unavailable, PDF-dependent tests are skipped. In a build configured with PDF.js, the JBIG2
@@ -292,22 +292,22 @@ the JavaScript fallback forced.
 
 ### Custom CMake build directory
 
-The script Meta/ladybird.py and the Release preset in CMakePresets.json both define a build directory of
+The script Meta/webroxi.py and the Release preset in CMakePresets.json both define a build directory of
 `Build/release`. For distribution purposes, or when building multiple configurations, it may be useful to create a custom
 CMake build directory.
 
 The install rules in UI/cmake/InstallRules.cmake define which binaries and libraries will be
 installed into the configured CMAKE_PREFIX_PATH or path passed to ``cmake --install``.
 
-Note that when using a custom build directory rather than Meta/ladybird.py, the user may need to provide a suitable C++
-compiler (see [Build Prerequisites](BuildInstructionsLadybird.md#build-prerequisites)) via the CMAKE_C_COMPILER and
+Note that when using a custom build directory rather than Meta/webroxi.py, the user may need to provide a suitable C++
+compiler (see [Build Prerequisites](BuildInstructionswebroxi.md#build-prerequisites)) via the CMAKE_C_COMPILER and
 CMAKE_CXX_COMPILER cmake options.
 
 ```
 cmake --preset Release -B MyBuildDir
 # optionally, add -DCMAKE_CXX_COMPILER=<suitable compiler> -DCMAKE_C_COMPILER=<matching c compiler>
 cmake --build --preset Release MyBuildDir
-ninja -C MyBuildDir run-ladybird
+ninja -C MyBuildDir run-webroxi
 ```
 
 ### Building with limited system memory
@@ -323,33 +323,33 @@ cmake --preset Release -B MyBuildDir -DLAGOM_LINK_POOL_SIZE=2
 
 ### Running manually
 
-The Meta/ladybird.py script will execute the `run-ladybird` and `debug-ladybird` custom targets.
-If you don't want to use the ladybird.py script to run the application, you can run the following commands:
+The Meta/webroxi.py script will execute the `run-webroxi` and `debug-webroxi` custom targets.
+If you don't want to use the webroxi.py script to run the application, you can run the following commands:
 
 To automatically run in gdb:
 ```
-ninja -C Build/release debug-ladybird
+ninja -C Build/release debug-webroxi
 ```
 
 To run without ninja rule on non-macOS systems:
 ```
-./Build/release/bin/ladybird
+./Build/release/bin/webroxi
 ```
 
 To run without ninja rule on macOS:
 ```
-open -W --stdout $(tty) --stderr $(tty) ./Build/release/bin/Ladybird.app
+open -W --stdout $(tty) --stderr $(tty) ./Build/release/bin/webroxi.app
 
 # Or to launch with arguments:
-open -W --stdout $(tty) --stderr $(tty) ./Build/release/bin/Ladybird.app --args https://ladybird.dev
+open -W --stdout $(tty) --stderr $(tty) ./Build/release/bin/webroxi.app --args https://webroxi.dev
 ```
 
 ### Debugging with CLion
 
-Ladybird should be built with debug symbols first. This can be done by adding `-DCMAKE_BUILD_TYPE=Debug` to the cmake command line,
+webroxi should be built with debug symbols first. This can be done by adding `-DCMAKE_BUILD_TYPE=Debug` to the cmake command line,
 or selecting the Build Type Debug in the CLion CMake profile.
 
-After running Ladybird as suggested above with `./Meta/ladybird.py run ladybird`, you can now in CLion use Run -> Attach to Process to connect. If debugging layout or rendering issues, filter the listing that opens for `ladybird-render` and attach to that.
+After running webroxi as suggested above with `./Meta/webroxi.py run webroxi`, you can now in CLion use Run -> Attach to Process to connect. If debugging layout or rendering issues, filter the listing that opens for `webroxi-render` and attach to that.
 
 Now breakpoints, stepping and variable inspection will work.
 
@@ -357,11 +357,11 @@ Now breakpoints, stepping and variable inspection will work.
 
 If all you want to do is use Instruments, then an Xcode project is not required.
 
-Simply run the `ladybird.py` script as normal with a debug-style build. The build automatically signs the app bundle
+Simply run the `webroxi.py` script as normal with a debug-style build. The build automatically signs the app bundle
 with the entitlements from `Meta/DebugEntitlements.plist`, which includes `get-task-allow` for debugger and Instruments
 attachment.
 
-Now you can open the Instruments app and point it to the Ladybird app bundle.
+Now you can open the Instruments app and point it to the webroxi app bundle.
 
 Building the project with Xcode is not supported. The Xcode project generated by CMake does not properly execute custom
 targets, and does not handle all target names in the project.

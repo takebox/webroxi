@@ -1,9 +1,9 @@
-set(SOURCES
+﻿set(SOURCES
     Resolver.cpp
     Types.cpp
 )
 
-ladybird_lib(LibDNS dns EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibDNS dns EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibDNS PRIVATE LibCore LibThreading libdns_rust)
 
 import_rust_crate(MANIFEST_PATH Rust/Cargo.toml CRATE_NAME libdns_rust FEATURES allocator FFI_HEADER RustFFI.h)

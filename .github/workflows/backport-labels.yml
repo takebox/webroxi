@@ -1,4 +1,4 @@
-name: Backport labels
+﻿name: Backport labels
 
 on:
   create:
@@ -6,7 +6,7 @@ on:
 jobs:
   create-label:
     if: >-
-      github.repository == 'LadybirdBrowser/ladybird'
+      github.repository == 'webroxiBrowser/webroxi'
       && github.ref_type == 'branch'
       && startsWith(github.ref_name, 'release/')
     runs-on: blacksmith-2vcpu-ubuntu-2404

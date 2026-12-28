@@ -1,9 +1,9 @@
-/*
- * Copyright (c) 2018-2025, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2025, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, sin-ack <sin-ack@protonmail.com>
  * Copyright (c) 2024-2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
- * Copyright (c) 2025, Jelle Raaijmakers <jelle@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2025, Jelle Raaijmakers <jelle@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -20,8 +20,8 @@ use std::ffi::{c_int, c_uint, c_void};
 pub(crate) const TEXT_SHAPING_RESOLUTION: f32 = 64.0;
 
 unsafe extern "C" {
-    fn ladybird_gfx_code_point_has_cursive_script_extension(code_point: u32) -> bool;
-    fn ladybird_gfx_code_point_is_default_ignorable(code_point: u32) -> bool;
+    fn webroxi_gfx_code_point_has_cursive_script_extension(code_point: u32) -> bool;
+    fn webroxi_gfx_code_point_is_default_ignorable(code_point: u32) -> bool;
 }
 
 /// How the code units of a text are stored, as an AK `Utf16View` stores them.
@@ -86,7 +86,7 @@ struct UnicodeTextMappingOutput {
 }
 
 unsafe extern "C" {
-    fn ladybird_gfx_apply_case_mapping(
+    fn webroxi_gfx_apply_case_mapping(
         text: *const u16,
         length: usize,
         mapping: u8,
@@ -156,7 +156,7 @@ fn for_each_case_mapped_code_point(
         .locale()
         .map_or((std::ptr::null(), 0), |locale| (locale.as_ptr(), locale.len()));
     // SAFETY: The text, the locale and the exclusive output stay live for the call.
-    unsafe { ladybird_gfx_apply_case_mapping(text.as_ptr(), text.len(), mapping, locale, locale_length, output) };
+    unsafe { webroxi_gfx_apply_case_mapping(text.as_ptr(), text.len(), mapping, locale, locale_length, output) };
 
     // NB: The code units that no edit covers map to themselves, at an offset that the edits before them moved.
     let mut edits = mapped.edits.iter().peekable();
@@ -391,7 +391,7 @@ fn is_cursive_script(code_point: u32) -> bool {
         //     when one of its script extensions is one.
         // SAFETY: The lookup reads only immutable Unicode tables.
         harfbuzz::SCRIPT_COMMON | harfbuzz::SCRIPT_INHERITED => unsafe {
-            ladybird_gfx_code_point_has_cursive_script_extension(code_point)
+            webroxi_gfx_code_point_has_cursive_script_extension(code_point)
         },
         _ => false,
     }
@@ -542,7 +542,7 @@ pub(crate) fn shape_text(
                 continue;
             }
             // SAFETY: The lookup reads only immutable Unicode tables.
-            if !unsafe { ladybird_gfx_code_point_is_default_ignorable(code_point) } {
+            if !unsafe { webroxi_gfx_code_point_is_default_ignorable(code_point) } {
                 return true;
             }
         }
@@ -667,7 +667,7 @@ pub(crate) fn measure_utf16_text_width(font: &FontHandle, text: &[u16]) -> f32 {
 /// `font` must be what a live `Gfx::Font` lends, and `code_units` must point to `length_in_code_units` code units in
 /// the storage `storage` names, or may be null if there are none.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn ladybird_gfx_font_measure_text_width(
+pub unsafe extern "C" fn webroxi_gfx_font_measure_text_width(
     font: FfiShapingFont,
     storage: TextStorage,
     code_units: *const c_void,

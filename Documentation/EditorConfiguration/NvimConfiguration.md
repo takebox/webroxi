@@ -1,12 +1,12 @@
-# Neovim Project Configuration
+﻿# Neovim Project Configuration
 
-There are two documented ways to support clangd in Neovim for the Ladybird
+There are two documented ways to support clangd in Neovim for the webroxi
 project:
 
 1. With [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) (assumes existing setup)
 2. With [coc.nvim](https://github.com/neoclide/coc.nvim) (from scratch, potentially out of date)
 
-For both setups, make sure you ran `./Meta/ladybird.py run ladybird` at least
+For both setups, make sure you ran `./Meta/webroxi.py run webroxi` at least
 once.
 
 ## With nvim-lspconfig
@@ -26,7 +26,7 @@ require('lspconfig').clangd.setup {
   -- capabilities = ...,
 
   -- If you have another clangd installation, put it here. Note that we use
-  -- clangd version 18 for the Ladybird project.
+  -- clangd version 18 for the webroxi project.
   -- cmd = { '/path/to/clangd' },
 }
 ```
@@ -86,9 +86,9 @@ system and customize the `inlayHints.sep` based on your preference.
 {
     "clangd.fallbackFlags": ["-std=c++23"],
     "semanticTokens.enable": true,
-    "inlayHint.subSeparator": "︴",
+    "inlayHint.subSeparator": "ï¸´",
     "inlayHints.enableParameter": true,
-    "clangd.inlayHints.sep": "⇝"
+    "clangd.inlayHints.sep": "â‡"
 }
 ```
 
@@ -146,7 +146,7 @@ hi GitBlame guifg=#7b7b7b
 let g:gitblame_date_format = '%d.%m.%y %H:%M'
 let g:gitblame_highlight_group = 'GitBlame'
 let g:gitblame_message_when_not_committed = 'You: Uncommitted changes'
-let g:gitblame_message_template = '   <author> (<committer>), <date> <sha> • <summary>'
+let g:gitblame_message_template = '   <author> (<committer>), <date> <sha> â€¢ <summary>'
 "END: git blame
 
 "BEGIN: coc

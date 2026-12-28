@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -46,7 +46,7 @@ pub fn set_dump_bytecode(dump_bytecode: bool) {
 pub fn should_dump_interpreter_assembly() -> bool {
     static SHOULD_DUMP: OnceLock<bool> = OnceLock::new();
     *SHOULD_DUMP.get_or_init(|| {
-        let Some(value) = std::env::var_os("LADYBIRD_JS_INTERPRETER_DUMP") else {
+        let Some(value) = std::env::var_os("WEBROXI_JS_INTERPRETER_DUMP") else {
             return false;
         };
         if value == "0" {
@@ -56,7 +56,7 @@ pub fn should_dump_interpreter_assembly() -> bool {
             return true;
         }
         ak::warnln!(
-            "Ignoring LADYBIRD_JS_INTERPRETER_DUMP value '{}': expected 0 or 1",
+            "Ignoring WEBROXI_JS_INTERPRETER_DUMP value '{}': expected 0 or 1",
             value.to_string_lossy()
         );
         false

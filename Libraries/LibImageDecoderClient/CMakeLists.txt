@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Client.cpp
 )
 
@@ -16,5 +16,5 @@ set(GENERATED_SOURCES
     ../../Services/ImageDecoder/ImageDecoderServerEndpoint.h
 )
 
-ladybird_lib(LibImageDecoderClient imagedecoderclient)
+webroxi_lib(LibImageDecoderClient imagedecoderclient)
 target_link_libraries(LibImageDecoderClient PRIVATE LibCore LibIPC LibGfx)

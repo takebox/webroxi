@@ -1,8 +1,8 @@
-/*
+﻿/*
  * Copyright (c) 2020, Matthew Olsson <mattco@serenityos.org>
  * Copyright (c) 2020-2021, Linus Groh <linusg@serenityos.org>
  * Copyright (c) 2021, Ali Mohammad Pur <mpfard@serenityos.org>
- * Copyright (c) 2021, Andreas Kling <andreas@ladybird.org>
+ * Copyright (c) 2021, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2023, Shannon Booth <shannon@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -151,9 +151,9 @@ inline void TestRunner::render_live_display(size_t completed, size_t total)
         t.lines(
             [&] {
                 if (!m_current_test_label.is_empty())
-                    t.label("⏺ "sv, m_current_test_label);
+                    t.label("âº "sv, m_current_test_label);
                 else
-                    t.label("⏺ (idle)"sv, {}, { .prefix = LiveDisplay::Gray, .text = LiveDisplay::None });
+                    t.label("âº (idle)"sv, {}, { .prefix = LiveDisplay::Gray, .text = LiveDisplay::None });
             },
             [&] {
                 t.counter({

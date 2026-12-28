@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -17,13 +17,13 @@ mod ffi {
     pub(super) type Append = extern "C" fn(context: *mut c_void, characters: *const c_char, length: usize);
 
     unsafe extern "C" {
-        pub(super) fn ladybird_set_rust_symbol_demangler(
+        pub(super) fn webroxi_set_rust_symbol_demangler(
             demangler: extern "C" fn(*const c_char, usize, Append, *mut c_void) -> bool,
         );
     }
 }
 
-use ffi::{Append, ladybird_set_rust_symbol_demangler};
+use ffi::{Append, webroxi_set_rust_symbol_demangler};
 
 struct Output {
     append: Append,
@@ -52,8 +52,8 @@ extern "C" fn demangle(name: *const c_char, name_length: usize, append: Append, 
     write!(output, "{demangled:#}").is_ok()
 }
 
-#[unsafe(export_name = concat!("ladybird_init_rust_demangle_", env!("CARGO_PKG_NAME")))]
+#[unsafe(export_name = concat!("webroxi_init_rust_demangle_", env!("CARGO_PKG_NAME")))]
 extern "C" fn initialize() {
     // SAFETY: AK only stores the function pointer.
-    unsafe { ladybird_set_rust_symbol_demangler(demangle) };
+    unsafe { webroxi_set_rust_symbol_demangler(demangle) };
 }

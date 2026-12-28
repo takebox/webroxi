@@ -1,10 +1,10 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-//! LibWebRTC: a thin Ladybird-shaped façade around the `webrtc` crate.
+//! LibWebRTC: a thin webroxi-shaped faÃ§ade around the `webrtc` crate.
 
 pub mod ipc;
 #[cfg(feature = "test-tools")]

@@ -1,4 +1,4 @@
-# shellcheck shell=bash
+﻿# shellcheck shell=bash
 # shellcheck disable=SC2034
 # SC2034: "Variable appears unused. Verify it or export it."
 #         Those are intentional here, as the file is meant to be included elsewhere.
@@ -36,29 +36,29 @@ get_top_dir() {
     git rev-parse --show-toplevel
 }
 
-ensure_ladybird_source_dir() {
-    if [ -z "$LADYBIRD_SOURCE_DIR" ] || [ ! -d "$LADYBIRD_SOURCE_DIR" ]; then
-        LADYBIRD_SOURCE_DIR="$(get_top_dir)"
-        export LADYBIRD_SOURCE_DIR
+ensure_webroxi_source_dir() {
+    if [ -z "$WEBROXI_SOURCE_DIR" ] || [ ! -d "$WEBROXI_SOURCE_DIR" ]; then
+        WEBROXI_SOURCE_DIR="$(get_top_dir)"
+        export WEBROXI_SOURCE_DIR
     fi
 }
 
 get_build_dir() {
-    ensure_ladybird_source_dir
+    ensure_webroxi_source_dir
 
     # Note: Keep in sync with buildDir defaults in CMakePresets.json
     case "$1" in
         "Release")
-            BUILD_DIR="${LADYBIRD_SOURCE_DIR}/Build/release"
+            BUILD_DIR="${WEBROXI_SOURCE_DIR}/Build/release"
             ;;
         "Debug")
-            BUILD_DIR="${LADYBIRD_SOURCE_DIR}/Build/debug"
+            BUILD_DIR="${WEBROXI_SOURCE_DIR}/Build/debug"
             ;;
         "Sanitizer")
-            BUILD_DIR="${LADYBIRD_SOURCE_DIR}/Build/sanitizer"
+            BUILD_DIR="${WEBROXI_SOURCE_DIR}/Build/sanitizer"
             ;;
         "Distribution")
-            BUILD_DIR="${LADYBIRD_SOURCE_DIR}/Build/distribution"
+            BUILD_DIR="${WEBROXI_SOURCE_DIR}/Build/distribution"
             ;;
         *)
             echo "Unknown BUILD_PRESET: '$1'" >&2

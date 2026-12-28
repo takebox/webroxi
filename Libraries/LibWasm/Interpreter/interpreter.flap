@@ -1,4 +1,4 @@
-# Copyright (c) 2026-present, the Ladybird developers.
+﻿# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
 # The in-place WebAssembly interpreter. Handlers run on a function's original code bytes: `ip` points at the

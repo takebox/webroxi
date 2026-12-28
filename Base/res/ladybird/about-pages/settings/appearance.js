@@ -1,4 +1,4 @@
-const showAllTabsButton = document.querySelector("#show-all-tabs-button");
+﻿const showAllTabsButton = document.querySelector("#show-all-tabs-button");
 const showSidebarButton = document.querySelector("#show-sidebar-button");
 const showHomeButton = document.querySelector("#show-home-button");
 const showMenuBar = document.querySelector("#show-menu-bar");
@@ -54,7 +54,7 @@ const loadSettings = settings => {
 };
 
 function saveAppearance() {
-    ladybird.sendMessage("setAppearance", APPEARANCE);
+    webroxi.sendMessage("setAppearance", APPEARANCE);
 }
 
 showAllTabsButton.addEventListener("change", () => {
@@ -78,7 +78,7 @@ showMenuBar.addEventListener("change", () => {
 });
 
 windowDecorations.addEventListener("change", () => {
-    ladybird.sendMessage("setConfigVariable", {
+    webroxi.sendMessage("setConfigVariable", {
         name: WINDOW_DECORATIONS_VARIABLE,
         value: windowDecorations.checked,
     });

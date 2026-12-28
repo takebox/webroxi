@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -51,7 +51,7 @@ fn run_reaction_job(vm: &Vm, reaction: Gc<PromiseReaction>, argument: Value) -> 
                 Completion::new(CompletionType::Throw, argument)
             }
         }
-        // e. Else, let handlerResult be Completion(HostCallJobCallback(handler, undefined, « argument »)).
+        // e. Else, let handlerResult be Completion(HostCallJobCallback(handler, undefined, Â« argument Â»)).
         Some(handler) => vm.host_call_job_callback()(vm, handler, Value::UNDEFINED, &[argument]).into(),
     };
 
@@ -103,7 +103,7 @@ fn run_reaction_job(vm: &Vm, reaction: Gc<PromiseReaction>, argument: Value) -> 
 
     // h. If handlerResult is an abrupt completion, then
     if handler_result.is_abrupt() {
-        // i. Return ? Call(promiseCapability.[[Reject]], undefined, « handlerResult.[[Value]] »).
+        // i. Return ? Call(promiseCapability.[[Reject]], undefined, Â« handlerResult.[[Value]] Â»).
         call_function_object(
             vm,
             promise_capability.reject(),
@@ -113,7 +113,7 @@ fn run_reaction_job(vm: &Vm, reaction: Gc<PromiseReaction>, argument: Value) -> 
     }
     // i. Else,
     else {
-        // i. Return ? Call(promiseCapability.[[Resolve]], undefined, « handlerResult.[[Value]] »).
+        // i. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« handlerResult.[[Value]] Â»).
         call_function_object(
             vm,
             promise_capability.resolve(),
@@ -178,16 +178,16 @@ pub fn perform_promise_resolve_thenable(
     ];
     let then_call_result = match then {
         // 2. If then is a function object, then
-        //     a. Let thenCallResult be Completion(Call(then, thenable, « resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] »)).
+        //     a. Let thenCallResult be Completion(Call(then, thenable, Â« resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] Â»)).
         ThenAction::Function(then) => call_function_object(vm, then, thenable, &arguments),
         // 3. Else,
-        //     a. Let thenCallResult be Completion(HostCallJobCallback(then, thenable, « resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] »)).
+        //     a. Let thenCallResult be Completion(HostCallJobCallback(then, thenable, Â« resolvingFunctions.[[Resolve]], resolvingFunctions.[[Reject]] Â»)).
         ThenAction::JobCallback(then) => vm.host_call_job_callback()(vm, then, thenable, &arguments),
     };
 
     // 4. If thenCallResult is an abrupt completion, then
     if let Err(throw) = then_call_result {
-        // a. Return ! Call(resolvingFunctions.[[Reject]], undefined, « thenCallResult.[[Value]] »).
+        // a. Return ! Call(resolvingFunctions.[[Reject]], undefined, Â« thenCallResult.[[Value]] Â»).
         return call_function_object(vm, resolving_functions.reject, Value::UNDEFINED, &[throw.value()]);
     }
 

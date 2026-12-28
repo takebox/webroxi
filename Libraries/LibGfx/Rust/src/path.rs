@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -29,8 +29,8 @@ mod stroke;
 mod svg_text;
 
 unsafe extern "C" {
-    fn ladybird_gfx_process_next_path_identity() -> u64;
-    fn ladybird_gfx_font_glyph_outlines(
+    fn webroxi_gfx_process_next_path_identity() -> u64;
+    fn webroxi_gfx_font_glyph_outlines(
         font: *const c_void,
         glyphs: *const crate::text_layout::DrawGlyph,
         glyph_count: usize,
@@ -112,7 +112,7 @@ fn populate_missing_glyph_outlines(
     };
     // SAFETY: The handle keeps the font live, and the glyphs and the sink stay valid for the synchronous call.
     unsafe {
-        ladybird_gfx_font_glyph_outlines(
+        webroxi_gfx_font_glyph_outlines(
             font.as_raw(),
             missing.as_ptr(),
             missing.len(),
@@ -212,7 +212,7 @@ impl Path {
         // SAFETY: The counter is an atomic on the other side of the boundary.
         *self
             .identity
-            .get_or_init(|| unsafe { ladybird_gfx_process_next_path_identity() })
+            .get_or_init(|| unsafe { webroxi_gfx_process_next_path_identity() })
     }
 
     pub fn move_to(&mut self, point: FloatPoint) {

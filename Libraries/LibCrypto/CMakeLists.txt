@@ -1,4 +1,4 @@
-add_cxx_compile_options(-Wvla)
+﻿add_cxx_compile_options(-Wvla)
 
 set(SOURCES
     OpenSSLRandom.cpp
@@ -6,6 +6,6 @@ set(SOURCES
     Hash/Hash.cpp
 )
 
-ladybird_lib(LibCrypto crypto)
+webroxi_lib(LibCrypto crypto)
 
 target_link_libraries(LibCrypto PUBLIC OpenSSL::Crypto)

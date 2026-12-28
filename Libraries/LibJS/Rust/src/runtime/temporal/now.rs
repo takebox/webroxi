@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -193,7 +193,7 @@ pub fn system_utc_epoch_milliseconds() -> f64 {
         );
     let now_ns = since_epoch.clamp(i128::from(i64::MIN), i128::from(i64::MAX)) as i64;
 
-    // 3. Return 𝔽(floor(nowNs / 10**6)).
+    // 3. Return ð”½(floor(nowNs / 10**6)).
     (now_ns / 1_000_000) as f64
 }
 
@@ -203,7 +203,7 @@ pub fn system_utc_epoch_nanoseconds(vm: &Vm) -> SignedBigInteger {
     let global = vm.get_global_object();
 
     // 2. Let nowNs be HostSystemUTCEpochNanoseconds(global).
-    // 3. Return ℤ(nowNs).
+    // 3. Return â„¤(nowNs).
     (vm.host_system_utc_epoch_nanoseconds())(vm, &global)
 }
 

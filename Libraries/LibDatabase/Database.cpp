@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022-2026, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2022-2026, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -500,7 +500,7 @@ ErrorOr<MigrationOutcome> Database::migrate(StringView store_name, ReadonlySpan<
     auto store = TRY(String::from_utf8(store_name));
     auto latest_version = migrations.last().version;
 
-    // Fast path: only reads, so a database from a newer version of Ladybird is left untouched.
+    // Fast path: only reads, so a database from a newer version of webroxi is left untouched.
     if (auto recorded = TRY(schema_version(store_name)); recorded.has_value()) {
         if (*recorded > latest_version)
             return MigrationOutcome::DatabaseTooNew;

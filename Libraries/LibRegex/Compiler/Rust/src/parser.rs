@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -471,7 +471,7 @@ impl<'z> Parser<'z> {
         };
 
         if !self.eat('}') {
-            // Rewind — not a valid quantifier.
+            // Rewind â€” not a valid quantifier.
             self.pos = start;
             if self.unicode_aware() {
                 return Err(Error::InvalidQuantifier);
@@ -744,7 +744,7 @@ impl<'z> Parser<'z> {
                 if self.unicode_aware() {
                     let is_braced = self.peek() == Some('{');
                     let value = self.parse_unicode_escape()?;
-                    // In unicode mode, handle surrogate pairs: \uD83D\uDE00 → U+1F600.
+                    // In unicode mode, handle surrogate pairs: \uD83D\uDE00 â†’ U+1F600.
                     // Only combine from \uHHHH form, NOT \u{HHHH} form.
                     if !is_braced && (0xD800..=0xDBFF).contains(&value) {
                         let saved = self.pos;
@@ -785,7 +785,7 @@ impl<'z> Parser<'z> {
             // Legacy numeric escapes that aren't backreferences.
             '8' | '9' if !self.unicode_aware() => Ok(Atom::Literal(ch as u32)),
 
-            // Identity escape — in unicode mode, only syntax characters.
+            // Identity escape â€” in unicode mode, only syntax characters.
             _ => {
                 if self.unicode_aware() {
                     if is_syntax_character(ch) || ch == '/' {
@@ -812,7 +812,7 @@ impl<'z> Parser<'z> {
             return n > 0;
         }
         // Per ECMA-262 Annex B, a DecimalEscape is a backreference if the
-        // value is ≤ NcapturingParens (the total number of groups in the
+        // value is â‰¤ NcapturingParens (the total number of groups in the
         // entire pattern, including forward references). We use the pre-scanned
         // total to handle forward backreferences correctly.
         if n > 0 && n <= self.total_capture_count {
@@ -890,7 +890,7 @@ impl<'z> Parser<'z> {
 
     fn parse_unicode_escape(&mut self) -> Result<u32, Error<'z>> {
         if self.eat('{') {
-            // \u{HHHH...} — variable length, unicode mode.
+            // \u{HHHH...} â€” variable length, unicode mode.
             if !self.unicode_aware() {
                 return Err(Error::InvalidUnicodeEscape);
             }
@@ -915,7 +915,7 @@ impl<'z> Parser<'z> {
             self.expect('}')?;
             Ok(value)
         } else {
-            // \uHHHH — exactly 4 hex digits.
+            // \uHHHH â€” exactly 4 hex digits.
             self.parse_hex_escape(4)
         }
     }
@@ -1249,7 +1249,7 @@ impl<'z> Parser<'z> {
             let first = self.parse_class_atom()?;
             if self.eat('-') {
                 if self.peek() == Some(']') {
-                    // e.g. [a-] — the '-' is a literal.
+                    // e.g. [a-] â€” the '-' is a literal.
                     ranges.push(first);
                     ranges.push(CharacterClassRange::Single('-' as u32));
                 } else {
@@ -1577,7 +1577,7 @@ impl<'z> Parser<'z> {
                             } else if matches!(c, '(' | ')' | '[' | ']' | '{' | '}' | '/' | '-') {
                                 return Err(Error::InvalidCharacterClass);
                             } else if c == '\\' {
-                                // ClassString :: ClassSetCharacter — so \q{} takes the same escapes as a class set operand.
+                                // ClassString :: ClassSetCharacter â€” so \q{} takes the same escapes as a class set operand.
                                 let value = self.parse_class_set_char_escape()?;
                                 current.push(char::from_u32(value).ok_or(Error::InvalidUnicodeEscape)?);
                             } else {

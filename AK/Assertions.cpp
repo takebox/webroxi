@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -54,7 +54,7 @@ static thread_local bool s_rust_panic_backtrace_captured;
 static thread_local bool s_capturing_backtrace_quietly;
 #endif
 
-void ladybird_rust_panic(u8 const* message, size_t message_length, u8 const* filename, size_t filename_length, u32 line, u32 column, bool (*is_panicking)())
+void webroxi_rust_panic(u8 const* message, size_t message_length, u8 const* filename, size_t filename_length, u32 line, u32 column, bool (*is_panicking)())
 {
     ++s_rust_panic_hook_depth;
     __atomic_store_n(&s_rust_is_panicking, nullptr, __ATOMIC_RELEASE);
@@ -97,13 +97,13 @@ char const* AK::current_rust_panic_message()
     return nullptr;
 }
 
-void ladybird_rust_panic_hook_returned()
+void webroxi_rust_panic_hook_returned()
 {
     if (s_rust_panic_hook_depth > 0 && --s_rust_panic_hook_depth == 0)
         s_rust_panic_backtrace_captured = false;
 }
 
-void ladybird_rust_panic_may_abort()
+void webroxi_rust_panic_may_abort()
 {
     // The panic hooks of the process's Rust crates chain into each other, so capture the backtrace once per run of that
     // chain. Code built with unwinding may still catch the panic, so only hand the backtrace to the crash handler,
@@ -119,7 +119,7 @@ void ladybird_rust_panic_may_abort()
 #endif
 }
 
-void ladybird_rust_panic_will_abort()
+void webroxi_rust_panic_will_abort()
 {
     if (__atomic_load_n(&s_rust_is_panicking, __ATOMIC_ACQUIRE)) {
         if (auto callback = __atomic_load_n(&s_assertion_failure_callback, __ATOMIC_ACQUIRE))
@@ -243,7 +243,7 @@ void dump_backtrace(unsigned frames_to_skip, unsigned max_depth)
     }
     if (s_capturing_backtrace_quietly)
         return;
-    auto* var = getenv("LADYBIRD_BACKTRACE_SNIPPETS");
+    auto* var = getenv("WEBROXI_BACKTRACE_SNIPPETS");
     bool print_snippets = var && strnlen(var, 1) > 0;
     static NeverDestroyed<cpptrace::formatter> formatter { cpptrace::formatter {}.snippets(print_snippets) };
     auto string = formatter->format(stacktrace, ak_colorize_output());

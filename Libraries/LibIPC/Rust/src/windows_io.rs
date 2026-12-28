@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -593,7 +593,7 @@ mod local_pipe {
         let attributes = security.attributes();
         let process_id = unsafe { GetCurrentProcessId() };
         let name = wide(&format!(
-            "\\\\.\\pipe\\ladybird-{process_id}-{:016x}",
+            "\\\\.\\pipe\\webroxi-{process_id}-{:016x}",
             unpredictable_number()
         ));
 

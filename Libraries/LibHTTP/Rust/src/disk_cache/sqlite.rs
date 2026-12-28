@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -257,7 +257,7 @@ impl Database {
         assert!(migrations.is_sorted_by(|earlier, later| earlier.version < later.version));
         let latest_version = migrations[migrations.len() - 1].version;
 
-        // Fast path: only reads, so a database from a newer version of Ladybird is left untouched.
+        // Fast path: only reads, so a database from a newer version of webroxi is left untouched.
         if let Some(recorded) = self.schema_version(store_name)? {
             if recorded > latest_version {
                 return Ok(MigrationOutcome::DatabaseTooNew);

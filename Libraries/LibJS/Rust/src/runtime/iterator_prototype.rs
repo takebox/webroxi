@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -57,7 +57,7 @@ fn current_realm(vm: &Vm) -> Gc<Realm> {
         .expect("a built-in function runs in an execution context with a realm")
 }
 
-/// « iterated », the [[UnderlyingIterators]] of the helpers that read one iterator.
+/// Â« iterated Â», the [[UnderlyingIterators]] of the helpers that read one iterator.
 fn underlying_iterators_of_one(vm: &Vm, iterated: Gc<IteratorRecord>) -> MarkedVec<'_, Gc<IteratorRecord>> {
     let underlying_iterators = MarkedVec::new(vm);
     underlying_iterators.push(iterated);
@@ -166,7 +166,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 5. If chunkSize is not in the inclusive interval from 1𝔽 to 𝔽(2**32 - 1), then
+        // 5. If chunkSize is not in the inclusive interval from 1ð”½ to ð”½(2**32 - 1), then
         if !(1.0..=f64::from(u32::MAX)).contains(&chunk_size.as_f64()) {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -189,8 +189,8 @@ impl IteratorPrototype {
             chunk_size: chunk_size.as_f64() as u32,
         };
 
-        // 8. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 9. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 8. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 9. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 10. Return result.
@@ -249,7 +249,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 7. If numberLimit is finite and numberLimit > 𝔽(2**53 - 1), then
+        // 7. If numberLimit is finite and numberLimit > ð”½(2**53 - 1), then
         if number_limit.is_finite_number() && number_limit.as_f64() > MAX_ARRAY_LIKE_INDEX {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -284,8 +284,8 @@ impl IteratorPrototype {
             integer_limit,
         };
 
-        // 12. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 13. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 12. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 13. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 14. Return result.
@@ -315,7 +315,7 @@ impl IteratorPrototype {
         // 5. Set iterated to ? GetIteratorDirect(obj).
         iterated = get_iterator_direct(vm, object)?;
 
-        // 6. Let counter be +0𝔽.
+        // 6. Let counter be +0ð”½.
         // 7. Repeat,
         let mut counter: f64 = 0.0;
         loop {
@@ -327,7 +327,7 @@ impl IteratorPrototype {
                 return Ok(Value::TRUE);
             };
 
-            // c. Let result be Completion(Call(predicate, undefined, « value, counter »)).
+            // c. Let result be Completion(Call(predicate, undefined, Â« value, counter Â»)).
             // d. IfAbruptCloseIterator(result, iterated).
             let result = try_or_close_iterator!(
                 vm,
@@ -345,8 +345,8 @@ impl IteratorPrototype {
                 return iterator_close(vm, &iterated, Completion::normal(Value::FALSE)).into_throw_completion_or();
             }
 
-            // f. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // g. Set counter to counter + 1𝔽.
+            // f. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // g. Set counter to counter + 1ð”½.
             counter += 1.0;
         }
     }
@@ -383,8 +383,8 @@ impl IteratorPrototype {
             predicate: predicate.as_function(),
         };
 
-        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 8. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 8. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 9. Return result.
@@ -414,7 +414,7 @@ impl IteratorPrototype {
         // 5. Set iterated to ? GetIteratorDirect(obj).
         iterated = get_iterator_direct(vm, object)?;
 
-        // 6. Let counter be +0𝔽.
+        // 6. Let counter be +0ð”½.
         // 7. Repeat,
         let mut counter: f64 = 0.0;
         loop {
@@ -426,7 +426,7 @@ impl IteratorPrototype {
                 return Ok(Value::UNDEFINED);
             };
 
-            // c. Let result be Completion(Call(predicate, undefined, « value, counter »)).
+            // c. Let result be Completion(Call(predicate, undefined, Â« value, counter Â»)).
             // d. IfAbruptCloseIterator(result, iterated).
             let result = try_or_close_iterator!(
                 vm,
@@ -444,8 +444,8 @@ impl IteratorPrototype {
                 return iterator_close(vm, &iterated, Completion::normal(value)).into_throw_completion_or();
             }
 
-            // f. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // g. Set counter to counter + 1𝔽.
+            // f. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // g. Set counter to counter + 1ð”½.
             counter += 1.0;
         }
     }
@@ -485,8 +485,8 @@ impl IteratorPrototype {
             mapper: mapper.as_function(),
         };
 
-        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 8. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 8. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 9. Return result.
@@ -516,7 +516,7 @@ impl IteratorPrototype {
         // 5. Set iterated to ? GetIteratorDirect(obj).
         iterated = get_iterator_direct(vm, object)?;
 
-        // 6. Let counter be +0𝔽.
+        // 6. Let counter be +0ð”½.
         // 7. Repeat,
         let mut counter: f64 = 0.0;
         loop {
@@ -528,7 +528,7 @@ impl IteratorPrototype {
                 return Ok(Value::UNDEFINED);
             };
 
-            // c. Let result be Completion(Call(procedure, undefined, « value, counter »)).
+            // c. Let result be Completion(Call(procedure, undefined, Â« value, counter Â»)).
             // d. IfAbruptCloseIterator(result, iterated).
             try_or_close_iterator!(
                 vm,
@@ -541,8 +541,8 @@ impl IteratorPrototype {
                 )
             );
 
-            // e. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // f. Set counter to counter + 1𝔽.
+            // e. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // f. Set counter to counter + 1ð”½.
             counter += 1.0;
         }
     }
@@ -561,12 +561,12 @@ impl IteratorPrototype {
 
         // 4. If skippedElements is undefined, then
         let to_skip = if skipped_elements.is_undefined() {
-            // a. Let toSkip be +0𝔽.
+            // a. Let toSkip be +0ð”½.
             0.0
         }
         // 5. Else,
         else {
-            // a. If skippedElements is not one of +∞𝔽, -∞𝔽, or an integral Number, then
+            // a. If skippedElements is not one of +âˆžð”½, -âˆžð”½, or an integral Number, then
             if !skipped_elements.is_number()
                 || !(skipped_elements.is_integral_number() || skipped_elements.as_f64().is_infinite())
             {
@@ -585,7 +585,7 @@ impl IteratorPrototype {
             skipped_elements.as_f64()
         };
 
-        // 6. If toSkip < -0𝔽, then
+        // 6. If toSkip < -0ð”½, then
         if to_skip < 0.0 {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -598,7 +598,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 7. If toSkip is finite and toSkip > 𝔽(2**53 - 1), then
+        // 7. If toSkip is finite and toSkip > ð”½(2**53 - 1), then
         if to_skip.is_finite() && to_skip > MAX_ARRAY_LIKE_INDEX {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -611,7 +611,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 8. Let skipped be +0𝔽.
+        // 8. Let skipped be +0ð”½.
         let mut skipped: f64 = 0.0;
 
         // 9. Set iterated to ? GetIteratorDirect(obj).
@@ -629,7 +629,7 @@ impl IteratorPrototype {
 
             // c. If skipped < toSkip, then
             if skipped < to_skip {
-                // i. Set skipped to skipped + 1𝔽.
+                // i. Set skipped to skipped + 1ð”½.
                 skipped += 1.0;
             }
             // d. Else if SameValueZero(value, searchElement) is true, then
@@ -740,8 +740,8 @@ impl IteratorPrototype {
             mapper: mapper.as_function(),
         };
 
-        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 8. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 8. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 9. Return result.
@@ -785,7 +785,7 @@ impl IteratorPrototype {
             };
             accumulator = first_value;
 
-            // c. Let counter be 1𝔽.
+            // c. Let counter be 1ð”½.
             counter = 1.0;
         }
         // 7. Else,
@@ -793,7 +793,7 @@ impl IteratorPrototype {
             // a. Let accumulator be initialValue.
             accumulator = vm.argument(1);
 
-            // b. Let counter be +0𝔽.
+            // b. Let counter be +0ð”½.
             counter = 0.0;
         }
 
@@ -807,7 +807,7 @@ impl IteratorPrototype {
                 return Ok(accumulator);
             };
 
-            // c. Let result be Completion(Call(reducer, undefined, « accumulator, value, counter »)).
+            // c. Let result be Completion(Call(reducer, undefined, Â« accumulator, value, counter Â»)).
             // d. IfAbruptCloseIterator(result, iterated).
             let result = try_or_close_iterator!(
                 vm,
@@ -823,8 +823,8 @@ impl IteratorPrototype {
             // e. Set accumulator to result.
             accumulator = result;
 
-            // f. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // g. Set counter to counter + 1𝔽.
+            // f. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // g. Set counter to counter + 1ð”½.
             counter += 1.0;
         }
     }
@@ -852,7 +852,7 @@ impl IteratorPrototype {
         // 5. Set iterated to ? GetIteratorDirect(obj).
         iterated = get_iterator_direct(vm, object)?;
 
-        // 6. Let counter be +0𝔽.
+        // 6. Let counter be +0ð”½.
         // 7. Repeat,
         let mut counter: f64 = 0.0;
         loop {
@@ -864,7 +864,7 @@ impl IteratorPrototype {
                 return Ok(Value::FALSE);
             };
 
-            // c. Let result be Completion(Call(predicate, undefined, « value, counter »)).
+            // c. Let result be Completion(Call(predicate, undefined, Â« value, counter Â»)).
             // d. IfAbruptCloseIterator(result, iterated).
             let result = try_or_close_iterator!(
                 vm,
@@ -882,8 +882,8 @@ impl IteratorPrototype {
                 return iterator_close(vm, &iterated, Completion::normal(Value::TRUE)).into_throw_completion_or();
             }
 
-            // f. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // g. Set counter to counter + 1𝔽.
+            // f. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // g. Set counter to counter + 1ð”½.
             counter += 1.0;
         }
     }
@@ -914,7 +914,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 7. If numberLimit is finite and numberLimit > 𝔽(2**53 - 1), then
+        // 7. If numberLimit is finite and numberLimit > ð”½(2**53 - 1), then
         if number_limit.is_finite_number() && number_limit.as_f64() > MAX_ARRAY_LIKE_INDEX {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -949,8 +949,8 @@ impl IteratorPrototype {
             integer_limit,
         };
 
-        // 12. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 13. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 12. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 13. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 14. Return result.
@@ -1012,7 +1012,7 @@ impl IteratorPrototype {
             return iterator_close(vm, &iterated, Completion::from(error)).into_throw_completion_or();
         }
 
-        // 5. If windowSize is not in the inclusive interval from 1𝔽 to 𝔽(2**32 - 1), then
+        // 5. If windowSize is not in the inclusive interval from 1ð”½ to ð”½(2**32 - 1), then
         if !(1.0..=f64::from(u32::MAX)).contains(&window_size.as_f64()) {
             // a. Let error be ThrowCompletion(a newly created RangeError object).
             let error = vm.throw_completion::<Value>(
@@ -1057,8 +1057,8 @@ impl IteratorPrototype {
             allow_partial,
         };
 
-        // 10. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
-        // 11. Set result.[[UnderlyingIterators]] to « iterated ».
+        // 10. Let result be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
+        // 11. Set result.[[UnderlyingIterators]] to Â« iterated Â».
         let result = IteratorHelper::create(vm, realm, &underlying_iterators_of_one(vm, iterated), closure);
 
         // 12. Return result.
@@ -1156,7 +1156,7 @@ pub fn chunks_closure(
         // iii. Append value to buffer.
         buffer.push(value);
 
-        // iv. If the number of elements in buffer is ℝ(chunkSize), then
+        // iv. If the number of elements in buffer is â„(chunkSize), then
         if buffer.len() == chunk_size as usize {
             // 1. Let completion be Completion(Yield(CreateArrayFromList(buffer))).
             // 2. IfAbruptCloseIterator(completion, iterated).
@@ -1178,10 +1178,10 @@ pub fn drop_closure(
     iterated: Gc<IteratorRecord>,
     integer_limit: f64,
 ) -> ThrowCompletionOr<HelperIterationResult> {
-    // a. Let remaining be 𝔽(intLimit).
-    // b. Repeat, while remaining > +0𝔽,
+    // a. Let remaining be ð”½(intLimit).
+    // b. Repeat, while remaining > +0ð”½,
     while iterator.counter() < integer_limit {
-        // i. Set remaining to remaining - 1𝔽.
+        // i. Set remaining to remaining - 1ð”½.
         iterator.increment_counter();
 
         // ii. Let next be ? IteratorStep(iterated).
@@ -1215,7 +1215,7 @@ pub fn filter_closure(
     iterated: Gc<IteratorRecord>,
     predicate: Gc<FunctionObject>,
 ) -> ThrowCompletionOr<HelperIterationResult> {
-    // a. Let counter be +0𝔽.
+    // a. Let counter be +0ð”½.
     // b. Repeat,
     loop {
         // i. Let value be ? IteratorStepValue(iterated).
@@ -1226,7 +1226,7 @@ pub fn filter_closure(
             return Ok(return_undefined());
         };
 
-        // iii. Let selected be Completion(Call(predicate, undefined, « value, counter »)).
+        // iii. Let selected be Completion(Call(predicate, undefined, Â« value, counter Â»)).
         // iv. IfAbruptCloseIterator(selected, iterated).
         let selected = try_or_close_iterator!(
             vm,
@@ -1239,8 +1239,8 @@ pub fn filter_closure(
             )
         );
 
-        // vi. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-        // vii. Set counter to counter + 1𝔽.
+        // vi. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+        // vii. Set counter to counter + 1ð”½.
         // NB: We do this step early to ensure it occurs before returning.
         iterator.increment_counter();
 
@@ -1260,7 +1260,7 @@ pub fn map_closure(
     iterated: Gc<IteratorRecord>,
     mapper: Gc<FunctionObject>,
 ) -> ThrowCompletionOr<HelperIterationResult> {
-    // a. Let counter be +0𝔽.
+    // a. Let counter be +0ð”½.
     // b. Repeat,
 
     // i. Let value be ? IteratorStepValue(iterated).
@@ -1271,7 +1271,7 @@ pub fn map_closure(
         return Ok(return_undefined());
     };
 
-    // iii. Let mapped be Completion(Call(mapper, undefined, « value, counter »)).
+    // iii. Let mapped be Completion(Call(mapper, undefined, Â« value, counter Â»)).
     // iv. IfAbruptCloseIterator(mapped, iterated).
     let mapped = try_or_close_iterator!(
         vm,
@@ -1284,8 +1284,8 @@ pub fn map_closure(
         )
     );
 
-    // vii. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-    // viii. Set counter to counter + 1𝔽.
+    // vii. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+    // viii. Set counter to counter + 1ð”½.
     // NB: We do this step early to ensure it occurs before returning.
     iterator.increment_counter();
 
@@ -1301,10 +1301,10 @@ pub fn take_closure(
     iterated: Gc<IteratorRecord>,
     integer_limit: f64,
 ) -> ThrowCompletionOr<HelperIterationResult> {
-    // a. Let remaining be 𝔽(intLimit).
+    // a. Let remaining be ð”½(intLimit).
     // b. Repeat,
 
-    // i. If remaining is +0𝔽, then
+    // i. If remaining is +0ð”½, then
     if iterator.counter() >= integer_limit {
         // 1. Return ? IteratorClose(iterated, ReturnCompletion(undefined)).
         let close_result =
@@ -1312,7 +1312,7 @@ pub fn take_closure(
         return Ok(HelperIterationResult::new(close_result, true));
     }
 
-    // ii. Set remaining to remaining - 1𝔽.
+    // ii. Set remaining to remaining - 1ð”½.
     iterator.increment_counter();
 
     // iii. Let value be ? IteratorStepValue(iterated).
@@ -1372,7 +1372,7 @@ impl WindowsIterator {
 
             // ii. If value is DONE, then
             let Some(value) = value else {
-                // 1. If undersized is "allow-partial", buffer is not empty, and the number of elements in buffer < ℝ(windowSize), then
+                // 1. If undersized is "allow-partial", buffer is not empty, and the number of elements in buffer < â„(windowSize), then
                 if allow_partial
                     && !self.buffer.borrow().is_empty()
                     && self.buffer.borrow().len() < window_size as usize
@@ -1388,7 +1388,7 @@ impl WindowsIterator {
                 return Ok(return_undefined());
             };
 
-            // iii. If the number of elements in buffer is ℝ(windowSize), then
+            // iii. If the number of elements in buffer is â„(windowSize), then
             if self.buffer.borrow().len() == window_size as usize {
                 // 1. Remove the first element from buffer.
                 self.buffer.borrow_mut(vm).pop_front();
@@ -1397,7 +1397,7 @@ impl WindowsIterator {
             // iv. Append value to buffer.
             self.buffer.borrow_mut(vm).push_back(value);
 
-            // v. If the number of elements in buffer is ℝ(windowSize), then
+            // v. If the number of elements in buffer is â„(windowSize), then
             if self.buffer.borrow().len() == window_size as usize {
                 // 1. Let completion be Completion(Yield(CreateArrayFromList(buffer))).
                 // 2. IfAbruptCloseIterator(completion, iterated).
@@ -1470,7 +1470,7 @@ impl FlatMapIterator {
                 return Ok(return_undefined());
             };
 
-            // iii. Let mapped be Completion(Call(mapper, undefined, « value, counter »)).
+            // iii. Let mapped be Completion(Call(mapper, undefined, Â« value, counter Â»)).
             // iv. IfAbruptCloseIterator(mapped, iterated).
             let mapped = try_or_close_iterator!(
                 vm,
@@ -1494,8 +1494,8 @@ impl FlatMapIterator {
             // vii. Let innerAlive be true.
             self.inner_iterator.set(Some(inner_iterator));
 
-            // ix. NOTE: The following step will not change counter once it reaches 2**53𝔽.
-            // x. Set counter to counter + 1𝔽.
+            // ix. NOTE: The following step will not change counter once it reaches 2**53ð”½.
+            // x. Set counter to counter + 1ð”½.
             // NB: We do this step early to ensure it occurs before returning.
             iterator.increment_counter();
         }

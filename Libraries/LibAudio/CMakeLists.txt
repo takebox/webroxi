@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     AudioDevices.cpp
     AudioFrameRingBase.cpp
     ClientConnection.cpp
@@ -33,7 +33,7 @@ compile_ipc(AudioServer.ipc AudioServerEndpoint.h)
 compile_ipc(../../Services/AudioServer/AudioServerControl.ipc ../../Services/AudioServer/AudioServerControlEndpoint.h)
 compile_ipc(../../Services/AudioServer/AudioServerControlClient.ipc ../../Services/AudioServer/AudioServerControlClientEndpoint.h)
 
-ladybird_lib(LibAudio audio EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibAudio audio EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibAudio PRIVATE LibCore LibIPC LibThreading)
 
 if (APPLE)

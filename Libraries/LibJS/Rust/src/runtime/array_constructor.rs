@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -215,7 +215,7 @@ impl ArrayConstructor {
                     .create_data_property_or_throw(vm, &PropertyKey::from(0u32), length)
                     .must();
 
-                // ii. Let intLen be 1𝔽.
+                // ii. Let intLen be 1ð”½.
                 int_length = 1;
             }
             // d. Else,
@@ -243,7 +243,7 @@ impl ArrayConstructor {
 
         // 6. Else,
 
-        // a. Assert: numberOfArgs ≥ 2.
+        // a. Assert: numberOfArgs â‰¥ 2.
         assert!(vm.argument_count() >= 2);
 
         // b. Let array be ? ArrayCreate(numberOfArgs, proto).
@@ -252,7 +252,7 @@ impl ArrayConstructor {
         // c. Let k be 0.
         // d. Repeat, while k < numberOfArgs,
         for k in 0..vm.argument_count() {
-            // i. Let Pk be ! ToString(𝔽(k)).
+            // i. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // ii. Let itemK be values[k].
@@ -336,7 +336,7 @@ impl ArrayConstructor {
             // e. Repeat,
             let mut k: u64 = 0;
             loop {
-                // i. If k ≥ 2^53 - 1, then
+                // i. If k â‰¥ 2^53 - 1, then
                 if k as f64 >= MAX_ARRAY_LIKE_INDEX {
                     // 1. Let error be ThrowCompletion(a newly created TypeError object).
                     let error = vm
@@ -347,7 +347,7 @@ impl ArrayConstructor {
                     return iterator_close(vm, &iterator, error.into()).into_throw_completion_or();
                 }
 
-                // ii. Let Pk be ! ToString(𝔽(k)).
+                // ii. Let Pk be ! ToString(ð”½(k)).
                 let property_key = PropertyKey::from_number(k);
 
                 // iii. Let next be ? IteratorStepValue(iteratorRecord).
@@ -355,7 +355,7 @@ impl ArrayConstructor {
 
                 // iv. If next is DONE, then
                 let Some(next) = next else {
-                    // 1. Perform ? Set(A, "length", 𝔽(k), true).
+                    // 1. Perform ? Set(A, "length", ð”½(k), true).
                     array.set(
                         vm,
                         &vm.names.length,
@@ -369,7 +369,7 @@ impl ArrayConstructor {
 
                 // v. If mapping is true, then
                 let mapped_value = if let Some(mapfn) = mapfn {
-                    // 1. Let mappedValue be Completion(Call(mapfn, thisArg, « nextValue, 𝔽(k) »)).
+                    // 1. Let mappedValue be Completion(Call(mapfn, thisArg, Â« nextValue, ð”½(k) Â»)).
                     // 2. IfAbruptCloseIterator(mappedValue, iteratorRecord).
                     try_or_close_iterator!(
                         vm,
@@ -410,7 +410,7 @@ impl ArrayConstructor {
 
         // 9. If IsConstructor(C) is true, then
         let array = if constructor.is_constructor() {
-            // a. Let A be ? Construct(C, « 𝔽(len) »).
+            // a. Let A be ? Construct(C, Â« ð”½(len) Â»).
             construct(vm, constructor.as_function(), &[Value::from_f64(length as f64)], None)?
         } else {
             // a. Let A be ? ArrayCreate(len).
@@ -420,7 +420,7 @@ impl ArrayConstructor {
         // 11. Let k be 0.
         // 12. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k);
 
             // b. Let kValue be ? Get(arrayLike, Pk).
@@ -428,7 +428,7 @@ impl ArrayConstructor {
 
             // c. If mapping is true, then
             let mapped_value = if let Some(mapfn) = mapfn {
-                // i. Let mappedValue be ? Call(mapfn, thisArg, « kValue, 𝔽(k) »).
+                // i. Let mappedValue be ? Call(mapfn, thisArg, Â« kValue, ð”½(k) Â»).
                 call_function_object(vm, mapfn, this_arg, &[k_value, Value::from_f64(k as f64)])?
             }
             // d. Else, let mappedValue be kValue.
@@ -442,7 +442,7 @@ impl ArrayConstructor {
             // f. Set k to k + 1.
         }
 
-        // 13. Perform ? Set(A, "length", 𝔽(len), true).
+        // 13. Perform ? Set(A, "length", ð”½(len), true).
         array.set(
             vm,
             &vm.names.length,
@@ -469,7 +469,7 @@ impl ArrayConstructor {
         // 1. Let len be the number of elements in items.
         let length = vm.argument_count();
 
-        // 2. Let lenNumber be 𝔽(len).
+        // 2. Let lenNumber be ð”½(len).
         let length_number = Value::from_f64(length as f64);
 
         // 3. Let C be the this value.
@@ -477,7 +477,7 @@ impl ArrayConstructor {
 
         // 4. If IsConstructor(C) is true, then
         let array = if constructor.is_constructor() {
-            // a. Let A be ? Construct(C, « lenNumber »).
+            // a. Let A be ? Construct(C, Â« lenNumber Â»).
             construct(
                 vm,
                 constructor.as_function(),
@@ -495,7 +495,7 @@ impl ArrayConstructor {
             // a. Let kValue be items[k].
             let k_value = vm.argument(k);
 
-            // b. Let Pk be ! ToString(𝔽(k)).
+            // b. Let Pk be ! ToString(ð”½(k)).
             let property_key = PropertyKey::from_number(k as u64);
 
             // c. Perform ? CreateDataPropertyOrThrow(A, Pk, kValue).

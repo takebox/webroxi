@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -67,7 +67,7 @@ fn gives_all_the_output_of_each_piece() {
 
 #[test]
 fn leaves_input_after_the_end_unconsumed() {
-    let data = b"Ladybird";
+    let data = b"webroxi";
     for format in FORMATS {
         let mut compressed = compress(format, data);
         compressed.extend([0, 1, 2]);

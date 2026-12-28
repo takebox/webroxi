@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     AffineTransform.cpp
     Bitmap.cpp
     BitmapSequence.cpp
@@ -74,7 +74,7 @@ compile_ipc(Point.ipc PointCodecs.h)
 compile_ipc(Rect.ipc RectCodecs.h)
 compile_ipc(Size.ipc SizeCodecs.h)
 
-ladybird_lib(LibGfx gfx)
+webroxi_lib(LibGfx gfx)
 
 target_link_libraries(LibGfx PRIVATE LibCore LibCrypto LibFileSystem LibTextCodec LibIPC LibUnicode)
 
@@ -85,7 +85,7 @@ import_rust_crate(
     CRATE_NAME libgfx_rust
     FEATURES allocator
     FFI_HEADER RustFFI.h
-    KEEP_SYMBOLS ladybird_gfx_register_rust_crate_copy
+    KEEP_SYMBOLS webroxi_gfx_register_rust_crate_copy
 )
 # The crate calls HarfBuzz and leaves linking it to whatever links the crate, so that a process has one HarfBuzz. The
 # imports of the crates that bundle a copy of this one link it too. They take the library alone, not the include
@@ -103,12 +103,12 @@ endif()
 
 if (HAS_DIRECTX)
     target_link_libraries(LibGfx PRIVATE d3d12 dxgi d3dcompiler)
-    ladybird_delay_load(LibGfx d3d12.dll dxgi.dll)
+    webroxi_delay_load(LibGfx d3d12.dll dxgi.dll)
 endif()
 
 if (WIN32)
     target_link_libraries(LibGfx PRIVATE dwrite)
-    ladybird_delay_load(LibGfx dwrite.dll)
+    webroxi_delay_load(LibGfx dwrite.dll)
 endif()
 
 if (HAS_VULKAN)

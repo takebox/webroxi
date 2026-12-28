@@ -1,4 +1,4 @@
-# This workflow builds a docker image with the Dev Container CLI (https://github.com/devcontainers/cli)
+﻿# This workflow builds a docker image with the Dev Container CLI (https://github.com/devcontainers/cli)
 #
 name: 'Build Dev Container Image'
 on:
@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     runs-on: ubuntu-latest
     steps:
 
@@ -35,6 +35,6 @@ jobs:
       - name: Build Base Dev Container Image
         uses: devcontainers/ci@v0.3.1900000450
         with:
-          imageName: ghcr.io/ladybirdbrowser/ladybird-devcontainer
+          imageName: ghcr.io/webroxibrowser/webroxi-devcontainer
           imageTag: base,latest
           push: always

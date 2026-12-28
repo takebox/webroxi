@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2024, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2024, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -202,11 +202,11 @@ public:
 // The function through which Rust code builds glyph outlines into paths. See Rust/src/path.rs.
 
 extern "C" {
-void ladybird_gfx_font_glyph_outlines(void const* font, Gfx::FFI::DrawGlyph const* glyphs, size_t glyph_count, void (*visit)(void*, size_t, Gfx::FFI::PathGeometryData const*), void* context);
+void webroxi_gfx_font_glyph_outlines(void const* font, Gfx::FFI::DrawGlyph const* glyphs, size_t glyph_count, void (*visit)(void*, size_t, Gfx::FFI::PathGeometryData const*), void* context);
 }
 
 // Calls the callback with the outline of each glyph, in pixels with its origin on the baseline.
-extern "C" void ladybird_gfx_font_glyph_outlines(void const* font, Gfx::FFI::DrawGlyph const* glyphs, size_t glyph_count, void (*visit)(void*, size_t, Gfx::FFI::PathGeometryData const*), void* context)
+extern "C" void webroxi_gfx_font_glyph_outlines(void const* font, Gfx::FFI::DrawGlyph const* glyphs, size_t glyph_count, void (*visit)(void*, size_t, Gfx::FFI::PathGeometryData const*), void* context)
 {
     Gfx::GlyphOutliner outliner { *static_cast<Gfx::Font const*>(font) };
     auto* outline = Gfx::FFI::path_geometry_create();

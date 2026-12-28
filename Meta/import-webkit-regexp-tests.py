@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
-"""Import WebKit LayoutTests regex tests into Ladybird's test-js format.
+﻿#!/usr/bin/env python3
+"""Import WebKit LayoutTests regex tests into webroxi's test-js format.
 
 Usage: python3 Meta/import-webkit-regexp-tests.py /path/to/WebKit
 
 This script imports WebKit's LayoutTests/fast/regex/ test files, wrapping
-them in Ladybird's test()/expect() harness format with a compatibility
+them in webroxi's test()/expect() harness format with a compatibility
 shim for WebKit's shouldBe/shouldBeTrue/etc assertion functions.
 """
 
@@ -13,7 +13,7 @@ import shutil
 import sys
 
 WEBKIT_COMPAT_SHIM = """\
-// WebKit assertion compatibility shim for Ladybird's test-js harness
+// WebKit assertion compatibility shim for webroxi's test-js harness
 
 function description(msg) {
     // No-op, just used for test documentation in WebKit.
@@ -74,7 +74,7 @@ DEST_DIR = "Tests/LibJS/Runtime/3rdparty/webkit"
 SKIP_FILES = {
     "TEMPLATE.html",
     # Tests WebKit-specific overflow rejection for huge quantifiers.
-    # Ladybird, Chrome, and Firefox just clamp them silently.
+    # webroxi, Chrome, and Firefox just clamp them silently.
     "overflow.js",
 }
 
@@ -132,7 +132,7 @@ def extract_body(content):
 
 
 def convert_file(src_path):
-    """Convert a WebKit test file to Ladybird format."""
+    """Convert a WebKit test file to webroxi format."""
     with open(src_path) as f:
         content = f.read()
 

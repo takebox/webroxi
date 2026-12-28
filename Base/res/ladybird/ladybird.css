@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --indigo-10: #a5a6f2;
     --indigo-20: #8a88eb;
     --indigo-30: #6851d6;
@@ -40,7 +40,7 @@
 }
 
 /**
- * The Quiet design's colors for Ladybird's own pages.
+ * The Quiet design's colors for webroxi's own pages.
  */
 
 @media (prefers-color-scheme: light) {

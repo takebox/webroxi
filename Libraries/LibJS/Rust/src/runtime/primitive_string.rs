@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -941,7 +941,7 @@ impl RopeString {
     }
 
     #[cfg_attr(
-        ladybird_gc_lints,
+        webroxi_gc_lints,
         expect(
             gc_container_on_stack,
             reason = "nothing here allocates a cell, and this rope keeps its pieces alive"

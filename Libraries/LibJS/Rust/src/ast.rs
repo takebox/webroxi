@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -55,7 +55,7 @@ pub struct SourceRange {
 }
 
 // =============================================================================
-// Operator enums — values are ABI-compatible for FFI
+// Operator enums â€” values are ABI-compatible for FFI
 // =============================================================================
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1292,7 +1292,7 @@ impl PropertyKey<'_> {
 }
 
 /// The "alias" (target) of a binding entry.
-/// - `None`: name is the binding target (`{ x }` — x is both name and alias)
+/// - `None`: name is the binding target (`{ x }` â€” x is both name and alias)
 /// - `Identifier`: simple binding (`{ x: y }`)
 /// - `BindingPattern`: nested destructuring (`{ x: { a, b } }`)
 /// - `MemberExpression`: assignment target (`{ x: obj.property }`)
@@ -2971,7 +2971,7 @@ impl<'a> Statement<'a> {
     pub fn function_declaration_for_labelled_item(&self) -> Option<FunctionDeclarationData<'a>> {
         // https://tc39.es/ecma262/#sec-static-semantics-lexicallyscopeddeclarations
         // LabelledItem : FunctionDeclaration
-        // 1. Return « |FunctionDeclaration| ».
+        // 1. Return Â« |FunctionDeclaration| Â».
         let mut statement = *self;
         loop {
             match statement.kind() {

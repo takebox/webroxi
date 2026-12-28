@@ -1,12 +1,12 @@
-<!--
-Copyright (c) 2026-present, the Ladybird developers.
+﻿<!--
+Copyright (c) 2026-present, the webroxi developers.
 
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
 # Process statistics
 
-Start Ladybird or WebDriver with `--stats-log-dir=/absolute/path` to record engine statistics. The
+Start webroxi or WebDriver with `--stats-log-dir=/absolute/path` to record engine statistics. The
 directory is created if necessary. Use a fresh directory and a separate browser profile for each
 run. WebDriver forwards the option to the browser, which forwards it to its helper processes,
 including helpers started later or restarted after a crash. A browser started with the option
@@ -24,14 +24,14 @@ Every record has these fields:
 | --- | --- |
 | `type` | `sample` or `event` |
 | `time_ns` | Integer nanoseconds from `CLOCK_MONOTONIC`, shared across processes on a host |
-| `process` | `ladybird`, `ladybird-driver`, `ladybird-render`, `ladybird-net`, `ladybird-gpu`, `ladybird-image`, `ladybird-audio`, `ladybird-camera`, `ladybird-media`, or `ladybird-video` |
+| `process` | `webroxi`, `webroxi-driver`, `webroxi-render`, `webroxi-net`, `webroxi-gpu`, `webroxi-image`, `webroxi-audio`, `webroxi-camera`, `webroxi-media`, or `webroxi-video` |
 | `pid` | Integer operating system process ID |
 
 For example:
 
 ```json
-{"type":"sample","time_ns":1234567890,"process":"ladybird-render","pid":123,"values":{"gc.heap_blocks":42}}
-{"type":"event","time_ns":1234567891,"process":"ladybird-render","pid":123,"name":"load","data":{"page_id":1,"navigable_id":"1:1","document_id":"1:1","url":"https://example.com/"}}
+{"type":"sample","time_ns":1234567890,"process":"webroxi-render","pid":123,"values":{"gc.heap_blocks":42}}
+{"type":"event","time_ns":1234567891,"process":"webroxi-render","pid":123,"name":"load","data":{"page_id":1,"navigable_id":"1:1","document_id":"1:1","url":"https://example.com/"}}
 ```
 
 Samples have a `values` object containing only numbers with dotted keys. Each process takes an
@@ -112,12 +112,12 @@ form `namespace:local`, preserving their exact values in floating-point JSON con
 
 | Name | Process | Data |
 | --- | --- | --- |
-| `navigation_start` | `ladybird` | `navigable_id` (cross-process ID string), `navigation_id` (string), `url` (string) |
-| `DOMContentLoaded` | `ladybird-render` | `page_id` (integer), `navigable_id` (cross-process ID string), `document_id` (cross-process ID string), `url` (string) |
-| `load` | `ladybird-render` | Same fields as `DOMContentLoaded` |
-| `frame` | `ladybird-gpu` | `page_id` (integer), `changed` (boolean), `damage_x`, `damage_y`, `damage_width`, `damage_height` (integer device pixels) |
-| `rendering_pending` | `ladybird-render` | `page_id` (integer), `navigable_id` (cross-process ID string), `pending` (boolean), `reasons` (object of integer counts) |
-| `gc` | `ladybird-render` | `collection`, `duration_ns`, `pause_duration_ns`, `sweep_duration_ns`, `bytes_before`, `bytes_after`, `live_cell_bytes`, `live_external_bytes` (integers) |
+| `navigation_start` | `webroxi` | `navigable_id` (cross-process ID string), `navigation_id` (string), `url` (string) |
+| `DOMContentLoaded` | `webroxi-render` | `page_id` (integer), `navigable_id` (cross-process ID string), `document_id` (cross-process ID string), `url` (string) |
+| `load` | `webroxi-render` | Same fields as `DOMContentLoaded` |
+| `frame` | `webroxi-gpu` | `page_id` (integer), `changed` (boolean), `damage_x`, `damage_y`, `damage_width`, `damage_height` (integer device pixels) |
+| `rendering_pending` | `webroxi-render` | `page_id` (integer), `navigable_id` (cross-process ID string), `pending` (boolean), `reasons` (object of integer counts) |
+| `gc` | `webroxi-render` | `collection`, `duration_ns`, `pause_duration_ns`, `sweep_duration_ns`, `bytes_before`, `bytes_after`, `live_cell_bytes`, `live_external_bytes` (integers) |
 
 Navigation starts are recorded when the browser admits a navigation. Lifecycle markers are recorded
 immediately before DOM event dispatch, excluding event handlers. Match them by `navigable_id`.

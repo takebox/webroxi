@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -11,7 +11,7 @@
 //! libwasm_jit).
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[path = "../../../RustDemangle.rs"]
 mod rust_demangle;

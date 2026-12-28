@@ -1,7 +1,7 @@
-include_guard()
+﻿include_guard()
 
-set(python_environment_script "${LADYBIRD_SOURCE_DIR}/Meta/Utils/python_environment.py")
-set(python_requirements "${LADYBIRD_SOURCE_DIR}/requirements.txt")
+set(python_environment_script "${WEBROXI_SOURCE_DIR}/Meta/Utils/python_environment.py")
+set(python_requirements "${WEBROXI_SOURCE_DIR}/requirements.txt")
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${python_environment_script}" "${python_requirements}")
 
@@ -17,11 +17,11 @@ execute_process(
 # Resolve the content-addressed path without creating the environment during configuration.
 execute_process(
     COMMAND "${python_environment_bootstrap}" "${python_environment_script}" --print-python
-    OUTPUT_VARIABLE LADYBIRD_TEST_PYTHON
+    OUTPUT_VARIABLE WEBROXI_TEST_PYTHON
     OUTPUT_STRIP_TRAILING_WHITESPACE
     COMMAND_ERROR_IS_FATAL ANY
 )
-get_filename_component(python_environment_bin "${LADYBIRD_TEST_PYTHON}" DIRECTORY)
+get_filename_component(python_environment_bin "${WEBROXI_TEST_PYTHON}" DIRECTORY)
 get_filename_component(python_environment "${python_environment_bin}" DIRECTORY)
 
 add_custom_command(
@@ -32,4 +32,4 @@ add_custom_command(
     COMMENT "Preparing Python environment for tests and linters"
     VERBATIM
 )
-add_custom_target(ladybird_python_environment DEPENDS "${python_environment}/.ready")
+add_custom_target(webroxi_python_environment DEPENDS "${python_environment}/.ready")

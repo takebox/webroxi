@@ -1,4 +1,4 @@
-# Ladybird: libva only loads drivers built against its own version or an older one, so a copy of our own would refuse
+﻿# webroxi: libva only loads drivers built against its own version or an older one, so a copy of our own would refuse
 # the system's newer drivers and look for them in the wrong place. A system FFmpeg would also share it by soname. This
 # port installs the headers, and a library under another name that loads the system's libva when it is first called.
 vcpkg_from_github(
@@ -9,10 +9,10 @@ vcpkg_from_github(
     HEAD_REF master
 )
 
-file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" "${CMAKE_CURRENT_LIST_DIR}/forward.c" "${CMAKE_CURRENT_LIST_DIR}/libva.pc.in" "${CMAKE_CURRENT_LIST_DIR}/libva-drm.pc.in" DESTINATION "${SOURCE_PATH}/ladybird")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" "${CMAKE_CURRENT_LIST_DIR}/forward.c" "${CMAKE_CURRENT_LIST_DIR}/libva.pc.in" "${CMAKE_CURRENT_LIST_DIR}/libva-drm.pc.in" DESTINATION "${SOURCE_PATH}/webroxi")
 
 vcpkg_cmake_configure(
-    SOURCE_PATH "${SOURCE_PATH}/ladybird"
+    SOURCE_PATH "${SOURCE_PATH}/webroxi"
     OPTIONS
         "-DLIBVA_SOURCE_DIR=${SOURCE_PATH}"
 )

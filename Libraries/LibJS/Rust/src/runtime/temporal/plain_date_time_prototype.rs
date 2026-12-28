@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -267,7 +267,7 @@ impl PlainDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -277,7 +277,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Year]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Year]]).
         Ok(Value::from_i32(calendar_date_of(&plain_date_time).year))
     }
 
@@ -287,7 +287,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Month]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Month]]).
         Ok(Value::from_i32(i32::from(calendar_date_of(&plain_date_time).month)))
     }
 
@@ -310,7 +310,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Day]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[Day]]).
         Ok(Value::from_i32(i32::from(calendar_date_of(&plain_date_time).day)))
     }
 
@@ -320,7 +320,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Hour]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Hour]]).
         Ok(Value::from_i32(i32::from(plain_date_time.iso_date_time().time.hour)))
     }
 
@@ -330,7 +330,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Minute]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Minute]]).
         Ok(Value::from_i32(i32::from(plain_date_time.iso_date_time().time.minute)))
     }
 
@@ -340,7 +340,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Second]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Second]]).
         Ok(Value::from_i32(i32::from(plain_date_time.iso_date_time().time.second)))
     }
 
@@ -350,7 +350,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Millisecond]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Millisecond]]).
         Ok(Value::from_i32(i32::from(
             plain_date_time.iso_date_time().time.millisecond,
         )))
@@ -362,7 +362,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Microsecond]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Microsecond]]).
         Ok(Value::from_i32(i32::from(
             plain_date_time.iso_date_time().time.microsecond,
         )))
@@ -374,7 +374,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(plainDateTime.[[ISODateTime]].[[Time]].[[Nanosecond]]).
+        // 3. Return ð”½(plainDateTime.[[ISODateTime]].[[Time]].[[Nanosecond]]).
         Ok(Value::from_i32(i32::from(
             plain_date_time.iso_date_time().time.nanosecond,
         )))
@@ -386,7 +386,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DayOfWeek]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DayOfWeek]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).day_of_week,
         )))
@@ -398,7 +398,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DayOfYear]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DayOfYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).day_of_year,
         )))
@@ -418,7 +418,7 @@ impl PlainDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(i32::from(result)))
     }
 
@@ -436,7 +436,7 @@ impl PlainDateTimePrototype {
             return Ok(Value::UNDEFINED);
         };
 
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(Value::from_i32(result))
     }
 
@@ -446,7 +446,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInWeek]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInWeek]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).days_in_week,
         )))
@@ -458,7 +458,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInMonth]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInMonth]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).days_in_month,
         )))
@@ -470,7 +470,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInYear]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[DaysInYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).days_in_year,
         )))
@@ -482,7 +482,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[MonthsInYear]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[MonthsInYear]]).
         Ok(Value::from_i32(i32::from(
             calendar_date_of(&plain_date_time).months_in_year,
         )))
@@ -494,7 +494,7 @@ impl PlainDateTimePrototype {
         // 2. Perform ? RequireInternalSlot(plainDateTime, [[InitializedTemporalDateTime]]).
         let plain_date_time = typed_this_plain_date_time(vm)?;
 
-        // 3. Return 𝔽(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[InLeapYear]]).
+        // 3. Return ð”½(CalendarISOToDate(plainDateTime.[[Calendar]], plainDateTime.[[ISODateTime]].[[ISODate]]).[[InLeapYear]]).
         Ok(Value::from_bool(calendar_date_of(&plain_date_time).in_leap_year))
     }
 
@@ -541,7 +541,7 @@ impl PlainDateTimePrototype {
         // 11. Set fields.[[Nanosecond]] to plainDateTime.[[ISODateTime]].[[Time]].[[Nanosecond]].
         fields.nanosecond = Some(f64::from(iso_date_time.time.nanosecond));
 
-        // 12. Let partialDateTime be ? PrepareCalendarFields(calendar, temporalDateTimeLike, « YEAR, MONTH, MONTH-CODE, DAY », « HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND », PARTIAL).
+        // 12. Let partialDateTime be ? PrepareCalendarFields(calendar, temporalDateTimeLike, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND Â», PARTIAL).
         const CALENDAR_FIELD_NAMES: [CalendarField; 4] = [
             CalendarField::Year,
             CalendarField::Month,
@@ -750,7 +750,7 @@ impl PlainDateTimePrototype {
         let smallest_unit =
             get_temporal_unit_valued_option(vm, &round_to, &vm.names.smallestUnit, UnitDefault::Required)?;
 
-        // 10. Perform ? ValidateTemporalUnitValue(smallestUnit, TIME, « DAY »).
+        // 10. Perform ? ValidateTemporalUnitValue(smallestUnit, TIME, Â« DAY Â»).
         validate_temporal_unit_value(
             vm,
             &vm.names.smallestUnit,
@@ -817,7 +817,7 @@ impl PlainDateTimePrototype {
         // 3. Set other to ? ToTemporalDateTime(other).
         let other = to_temporal_date_time(vm, vm.argument(0), Value::UNDEFINED)?;
 
-        // 4. If CompareISODateTime(plainDateTime.[[ISODateTime]], other.[[ISODateTime]]) ≠ 0, return false.
+        // 4. If CompareISODateTime(plainDateTime.[[ISODateTime]], other.[[ISODateTime]]) â‰  0, return false.
         if compare_iso_date_time(&plain_date_time.iso_date_time(), &other.iso_date_time()) != 0 {
             return Ok(Value::from_bool(false));
         }

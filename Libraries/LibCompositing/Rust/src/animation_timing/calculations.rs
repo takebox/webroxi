@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -40,10 +40,10 @@ pub fn intrinsic_iteration_duration(
     // The intrinsic iteration duration is calculated from the first matching condition from below:
 
     // FIXME: If the animation effect is a group effect,
-    //            Follow the procedure in § 2.10.3 The intrinsic iteration duration of a group effect
+    //            Follow the procedure in Â§ 2.10.3 The intrinsic iteration duration of a group effect
 
     // FIXME: If the animation effect is a sequence effect,
-    //            Follow the procedure in § 2.10.4.2 The intrinsic iteration duration of a sequence effect
+    //            Follow the procedure in Â§ 2.10.4.2 The intrinsic iteration duration of a sequence effect
 
     match timeline_duration {
         // If timeline duration is unresolved or iteration count is zero,
@@ -196,8 +196,8 @@ pub fn normalize_specified_timing(
 #[inline]
 #[must_use]
 pub fn animation_direction(animation: Option<&AnimationPlayback>) -> AnimationDirection {
-    // “backwards” if the effect is associated with an animation and the associated animation’s playback rate is less
-    // than zero; in all other cases, the animation direction is “forward”.
+    // â€œbackwardsâ€ if the effect is associated with an animation and the associated animationâ€™s playback rate is less
+    // than zero; in all other cases, the animation direction is â€œforwardâ€.
     match animation {
         Some(animation) if animation.playback_rate < 0.0 => AnimationDirection::Backwards,
         _ => AnimationDirection::Forwards,
@@ -210,7 +210,7 @@ pub fn animation_direction(animation: Option<&AnimationPlayback>) -> AnimationDi
 pub fn active_duration(timing: &AnimationEffectTiming) -> TimeValue {
     // The length of the active interval is called the active duration, and is determined by the iteration duration and
     // iteration count as defined below.
-    //     active duration = iteration duration × iteration count
+    //     active duration = iteration duration Ã— iteration count
     // If either the iteration duration or iteration count are zero, the active duration is zero.
     // Note: This clarification is needed since the result of infinity multiplied by zero is undefined according to
     //       IEEE 754-2008.
@@ -299,7 +299,7 @@ pub fn phase(
     let endpoint_exclusive = endpoint_inclusive == EndpointInclusiveActiveInterval::No;
 
     let before_active_boundary_time = before_active_boundary_time(timing);
-    // An animation effect is in the before phase if the animation effect’s local time is not unresolved and either of
+    // An animation effect is in the before phase if the animation effectâ€™s local time is not unresolved and either of
     // the following conditions are met:
     // 1. the local time is less than the before-active boundary time, or
     // 2. the animation direction is "backwards" and the local time is equal to the before-active boundary time and
@@ -314,7 +314,7 @@ pub fn phase(
     }
 
     let after_active_boundary_time = after_active_boundary_time(timing);
-    // An animation effect is in the after phase if the animation effect’s local time is not unresolved and either of
+    // An animation effect is in the after phase if the animation effectâ€™s local time is not unresolved and either of
     // the following conditions are met:
     // 1. the local time is greater than the active-after boundary time, or
     // 2. the animation direction is "forwards" and the local time is equal to the active-after boundary time and not
@@ -329,7 +329,7 @@ pub fn phase(
     }
 
     // https://www.w3.org/TR/web-animations-1/#animation-effect-active-phase
-    // An animation effect is in the active phase if the animation effect’s local time is not unresolved and it is
+    // An animation effect is in the active phase if the animation effectâ€™s local time is not unresolved and it is
     // neither in the before phase nor in the after phase.
     AnimationEffectPhase::Active
 }
@@ -727,21 +727,21 @@ pub fn is_in_effect(resolved: &ResolvedEffectTiming) -> bool {
 pub fn current_time_at(animation: &AnimationPlayback, timeline_time: Option<TimeValue>) -> Option<TimeValue> {
     // The current time is calculated from the first matching condition below:
 
-    // -> If the animation’s hold time is resolved,
+    // -> If the animationâ€™s hold time is resolved,
     if let Some(hold_time) = animation.hold_time.get() {
-        // The current time is the animation’s hold time.
+        // The current time is the animationâ€™s hold time.
         return Some(hold_time);
     }
 
     // -> If any of the following are true:
     //    - the animation has no associated timeline, or
     //    - the associated timeline is inactive, or
-    //    - the animation’s start time is unresolved.
+    //    - the animationâ€™s start time is unresolved.
     //    The current time is an unresolved time value.
     let (timeline_time, start_time) = (timeline_time?, animation.start_time.get()?);
 
     // -> Otherwise,
-    //    current time = (timeline time - start time) × playback rate
+    //    current time = (timeline time - start time) Ã— playback rate
     //    Where timeline time is the current time value of the associated timeline. The playback rate value is defined
     //    in Speed control.
     Some((timeline_time - start_time) * animation.playback_rate)
@@ -764,7 +764,7 @@ pub fn play_state_at(
     //    - the start time of animation is unresolved, and
     //    - animation does not have either a pending play task or a pending pause task,
     if current_time.is_none() && animation.start_time.get().is_none() && !animation.pending() {
-        // → idle
+        // â†’ idle
         return AnimationPlayState::Idle;
     }
 
@@ -772,24 +772,24 @@ pub fn play_state_at(
     //    - animation has a pending pause task, or
     //    - both the start time of animation is unresolved and it does not have a pending play task,
     if animation.has_pending_pause_task || (animation.start_time.get().is_none() && !animation.has_pending_play_task) {
-        // → paused
+        // â†’ paused
         return AnimationPlayState::Paused;
     }
 
     // -> For animation, current time is resolved and either of the following conditions are true:
-    //    - animation’s effective playback rate > 0 and current time ≥ associated effect end; or
-    //    - animation’s effective playback rate < 0 and current time ≤ 0,
+    //    - animationâ€™s effective playback rate > 0 and current time â‰¥ associated effect end; or
+    //    - animationâ€™s effective playback rate < 0 and current time â‰¤ 0,
     let effective_playback_rate = animation.effective_playback_rate();
     if let Some(current_time) = current_time
         && ((effective_playback_rate > 0.0 && current_time >= associated_effect_end)
             || (effective_playback_rate < 0.0 && current_time.value <= 0.0))
     {
-        // → finished
+        // â†’ finished
         return AnimationPlayState::Finished;
     }
 
     // -> Otherwise,
-    //    → running
+    //    â†’ running
     AnimationPlayState::Running
 }
 

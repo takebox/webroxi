@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -15,10 +15,10 @@ from typing import Any
 from typing import Optional
 
 META_SOURCE_DIR = pathlib.Path(__file__).resolve().parent
-LADYBIRD_SOURCE_DIR = META_SOURCE_DIR.parent
+WEBROXI_SOURCE_DIR = META_SOURCE_DIR.parent
 
 
-def relative_to_source_tree(path: pathlib.Path, source_root: pathlib.Path = LADYBIRD_SOURCE_DIR) -> str:
+def relative_to_source_tree(path: pathlib.Path, source_root: pathlib.Path = WEBROXI_SOURCE_DIR) -> str:
     try:
         return str(path.resolve().relative_to(source_root))
     except ValueError:
@@ -442,7 +442,7 @@ def discover_installed_roots(
 
 
 def build_report() -> dict[str, Any]:
-    source_root = LADYBIRD_SOURCE_DIR.resolve()
+    source_root = WEBROXI_SOURCE_DIR.resolve()
     vcpkg_root = pathlib.Path(os.environ.get("VCPKG_ROOT") or source_root / "Build" / "vcpkg").resolve()
     installed_roots = discover_installed_roots(source_root, source_root / "Build", vcpkg_root)
 

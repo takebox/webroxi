@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -249,7 +249,7 @@ fn generate_yield_from(generator: &mut Generator<'_>, value: Operand, received: 
     // NB: Each branch ends by yielding, throwing or leaving the loop, so the registers that it holds do not outlive it.
     let branch_registers = generator.hold_registers();
 
-    // i. Let _innerResult_ be ? Call(_next_, _iterator_, « _received_.[[Value]] »).
+    // i. Let _innerResult_ be ? Call(_next_, _iterator_, Â« _received_.[[Value]] Â»).
     let call_feedback = generator.next_call_feedback();
     generator.put(op::Call {
         call_feedback,
@@ -338,7 +338,7 @@ fn generate_yield_from(generator: &mut Generator<'_>, value: Operand, received: 
 
     generator.bind_reachable_label(throw_method_defined_block);
 
-    // 1. Let _innerResult_ be ? Call(_throw_, _iterator_, « _received_.[[Value]] »).
+    // 1. Let _innerResult_ be ? Call(_throw_, _iterator_, Â« _received_.[[Value]] Â»).
     let call_feedback = generator.next_call_feedback();
     generator.put(op::Call {
         call_feedback,
@@ -417,7 +417,7 @@ fn generate_yield_from(generator: &mut Generator<'_>, value: Operand, received: 
 
     generator.bind_reachable_label(return_is_defined_block);
 
-    // iv. Let _innerReturnResult_ be ? Call(_return_, _iterator_, « _received_.[[Value]] »).
+    // iv. Let _innerReturnResult_ be ? Call(_return_, _iterator_, Â« _received_.[[Value]] Â»).
     let inner_return_result = inner_result;
     let call_feedback = generator.next_call_feedback();
     generator.put(op::Call {

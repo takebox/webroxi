@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2023, MacDue <macdue@dueutil.tech>
  * Copyright (c) 2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
- * Copyright (c) 2025, Andreas Kling <andreas@ladybird.org>
+ * Copyright (c) 2025, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -30,11 +30,11 @@ static_assert(offsetof(Gfx::FFI::FfiShapeFeature, requested_by_font_variant_caps
 static_assert(IsTriviallyCopyable<Gfx::ShapeFeature>);
 
 extern "C" {
-void ladybird_gfx_font_snapshot(void const*, Gfx::FFI::FfiFontSnapshot*);
-bool ladybird_gfx_font_is_emoji_font(void const*);
-void const* ladybird_gfx_font_synthetic_small_caps_variant(void const*, u8);
-void ladybird_gfx_font_ref(void const*);
-void ladybird_gfx_font_unref(void const*);
+void webroxi_gfx_font_snapshot(void const*, Gfx::FFI::FfiFontSnapshot*);
+bool webroxi_gfx_font_is_emoji_font(void const*);
+void const* webroxi_gfx_font_synthetic_small_caps_variant(void const*, u8);
+void webroxi_gfx_font_ref(void const*);
+void webroxi_gfx_font_unref(void const*);
 }
 
 namespace Gfx {
@@ -181,9 +181,9 @@ float Font::width(Utf16View const& view) const
     // NB: Shaping takes ASCII text as Latin script and left to right without asking HarfBuzz, so the storage matters.
     if (view.has_latin1_storage()) {
         auto storage = view.has_ascii_storage() ? FFI::TextStorage::Ascii : FFI::TextStorage::Latin1;
-        return FFI::ladybird_gfx_font_measure_text_width(shaping_font_of(*this), storage, view.latin1_span().data(), view.length_in_code_units());
+        return FFI::webroxi_gfx_font_measure_text_width(shaping_font_of(*this), storage, view.latin1_span().data(), view.length_in_code_units());
     }
-    return FFI::ladybird_gfx_font_measure_text_width(shaping_font_of(*this), FFI::TextStorage::Utf16, view.utf16_span().data(), view.length_in_code_units());
+    return FFI::webroxi_gfx_font_measure_text_width(shaping_font_of(*this), FFI::TextStorage::Utf16, view.utf16_span().data(), view.length_in_code_units());
 }
 
 NonnullRefPtr<Font> Font::invisible_variant() const
@@ -472,7 +472,7 @@ bool Font::is_emoji_font() const
 
 }
 
-extern "C" void ladybird_gfx_font_snapshot(void const* font, Gfx::FFI::FfiFontSnapshot* out_snapshot)
+extern "C" void webroxi_gfx_font_snapshot(void const* font, Gfx::FFI::FfiFontSnapshot* out_snapshot)
 {
     VERIFY(font);
     VERIFY(out_snapshot);
@@ -510,26 +510,26 @@ extern "C" void ladybird_gfx_font_snapshot(void const* font, Gfx::FFI::FfiFontSn
 }
 
 // Transfers one reference to the caller.
-extern "C" void const* ladybird_gfx_font_synthetic_small_caps_variant(void const* font, u8 case_language)
+extern "C" void const* webroxi_gfx_font_synthetic_small_caps_variant(void const* font, u8 case_language)
 {
     VERIFY(font);
     VERIFY(case_language <= to_underlying(Gfx::CaseLanguage::Armenian));
     return &static_cast<Gfx::Font const*>(font)->synthetic_small_caps_variant(static_cast<Gfx::CaseLanguage>(case_language)).leak_ref();
 }
 
-extern "C" bool ladybird_gfx_font_is_emoji_font(void const* font)
+extern "C" bool webroxi_gfx_font_is_emoji_font(void const* font)
 {
     VERIFY(font);
     return static_cast<Gfx::Font const*>(font)->is_emoji_font();
 }
 
-extern "C" void ladybird_gfx_font_ref(void const* font)
+extern "C" void webroxi_gfx_font_ref(void const* font)
 {
     VERIFY(font);
     static_cast<Gfx::Font const*>(font)->ref();
 }
 
-extern "C" void ladybird_gfx_font_unref(void const* font)
+extern "C" void webroxi_gfx_font_unref(void const* font)
 {
     VERIFY(font);
     static_cast<Gfx::Font const*>(font)->unref();

@@ -1,6 +1,6 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
-# Installs what building Ladybird needs, for the CI image and for the release builds in bare distribution containers.
+# Installs what building webroxi needs, for the CI image and for the release builds in bare distribution containers.
 # The CI image's Dockerfile pins the versions and digests of what this installs, which its build passes in and which are
 # read from it otherwise.
 
@@ -194,7 +194,7 @@ esac
 
 clang_major="$(clang -dumpversion | cut -d . -f 1)"
 if [ "${clang_major}" != "${LLVM_VERSION}" ]; then
-    echo "${PRETTY_NAME} installed Clang ${clang_major}, but Ladybird builds with Clang ${LLVM_VERSION}." >&2
+    echo "${PRETTY_NAME} installed Clang ${clang_major}, but webroxi builds with Clang ${LLVM_VERSION}." >&2
     exit 1
 fi
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -73,8 +73,8 @@ fn extract_serialized_policies(value: &[u8]) -> Vec<Vec<u8>> {
 pub fn extract_header_values(name: &[u8], value: &[u8]) -> Option<Vec<Vec<u8>>> {
     // NB: There is some specification work to try and rework this function, see: https://github.com/whatwg/fetch/issues/814
 
-    // 1. If parsing header’s value, per the ABNF for header’s name, fails, then return failure.
-    // 2. Return one or more values resulting from parsing header’s value, per the ABNF for header’s name.
+    // 1. If parsing headerâ€™s value, per the ABNF for headerâ€™s name, fails, then return failure.
+    // 2. Return one or more values resulting from parsing headerâ€™s value, per the ABNF for headerâ€™s name.
 
     // ABNF taken from:
     //  * https://fetch.spec.whatwg.org/#http-new-header-syntax
@@ -261,7 +261,7 @@ fn split_header_value(input: &[u8], mode: SplitMode) -> Vec<Vec<u8>> {
     // 2. Let position be a position variable for input, initially pointing at the start of input.
     let mut position = 0;
 
-    // 3. Let values be a list of strings, initially « ».
+    // 3. Let values be a list of strings, initially Â« Â».
     let mut values = Vec::new();
 
     // 4. Let temporaryValue be the empty string.

@@ -1,36 +1,36 @@
-# NOTE: This must not set any variables in the including scope, as the triplet's variables are part of every port's ABI.
+﻿# NOTE: This must not set any variables in the including scope, as the triplet's variables are part of every port's ABI.
 
 if(NOT COMMAND vcpkg_find_acquire_program OR NOT COMMAND vcpkg_extract_archive)
     return()
 endif()
 
-if(COMMAND z_ladybird_tool_acquisition_is_serialized)
+if(COMMAND z_webroxi_tool_acquisition_is_serialized)
     return()
 endif()
-function(z_ladybird_tool_acquisition_is_serialized)
+function(z_webroxi_tool_acquisition_is_serialized)
 endfunction()
 
 function(vcpkg_find_acquire_program program)
     # Acquiring some tools acquires others (e.g. meson needs python), and the lock is not reentrant.
-    get_property(depth GLOBAL PROPERTY Z_LADYBIRD_TOOL_ACQUISITION_DEPTH)
+    get_property(depth GLOBAL PROPERTY Z_WEBROXI_TOOL_ACQUISITION_DEPTH)
     if("${depth}" STREQUAL "")
         set(depth 0)
     endif()
     if(depth EQUAL 0)
         file(MAKE_DIRECTORY "${DOWNLOADS}/tools")
-        file(LOCK "${DOWNLOADS}/tools/.ladybird-acquire.lock" GUARD FUNCTION)
+        file(LOCK "${DOWNLOADS}/tools/.webroxi-acquire.lock" GUARD FUNCTION)
     endif()
 
     math(EXPR inner_depth "${depth} + 1")
-    set_property(GLOBAL PROPERTY Z_LADYBIRD_TOOL_ACQUISITION_DEPTH "${inner_depth}")
+    set_property(GLOBAL PROPERTY Z_WEBROXI_TOOL_ACQUISITION_DEPTH "${inner_depth}")
     _vcpkg_find_acquire_program(${ARGV})
-    set_property(GLOBAL PROPERTY Z_LADYBIRD_TOOL_ACQUISITION_DEPTH "${depth}")
+    set_property(GLOBAL PROPERTY Z_WEBROXI_TOOL_ACQUISITION_DEPTH "${depth}")
 
     set("${program}" "${${program}}" PARENT_SCOPE)
 endfunction()
 
 function(vcpkg_extract_archive)
-    get_property(depth GLOBAL PROPERTY Z_LADYBIRD_TOOL_ACQUISITION_DEPTH)
+    get_property(depth GLOBAL PROPERTY Z_WEBROXI_TOOL_ACQUISITION_DEPTH)
     if("${depth}" STREQUAL "" OR depth EQUAL 0)
         _vcpkg_extract_archive(${ARGV})
         return()

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2024, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2024, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2022-2023, Linus Groh <linusg@serenityos.org>
  * Copyright (c) 2026, Shannon Booth <shannon@serenityos.org>
  *

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -66,7 +66,7 @@ impl AsyncGeneratorFunctionConstructor {
         );
     }
 
-    // 27.4.1.1 AsyncGeneratorFunction ( p1, p2, … , pn, body ), https://tc39.es/ecma262/#sec-asyncgeneratorfunction
+    // 27.4.1.1 AsyncGeneratorFunction ( p1, p2, â€¦ , pn, body ), https://tc39.es/ecma262/#sec-asyncgeneratorfunction
     fn call(function: &NativeFunction, vm: &Vm) -> ThrowCompletionOr<Value> {
         Ok(Value::from_object(Self::construct(
             function,

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -480,7 +480,7 @@ pub fn count_basic_blocks(executable: &Executable) -> usize {
     collect_basic_block_start_offsets(executable.bytecode(), executable.exception_handlers()).len()
 }
 
-/// Dump the bytecode of an executable, and with LADYBIRD_JS_INTERPRETER_DUMP set, the native code of the
+/// Dump the bytecode of an executable, and with WEBROXI_JS_INTERPRETER_DUMP set, the native code of the
 /// interpreter handler of each instruction.
 pub fn dump_bytecode(output: &mut Vec<u8>, executable: &Executable) {
     let bytecode = executable.bytecode();

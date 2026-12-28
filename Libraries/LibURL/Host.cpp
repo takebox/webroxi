@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2021, Max Wipfli <mail@maxwipfli.ch>
  * Copyright (c) 2023-2025, Shannon Booth <shannon@serenityos.org>
- * Copyright (c) 2024, Sam Atkins <sam@ladybird.org>
+ * Copyright (c) 2024, Sam Atkins <sam@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -63,9 +63,9 @@ static Optional<size_t> find_the_ipv6_address_compressed_piece_index(IPv6Address
     // 4. Let foundSize be 0.
     size_t found_size = 0;
 
-    // 5. For each pieceIndex of address’s pieces’s indices:
+    // 5. For each pieceIndex of addressâ€™s piecesâ€™s indices:
     for (size_t piece_index = 0; piece_index < 8; ++piece_index) {
-        // 1. If address’s pieces[pieceIndex] is not 0:
+        // 1. If addressâ€™s pieces[pieceIndex] is not 0:
         if (address[piece_index] != 0) {
             // 1. If foundSize is greater than longestSize, then set longestIndex to foundIndex and longestSize to foundSize.
             if (found_size > longest_size) {
@@ -109,7 +109,7 @@ static void serialize_ipv6_address(IPv6Address const& address, StringBuilder& ou
     // 3. Let ignore0 be false.
     auto ignore0 = false;
 
-    // 4. For each pieceIndex of address’s pieces’s indices:
+    // 4. For each pieceIndex of addressâ€™s piecesâ€™s indices:
     for (size_t piece_index = 0; piece_index < 8; ++piece_index) {
         // 1. If ignore0 is true and address[pieceIndex] is 0, then continue.
         if (ignore0 && address[piece_index] == 0)
@@ -161,12 +161,12 @@ bool Host::is_empty_host() const
 }
 
 // AD-HOC: This isn't a standalone spec concept; instead, it's the host-focused portion of steps 4 and 5 of
-//         https://w3c.github.io/webappsec-secure-contexts/#is-origin-trustworthy — shared here so LibWeb's Secure
+//         https://w3c.github.io/webappsec-secure-contexts/#is-origin-trustworthy â€” shared here so LibWeb's Secure
 //         Contexts implementation and other components can identify hosts guaranteed to name the loopback interface.
 bool Host::is_loopback_or_localhost() const
 {
     // If origin's host matches one of the CIDR notations 127.0.0.0/8 or ::1/128 [RFC4632], return "Potentially Trustworthy".
-    // NOTE: For hosts produced by the URL parser, to_u32() is the URL spec's IPv4 number — with the first octet in the
+    // NOTE: For hosts produced by the URL parser, to_u32() is the URL spec's IPv4 number â€” with the first octet in the
     //       most-significant byte.
     if (auto const* ipv4_address = m_value.get_pointer<IPv4Address>())
         return (ipv4_address->to_u32() & 0xff000000) == 0x7f000000;
@@ -234,7 +234,7 @@ Optional<String> Host::public_suffix() const
 // https://url.spec.whatwg.org/#host-registrable-domain
 Optional<String> Host::registrable_domain() const
 {
-    // 1. If host’s public suffix is null or host’s public suffix equals host, then return null.
+    // 1. If hostâ€™s public suffix is null or hostâ€™s public suffix equals host, then return null.
     if (!is_domain())
         return {};
 

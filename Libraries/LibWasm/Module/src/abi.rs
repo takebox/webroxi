@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -14,14 +14,14 @@
 //!
 //! ```text
 //!   caller's operand stack ... the arguments    (copied into the callee's locals, then dropped)
-//!   ─────────────────────────────────────────   <- the caller's operand stack without the arguments ("return vsp")
+//!   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€   <- the caller's operand stack without the arguments ("return vsp")
 //!   v128 locals, 16 bytes each from fp + FunctionHeader::v128_locals_offset (16-byte aligned), if there are any
 //!   local i at fp + 8 * i
-//!   fp ──────────────────────────────────────   16-byte aligned
+//!   fp â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€   16-byte aligned
 //!   frame header, fp - FRAME_HEADER_SIZE up to fp (see FRAME_*)
 //!   operand stack, empty at fp - FRAME_HEADER_SIZE, growing down; a v128 takes two slots
 //!   headroom for the deepest operand stack, then the spill area of the handlers (SPILL_AREA_*)
-//!   sp ──────────────────────────────────────   fp - FunctionHeader::frame_size, 16-byte aligned
+//!   sp â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€   fp - FunctionHeader::frame_size, 16-byte aligned
 //! ```
 //!
 //! A v128 local has a scalar slot at fp + 8 * i too, which stays unused, so that every local's scalar slot is at a

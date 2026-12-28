@@ -1,4 +1,4 @@
-set(ladybird_helper_processes
+﻿set(webroxi_helper_processes
     AudioServer
     CameraServer
     Compositor
@@ -14,10 +14,10 @@ set(ladybird_helper_processes
 
 # Kills the helpers when the Browser is gone, which the kernel cannot do on macOS.
 if (APPLE)
-    list(APPEND ladybird_helper_processes ProcessReaper)
+    list(APPEND webroxi_helper_processes ProcessReaper)
 endif()
 
-function(ladybird_write_entitlements path)
+function(webroxi_write_entitlements path)
     set(plist "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n")
     foreach (entitlement IN LISTS ARGN)
         string(APPEND plist "\t<key>${entitlement}</key>\n\t<true/>\n")
@@ -32,7 +32,7 @@ endfunction()
 # it, so that targeted builds keep these protections too. Release signing uses the .release.entitlements file instead:
 # every library in a release bundle carries the same team identifier, so library validation stays on, and debuggers
 # must not be able to attach.
-function(ladybird_sign_helper_process target)
+function(webroxi_sign_helper_process target)
     if (NOT APPLE)
         return()
     endif()
@@ -53,16 +53,16 @@ function(ladybird_sign_helper_process target)
     endif()
 
     set(entitlements_file "${CMAKE_CURRENT_BINARY_DIR}/${executable_name}.entitlements")
-    ladybird_write_entitlements("${entitlements_file}" ${entitlements})
+    webroxi_write_entitlements("${entitlements_file}" ${entitlements})
 
     set(release_entitlements ${ARG_ENTITLEMENTS})
     if (ARG_ALLOW_JIT)
         list(APPEND release_entitlements com.apple.security.cs.allow-jit)
     endif()
-    ladybird_write_entitlements("${CMAKE_CURRENT_BINARY_DIR}/${executable_name}.release.entitlements" ${release_entitlements})
+    webroxi_write_entitlements("${CMAKE_CURRENT_BINARY_DIR}/${executable_name}.release.entitlements" ${release_entitlements})
     install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${executable_name}.release.entitlements" DESTINATION entitlements
-        COMPONENT ladybird_Runtime)
+        COMPONENT webroxi_Runtime)
 
-    ladybird_codesign_command(codesign_command "${target}" --entitlements "${entitlements_file}" -o runtime "$<TARGET_FILE:${target}>")
+    webroxi_codesign_command(codesign_command "${target}" --entitlements "${entitlements_file}" -o runtime "$<TARGET_FILE:${target}>")
     add_custom_command(TARGET ${target} POST_BUILD COMMAND ${codesign_command} VERBATIM)
 endfunction()

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -266,27 +266,27 @@ pub fn string_to_bigint(string: &[u16]) -> Option<BigInt> {
     // 5. Assert: mv is an integer.
     let magnitude = BigInt::from(unsigned_big_integer_from_base(result.base, result.literal));
 
-    // 6. Return ℤ(mv).
+    // 6. Return â„¤(mv).
     Some(if result.is_negative { -magnitude } else { magnitude })
 }
 
 /// x modulo y, https://tc39.es/ecma262/#eqn-modulo
 fn modulo(x: f64, y: f64) -> f64 {
-    // The notation “x modulo y” (y must be finite and non-zero) computes a value k of the same sign as y (or zero) such that abs(k) < abs(y) and x - k = q × y for some integer q.
+    // The notation â€œx modulo yâ€ (y must be finite and non-zero) computes a value k of the same sign as y (or zero) such that abs(k) < abs(y) and x - k = q Ã— y for some integer q.
     assert!(y != 0.0 && y.is_finite());
     let r = x % y;
     if r < 0.0 { r + y } else { r }
 }
 
 /// Steps 2-4 shared by ToInt32 and the narrower integer conversions: the integer with the sign of number and the
-/// magnitude floor(abs(ℝ(number))), modulo 2^bits. None stands for the +0𝔽 that step 2 returns.
+/// magnitude floor(abs(â„(number))), modulo 2^bits. None stands for the +0ð”½ that step 2 returns.
 fn truncate_modulo_power_of_two(number: f64, modulus: f64) -> Option<f64> {
-    // 2. If number is not finite or number is either +0𝔽 or -0𝔽, return +0𝔽.
+    // 2. If number is not finite or number is either +0ð”½ or -0ð”½, return +0ð”½.
     if !number.is_finite() || number == 0.0 {
         return None;
     }
 
-    // 3. Let int be the mathematical value whose sign is the sign of number and whose magnitude is floor(abs(ℝ(number))).
+    // 3. Let int be the mathematical value whose sign is the sign of number and whose magnitude is floor(abs(â„(number))).
     let mut int_val = number.abs().floor();
     if number.is_sign_negative() {
         int_val = -int_val;
@@ -305,7 +305,7 @@ pub fn to_i32(number: f64) -> i32 {
         return 0;
     };
 
-    // 5. If int32bit ≥ 2^31, return 𝔽(int32bit - 2^32); otherwise return 𝔽(int32bit).
+    // 5. If int32bit â‰¥ 2^31, return ð”½(int32bit - 2^32); otherwise return ð”½(int32bit).
     if int32bit >= 2147483648.0 {
         int32bit -= 4294967296.0;
     }
@@ -326,7 +326,7 @@ pub fn to_i16(number: f64) -> i16 {
         return 0;
     };
 
-    // 5. If int16bit ≥ 2^15, return 𝔽(int16bit - 2^16); otherwise return 𝔽(int16bit).
+    // 5. If int16bit â‰¥ 2^15, return ð”½(int16bit - 2^16); otherwise return ð”½(int16bit).
     if int16bit >= 32768.0 {
         int16bit -= 65536.0;
     }
@@ -342,7 +342,7 @@ pub fn to_u16(number: f64) -> u16 {
         return 0;
     };
 
-    // 5. Return 𝔽(int16bit).
+    // 5. Return ð”½(int16bit).
     int16bit as u16
 }
 
@@ -355,7 +355,7 @@ pub fn to_i8(number: f64) -> i8 {
         return 0;
     };
 
-    // 5. If int8bit ≥ 2^7, return 𝔽(int8bit - 2^8); otherwise return 𝔽(int8bit).
+    // 5. If int8bit â‰¥ 2^7, return ð”½(int8bit - 2^8); otherwise return ð”½(int8bit).
     if int8bit >= 128.0 {
         int8bit -= 256.0;
     }
@@ -371,7 +371,7 @@ pub fn to_u8(number: f64) -> u8 {
         return 0;
     };
 
-    // 5. Return 𝔽(int8bit).
+    // 5. Return ð”½(int8bit).
     int8bit as u8
 }
 
@@ -379,42 +379,42 @@ pub fn to_u8(number: f64) -> u8 {
 pub fn to_u8_clamp(number: f64) -> u8 {
     // 1. Let number be ? ToNumber(argument).
 
-    // 2. If number is NaN, return +0𝔽.
+    // 2. If number is NaN, return +0ð”½.
     if number.is_nan() {
         return 0;
     }
 
     let value = number;
 
-    // 3. If ℝ(number) ≤ 0, return +0𝔽.
+    // 3. If â„(number) â‰¤ 0, return +0ð”½.
     if value <= 0.0 {
         return 0;
     }
 
-    // 4. If ℝ(number) ≥ 255, return 255𝔽.
+    // 4. If â„(number) â‰¥ 255, return 255ð”½.
     if value >= 255.0 {
         return 255;
     }
 
-    // 5. Let f be floor(ℝ(number)).
+    // 5. Let f be floor(â„(number)).
     let int_val = value.floor();
 
-    // 6. If f + 0.5 < ℝ(number), return 𝔽(f + 1).
+    // 6. If f + 0.5 < â„(number), return ð”½(f + 1).
     if int_val + 0.5 < value {
         return (int_val + 1.0) as u8;
     }
 
-    // 7. If ℝ(number) < f + 0.5, return 𝔽(f).
+    // 7. If â„(number) < f + 0.5, return ð”½(f).
     if value < int_val + 0.5 {
         return int_val as u8;
     }
 
-    // 8. If f is odd, return 𝔽(f + 1).
+    // 8. If f is odd, return ð”½(f + 1).
     if int_val % 2.0 == 1.0 {
         return (int_val + 1.0) as u8;
     }
 
-    // 9. Return 𝔽(f).
+    // 9. Return ð”½(f).
     int_val as u8
 }
 
@@ -423,12 +423,12 @@ pub fn to_length(number: f64) -> u64 {
     // 1. Let len be ? ToIntegerOrInfinity(argument).
     let len = to_integer_or_infinity(number);
 
-    // 2. If len ≤ 0, return +0𝔽.
+    // 2. If len â‰¤ 0, return +0ð”½.
     if len <= 0.0 {
         return 0;
     }
 
-    // 3. Return 𝔽(min(len, 2^53 - 1)).
+    // 3. Return ð”½(min(len, 2^53 - 1)).
     len.min(MAX_ARRAY_LIKE_INDEX) as u64
 }
 
@@ -445,15 +445,15 @@ pub fn to_index(number: f64) -> Result<u64, NumericOperationError> {
         return Err(NumericOperationError::InvalidIndex);
     }
 
-    // b. Let clamped be ! ToLength(𝔽(integer)).
+    // b. Let clamped be ! ToLength(ð”½(integer)).
     let clamped = to_length(integer);
 
-    // c. If SameValue(𝔽(integer), clamped) is false, throw a RangeError exception.
+    // c. If SameValue(ð”½(integer), clamped) is false, throw a RangeError exception.
     if integer != clamped as f64 {
         return Err(NumericOperationError::InvalidIndex);
     }
 
-    // d. Assert: 0 ≤ integer ≤ 2^53 - 1.
+    // d. Assert: 0 â‰¤ integer â‰¤ 2^53 - 1.
     assert!((0.0..=MAX_ARRAY_LIKE_INDEX).contains(&integer));
 
     // e. Return integer.
@@ -465,21 +465,21 @@ pub fn to_index(number: f64) -> Result<u64, NumericOperationError> {
 pub fn to_integer_or_infinity(number: f64) -> f64 {
     // 1. Let number be ? ToNumber(argument).
 
-    // 2. If number is NaN, +0𝔽, or -0𝔽, return 0.
+    // 2. If number is NaN, +0ð”½, or -0ð”½, return 0.
     if number.is_nan() || number == 0.0 {
         return 0.0;
     }
 
-    // 3. If number is +∞𝔽, return +∞.
-    // 4. If number is -∞𝔽, return -∞.
+    // 3. If number is +âˆžð”½, return +âˆž.
+    // 4. If number is -âˆžð”½, return -âˆž.
     if number.is_infinite() {
         return number;
     }
 
-    // 5. Let integer be floor(abs(ℝ(number))).
+    // 5. Let integer be floor(abs(â„(number))).
     let mut integer = number.abs().floor();
 
-    // 6. If number < -0𝔽, set integer to -integer.
+    // 6. If number < -0ð”½, set integer to -integer.
     // NOTE: The zero check is required as 'integer' is a double here but an MV in the spec,
     //       which doesn't have negative zero.
     if number < 0.0 && integer != 0.0 {
@@ -501,7 +501,7 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
         return f64::NAN;
     }
 
-    // 2. If exponent is +0𝔽 or exponent is -0𝔽, return 1𝔽.
+    // 2. If exponent is +0ð”½ or exponent is -0ð”½, return 1ð”½.
     if exponent == 0.0 {
         return 1.0;
     }
@@ -513,17 +513,17 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
 
     let is_odd_integral_number = is_integral_number(exponent) && exponent % 2.0 != 0.0;
 
-    // 4. If base is +∞𝔽, then
+    // 4. If base is +âˆžð”½, then
     if base == f64::INFINITY {
-        // a. If exponent > +0𝔽, return +∞𝔽. Otherwise, return +0𝔽.
+        // a. If exponent > +0ð”½, return +âˆžð”½. Otherwise, return +0ð”½.
         return if exponent > 0.0 { f64::INFINITY } else { 0.0 };
     }
 
-    // 5. If base is -∞𝔽, then
+    // 5. If base is -âˆžð”½, then
     if base == f64::NEG_INFINITY {
-        // a. If exponent > +0𝔽, then
+        // a. If exponent > +0ð”½, then
         if exponent > 0.0 {
-            // i. If exponent is an odd integral Number, return -∞𝔽. Otherwise, return +∞𝔽.
+            // i. If exponent is an odd integral Number, return -âˆžð”½. Otherwise, return +âˆžð”½.
             return if is_odd_integral_number {
                 f64::NEG_INFINITY
             } else {
@@ -531,25 +531,25 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
             };
         }
         // b. Else,
-        // i. If exponent is an odd integral Number, return -0𝔽. Otherwise, return +0𝔽.
+        // i. If exponent is an odd integral Number, return -0ð”½. Otherwise, return +0ð”½.
         return if is_odd_integral_number { -0.0 } else { 0.0 };
     }
 
-    // 6. If base is +0𝔽, then
+    // 6. If base is +0ð”½, then
     if base == 0.0 && base.is_sign_positive() {
-        // a. If exponent > +0𝔽, return +0𝔽. Otherwise, return +∞𝔽.
+        // a. If exponent > +0ð”½, return +0ð”½. Otherwise, return +âˆžð”½.
         return if exponent > 0.0 { 0.0 } else { f64::INFINITY };
     }
 
-    // 7. If base is -0𝔽, then
+    // 7. If base is -0ð”½, then
     if base == 0.0 {
-        // a. If exponent > +0𝔽, then
+        // a. If exponent > +0ð”½, then
         if exponent > 0.0 {
-            // i. If exponent is an odd integral Number, return -0𝔽. Otherwise, return +0𝔽.
+            // i. If exponent is an odd integral Number, return -0ð”½. Otherwise, return +0ð”½.
             return if is_odd_integral_number { -0.0 } else { 0.0 };
         }
         // b. Else,
-        // i. If exponent is an odd integral Number, return -∞𝔽. Otherwise, return +∞𝔽.
+        // i. If exponent is an odd integral Number, return -âˆžð”½. Otherwise, return +âˆžð”½.
         return if is_odd_integral_number {
             f64::NEG_INFINITY
         } else {
@@ -557,16 +557,16 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
         };
     }
 
-    // 8. Assert: base is finite and is neither +0𝔽 nor -0𝔽.
+    // 8. Assert: base is finite and is neither +0ð”½ nor -0ð”½.
     assert!(base.is_finite() && base != 0.0);
 
     let absolute_base = base.abs();
 
-    // 9. If exponent is +∞𝔽, then
+    // 9. If exponent is +âˆžð”½, then
     if exponent == f64::INFINITY {
-        // a. If abs(ℝ(base)) > 1, return +∞𝔽.
-        // b. If abs(ℝ(base)) is 1, return NaN.
-        // c. If abs(ℝ(base)) < 1, return +0𝔽.
+        // a. If abs(â„(base)) > 1, return +âˆžð”½.
+        // b. If abs(â„(base)) is 1, return NaN.
+        // c. If abs(â„(base)) < 1, return +0ð”½.
         return match absolute_base.partial_cmp(&1.0) {
             Some(Ordering::Greater) => f64::INFINITY,
             Some(Ordering::Equal) => f64::NAN,
@@ -574,11 +574,11 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
         };
     }
 
-    // 10. If exponent is -∞𝔽, then
+    // 10. If exponent is -âˆžð”½, then
     if exponent == f64::NEG_INFINITY {
-        // a. If abs(ℝ(base)) > 1, return +0𝔽.
-        // b. If abs(ℝ(base)) is 1, return NaN.
-        // c. If abs(ℝ(base)) < 1, return +∞𝔽.
+        // a. If abs(â„(base)) > 1, return +0ð”½.
+        // b. If abs(â„(base)) is 1, return NaN.
+        // c. If abs(â„(base)) < 1, return +âˆžð”½.
         return match absolute_base.partial_cmp(&1.0) {
             Some(Ordering::Greater) => 0.0,
             Some(Ordering::Equal) => f64::NAN,
@@ -586,14 +586,14 @@ pub fn exp_double(base: f64, exponent: f64) -> f64 {
         };
     }
 
-    // 11. Assert: exponent is finite and is neither +0𝔽 nor -0𝔽.
+    // 11. Assert: exponent is finite and is neither +0ð”½ nor -0ð”½.
     assert!(exponent.is_finite() && exponent != 0.0);
 
-    // 12. If base < -0𝔽 and exponent is not an integral Number, return NaN.
+    // 12. If base < -0ð”½ and exponent is not an integral Number, return NaN.
     if base < 0.0 && !is_integral_number(exponent) {
         return f64::NAN;
     }
 
-    // 13. Return an implementation-approximated Number value representing the result of raising ℝ(base) to the ℝ(exponent) power.
+    // 13. Return an implementation-approximated Number value representing the result of raising â„(base) to the â„(exponent) power.
     math::pow(base, exponent)
 }

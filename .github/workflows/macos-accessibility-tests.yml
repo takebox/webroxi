@@ -1,8 +1,8 @@
-name: macOS accessibility tests
+﻿name: macOS accessibility tests
 
 # The macOS AX tests need an unlocked GUI (Aqua) login session, and an Accessibility grant for the process tree the
-# runner starts. Blacksmith's macOS machines have both, but a few of them still boot screen-locked — so the AX preflight
-# below fails at once on a locked session. The tests don't build Ladybird themselves. Instead, they re-use the Ladybird
+# runner starts. Blacksmith's macOS machines have both, but a few of them still boot screen-locked â€” so the AX preflight
+# below fails at once on a locked session. The tests don't build webroxi themselves. Instead, they re-use the webroxi
 # the Sanitizer build already built: packed with Meta/package-macos-test-bundle.py, and uploaded to a machine of its own
 # that just runs the tests. That takes a few minutes, so a rerun after a locked boot doesn't wait for a rebuild.
 on:
@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       artifact_name:
-        description: 'The artifact holding ladybird-app-bundle.tar.gz, as the build job uploaded it'
+        description: 'The artifact holding webroxi-app-bundle.tar.gz, as the build job uploaded it'
         required: true
         type: string
 
@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 30
-    # The bundle is the Sanitizer build's, so a report from Ladybird or one of its helpers goes to the diagnostics
+    # The bundle is the Sanitizer build's, so a report from webroxi or one of its helpers goes to the diagnostics
     # directory, which the last step uploads. The test step creates the directory before anything can write there.
     env:
       ASAN_OPTIONS: log_path=${{ github.workspace }}/ax-diagnostics/asan.log
@@ -35,15 +35,15 @@ jobs:
       # The harness, its fixtures and the diagnostic probe come from the checkout; the app comes from the build job.
       # The build jobs check out the moving refs/pull/N/merge ref, for a fresher master under the code they build. This
       # job only needs the harness, so it takes the default checkout: the merge commit the run was created for, which
-      # stays put while the build job runs — and still exists once a PR has picked up a conflict, when GH drops the
+      # stays put while the build job runs â€” and still exists once a PR has picked up a conflict, when GH drops the
       # merge ref, and a checkout of it fails.
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      # Every step below that touches the macOS Accessibility API — the session probe, the TCC grant, the preflight, the
-      # harness and the diagnostic probe — does it through PyObjC from the python3 on PATH. And no python3 on a hosted
-      # runner image ships PyObjC — Apple's /usr/bin/python3 included. actions/setup-python puts its interpreter first
+      # Every step below that touches the macOS Accessibility API â€” the session probe, the TCC grant, the preflight, the
+      # harness and the diagnostic probe â€” does it through PyObjC from the python3 on PATH. And no python3 on a hosted
+      # runner image ships PyObjC â€” Apple's /usr/bin/python3 included. actions/setup-python puts its interpreter first
       # on PATH, so this is the one they all find. Quartz is for the session-state probe.
       - uses: actions/setup-python@v7.1.0
         with:
@@ -56,21 +56,21 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ inputs.artifact_name }}
-          path: ${{ runner.temp }}/ladybird-app-bundle
+          path: ${{ runner.temp }}/webroxi-app-bundle
 
-      # run_tests.sh and diagnose.py both take the app from LADYBIRD_BINARY.
+      # run_tests.sh and diagnose.py both take the app from WEBROXI_BINARY.
       - name: Unpack the app bundle
-        working-directory: ${{ runner.temp }}/ladybird-app-bundle
+        working-directory: ${{ runner.temp }}/webroxi-app-bundle
         run: |
-          tar -xzf ladybird-app-bundle.tar.gz
-          echo "LADYBIRD_BINARY=${PWD}/Ladybird.app/Contents/MacOS/ladybird" >> "$GITHUB_ENV"
+          tar -xzf webroxi-app-bundle.tar.gz
+          echo "WEBROXI_BINARY=${PWD}/webroxi.app/Contents/MacOS/webroxi" >> "$GITHUB_ENV"
 
-      # Try to wake a display and clear the lock UI. And print the session state before and after — so a remedy that
+      # Try to wake a display and clear the lock UI. And print the session state before and after â€” so a remedy that
       # doesn't work is visible, rather than inferred. (A few of Blacksmith's macOS runners still boot with the session
       # screen-locked and no active displays, which is what breaks the accessibility tests: macOS withholds a window's
-      # accessibility representation while the session is locked — so AXFocusedWindow answers with the application
-      # element itself and no AXWebArea is reachable under it. The window is real — the window server reports one
-      # on-screen — and the engine renders the page fine headlessly. So, the lock is the only thing in the way.)
+      # accessibility representation while the session is locked â€” so AXFocusedWindow answers with the application
+      # element itself and no AXWebArea is reachable under it. The window is real â€” the window server reports one
+      # on-screen â€” and the engine renders the page fine headlessly. So, the lock is the only thing in the way.)
       - name: Wake the macOS session for the accessibility tests
         continue-on-error: true
         run: |
@@ -121,9 +121,9 @@ jobs:
           session_state
 
       # Report the GUI session state before anything depends on it. Accessibility is mediated by WindowServer. So, a
-      # runner without one denies every grant — however the TCC database is written. And that's the difference between a
+      # runner without one denies every grant â€” however the TCC database is written. And that's the difference between a
       # runner which can host these tests, and one that can't. This just reports; it doesn't fail: Each probe tolerates
-      # a non-match — which matters under "bash -e", where a bare pgrep that finds nothing would abort the step.
+      # a non-match â€” which matters under "bash -e", where a bare pgrep that finds nothing would abort the step.
       - name: Report macOS GUI session state
         continue-on-error: true
         run: |
@@ -139,8 +139,8 @@ jobs:
             echo "loginwindow           : absent"
           fi
           echo "console user          : $(stat -f%Su /dev/console 2>/dev/null || echo unknown)"
-          # TCC attributes an Accessibility request to the responsible process — the top-level launcher that owns the
-          # process tree, not the process calling the API — so this names the binary a grant must cover.
+          # TCC attributes an Accessibility request to the responsible process â€” the top-level launcher that owns the
+          # process tree, not the process calling the API â€” so this names the binary a grant must cover.
           /usr/bin/python3 - << 'RESPEOF'
           import ctypes, os, subprocess
 
@@ -183,17 +183,17 @@ jobs:
             exit 0
           fi
           # Grant Accessibility by writing the system TCC database directly: tccutil is broken here and MDM/PPPC
-          # profiles are off-limits — so direct SQL is the only lever.
+          # profiles are off-limits â€” so direct SQL is the only lever.
           #
-          # The client that has to be granted is the *responsible* process — not the process that calls the API. TCC
-          # walks up from the requesting process to the top-level launcher owning the tree — and attributes the request
-          # to *that* binary. (It's the same rule that makes you grant Accessibility to your terminal app — rather than
+          # The client that has to be granted is the *responsible* process â€” not the process that calls the API. TCC
+          # walks up from the requesting process to the top-level launcher owning the tree â€” and attributes the request
+          # to *that* binary. (It's the same rule that makes you grant Accessibility to your terminal app â€” rather than
           # to each shell script you want to run.) For a workflow step, the responsible process is whatever agent the
-          # runner provider used to start the runner. So, it differs between providers — even on a byte-identical image.
+          # runner provider used to start the runner. So, it differs between providers â€” even on a byte-identical image.
           # And granting bash or python3 on its own accomplishes nothing.
           #
-          # So, resolve it at run time — instead of hard-coding any provider's agent path. And grant the rest of the
-          # ancestry and the interpreters alongside it — so the grant holds however the tree gets attributed.
+          # So, resolve it at run time â€” instead of hard-coding any provider's agent path. And grant the rest of the
+          # ancestry and the interpreters alongside it â€” so the grant holds however the tree gets attributed.
           #
           # tccd must be restarted afterwards. It caches the database and watches only MDMOverrides.plist, not TCC.db.
           # So, a direct write stays invisible until the daemons are bounced. 'launchctl kickstart -k' does that
@@ -205,7 +205,7 @@ jobs:
           CLIENTS=$(mktemp "${RUNNER_TEMP:-/tmp}/tcc-clients.XXXXXX")
           REQ_BIN=$(mktemp "${RUNNER_TEMP:-/tmp}/tcc-csreq.XXXXXX")
 
-          # The responsible process, then every ancestor up to launchd — so the grant covers whichever of them the
+          # The responsible process, then every ancestor up to launchd â€” so the grant covers whichever of them the
           # kernel attributes this tree to.
           /usr/bin/python3 - >> "$CLIENTS" << 'ANCESTRYEOF'
           import ctypes, os, subprocess
@@ -240,7 +240,7 @@ jobs:
 
           # The preflight and run_tests.sh both use the active python3, which is the actions/setup-python one, and is
           # where we install PyObjC. So, it needs the grant as much as the system interpreters do. TCC records a client
-          # by the path it was launched from — which for a symlinked Homebrew bash or a PATH-resolved python3 is not the
+          # by the path it was launched from â€” which for a symlinked Homebrew bash or a PATH-resolved python3 is not the
           # same as its realpath. So, record both forms.
           for client in "$(command -v python3 || true)" "${BASH:-$(command -v bash || true)}" \
                         /bin/bash /usr/bin/python3 /Library/Developer/CommandLineTools/usr/bin/python3; do
@@ -288,8 +288,8 @@ jobs:
             echo "::error title=AX preflight: no GUI session::The accessibility tests need a GUI (Aqua) login session, but this runner is in the '${session}' session. Fix: Run as a LaunchAgent under an auto-logged-in user (not a root LaunchDaemon), with screen-lock and display-sleep disabled."
             fail=1
           fi
-          # An Aqua session type is not the same as a live GUI. Accessibility is mediated by WindowServer — so a runner
-          # without one denies every request, no matter how the TCC DB is written. Report that here — so a failure below
+          # An Aqua session type is not the same as a live GUI. Accessibility is mediated by WindowServer â€” so a runner
+          # without one denies every request, no matter how the TCC DB is written. Report that here â€” so a failure below
           # says which of the two is missing. Each probe tolerates a non-match: this runs under "bash -e", where a bare
           # pgrep that finds nothing would abort the step.
           if pgrep -x WindowServer >/dev/null 2>&1; then window_server=running; else window_server=absent; fi
@@ -318,7 +318,7 @@ jobs:
               fi
               fail=1
             fi
-            # A screen-locked session passes every check above — but macOS withholds each window's accessibility
+            # A screen-locked session passes every check above â€” but macOS withholds each window's accessibility
             # representation while the session is locked, so every test would fail. The wake step above tries to clear
             # the lock. So if the lock's still there, fail here, with an error that names the runner. But if the lock
             # state can't be read, just warn: The checks above already fail a runner with no GUI session, which is when
@@ -345,10 +345,10 @@ jobs:
             echo "AX preflight OK: GUI (Aqua) session and Accessibility access present, but the lock state is unknown."
           fi
 
-      # When Ladybird never surfaces a populated AXWebArea, every test-class run waits out its full startup timeout. At
+      # When webroxi never surfaces a populated AXWebArea, every test-class run waits out its full startup timeout. At
       # the 60s default, that's 20 classes times 60s: 1200s. That's past this step's timeout. And unittest only prints
-      # tracebacks in its end-of-run summary. So, the harness's diagnosis (the AX surface dump plus Ladybird's stderr)
-      # would be generated but then thrown away. Thus, we cap the per-class wait — so the whole suite stays inside the
+      # tracebacks in its end-of-run summary. So, the harness's diagnosis (the AX surface dump plus webroxi's stderr)
+      # would be generated but then thrown away. Thus, we cap the per-class wait â€” so the whole suite stays inside the
       # timeout, and that summary always prints. Once warm, the Sanitizer bundle populates the web area in about 5s, and
       # the warm-up launch in run_tests.sh eats the cold first-launch cost. So, when the tests pass, this costs nothing.
       - name: Test - macOS AX testing
@@ -358,10 +358,10 @@ jobs:
           mkdir -p ax-diagnostics
           Tests/LibWeb/AccessibilityBridgeMac/run_tests.sh
         env:
-          LADYBIRD_AX_STARTUP_TIMEOUT: 20
+          WEBROXI_AX_STARTUP_TIMEOUT: 20
 
-      # Diagnostic probe for the runner-dependent failure mode of the step above: if Ladybird stays alive but never
-      # surfaces a populated AXWebArea, and its stderr stays empty. A healthy Release Ladybird also writes nothing to
+      # Diagnostic probe for the runner-dependent failure mode of the step above: if webroxi stays alive but never
+      # surfaces a populated AXWebArea, and its stderr stays empty. A healthy Release webroxi also writes nothing to
       # stderr (NSLog and os_log only reach the unified log). So, the probe collects the evidence saying what the app's
       # actually doing. For details on what it collects, see the Tests/LibWeb/AccessibilityBridgeMac/diagnose.py source.
       - name: Diagnose - macOS AX testing environment
@@ -369,8 +369,8 @@ jobs:
         continue-on-error: true
         working-directory: ${{ github.workspace }}
         env:
-          LADYBIRD_AX_DIAG_DIR: ${{ github.workspace }}/ax-diagnostics
-          LADYBIRD_AX_DIAG_WAIT: 25
+          WEBROXI_AX_DIAG_DIR: ${{ github.workspace }}/ax-diagnostics
+          WEBROXI_AX_DIAG_WAIT: 25
         run: |
           py=""
           for candidate in python3 /usr/bin/python3 /Library/Developer/CommandLineTools/usr/bin/python3; do
@@ -384,11 +384,11 @@ jobs:
             exit 0
           fi
           "${py}" Tests/LibWeb/AccessibilityBridgeMac/diagnose.py
-          # The probe shuts its own Ladybird down; this catches anything the test step or the probe left behind.
-          pkill -9 -f "${RUNNER_TEMP}/ladybird-app-bundle/" 2>/dev/null || true
+          # The probe shuts its own webroxi down; this catches anything the test step or the probe left behind.
+          pkill -9 -f "${RUNNER_TEMP}/webroxi-app-bundle/" 2>/dev/null || true
 
       # A sanitizer report from any process the two steps above launched is in ax-diagnostics/ (the job's ASAN_OPTIONS
-      # and UBSAN_OPTIONS). So, the upload below keeps it. Print it here too — as the build jobs do.
+      # and UBSAN_OPTIONS). So, the upload below keeps it. Print it here too â€” as the build jobs do.
       - name: Sanitizer Output
         if: ${{ !cancelled() }}
         working-directory: ${{ github.workspace }}

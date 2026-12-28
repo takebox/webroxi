@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright 2016 the V8 project authors. All rights reserved.
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: SunPro
  */

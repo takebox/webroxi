@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -32,7 +32,7 @@ static ErrorOr<String, Error> get_string(JsonObject const& object, StringView na
 // https://w3c.github.io/webdriver-bidi/#unescape-url-pattern
 static ErrorOr<String, Error> unescape_url_pattern(StringView pattern)
 {
-    // 1. Let forbidden characters be the set of codepoints «U+0028 ((), U+0029 ()), U+002A (*), U+007B ({), U+007D (})»
+    // 1. Let forbidden characters be the set of codepoints Â«U+0028 ((), U+0029 ()), U+002A (*), U+007B ({), U+007D (})Â»
     // 2. Let result be the empty string.
     StringBuilder result;
 
@@ -105,7 +105,7 @@ ErrorOr<UrlPattern, Error> UrlPattern::parse(JsonValue const& value)
                 return invalid_argument("URL pattern protocol must not be empty"sv);
             auto protocol = TRY(component("protocol"sv));
             // 3. For each codepoint in protocol:
-            //     1. If codepoint is not ASCII alphanumeric and «U+002B (+), U+002D (-), U+002E (.)» does not contain codepoint:
+            //     1. If codepoint is not ASCII alphanumeric and Â«U+002B (+), U+002D (-), U+002E (.)Â» does not contain codepoint:
             //         1. Return error with error code invalid argument.
             for (auto byte : protocol.bytes()) {
                 if (!is_ascii_alphanumeric(byte) && byte != '+' && byte != '-' && byte != '.')
@@ -141,7 +141,7 @@ ErrorOr<UrlPattern, Error> UrlPattern::parse(JsonValue const& value)
             bool inside_brackets = false;
             // 5. For each codepoint in hostname:
             for (auto byte : hostname.bytes()) {
-                // 1. If «U+002F (/), U+003F (?), U+0023 (#)» contains codepoint:
+                // 1. If Â«U+002F (/), U+003F (?), U+0023 (#)Â» contains codepoint:
                 //     1. Return error with error code invalid argument.
                 // 2. If inside brackets is false and codepoint is U+003A (:):
                 //     1. Return error with error code invalid argument.
@@ -196,7 +196,7 @@ ErrorOr<UrlPattern, Error> UrlPattern::parse(JsonValue const& value)
             if (!pathname.starts_with('/'))
                 pattern_url.append('/');
             // 3. For each codepoint in pathname:
-            //     1. If «U+003F (?), U+0023 (#)» contains codepoint:
+            //     1. If Â«U+003F (?), U+0023 (#)Â» contains codepoint:
             //         1. Return error with error code invalid argument.
             if (pathname.contains('?') || pathname.contains('#'))
                 return invalid_argument("Invalid URL pattern pathname"sv);

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -201,13 +201,13 @@ mod tests {
     #[test]
     fn text_ends_at_the_boundaries_of_characters() {
         let zone = Zone::new(1 << 20, c"test");
-        let mut text = DebugText::from_str_in("aä€😀", &zone);
+        let mut text = DebugText::from_str_in("aÃ¤â‚¬ðŸ˜€", &zone);
         assert_eq!(text.len(), 10);
-        assert_eq!(text.pop(), Some('😀'));
-        assert_eq!(text.pop(), Some('€'));
-        assert_eq!(text, "aä");
+        assert_eq!(text.pop(), Some('ðŸ˜€'));
+        assert_eq!(text.pop(), Some('â‚¬'));
+        assert_eq!(text, "aÃ¤");
         text.truncate(8);
-        assert_eq!(text, "aä");
+        assert_eq!(text, "aÃ¤");
         text.truncate(1);
         assert_eq!(text, "a");
         text.clear();
@@ -219,7 +219,7 @@ mod tests {
     #[should_panic(expected = "boundary of a character")]
     fn text_cannot_end_inside_a_character() {
         let zone = Zone::new(1 << 20, c"test");
-        let mut text = DebugText::from_str_in("ä", &zone);
+        let mut text = DebugText::from_str_in("Ã¤", &zone);
         text.truncate(1);
     }
 

@@ -1,4 +1,4 @@
-# Copyright (c) 2026-present, the Ladybird developers.
+﻿# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -12,9 +12,9 @@ race:libweb_rust::css::parser::stylesheet_cache
 # libavcodec, libavutil and libdav1d, which are not instrumented, so touching a buffer another frame
 # thread wrote looks like a race.
 race:libavcodec.so
-race:libavcodec-ladybird.so
+race:libavcodec-webroxi.so
 race:libavutil.so
-race:libavutil-ladybird.so
+race:libavutil-webroxi.so
 race:libdav1d.so
 
 # HarfBuzz's language list is lock-free: an item is complete before a compare-and-swap in the uninstrumented library

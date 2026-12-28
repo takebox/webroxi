@@ -1,11 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="color-scheme" content="light dark" />
         <title>About URLs</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
         <style>
             body {
                 max-width: 640px;
@@ -73,7 +73,7 @@
                 );
             });
 
-            document.addEventListener("WebUILoaded", () => ladybird.sendMessage("loadPages"));
+            document.addEventListener("WebUILoaded", () => webroxi.sendMessage("loadPages"));
         </script>
     </body>
 </html>

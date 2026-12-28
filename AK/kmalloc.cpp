@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, Daniel Bertalan <dani@danielbertalan.dev>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -90,11 +90,11 @@ void ak_kmalloc_collect()
 {
 }
 
-extern "C" void ladybird_did_start_short_lived_thread()
+extern "C" void webroxi_did_start_short_lived_thread()
 {
 }
 
-extern "C" void ladybird_did_end_short_lived_thread()
+extern "C" void webroxi_did_end_short_lived_thread()
 {
 }
 
@@ -198,7 +198,7 @@ void ak_kmalloc_collect()
 static AK::Atomic<size_t> s_short_lived_thread_count { 0 };
 #    endif
 
-extern "C" void ladybird_did_start_short_lived_thread()
+extern "C" void webroxi_did_start_short_lived_thread()
 {
 #    ifdef AK_OS_LINUX
     if (s_short_lived_thread_count.fetch_add(1) == 0)
@@ -206,7 +206,7 @@ extern "C" void ladybird_did_start_short_lived_thread()
 #    endif
 }
 
-extern "C" void ladybird_did_end_short_lived_thread()
+extern "C" void webroxi_did_end_short_lived_thread()
 {
 #    ifdef AK_OS_LINUX
     if (s_short_lived_thread_count.fetch_sub(1) == 1)
@@ -220,7 +220,7 @@ extern "C" void ladybird_did_end_short_lived_thread()
 //     release function.
 static AddOnlyAtomicSet<void (*)(), 8> s_idle_thread_memory_releases;
 
-extern "C" void ladybird_add_idle_thread_memory_release(void (*release)())
+extern "C" void webroxi_add_idle_thread_memory_release(void (*release)())
 {
     s_idle_thread_memory_releases.add(release);
 }
@@ -233,7 +233,7 @@ void ak_release_idle_thread_memory()
     });
 }
 
-extern "C" void ladybird_release_idle_thread_memory()
+extern "C" void webroxi_release_idle_thread_memory()
 {
     ak_release_idle_thread_memory();
 }

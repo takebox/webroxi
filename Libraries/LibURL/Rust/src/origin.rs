@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -219,7 +219,7 @@ impl<Serialization: AsRef<str>, BlobUrlEntrySlot> Url<Serialization, BlobUrlEntr
     // https://url.spec.whatwg.org/#concept-url-origin
     // NB: A URL of this crate has no blob URL entry, so the caller runs step 1 of "blob".
     pub fn origin(&self) -> Origin {
-        // The origin of a URL url is the origin returned by running these steps, switching on url’s scheme:
+        // The origin of a URL url is the origin returned by running these steps, switching on urlâ€™s scheme:
         match self.scheme() {
             // -> "blob"
             "blob" => {
@@ -229,7 +229,7 @@ impl<Serialization: AsRef<str>, BlobUrlEntrySlot> Url<Serialization, BlobUrlEntr
                     return Origin::new_opaque(OpaqueOriginKind::Standard);
                 };
 
-                // 4. If pathURL’s scheme is "http", "https", or "file", then return pathURL’s origin.
+                // 4. If pathURLâ€™s scheme is "http", "https", or "file", then return pathURLâ€™s origin.
                 // AD-HOC: So is the origin of a WebExtension's URL, since the extension's pages make blob: URLs too.
                 if matches!(path_url.scheme(), "http" | "https" | "file" | EXTENSION_SCHEME) {
                     return path_url.origin();
@@ -243,7 +243,7 @@ impl<Serialization: AsRef<str>, BlobUrlEntrySlot> Url<Serialization, BlobUrlEntr
             // -> "https"
             // -> "ws"
             // -> "wss"
-            // Return the tuple origin (url’s scheme, url’s host, url’s port, null).
+            // Return the tuple origin (urlâ€™s scheme, urlâ€™s host, urlâ€™s port, null).
             "ftp" | "http" | "https" | "ws" | "wss" => Origin::new_tuple(self.scheme(), self.host(), self.port()),
             // AD-HOC: resource:// URLs are internal browser resources; give them a shared tuple origin
             // so that same-origin checks pass between any two resource:// documents or worker scripts.
@@ -306,15 +306,15 @@ mod tests {
 
     #[test]
     fn extension_urls_have_the_tuple_origin_of_their_host() {
-        let origin = origin_of(&format!("ladybird-extension://{EXTENSION_ID}/pages/options.html?x#y"));
+        let origin = origin_of(&format!("webroxi-extension://{EXTENSION_ID}/pages/options.html?x#y"));
         assert!(!origin.is_opaque());
-        assert_eq!(origin.serialize(), format!("ladybird-extension://{EXTENSION_ID}"));
-        assert!(origin.is_same_origin(&origin_of(&format!("ladybird-extension://{EXTENSION_ID}/other.js"))));
+        assert_eq!(origin.serialize(), format!("webroxi-extension://{EXTENSION_ID}"));
+        assert!(origin.is_same_origin(&origin_of(&format!("webroxi-extension://{EXTENSION_ID}/other.js"))));
         assert!(origin.is_same_origin(&origin_of(&format!(
-            "ladybird-extension://user:password@{EXTENSION_ID}/"
+            "webroxi-extension://user:password@{EXTENSION_ID}/"
         ))));
         assert!(!origin.is_same_origin(&origin_of(
-            "ladybird-extension://8f1c0a4e-2b0d-4a8e-9e5b-3c7d1f0e6a29/other.js"
+            "webroxi-extension://8f1c0a4e-2b0d-4a8e-9e5b-3c7d1f0e6a29/other.js"
         )));
         assert!(!origin.is_same_origin(&origin_of(&format!("http://{EXTENSION_ID}/"))));
     }
@@ -324,33 +324,33 @@ mod tests {
         // NB: The host of a URL of a scheme that is not special is opaque, so another case is another extension.
         let upper = EXTENSION_ID.to_ascii_uppercase();
         assert!(
-            !origin_of(&format!("ladybird-extension://{upper}/"))
-                .is_same_origin(&origin_of(&format!("ladybird-extension://{EXTENSION_ID}/")))
+            !origin_of(&format!("webroxi-extension://{upper}/"))
+                .is_same_origin(&origin_of(&format!("webroxi-extension://{EXTENSION_ID}/")))
         );
     }
 
     #[test]
     fn extension_urls_that_name_no_extension_have_an_opaque_origin() {
         for input in [
-            "ladybird-extension:///path",
-            "ladybird-extension:path",
-            "ladybird-extension:",
-            "ladybird-extension://[::1]/",
-            "ladybird-extension://0b4e6b7a-6c1e-4f43-a8cf-7a5e2f2c8a51:8080/",
-            "LADYBIRD-EXTENSION:",
+            "webroxi-extension:///path",
+            "webroxi-extension:path",
+            "webroxi-extension:",
+            "webroxi-extension://[::1]/",
+            "webroxi-extension://0b4e6b7a-6c1e-4f43-a8cf-7a5e2f2c8a51:8080/",
+            "WEBROXI-EXTENSION:",
         ] {
             assert!(origin_of(input).is_opaque(), "{input}");
         }
         // NB: The URL parser lowercases the scheme.
-        assert!(!origin_of(&format!("LADYBIRD-EXTENSION://{EXTENSION_ID}/")).is_opaque());
+        assert!(!origin_of(&format!("WEBROXI-EXTENSION://{EXTENSION_ID}/")).is_opaque());
     }
 
     #[test]
     fn blob_urls_of_extension_pages_have_the_extension_origin() {
         let origin = origin_of(&format!(
-            "blob:ladybird-extension://{EXTENSION_ID}/5d6f4a3e-0000-4000-8000-000000000000"
+            "blob:webroxi-extension://{EXTENSION_ID}/5d6f4a3e-0000-4000-8000-000000000000"
         ));
-        assert_eq!(origin.serialize(), format!("ladybird-extension://{EXTENSION_ID}"));
-        assert!(origin_of("blob:ladybird-extension:///5d6f4a3e-0000-4000-8000-000000000000").is_opaque());
+        assert_eq!(origin.serialize(), format!("webroxi-extension://{EXTENSION_ID}"));
+        assert!(origin_of("blob:webroxi-extension:///5d6f4a3e-0000-4000-8000-000000000000").is_opaque());
     }
 }

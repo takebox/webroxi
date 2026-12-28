@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2026, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -13,14 +13,14 @@
 #include <RustFFI.h>
 
 extern "C" {
-void* ladybird_gfx_decoded_image_frame_retain(void const*, Gfx::FFI::FfiImageFrameSnapshot*);
-void ladybird_gfx_decoded_image_frame_release(void*);
+void* webroxi_gfx_decoded_image_frame_retain(void const*, Gfx::FFI::FfiImageFrameSnapshot*);
+void webroxi_gfx_decoded_image_frame_release(void*);
 }
 
 static_assert(to_underlying(Gfx::BitmapFormat::RGBA8888) == 4);
 static_assert(to_underlying(Gfx::AlphaType::Unpremultiplied) == 1);
 
-extern "C" void* ladybird_gfx_decoded_image_frame_retain(void const* frame, Gfx::FFI::FfiImageFrameSnapshot* out_snapshot)
+extern "C" void* webroxi_gfx_decoded_image_frame_retain(void const* frame, Gfx::FFI::FfiImageFrameSnapshot* out_snapshot)
 {
     VERIFY(frame);
     VERIFY(out_snapshot);
@@ -40,7 +40,7 @@ extern "C" void* ladybird_gfx_decoded_image_frame_retain(void const* frame, Gfx:
     return new Gfx::DecodedImageFrame(typed_frame);
 }
 
-extern "C" void ladybird_gfx_decoded_image_frame_release(void* frame)
+extern "C" void webroxi_gfx_decoded_image_frame_release(void* frame)
 {
     delete static_cast<Gfx::DecodedImageFrame*>(frame);
 }

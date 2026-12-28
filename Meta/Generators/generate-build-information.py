@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -88,7 +88,7 @@ def compiler_flags(command):
 def build_options(cache):
     options = []
     for line in cache.splitlines():
-        match = re.fullmatch(r"((?:ENABLE_|USE_|BUILD_|LADYBIRD_)[A-Z0-9_]+):BOOL=(ON|OFF|TRUE|FALSE|0|1)", line)
+        match = re.fullmatch(r"((?:ENABLE_|USE_|BUILD_|WEBROXI_)[A-Z0-9_]+):BOOL=(ON|OFF|TRUE|FALSE|0|1)", line)
         if match:
             options.append(f"{match[1]}={match[2]}")
     return "; ".join(sorted(options)) or "unavailable"
@@ -112,14 +112,14 @@ def generate(source, build, compiler):
 
 namespace WebView {{
 
-constexpr inline auto LADYBIRD_COMMIT = {json.dumps(revision)}sv;
+constexpr inline auto WEBROXI_COMMIT = {json.dumps(revision)}sv;
 
 inline void append_build_information_for_process(StringBuilder& builder, ProcessType type)
 {{
     builder.appendff("Browser: {{}}\\n", BROWSER_NAME);
     builder.appendff("Version: {{}}\\nPlatform: {{}}\\nArchitecture: {{}}\\n", BROWSER_VERSION, OS_STRING, CPU_STRING);
     builder.appendff("Build configuration: {{}}\\n", BROWSER_BUILD_CONFIGURATION);
-    builder.appendff("Git commit: {{}}\\n", LADYBIRD_COMMIT);
+    builder.appendff("Git commit: {{}}\\n", WEBROXI_COMMIT);
     builder.appendff("Tracked source state: {{}}\\n", {json.dumps(state)}sv);
     builder.appendff("C++ compiler: {{}}\\n", {json.dumps(compiler)}sv);
     builder.appendff("Build options: {{}}\\n", {json.dumps(options)}sv);

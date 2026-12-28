@@ -1,12 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="color-scheme" content="light dark" />
         <title>Support</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/about-pages/webui.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/about-pages/webui.css" />
         <style>
             :root {
                 --indent: 18px;
@@ -299,7 +299,7 @@
                         toggle.dataset.featureId = feature.id;
                         if (feature.id === focusedFeatureId) toggleToFocus = toggle;
                         const isCollapsed = collapsed.has(feature.id);
-                        toggle.textContent = isCollapsed ? "▸" : "▾";
+                        toggle.textContent = isCollapsed ? "â–¸" : "â–¾";
                         toggle.title = `${isCollapsed ? "Show" : "Hide"} the features that depend on this one`;
                         toggle.addEventListener("click", () => {
                             if (collapsed.has(feature.id)) collapsed.delete(feature.id);
@@ -421,7 +421,7 @@
             function appendVideoDecodingSection() {
                 const descriptions = appendSection(
                     "Video decoding at 1080p",
-                    videoDecodingQueries.map(([name]) => [name, "Checking…"])
+                    videoDecodingQueries.map(([name]) => [name, "Checkingâ€¦"])
                 );
                 videoDecodingQueries.forEach(([, contentType], index) => {
                     describeVideoDecoding(contentType).then(text => {
@@ -511,7 +511,7 @@
                 }
             });
 
-            document.addEventListener("WebUILoaded", () => ladybird.sendMessage("loadPlatformFeatures"));
+            document.addEventListener("WebUILoaded", () => webroxi.sendMessage("loadPlatformFeatures"));
         </script>
     </body>
 </html>

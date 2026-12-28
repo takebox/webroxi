@@ -1,4 +1,4 @@
-vcpkg_from_github(
+﻿vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO webmproject/libvpx
     REF "v${VERSION}"
@@ -22,7 +22,7 @@ if(CMAKE_HOST_WIN32)
 else()
     vcpkg_find_acquire_program(PERL)
     get_filename_component(PERL_EXE_PATH ${PERL} DIRECTORY)
-    # Ladybird: MSYS_ROOT is only set on Windows, so prefixing it here put /usr/bin first in PATH, ahead of a newer make
+    # webroxi: MSYS_ROOT is only set on Windows, so prefixing it here put /usr/bin first in PATH, ahead of a newer make
     # that takes our jobserver FIFO.
     set(ENV{PATH} "$ENV{PATH}:${PERL_EXE_PATH}")
 endif()

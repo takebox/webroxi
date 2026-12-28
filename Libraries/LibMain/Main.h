@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2021, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2021, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2022, the SerenityOS developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -23,4 +23,4 @@ int return_code_for_errors();
 
 }
 
-ErrorOr<int> ladybird_main(Main::Arguments);
+ErrorOr<int> webroxi_main(Main::Arguments);

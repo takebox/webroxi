@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -35,7 +35,7 @@ pub struct NonTracedClass {
 }
 
 pub struct SuppressedClass {
-    #[cfg_attr(ladybird_gc_lints, expect(root_in_traced_type, reason = "the root is cleared before the cell dies"))]
+    #[cfg_attr(webroxi_gc_lints, expect(root_in_traced_type, reason = "the root is cleared before the cell dies"))]
     root: Root<'static, Gc<Cell>>,
 }
 

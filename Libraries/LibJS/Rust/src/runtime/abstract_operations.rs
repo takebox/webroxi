@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -233,7 +233,7 @@ pub fn length_of_array_like(vm: &Vm, object: &Object) -> ThrowCompletionOr<u64> 
         return Ok(u64::from(object.indexed_array_like_size()));
     }
 
-    // 1. Return ℝ(? ToLength(? Get(obj, "length"))).
+    // 1. Return â„(? ToLength(? Get(obj, "length"))).
     object
         .get_with_cache(
             vm,
@@ -249,7 +249,7 @@ pub fn create_list_from_array_like<'vm>(
     value: Value,
     check_value: Option<&dyn Fn(Value) -> ThrowCompletionOr<()>>,
 ) -> ThrowCompletionOr<MarkedVec<'vm, Value>> {
-    // 1. If elementTypes is not present, set elementTypes to « Undefined, Null, Boolean, String, Symbol, Number, BigInt, Object ».
+    // 1. If elementTypes is not present, set elementTypes to Â« Undefined, Null, Boolean, String, Symbol, Number, BigInt, Object Â».
 
     // 2. If Type(obj) is not Object, throw a TypeError exception.
     if !value.is_object() {
@@ -302,7 +302,7 @@ fn list_from_array_like<'vm>(
     // 5. Let index be 0.
     // 6. Repeat, while index < len,
     for index in 0..length {
-        // a. Let indexName be ! ToString(𝔽(index)).
+        // a. Let indexName be ! ToString(ð”½(index)).
         let index_name = PropertyKey::from_number(index);
 
         // b. Let next be ? Get(obj, indexName).
@@ -482,7 +482,7 @@ impl<'vm> KeyedGroups<'vm> for PropertyKeyGroups<'vm> {
             return;
         }
 
-        // 2. Let group be the Record { [[Key]]: key, [[Elements]]: « value » }.
+        // 2. Let group be the Record { [[Key]]: key, [[Elements]]: Â« value Â» }.
         let new_elements = MarkedVec::new(self.vm);
         new_elements.push(value);
 
@@ -522,7 +522,7 @@ pub fn group_by<'vm, Groups: KeyedGroups<'vm>>(
 
     // 6. Repeat,
     loop {
-        // a. If k ≥ 2^53 - 1, then
+        // a. If k â‰¥ 2^53 - 1, then
         if k as f64 >= MAX_ARRAY_LIKE_INDEX {
             // i. Let error be ThrowCompletion(a newly created TypeError object).
             let error: ThrowCompletionOr<()> = vm.throw_completion(ErrorKind::TypeError, ErrorType::ArrayMaxSize, &[]);
@@ -542,7 +542,7 @@ pub fn group_by<'vm, Groups: KeyedGroups<'vm>>(
 
         // d. Let value be next.
 
-        // e. Let key be Completion(Call(callbackfn, undefined, « value, 𝔽(k) »)).
+        // e. Let key be Completion(Call(callbackfn, undefined, Â« value, ð”½(k) Â»)).
         // f. IfAbruptCloseIterator(key, iteratorRecord).
         let key = try_or_close_iterator!(
             vm,
@@ -1092,7 +1092,7 @@ pub fn perform_eval(vm: &Vm, x: Value, strict_caller: CallerMode, direct: EvalMo
     let eval_realm = vm.current_realm().expect("eval runs in a realm");
 
     // 6. NOTE: In the case of a direct eval, evalRealm is the realm of both the caller of eval and of the eval function itself.
-    // 7. Perform ? HostEnsureCanCompileStrings(evalRealm, « », xStr, xStr, direct, « », x).
+    // 7. Perform ? HostEnsureCanCompileStrings(evalRealm, Â« Â», xStr, xStr, direct, Â« Â», x).
     let code = code_string.utf16_string();
     let compilation_type = if direct == EvalMode::Direct {
         CompilationType::DirectEval
@@ -1743,11 +1743,11 @@ pub fn create_unmapped_arguments_object(vm: &Vm, arguments: &[Cell<Value>]) -> G
     // 1. Let len be the number of elements in argumentsList.
     let length = arguments.len();
 
-    // 2. Let obj be OrdinaryObjectCreate(%Object.prototype%, « [[ParameterMap]] »).
+    // 2. Let obj be OrdinaryObjectCreate(%Object.prototype%, Â« [[ParameterMap]] Â»).
     // 3. Set obj.[[ParameterMap]] to undefined.
     let object = Object::create_with_premade_shape_for_indexed_elements(vm, realm.unmapped_arguments_object_shape());
 
-    // 4. Perform ! DefinePropertyOrThrow(obj, "length", PropertyDescriptor { [[Value]]: 𝔽(len), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: true }).
+    // 4. Perform ! DefinePropertyOrThrow(obj, "length", PropertyDescriptor { [[Value]]: ð”½(len), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: true }).
     object.initialize_direct(
         realm.unmapped_arguments_object_length_offset(),
         Value::from_f64(length as f64),
@@ -1756,7 +1756,7 @@ pub fn create_unmapped_arguments_object(vm: &Vm, arguments: &[Cell<Value>]) -> G
     // 5. Let index be 0.
     // 6. Repeat, while index < len,
     //    a. Let val be argumentsList[index].
-    //    b. Perform ! CreateDataPropertyOrThrow(obj, ! ToString(𝔽(index)), val).
+    //    b. Perform ! CreateDataPropertyOrThrow(obj, ! ToString(ð”½(index)), val).
     //    c. Set index to index + 1.
     set_arguments_as_indexed_elements(&object, arguments);
 
@@ -1805,7 +1805,7 @@ pub fn create_mapped_arguments_object(
     // 2. Let length be the number of elements in argList.
     let length = i32::try_from(arguments.len()).expect("the argument count fits in i32");
 
-    // 3. Let obj be MakeBasicObject(« [[Prototype]], [[Extensible]], [[ParameterMap]] »).
+    // 3. Let obj be MakeBasicObject(Â« [[Prototype]], [[Extensible]], [[ParameterMap]] Â»).
     // 4. Set obj.[[GetOwnProperty]] as specified in 10.4.4.1.
     // 5. Set obj.[[DefineOwnProperty]] as specified in 10.4.4.2.
     // 6. Set obj.[[Get]] as specified in 10.4.4.3.
@@ -1823,11 +1823,11 @@ pub fn create_mapped_arguments_object(
     // 14. Let index be 0.
     // 15. Repeat, while index < length,
     //     a. Let value be argList[index].
-    //     b. Perform ! CreateDataPropertyOrThrow(obj, ! ToString(𝔽(index)), value).
+    //     b. Perform ! CreateDataPropertyOrThrow(obj, ! ToString(ð”½(index)), value).
     //     c. Set index to index + 1.
     set_arguments_as_indexed_elements(&object, arguments);
 
-    // 16. Perform ! DefinePropertyOrThrow(obj, "length", PropertyDescriptor { [[Value]]: 𝔽(length), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: true }).
+    // 16. Perform ! DefinePropertyOrThrow(obj, "length", PropertyDescriptor { [[Value]]: ð”½(length), [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: true }).
     object.initialize_direct(realm.mapped_arguments_object_length_offset(), Value::from_i32(length));
 
     // OPTIMIZATION: We take a different route here than what the spec suggests.
@@ -1840,14 +1840,14 @@ pub fn create_mapped_arguments_object(
 
     // 17. Let mappedNames be a new empty List.
     // 18. Set index to paramCount - 1.
-    // 19. Repeat, while index ≥ 0,
+    // 19. Repeat, while index â‰¥ 0,
     //     a. Let name be paramNames[index].
     //     b. If mappedNames does not contain name, then
     //         i. Append name to mappedNames.
     //         ii. If index < length, then
     //             1. Let getter be MakeArgGetter(name, envRecord).
     //             2. Let setter be MakeArgSetter(name, envRecord).
-    //             3. Perform ! map.[[DefineOwnProperty]](! ToString(𝔽(index)), PropertyDescriptor { [[Setter]]: setter, [[Getter]]: getter, [[Enumerable]]: false, [[Configurable]]: true }).
+    //             3. Perform ! map.[[DefineOwnProperty]](! ToString(ð”½(index)), PropertyDescriptor { [[Setter]]: setter, [[Getter]]: getter, [[Enumerable]]: false, [[Configurable]]: true }).
     //     c. Set index to index - 1.
     // OPTIMIZATION: Share the precomputed names and limit mapping to indices below the argument count. The arguments
     //               object's internal methods implement the binding access without creating getters and setters.
@@ -1953,7 +1953,7 @@ pub fn append_substitution(
     // 1. Let stringLength be the length of str.
     let string_length = str.length_in_code_units();
 
-    // 2. Assert: position ≤ stringLength.
+    // 2. Assert: position â‰¤ stringLength.
     assert!(position <= string_length);
 
     // 3. Let result be the empty String.
@@ -2027,10 +2027,10 @@ pub fn append_substitution(
             // ii. Let digits be the substring of templateRemainder from 1 to 1 + digitCount.
             let digits = template_remainder.substring_view(1, digit_count);
 
-            // iii. Let index be ℝ(StringToNumber(digits)).
+            // iii. Let index be â„(StringToNumber(digits)).
             let mut index = decimal_digits_value(digits);
 
-            // iv. Assert: 0 ≤ index ≤ 99.
+            // iv. Assert: 0 â‰¤ index â‰¤ 99.
             assert!(index <= 99);
 
             // v. Let captureLen be the number of elements in captures.
@@ -2046,14 +2046,14 @@ pub fn append_substitution(
                 // 3. Set digits to the substring of digits from 0 to 1.
                 let digits = digits.substring_view(0, 1);
 
-                // 4. Set index to ℝ(StringToNumber(digits)).
+                // 4. Set index to â„(StringToNumber(digits)).
                 index = decimal_digits_value(digits);
             }
 
             // vii. Let ref be the substring of templateRemainder from 0 to 1 + digitCount.
             ref_length = 1 + digit_count;
 
-            // viii. If 1 ≤ index ≤ captureLen, then
+            // viii. If 1 â‰¤ index â‰¤ captureLen, then
             if 1 <= index && index <= capture_length {
                 // 1. Let capture be captures[index - 1].
                 capture_text = captures.capture(vm, index - 1)?;
@@ -2146,7 +2146,7 @@ fn is_ascii_digit_code_unit(code_unit: u16) -> bool {
     (u16::from(b'0')..=u16::from(b'9')).contains(&code_unit)
 }
 
-/// ℝ(StringToNumber(digits)) of the one or two decimal digits of a replacement pattern.
+/// â„(StringToNumber(digits)) of the one or two decimal digits of a replacement pattern.
 fn decimal_digits_value(digits: Utf16View<'_>) -> usize {
     digits.code_units().fold(0, |value, code_unit| {
         value * 10 + usize::from(code_unit - u16::from(b'0'))
@@ -2170,7 +2170,7 @@ pub struct DisposableResource {
 
 // 2.1.3 NewDisposeCapability ( ), https://tc39.es/proposal-explicit-resource-management/#sec-newdisposecapability
 #[cfg_attr(
-    ladybird_gc_lints,
+    webroxi_gc_lints,
     expect(gc_container_on_stack, reason = "a new capability holds no resources")
 )]
 pub fn new_dispose_capability() -> DisposeCapability {
@@ -2296,7 +2296,7 @@ pub fn get_dispose_method(
                 // 2. NOTE: This function is not observable to user code. It is used to ensure that a Promise returned
                 //    from a synchronous @@dispose method will not be awaited and that any exception thrown will not be
                 //    thrown synchronously.
-                // 3. Return CreateBuiltinFunction(closure, 0, "", « »).
+                // 3. Return CreateBuiltinFunction(closure, 0, "", Â« Â»).
                 let closure = NativeFunction::create_anonymous(
                     vm,
                     (realm, method),
@@ -2313,7 +2313,7 @@ pub fn get_dispose_method(
                         // d. IfAbruptRejectPromise(result, promiseCapability).
                         try_or_reject!(vm, promise_capability, call_function_object(vm, method, object, &[]));
 
-                        // e. Perform ? Call(promiseCapability.[[Resolve]], undefined, « undefined »).
+                        // e. Perform ? Call(promiseCapability.[[Resolve]], undefined, Â« undefined Â»).
                         call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED])?;
 
                         // f. Return promiseCapability.[[Promise]].
@@ -2636,7 +2636,7 @@ pub fn perform_import_call(vm: &Vm, specifier: Value, options: Value) -> ThrowCo
     if !options.is_undefined() {
         // a. If options is not an Object, then
         if !options.is_object() {
-            // i. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // i. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             // ii. Return promiseCapability.[[Promise]].
             return Ok(reject_with_type_error(ErrorType::NotAnObject, &[&"options"]));
         }
@@ -2649,7 +2649,7 @@ pub fn perform_import_call(vm: &Vm, specifier: Value, options: Value) -> ThrowCo
         if !attributes_obj.is_undefined() {
             // i. If attributesObj is not an Object, then
             if !attributes_obj.is_object() {
-                // 1. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+                // 1. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
                 // 2. Return promiseCapability.[[Promise]].
                 return Ok(reject_with_type_error(ErrorType::NotAnObject, &[&"with"]));
             }
@@ -2678,7 +2678,7 @@ pub fn perform_import_call(vm: &Vm, specifier: Value, options: Value) -> ThrowCo
                 if key.is_string() {
                     // a. If value is not a String, then
                     if !value.is_string() {
-                        // i. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+                        // i. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
                         // ii. Return promiseCapability.[[Promise]].
                         return Ok(reject_with_type_error(
                             ErrorType::NotAnObject,
@@ -2697,7 +2697,7 @@ pub fn perform_import_call(vm: &Vm, specifier: Value, options: Value) -> ThrowCo
 
         // e. If AllImportAttributesSupported(attributes) is false, then
         if !all_import_attributes_supported(vm, &attributes) {
-            // i. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // i. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             // ii. Return promiseCapability.[[Promise]].
             return Ok(reject_with_type_error(ErrorType::ImportAttributeUnsupported, &[]));
         }
@@ -2904,7 +2904,7 @@ pub fn get_rounding_increment_option(vm: &Vm, options: &Object) -> ThrowCompleti
     // 1. Let value be ? Get(options, "roundingIncrement").
     let value = options.get(vm, &vm.names.roundingIncrement)?;
 
-    // 2. If value is undefined, return 1𝔽.
+    // 2. If value is undefined, return 1ð”½.
     if value.is_undefined() {
         return Ok(1);
     }
@@ -2947,8 +2947,8 @@ pub fn big_floor(numerator: &SignedBigInteger, denominator: &SignedBigInteger) -
 }
 
 // x modulo y, https://tc39.es/ecma262/#eqn-modulo
-/// The notation “x modulo y” (y must be finite and non-zero) computes a value k of the same sign as y (or zero) such
-/// that abs(k) < abs(y) and x - k = q × y for some integer q.
+/// The notation â€œx modulo yâ€ (y must be finite and non-zero) computes a value k of the same sign as y (or zero) such
+/// that abs(k) < abs(y) and x - k = q Ã— y for some integer q.
 pub fn modulo(x: f64, y: f64) -> f64 {
     assert!(y != 0.0 && y.is_finite());
 
@@ -3006,6 +3006,6 @@ pub fn to_integer_if_integral(
         return vm.throw_completion(ErrorKind::RangeError, error_type, arguments);
     }
 
-    // 3. Return ℝ(number).
+    // 3. Return â„(number).
     Ok(number.as_f64())
 }

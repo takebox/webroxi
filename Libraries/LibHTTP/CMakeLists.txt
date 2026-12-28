@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Cache/DiskCacheSettings.cpp
     Cache/MemoryCache.cpp
     Cache/Utilities.cpp
@@ -27,7 +27,7 @@ import_rust_crate(MANIFEST_PATH Rust/Cargo.toml CRATE_NAME libhttp_rust FEATURES
 # The crate calls OpenSSL through libcrypto_rust, which leaves linking it to its users.
 target_link_libraries(libhttp_rust INTERFACE OpenSSL::Crypto)
 
-ladybird_lib(LibHTTP http)
+webroxi_lib(LibHTTP http)
 target_link_libraries(LibHTTP PRIVATE LibCore LibCrypto LibFileSystem LibIPC LibRegex LibTextCodec LibUnicode LibURL libhttp_rust)
 if ((LINUX OR BSD) AND BUILD_SHARED_LIBS)
     # NB: The crate is an implementation detail of this library, and other libraries carry their own copies of it. Keep

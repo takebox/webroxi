@@ -1,4 +1,4 @@
-name: Nightly Lagom
+﻿name: Nightly Lagom
 
 on:
   # Automatically run at the end of every day.
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   # CI matrix - runs the job in build-and-test.yml with different configurations.
   Lagom:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     name: ${{ matrix.os_name }}, ${{ matrix.arch }}, ${{ matrix.build_preset }}, ${{ matrix.toolchain }}
 
     strategy:
@@ -24,7 +24,7 @@ jobs:
         toolchain: ['Clang']
         clang_plugins: [false]
         runner_labels: ['["blacksmith-16vcpu-ubuntu-2404-arm"]']
-        container: ['{"image":"ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01","options":"--ulimit core=1"}']
+        container: ['{"image":"ghcr.io/webroxibrowser/webroxi-ci:2026.12.01","options":"--ulimit core=1"}']
 
         include:
           - os_name: 'Windows'
@@ -53,7 +53,7 @@ jobs:
       container: ${{ matrix.container }}
 
   Release:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     name: Build Release
 
     permissions:

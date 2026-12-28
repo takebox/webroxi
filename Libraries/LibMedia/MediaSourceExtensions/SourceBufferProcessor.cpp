@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -50,8 +50,8 @@ static bool codecs_are_supported(Vector<Media::Track> const& tracks)
 
 void SourceBufferProcessor::run_pending_commands()
 {
-    // NB: Executing a command can enqueue further ones — the append-error path resets the parser
-    //     state — so the queue is drained rather than iterated.
+    // NB: Executing a command can enqueue further ones â€” the append-error path resets the parser
+    //     state â€” so the queue is drained rather than iterated.
     if (m_running_commands)
         return;
     m_running_commands = true;
@@ -293,7 +293,7 @@ SourceBufferProcessor::SegmentParserLoopOutcome SourceBufferProcessor::run_segme
 
             // 2. Run the initialization segment received algorithm.
             // AD-HOC: If the initialization-segment-received algorithm must run the append-error algorithm, abort this.
-            //         Otherwise, this loop would complete normally and invoke the append done callback — and the
+            //         Otherwise, this loop would complete normally and invoke the append done callback â€” and the
             //         buffer-append algorithm would complete the failed append, firing update and updateend events
             //         after the error and updateend events queued by the append-error algorithm.
             if (initialization_segment_received() == InitializationSegmentOutcome::AppendError)
@@ -396,7 +396,7 @@ void SourceBufferProcessor::reset_parser_state()
 }
 
 // https://w3c.github.io/media-source/#sourcebuffer-init-segment-received
-// AD-HOC: Returns false if the append-error algorithm was run — so that the segment parser loop can abort.
+// AD-HOC: Returns false if the append-error algorithm was run â€” so that the segment parser loop can abort.
 SourceBufferProcessor::InitializationSegmentOutcome SourceBufferProcessor::initialization_segment_received()
 {
     // 1. Update the duration attribute if it currently equals NaN:

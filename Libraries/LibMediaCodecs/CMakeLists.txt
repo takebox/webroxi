@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     AlphaVideoDecoders.cpp
     AudioDecoderRegistry.cpp
     CodecParameters.cpp
@@ -92,8 +92,8 @@ foreach(major IN LISTS SYSTEM_FFMPEG_HEADER_MAJORS)
         target_sources(${objects} PRIVATE FFmpeg/FFmpegVAAPIVideoDecoderImplementation.cpp)
         target_include_directories(${objects} SYSTEM PRIVATE $<TARGET_PROPERTY:PkgConfig::LIBVA,INTERFACE_INCLUDE_DIRECTORIES>)
     endif()
-    ladybird_library_setup(${objects})
-    target_compile_definitions(${objects} PRIVATE LADYBIRD_SYSTEM_FFMPEG_NAMESPACE=AVCodec${major} LibMediaCodecs_EXPORTS)
+    webroxi_library_setup(${objects})
+    target_compile_definitions(${objects} PRIVATE WEBROXI_SYSTEM_FFMPEG_NAMESPACE=AVCodec${major} LibMediaCodecs_EXPORTS)
     set_target_properties(${objects} PROPERTIES DEFINE_SYMBOL LibMediaCodecs_EXPORTS)
     target_include_directories(${objects} SYSTEM BEFORE PRIVATE "${SYSTEM_FFMPEG_${major}_INCLUDE_DIRECTORY}")
     target_compile_options(${objects} PRIVATE -fvisibility=hidden)
@@ -113,7 +113,7 @@ compile_ipc(VideoDecoderServer.ipc VideoDecoderServerEndpoint.h)
 compile_ipc(../../Services/VideoDecoderServer/VideoDecoderServerControl.ipc ../../Services/VideoDecoderServer/VideoDecoderServerControlEndpoint.h)
 compile_ipc(../../Services/VideoDecoderServer/VideoDecoderServerControlClient.ipc ../../Services/VideoDecoderServer/VideoDecoderServerControlClientEndpoint.h)
 
-ladybird_lib(LibMediaCodecs mediacodecs EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibMediaCodecs mediacodecs EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibMediaCodecs PRIVATE LibCore LibGfx LibIPC LibPlatformFeatures LibThreading)
 target_link_libraries(LibMediaCodecs PUBLIC LibAudio)
 
@@ -124,10 +124,10 @@ if (ANDROID)
 elseif (LINUX)
     # A system FFmpeg may be loaded beside the bundled one, so the bundled one is loaded with RTLD_LOCAL rather than
     # linked, which keeps its symbols from taking the place of the system one's.
-    ladybird_use_bundled_ffmpeg_headers(LibMediaCodecs)
+    webroxi_use_bundled_ffmpeg_headers(LibMediaCodecs)
     target_compile_definitions(LibMediaCodecs PRIVATE
-        LADYBIRD_BUNDLED_LIBAVCODEC="${LADYBIRD_BUNDLED_AVCODEC_SONAME}"
-        LADYBIRD_BUNDLED_LIBSWRESAMPLE="${LADYBIRD_BUNDLED_LIBSWRESAMPLE_SONAME}"
+        WEBROXI_BUNDLED_LIBAVCODEC="${WEBROXI_BUNDLED_AVCODEC_SONAME}"
+        WEBROXI_BUNDLED_LIBSWRESAMPLE="${WEBROXI_BUNDLED_LIBSWRESAMPLE_SONAME}"
     )
 else()
     target_link_libraries(LibMediaCodecs PRIVATE PkgConfig::AVCODEC PkgConfig::AVUTIL PkgConfig::LIBSWRESAMPLE)
@@ -143,7 +143,7 @@ endif()
 
 if (WIN32)
     target_link_libraries(LibMediaCodecs PRIVATE dxguid mfplat mfuuid)
-    ladybird_delay_load(LibMediaCodecs ole32.dll)
+    webroxi_delay_load(LibMediaCodecs ole32.dll)
 endif()
 
 # libva is loaded at runtime, rather than linked, so only its headers are used.

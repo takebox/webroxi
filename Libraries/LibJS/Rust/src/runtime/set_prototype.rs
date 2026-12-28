@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -208,7 +208,7 @@ impl SetPrototype {
         // 4. Let resultSetData be a copy of O.[[SetData]].
         let result = set.copy(vm);
 
-        // 5. If SetDataSize(O.[[SetData]]) ≤ otherRec.[[Size]], then
+        // 5. If SetDataSize(O.[[SetData]]) â‰¤ otherRec.[[Size]], then
         if set.set_size() as f64 <= other_record.size {
             // a. Let thisSize be the number of elements in O.[[SetData]].
             // b. Let index be 0.
@@ -221,7 +221,7 @@ impl SetPrototype {
 
                 // i. Let e be resultSetData[index].
                 // ii. If e is not EMPTY, then
-                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], « e »)).
+                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], Â« e Â»)).
                 let in_other = call_function_object(
                     vm,
                     other_record.has,
@@ -262,7 +262,7 @@ impl SetPrototype {
             }
         }
 
-        // 7. Let result be OrdinaryObjectCreate(%Set.prototype%, « [[SetData]] »).
+        // 7. Let result be OrdinaryObjectCreate(%Set.prototype%, Â« [[SetData]] Â»).
         // 8. Set result.[[SetData]] to resultSetData.
 
         // 9. Return result.
@@ -312,7 +312,7 @@ impl SetPrototype {
             // c. If e is not empty, then
             // NOTE: This is handled in Map::IteratorImpl.
 
-            // i. Perform ? Call(callbackfn, thisArg, « e, e, S »).
+            // i. Perform ? Call(callbackfn, thisArg, Â« e, e, S Â»).
             call(vm, callback_fn, this_arg, &[value, value, Value::from_object(set)])?;
 
             // ii. NOTE: The number of elements in entries may have increased during execution of callbackfn.
@@ -356,7 +356,7 @@ impl SetPrototype {
         // 4. Let resultSetData be a new empty List.
         let result = Set::create(vm, realm);
 
-        // 5. If SetDataSize(O.[[SetData]]) ≤ otherRec.[[Size]], then
+        // 5. If SetDataSize(O.[[SetData]]) â‰¤ otherRec.[[Size]], then
         if set.set_size() as f64 <= other_record.size {
             // a. Let thisSize be the number of elements in O.[[SetData]].
             // b. Let index be 0.
@@ -368,7 +368,7 @@ impl SetPrototype {
 
                 // ii. Set index to index + 1.
                 // iii. If e is not empty, then
-                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], « e »)).
+                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], Â« e Â»)).
                 let in_other =
                     call_function_object(vm, other_record.has, Value::from_object(other_record.set_object), &[e])?
                         .to_boolean();
@@ -418,7 +418,7 @@ impl SetPrototype {
             }
         }
 
-        // 7. Let result be OrdinaryObjectCreate(%Set.prototype%, « [[SetData]] »).
+        // 7. Let result be OrdinaryObjectCreate(%Set.prototype%, Â« [[SetData]] Â»).
         // 8. Set result.[[SetData]] to resultSetData.
 
         // 9. Return result.
@@ -434,7 +434,7 @@ impl SetPrototype {
         // 3. Let otherRec be ? GetSetRecord(other).
         let other_record = get_set_record(vm, vm.argument(0))?;
 
-        // 4. If SetDataSize(O.[[SetData]]) ≤ otherRec.[[Size]], then
+        // 4. If SetDataSize(O.[[SetData]]) â‰¤ otherRec.[[Size]], then
         if set.set_size() as f64 <= other_record.size {
             // a. Let thisSize be the number of elements in O.[[SetData]].
             // b. Let index be 0.
@@ -446,7 +446,7 @@ impl SetPrototype {
 
                 // ii. Set index to index + 1.
                 // iii. If e is not empty, then
-                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], « e »)).
+                //     1. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], Â« e Â»)).
                 let in_other =
                     call_function_object(vm, other_record.has, Value::from_object(other_record.set_object), &[e])?
                         .to_boolean();
@@ -512,7 +512,7 @@ impl SetPrototype {
 
             // b. Set index to index + 1.
             // c. If e is not empty, then
-            //     i. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], « e »)).
+            //     i. Let inOther be ToBoolean(? Call(otherRec.[[Has]], otherRec.[[SetObject]], Â« e Â»)).
             let in_other =
                 call_function_object(vm, other_record.has, Value::from_object(other_record.set_object), &[e])?
                     .to_boolean();
@@ -579,7 +579,7 @@ impl SetPrototype {
         //     a. If e is not empty, set count to count + 1.
         let count = set.set_size();
 
-        // 5. Return 𝔽(count).
+        // 5. Return ð”½(count).
         Ok(Value::from_f64(count as f64))
     }
 
@@ -627,7 +627,7 @@ impl SetPrototype {
             }
         }
 
-        // 8. Let result be OrdinaryObjectCreate(%Set.prototype%, « [[SetData]] »).
+        // 8. Let result be OrdinaryObjectCreate(%Set.prototype%, Â« [[SetData]] Â»).
         // 9. Set result.[[SetData]] to resultSetData.
 
         // 10. Return result.
@@ -665,7 +665,7 @@ impl SetPrototype {
             }
         }
 
-        // 8. Let result be OrdinaryObjectCreate(%Set.prototype%, « [[SetData]] »).
+        // 8. Let result be OrdinaryObjectCreate(%Set.prototype%, Â« [[SetData]] Â»).
         // 9. Set result.[[SetData]] to resultSetData.
 
         // 10. Return result.

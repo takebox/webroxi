@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 //! The calendars of LibUnicode, through its Rust crate, so that Temporal converts between ISO dates and calendar dates
-//! with the same ICU data as the rest of Ladybird.
+//! with the same ICU data as the rest of webroxi.
 
 use ak::Utf16String;
 use libunicode_rust::calendar as icu;
@@ -132,7 +132,7 @@ pub fn parse_month_code(month_code: Utf16View<'_>) -> Option<MonthCode> {
 
     // 6. Let monthCodeDigits be the substring of monthCode from 1 to 3.
 
-    // 7. Let monthNumber be ℝ(StringToNumber(monthCodeDigits)).
+    // 7. Let monthNumber be â„(StringToNumber(monthCodeDigits)).
     let month_number = ((month_code[1] - u16::from(b'0')) * 10 + (month_code[2] - u16::from(b'0'))) as u8;
 
     // 8. Return the Record { [[MonthNumber]]: monthNumber, [[IsLeapMonth]]: isLeapMonth }.

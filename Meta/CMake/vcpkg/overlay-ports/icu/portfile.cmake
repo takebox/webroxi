@@ -1,4 +1,4 @@
-vcpkg_download_distfile(
+﻿vcpkg_download_distfile(
     ARCHIVE
     URLS "https://github.com/unicode-org/icu/releases/download/release-${VERSION}/icu4c-${VERSION}-sources.tgz"
     FILENAME "icu4c-${VERSION}-sources.tgz"
@@ -18,7 +18,7 @@ vcpkg_extract_source_archive(SOURCE_PATH
         mh-msys-msvc.patch
         subdirs.patch
         vcpkg-cross-data.patch
-        remove-unused-data.patch # Ladybird: leave the charset converters and StringPrep profiles out of the data.
+        remove-unused-data.patch # webroxi: leave the charset converters and StringPrep profiles out of the data.
 )
 
 vcpkg_find_acquire_program(PYTHON3)

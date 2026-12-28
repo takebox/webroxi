@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -194,7 +194,7 @@ pub struct Token {
     pub offset: u32,
     pub trivia_has_line_terminator: bool,
     /// Decoded identifier value, set when the identifier contains unicode
-    /// escape sequences (e.g. `l\u0065t` → `let`).
+    /// escape sequences (e.g. `l\u0065t` â†’ `let`).
     pub identifier_value: Option<ak::Utf16String>,
     /// Error message for Invalid tokens (e.g. "Unterminated multi-line comment").
     pub message: Option<String>,

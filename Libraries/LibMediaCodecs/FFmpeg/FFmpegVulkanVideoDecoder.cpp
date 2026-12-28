@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -32,7 +32,7 @@ static HardwareVideoDecoderBackend const* backend_for_system_ffmpeg()
         return backend;
     switch (library->major()) {
         // The decoder reaches into FFmpeg's structs, so it is compiled against the headers of each libavcodec major
-        // version that this build has, other than the one Ladybird is built with.
+        // version that this build has, other than the one webroxi is built with.
 #    define BACKEND_FOR_MAJOR(major) \
     case major:                      \
         return vulkan_video_decoder_backend_for_library<major>(library->library_handle());

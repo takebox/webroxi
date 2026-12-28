@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -103,7 +103,7 @@ impl PlainMonthDayConstructor {
 
         // 2. If referenceISOYear is undefined, then
         if reference_iso_year.is_undefined() {
-            // a. Set referenceISOYear to 1972𝔽 (the first ISO 8601 leap year after the epoch).
+            // a. Set referenceISOYear to 1972ð”½ (the first ISO 8601 leap year after the epoch).
             reference_iso_year = Value::from_i32(1972);
         }
 

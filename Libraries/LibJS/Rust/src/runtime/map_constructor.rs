@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -104,7 +104,7 @@ impl<'vm> KeyedGroups<'vm> for ValueKeyedGroups<'vm> {
             return;
         }
 
-        // 2. Let group be the Record { [[Key]]: key, [[Elements]]: « value » }.
+        // 2. Let group be the Record { [[Key]]: key, [[Elements]]: Â« value Â» }.
         let new_elements = MarkedVec::new(self.vm);
         new_elements.push(value);
 

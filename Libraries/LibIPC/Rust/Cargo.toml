@@ -1,4 +1,4 @@
-# Copyright (c) 2026-present, the Ladybird developers.
+﻿# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -12,7 +12,7 @@ crate-type = ["rlib", "staticlib"]
 
 [dependencies]
 ak = { path = "../../../AK/Rust" }
-ladybird_allocator = { path = "../../RustAllocator", optional = true }
+webroxi_allocator = { path = "../../RustAllocator", optional = true }
 libc = "0.2"
 libipc_rust_macros = { path = "macros" }
 rustc-demangle = { version = "0.1", optional = true }
@@ -33,14 +33,14 @@ windows-sys = { version = "0.61", features = [
 
 [features]
 default = []
-allocator = ["dep:ladybird_allocator"]
+allocator = ["dep:webroxi_allocator"]
 # The extern "C" interface of the transports, for LibIPC's copy of the crate alone.
 cpp_transport = ["dep:rustc-demangle"]
 local_handle_broker = []
 
 [build-dependencies]
 cbindgen = "0.29"
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 
 [lints]
 workspace = true

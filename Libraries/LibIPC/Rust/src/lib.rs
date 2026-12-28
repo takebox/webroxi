@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,7 +13,7 @@
 extern crate self as libipc_rust;
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[cfg(feature = "cpp_transport")]
 #[allow(unsafe_code)]

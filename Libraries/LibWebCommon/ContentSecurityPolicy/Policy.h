@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -53,7 +53,7 @@ private:
     Policy() = default;
 
     // https://w3c.github.io/webappsec-csp/#policy-directive-set
-    // Each policy has an associated directive set, which is an ordered set of directives that define the policy’s
+    // Each policy has an associated directive set, which is an ordered set of directives that define the policyâ€™s
     // implications when applied.
     Vector<Directives::Directive> m_directives;
 
@@ -69,7 +69,7 @@ private:
     // Each policy has an associated self-origin, which is an origin that is used when matching the 'self' keyword.
     // Spec Note: This is needed to facilitate the 'self' checks of local scheme documents/workers that have inherited
     //            their policy but have an opaque origin. Most of the time this will simply be the environment settings
-    //            object’s origin.
+    //            objectâ€™s origin.
     Optional<URL::Origin> m_self_origin;
 
     // This is used for reporting which policy was violated. It's not exactly specified, only linking to an ABNF grammar

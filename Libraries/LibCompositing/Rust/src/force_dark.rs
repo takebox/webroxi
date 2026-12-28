@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -198,7 +198,7 @@ pub fn invert_lightness(color: Color) -> Color {
     adjust_gray(with_lightness(color, (LIGHTNESS_LIFT - l).min(1.0)))
 }
 
-/// Move lightness until what the color paints — its composite over the opaque backdrop — clears the target
+/// Move lightness until what the color paints â€” its composite over the opaque backdrop â€” clears the target
 /// contrast, keeping the candidate nearest the original that does. Chrome only lightens, and judges the raw color;
 /// a backdrop left light needs the other direction, and a translucent color only ever shows as its composite.
 pub fn adjust_for_contrast(color: Color, backdrop: Color, target_ratio: f64) -> Color {
@@ -837,7 +837,7 @@ mod tests {
 
     #[test]
     fn a_translucent_backdrop_is_not_trusted() {
-        // A non-opaque background paints as a blend with its ancestors, which this judgment can't see — so it
+        // A non-opaque background paints as a blend with its ancestors, which this judgment can't see â€” so it
         // falls back to the stand-in rather than judging contrast against a color nobody painted.
         let settings = ForceDarkSettings::default();
         let translucent = Color::from_rgba(0xc0, 0xc0, 0xc0, 128);
@@ -856,8 +856,8 @@ mod tests {
 
     #[test]
     fn selection_darkens_when_the_backdrop_stays_light() {
-        // Against a backdrop the background rule leaves light, no lighter candidate can reach the floor — white
-        // manages only ~1.8:1 here — so the search has to go the other way.
+        // Against a backdrop the background rule leaves light, no lighter candidate can reach the floor â€” white
+        // manages only ~1.8:1 here â€” so the search has to go the other way.
         let settings = ForceDarkSettings::default();
         let backdrop = Color::from_rgb(0xc0, 0xc0, 0xc0);
         let resolved = resolve_against_backdrop(

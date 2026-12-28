@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -82,7 +82,7 @@ impl SuppressedErrorConstructor {
         let suppressed = vm.argument(1);
         let message = vm.argument(2);
 
-        // 2. Let obj be ? OrdinaryCreateFromConstructor(newTarget, "%SuppressedError.prototype%", « [[ErrorData]] »).
+        // 2. Let obj be ? OrdinaryCreateFromConstructor(newTarget, "%SuppressedError.prototype%", Â« [[ErrorData]] Â»).
         let suppressed_error = ordinary_create_from_constructor_of(
             vm,
             realm,

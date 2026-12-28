@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -99,7 +99,7 @@ impl PluralRulesConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let pluralRules be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.PluralRules.prototype%", « [[InitializedPluralRules]], [[Locale]], [[Type]], [[Notation]], [[CompactDisplay]], [[MinimumIntegerDigits]], [[MinimumFractionDigits]], [[MaximumFractionDigits]], [[MinimumSignificantDigits]], [[MaximumSignificantDigits]], [[RoundingType]], [[RoundingIncrement]], [[RoundingMode]], [[ComputedRoundingPriority]], [[TrailingZeroDisplay]] »).
+        // 2. Let pluralRules be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.PluralRules.prototype%", Â« [[InitializedPluralRules]], [[Locale]], [[Type]], [[Notation]], [[CompactDisplay]], [[MinimumIntegerDigits]], [[MinimumFractionDigits]], [[MaximumFractionDigits]], [[MinimumSignificantDigits]], [[MaximumSignificantDigits]], [[RoundingType]], [[RoundingIncrement]], [[RoundingMode]], [[ComputedRoundingPriority]], [[TrailingZeroDisplay]] Â»).
         let plural_rules = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -108,7 +108,7 @@ impl PluralRulesConstructor {
             |_, prototype| PluralRules::new(vm, realm, prototype),
         )?;
 
-        // 3. Let optionsResolution be ? ResolveOptions(%Intl.PluralRules%, %Intl.PluralRules%.[[LocaleData]], locales, options, « COERCE-OPTIONS »).
+        // 3. Let optionsResolution be ? ResolveOptions(%Intl.PluralRules%, %Intl.PluralRules%.[[LocaleData]], locales, options, Â« COERCE-OPTIONS Â»).
         // 4. Set options to optionsResolution.[[Options]].
         // 5. Let r be optionsResolution.[[ResolvedLocale]].
         let ResolvedOptions {
@@ -127,7 +127,7 @@ impl PluralRulesConstructor {
         // 6. Set pluralRules.[[Locale]] to r.[[locale]].
         plural_rules.set_locale(result.locale);
 
-        // 7. Let t be ? GetOption(options, "type", string, « "cardinal", "ordinal" », "cardinal").
+        // 7. Let t be ? GetOption(options, "type", string, Â« "cardinal", "ordinal" Â», "cardinal").
         let type_ = get_option(
             vm,
             &options,
@@ -140,7 +140,7 @@ impl PluralRulesConstructor {
         // 8. Set pluralRules.[[Type]] to t.
         plural_rules.set_type(type_.as_string().utf16_string_view());
 
-        // 9. Let notation be ? GetOption(options, "notation", string, « "standard", "scientific", "engineering", "compact" », "standard").
+        // 9. Let notation be ? GetOption(options, "notation", string, Â« "standard", "scientific", "engineering", "compact" Â», "standard").
         let notation = get_option(
             vm,
             &options,
@@ -153,7 +153,7 @@ impl PluralRulesConstructor {
         // 10. Set pluralRules.[[Notation]] to notation.
         plural_rules.set_notation(notation.as_string().utf16_string_view());
 
-        // 11. Let compactDisplay be ? GetOption(options, "compactDisplay", string, « "short", "long" », "short").
+        // 11. Let compactDisplay be ? GetOption(options, "compactDisplay", string, Â« "short", "long" Â», "short").
         let compact_display = get_option(
             vm,
             &options,

@@ -1,14 +1,14 @@
-name: Lint Commit Messages
+﻿name: Lint Commit Messages
 
 on: [pull_request_target]
 
 # Make sure to update Meta/lint-commit.sh to match this script when adding new checks!
-# (… but don't accept overlong 'fixup!' commit descriptions.)
+# (â€¦ but don't accept overlong 'fixup!' commit descriptions.)
 
 jobs:
   lint:
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
 
     steps:
       - name: Lint PR commits

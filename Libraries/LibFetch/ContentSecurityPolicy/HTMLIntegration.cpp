@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -21,27 +21,27 @@ Directives::Directive::Result should_navigation_response_to_navigation_request_o
 
     // 2. For each policy of response CSP list:
     for (auto const& policy : response_csp_list.policies()) {
-        // Spec Note: Some directives (like frame-ancestors) allow a response’s Content Security Policy to act on the navigation.
+        // Spec Note: Some directives (like frame-ancestors) allow a responseâ€™s Content Security Policy to act on the navigation.
         // 1. For each directive of policy:
         for (auto const& directive : policy->directives()) {
-            // 1. If directive’s navigation response check returns "Allowed" when executed upon navigation request, type, navigation response, target, "response", and policy skip to the next directive.
+            // 1. If directiveâ€™s navigation response check returns "Allowed" when executed upon navigation request, type, navigation response, target, "response", and policy skip to the next directive.
             auto directive_result = Directives::navigation_response_check(directive, navigation_response_url, target_container_document_origins, Directives::Directive::CheckType::Response, policy);
             if (directive_result == Directives::Directive::Result::Allowed)
                 continue;
 
-            // 2. Otherwise, let violation be the result of executing § 2.4.1 Create a violation object for global, policy, and directive on null, policy, and directive’s name.
-            // Spec Note: We use null for the global object, as no global exists: we haven’t processed the navigation to create a Document yet.
-            // 3. Set violation’s resource to navigation response’s URL.
-            // 4. Execute § 5.5 Report a violation on violation.
+            // 2. Otherwise, let violation be the result of executing Â§ 2.4.1 Create a violation object for global, policy, and directive on null, policy, and directiveâ€™s name.
+            // Spec Note: We use null for the global object, as no global exists: we havenâ€™t processed the navigation to create a Document yet.
+            // 3. Set violationâ€™s resource to navigation responseâ€™s URL.
+            // 4. Execute Â§ 5.5 Report a violation on violation.
             report_violation(policy, directive.name());
 
-            // 5. If policy’s disposition is "enforce", then set result to "Blocked".
+            // 5. If policyâ€™s disposition is "enforce", then set result to "Blocked".
             if (policy->disposition() == Policy::Disposition::Enforce)
                 result = Directives::Directive::Result::Blocked;
         }
     }
 
-    // 3. For each policy of navigation request’s policy container’s CSP list:
+    // 3. For each policy of navigation requestâ€™s policy containerâ€™s CSP list:
     // NB: No directive's navigation response check acts on the navigation request's own policies.
 
     // 4. Return result.

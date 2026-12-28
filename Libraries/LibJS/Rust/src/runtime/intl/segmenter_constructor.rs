@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -97,7 +97,7 @@ impl SegmenterConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let internalSlotsList be « [[InitializedSegmenter]], [[Locale]], [[SegmenterGranularity]] ».
+        // 2. Let internalSlotsList be Â« [[InitializedSegmenter]], [[Locale]], [[SegmenterGranularity]] Â».
         // 3. Let segmenter be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.Segmenter.prototype%", internalSlotsList).
         let segmenter = ordinary_create_from_constructor_of(
             vm,
@@ -126,7 +126,7 @@ impl SegmenterConstructor {
         // 7. Set segmenter.[[Locale]] to r.[[locale]].
         segmenter.set_locale(result.locale);
 
-        // 8. Let granularity be ? GetOption(options, "granularity", string, « "grapheme", "word", "sentence" », "grapheme").
+        // 8. Let granularity be ? GetOption(options, "granularity", string, Â« "grapheme", "word", "sentence" Â», "grapheme").
         let granularity = get_option(
             vm,
             &options,

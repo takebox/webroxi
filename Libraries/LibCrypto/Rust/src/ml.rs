@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Miguel Sacristán Izcue <miguel_tete17@hotmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2025, Miguel SacristÃ¡n Izcue <miguel_tete17@hotmail.com>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -193,7 +193,7 @@ pub fn mlkem_generate_key_pair(size: MlKemSize) -> Result<KeyPair, CryptoError> 
     generate_key_pair(ParameterSet::MlKem(size))
 }
 
-/// The ML-DSA private key of `size` that `seed`, the ξ of ML-DSA.KeyGen_internal, makes.
+/// The ML-DSA private key of `size` that `seed`, the Î¾ of ML-DSA.KeyGen_internal, makes.
 pub fn mldsa_private_key_from_seed(size: MlDsaSize, seed: &[u8]) -> Result<KeyHandle, CryptoError> {
     Ok(KeyHandle(Key::MlPrivate(MlPrivateKey::from_seed(
         ParameterSet::MlDsa(size),

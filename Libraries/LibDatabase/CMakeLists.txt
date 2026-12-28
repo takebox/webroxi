@@ -1,8 +1,8 @@
-set(SOURCES
+﻿set(SOURCES
     Database.cpp
 )
 
-ladybird_lib(LibDatabase database EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibDatabase database EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibDatabase PRIVATE LibCore)
 
 if (CMAKE_VERSION VERSION_GREATER_EQUAL 4.3.1)

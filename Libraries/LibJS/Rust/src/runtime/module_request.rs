@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -125,7 +125,7 @@ pub fn module_requests_equal(left: &impl ModuleRequestLike, right: &impl ModuleR
 
     // 4. Let leftAttrsCount be the number of elements in leftAttrs.
     // 5. Let rightAttrsCount be the number of elements in rightAttrs.
-    // 6. If leftAttrsCount ≠ rightAttrsCount, return false.
+    // 6. If leftAttrsCount â‰  rightAttrsCount, return false.
     if left_attrs.len() != right_attrs.len() {
         return false;
     }

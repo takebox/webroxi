@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -196,7 +196,7 @@ impl PlainYearMonthPrototype {
         let result = calendar_date_of_this_plain_year_month(vm)?.era_year;
 
         // 4. If result is undefined, return undefined.
-        // 5. Return 𝔽(result).
+        // 5. Return ð”½(result).
         Ok(result.map_or(Value::UNDEFINED, Value::from_i32))
     }
 
@@ -292,7 +292,7 @@ impl PlainYearMonthPrototype {
         // 5. Let fields be ISODateToFields(calendar, plainYearMonth.[[ISODate]], YEAR-MONTH).
         let fields = iso_date_to_fields(calendar, plain_year_month.iso_date(), DateType::YearMonth);
 
-        // 6. Let partialYearMonth be ? PrepareCalendarFields(calendar, temporalYearMonthLike, « YEAR, MONTH, MONTH-CODE », « », PARTIAL).
+        // 6. Let partialYearMonth be ? PrepareCalendarFields(calendar, temporalYearMonthLike, Â« YEAR, MONTH, MONTH-CODE Â», Â« Â», PARTIAL).
         let partial_year_month = prepare_calendar_fields(
             vm,
             calendar,
@@ -405,7 +405,7 @@ impl PlainYearMonthPrototype {
         // 3. Set other to ? ToTemporalYearMonth(other).
         let other = to_temporal_year_month(vm, vm.argument(0), Value::UNDEFINED)?;
 
-        // 4. If CompareISODate(plainYearMonth.[[ISODate]], other.[[ISODate]]) ≠ 0, return false.
+        // 4. If CompareISODate(plainYearMonth.[[ISODate]], other.[[ISODate]]) â‰  0, return false.
         if compare_iso_date(plain_year_month.iso_date(), other.iso_date()) != 0 {
             return Ok(Value::from_bool(false));
         }
@@ -507,7 +507,7 @@ impl PlainYearMonthPrototype {
         // 5. Let fields be ISODateToFields(calendar, plainYearMonth.[[ISODate]], YEAR-MONTH).
         let fields = iso_date_to_fields(calendar, plain_year_month.iso_date(), DateType::YearMonth);
 
-        // 6. Let inputFields be ? PrepareCalendarFields(calendar, item, « DAY », « », « »).
+        // 6. Let inputFields be ? PrepareCalendarFields(calendar, item, Â« DAY Â», Â« Â», Â« Â»).
         let input_fields = prepare_calendar_fields(
             vm,
             calendar,

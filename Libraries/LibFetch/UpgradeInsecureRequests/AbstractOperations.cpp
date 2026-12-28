@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -58,9 +58,9 @@ void upgrade_request_to_a_potentially_trustworthy_url_if_appropriate(Fetch::Infr
         }
     }
 
-    // 3. Let upgrade state be the result of executing § 4.2 Should insecure requests be upgraded for client? upon
+    // 3. Let upgrade state be the result of executing Â§ 4.2 Should insecure requests be upgraded for client? upon
     //    request's client.
-    // AD-HOC: § 4.2 reads client's responsible document or browsing context, which HTML no longer has. Request's policy
+    // AD-HOC: Â§ 4.2 reads client's responsible document or browsing context, which HTML no longer has. Request's policy
     //         container holds what client inherited, and its CSP list the policies client enforces. See
     //         https://github.com/w3c/webappsec-upgrade-insecure-requests/issues/27.
     auto upgrade_state = policy_container.insecure_requests_policy();

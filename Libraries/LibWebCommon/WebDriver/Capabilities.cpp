@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022-2025, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2022-2025, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -40,9 +40,9 @@ void set_default_interface_mode(InterfaceMode interface_mode)
     default_interface_mode = interface_mode;
 }
 
-static Response deserialize_as_ladybird_capability(StringView name, JsonValue value)
+static Response deserialize_as_webroxi_capability(StringView name, JsonValue value)
 {
-    if (name.is_one_of("ladybird:headless"sv, "ladybird:enableTestHooks"sv)) {
+    if (name.is_one_of("webroxi:headless"sv, "webroxi:enableTestHooks"sv)) {
         if (!value.is_bool())
             return Error::from_code(ErrorCode::InvalidArgument,
                 MUST(String::formatted("Extension capability {} must be a boolean", name)));
@@ -51,10 +51,10 @@ static Response deserialize_as_ladybird_capability(StringView name, JsonValue va
     return value;
 }
 
-static void set_default_ladybird_capabilities(JsonObject& options)
+static void set_default_webroxi_capabilities(JsonObject& options)
 {
-    options.set("ladybird:headless"sv, default_interface_mode == InterfaceMode::Headless);
-    options.set("ladybird:enableTestHooks"sv, false);
+    options.set("webroxi:headless"sv, default_interface_mode == InterfaceMode::Headless);
+    options.set("webroxi:enableTestHooks"sv, false);
 }
 
 // https://w3c.github.io/webdriver/#dfn-validate-capabilities
@@ -148,8 +148,8 @@ static ErrorOr<JsonObject, Error> validate_capabilities(JsonValue const& capabil
         else if (name.contains(':')) {
             // If name is known to the implementation, let deserialized be the result of trying to deserialize value in
             // an implementation-specific way. Otherwise, let deserialized be set to value.
-            if (name.starts_with_bytes("ladybird:"sv))
-                deserialized = TRY(deserialize_as_ladybird_capability(name, value));
+            if (name.starts_with_bytes("webroxi:"sv))
+                deserialized = TRY(deserialize_as_webroxi_capability(name, value));
         }
 
         // -> The remote end is an endpoint node
@@ -222,7 +222,7 @@ static bool matches_platform_name(StringView requested_platform_name, StringView
 
     // The following platform names are in common usage with well-understood semantics and, when matching capabilities, greatest interoperability can be achieved by honoring them as valid synonyms for well-known Operating Systems:
     //     "linux"   Any server or desktop system based upon the Linux kernel.
-    //     "mac"     Any version of Apple’s macOS.
+    //     "mac"     Any version of Appleâ€™s macOS.
     //     "windows" Any version of Microsoft Windows, including desktop and mobile versions.
     // This list is not exhaustive.
 
@@ -276,7 +276,7 @@ static JsonValue match_capabilities(JsonObject const& capabilities, SessionFlags
 
     // 3. Optionally add extension capabilities as entries to matched capabilities. The values of these may be elided,
     //    and there is no requirement that all extension capabilities be added.
-    set_default_ladybird_capabilities(matched_capabilities);
+    set_default_webroxi_capabilities(matched_capabilities);
 
     // 3. For each name and value corresponding to capabilities's own properties:
     auto result = capabilities.try_for_each_member([&](auto const& name, auto const& value) -> ErrorOr<void> {
@@ -438,11 +438,11 @@ Response process_capabilities(JsonValue const& parameters, SessionFlags flags)
     return JsonValue {};
 }
 
-LadybirdOptions::LadybirdOptions(JsonObject const& capabilities)
+webroxiOptions::webroxiOptions(JsonObject const& capabilities)
 {
-    if (auto headless = capabilities.get_bool("ladybird:headless"sv); headless.has_value())
+    if (auto headless = capabilities.get_bool("webroxi:headless"sv); headless.has_value())
         this->headless = *headless;
-    if (auto enable_test_hooks = capabilities.get_bool("ladybird:enableTestHooks"sv); enable_test_hooks.has_value())
+    if (auto enable_test_hooks = capabilities.get_bool("webroxi:enableTestHooks"sv); enable_test_hooks.has_value())
         this->enable_test_hooks = *enable_test_hooks;
 }
 

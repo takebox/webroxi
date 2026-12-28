@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "libjs_rust"
 version = "0.1.0"
 edition = "2024"
@@ -8,7 +8,7 @@ crate-type = ["staticlib", "rlib"]
 
 [features]
 default = ["jit"]
-allocator = ["dep:ladybird_allocator"]
+allocator = ["dep:webroxi_allocator"]
 # The optimizing JIT. Without it, the interpreter is built without the machinery that only the JIT needs.
 jit = ["dep:libjs_jit"]
 address-sanitizer = []
@@ -22,7 +22,7 @@ foldhash = "0.2"
 getrandom = "0.4"
 hashbrown = { version = "0.17.1", default-features = false }
 indexmap = "2"
-ladybird_allocator = { path = "../../RustAllocator", optional = true }
+webroxi_allocator = { path = "../../RustAllocator", optional = true }
 libc = "0.2"
 libcompress_rust = { path = "../../LibCompress/Rust" }
 libcore_rust = { path = "../../LibCore/Rust" }
@@ -49,7 +49,7 @@ farm64 = { package = "fARM64", version = "0.0.2", features = ["alloc"] }
 [build-dependencies]
 cc = "1"
 flapc = { path = "../Flap" }
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 libjs_abi = { path = "../ABI" }
 
 [lints]

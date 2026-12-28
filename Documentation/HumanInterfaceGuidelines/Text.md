@@ -1,8 +1,8 @@
-# Guidelines for user interface text in Ladybird
+﻿# Guidelines for user interface text in webroxi
 
 ## Capitalization
 
-Ladybird employs two capitalization styles:
+webroxi employs two capitalization styles:
 
 - Book title capitalization
 - Sentence-style capitalization

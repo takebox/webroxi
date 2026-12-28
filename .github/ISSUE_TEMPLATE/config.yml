@@ -1,14 +1,14 @@
-blank_issues_enabled: true
+﻿blank_issues_enabled: true
 contact_links:
   - name: Join our Discord server
     url: https://discord.gg/nvfjVJ4Svh
-    about: Chat with the Ladybird maintainers and contributors and other users.
+    about: Chat with the webroxi maintainers and contributors and other users.
   - name: Read our FAQ
-    url: https://github.com/LadybirdBrowser/ladybird/blob/master/Documentation/FAQ.md
-    about: Read answers for some of the most frequently-asked questions about Ladybird.
+    url: https://github.com/webroxiBrowser/webroxi/blob/master/Documentation/FAQ.md
+    about: Read answers for some of the most frequently-asked questions about webroxi.
   - name: Read our documentation
-    url: https://github.com/LadybirdBrowser/ladybird/blob/master/Documentation/README.md
-    about: Read the docs about building Ladybird, and about configuring your Ladybird development environment.
-  - name: Get involved with Ladybird
-    url: https://github.com/LadybirdBrowser/ladybird/blob/master/CONTRIBUTING.md
+    url: https://github.com/webroxiBrowser/webroxi/blob/master/Documentation/README.md
+    about: Read the docs about building webroxi, and about configuring your webroxi development environment.
+  - name: Get involved with webroxi
+    url: https://github.com/webroxiBrowser/webroxi/blob/master/CONTRIBUTING.md
     about: Read the project participation guidelines.

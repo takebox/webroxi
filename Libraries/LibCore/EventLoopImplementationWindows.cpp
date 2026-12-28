@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2023, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2023, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2024-2025, stasoid <stasoid@yahoo.com>
  * Copyright (c) 2025, ayeteadoe <ayeteadoe@gmail.com>
  * Copyright (c) 2025, Ryszard Goc <ryszardgoc@gmail.com>
@@ -412,7 +412,7 @@ static void arm_master_timer(ThreadData& thread_data)
         return;
 
     LARGE_INTEGER due_time = {};
-    // Measured in 0.1μs intervals; negative means relative to now. Round up so the timer doesn't fire
+    // Measured in 0.1Î¼s intervals; negative means relative to now. Round up so the timer doesn't fire
     // before the deadline (and wake the loop with nothing due), and clamp to at least one interval so
     // an already-passed deadline stays a relative time.
     due_time.QuadPart = -AK::max<i64>(((*earliest - MonotonicTime::now()).to_nanoseconds() + 99) / 100, 1);

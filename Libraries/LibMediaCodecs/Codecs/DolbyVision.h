@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,7 +12,7 @@
 
 namespace Media::Codecs {
 
-// The brightest light in the scene in cd/m², from the level 1 metadata of a Dolby Vision RPU. The RPU is unescaped and
+// The brightest light in the scene in cd/mÂ², from the level 1 metadata of a Dolby Vision RPU. The RPU is unescaped and
 // begins with its 0x19 prefix, which is how an H.265 NAL unit of type 62 carries it after its header. Empty for an RPU
 // that carries no display management metadata.
 MEDIACODECS_API Optional<float> dolby_vision_maximum_scene_luminance(ReadonlyBytes rpu);

@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (c) 2022, Linus Groh <linusg@serenityos.org>
- * Copyright (c) 2022, Andreas Kling <andreas@ladybird.org>
+ * Copyright (c) 2022, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2023, Karol Kosek <krkk@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -15,7 +15,7 @@ namespace Web::Fetch::Infrastructure {
 // https://fetch.spec.whatwg.org/#data-url-processor
 ErrorOr<DataURL> process_data_url(URL::URL const& data_url)
 {
-    // 1. Assert: dataURL’s scheme is "data".
+    // 1. Assert: dataURLâ€™s scheme is "data".
     VERIFY(data_url.scheme() == "data");
 
     // 2. Let input be the result of running the URL serializer on dataURL with exclude fragment set to true.

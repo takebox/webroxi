@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -99,7 +99,7 @@ impl ListFormatConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let listFormat be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.ListFormat.prototype%", « [[InitializedListFormat]], [[Locale]], [[Type]], [[Style]], [[Templates]] »).
+        // 2. Let listFormat be ? OrdinaryCreateFromConstructor(NewTarget, "%Intl.ListFormat.prototype%", Â« [[InitializedListFormat]], [[Locale]], [[Type]], [[Style]], [[Templates]] Â»).
         let list_format = ordinary_create_from_constructor_of(
             vm,
             realm,
@@ -127,7 +127,7 @@ impl ListFormatConstructor {
         // 6. Set listFormat.[[Locale]] to r.[[Locale]].
         list_format.set_locale(result.locale);
 
-        // 7. Let type be ? GetOption(options, "type", string, « "conjunction", "disjunction", "unit" », "conjunction").
+        // 7. Let type be ? GetOption(options, "type", string, Â« "conjunction", "disjunction", "unit" Â», "conjunction").
         let type_ = get_option(
             vm,
             &options,
@@ -140,7 +140,7 @@ impl ListFormatConstructor {
         // 8. Set listFormat.[[Type]] to type.
         list_format.set_type(type_.as_string().utf16_string_view());
 
-        // 9. Let style be ? GetOption(options, "style", string, « "long", "short", "narrow" », "long").
+        // 9. Let style be ? GetOption(options, "style", string, Â« "long", "short", "narrow" Â», "long").
         let style = get_option(
             vm,
             &options,

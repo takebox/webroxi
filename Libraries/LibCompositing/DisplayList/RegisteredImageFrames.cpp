@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -31,7 +31,7 @@ bool classify_image_frame_for_force_dark(Gfx::DecodedImageFrame const& frame)
         for (int x = 0; x < size.width(); x += step) {
             auto color = bitmap->get_pixel(x, y);
             sampled_count++;
-            // A pixel this sheer says something about the image's shape rather than its palette — so it's counted
+            // A pixel this sheer says something about the image's shape rather than its palette â€” so it's counted
             // toward transparency, but kept out of the palette samples.
             if (color.alpha() < 128) {
                 transparent_count++;
@@ -44,7 +44,7 @@ bool classify_image_frame_for_force_dark(Gfx::DecodedImageFrame const& frame)
         return false;
 
     auto transparency_ratio = static_cast<float>(transparent_count) / static_cast<float>(sampled_count);
-    return Compositing::RustFFI::ladybird_web_force_dark_should_filter_image(
+    return Compositing::RustFFI::webroxi_web_force_dark_should_filter_image(
         opaque_samples.data(), opaque_samples.size(), transparency_ratio);
 }
 
@@ -57,7 +57,7 @@ RegisteredImageFrame::RegisteredImageFrame(Gfx::DecodedImageFrame frame)
 
 bool RegisteredImageFrame::should_force_dark() const
 {
-    // Classifying costs a walk over the pixels and the answer never changes for a given frame — so it's worked out on
+    // Classifying costs a walk over the pixels and the answer never changes for a given frame â€” so it's worked out on
     // first use, and kept.
     if (!m_should_force_dark.has_value())
         m_should_force_dark = classify_image_frame_for_force_dark(m_frame);

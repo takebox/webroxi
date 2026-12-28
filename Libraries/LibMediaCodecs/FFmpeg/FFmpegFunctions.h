@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -14,7 +14,7 @@
 #include <LibMediaCodecs/Export.h>
 #include <LibMediaCodecs/FFmpeg/FFmpegABI.h>
 
-#ifndef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifndef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 
 // The decoders reach into these structs directly, so a libavcodec they run against must lay them out
 // this way. Every major from 60 through 63 does; a newer one is refused until it has been checked.
@@ -104,7 +104,7 @@ namespace FFmpegFunctionPointers {
 
 #define FFMPEG_FUNCTION_POINTER_TYPE(name) using name = decltype(&name);
 FFMPEG_ENUMERATE_FUNCTIONS(FFMPEG_FUNCTION_POINTER_TYPE)
-#ifndef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifndef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
 FFMPEG_ENUMERATE_BUNDLED_FUNCTIONS(FFMPEG_FUNCTION_POINTER_TYPE)
 #endif
 #undef FFMPEG_FUNCTION_POINTER_TYPE
@@ -117,7 +117,7 @@ struct MEDIACODECS_API FFmpegFunctions {
 
 #define FFMPEG_FUNCTION_POINTER(name) FFmpegFunctionPointers::name name;
     FFMPEG_ENUMERATE_FUNCTIONS(FFMPEG_FUNCTION_POINTER)
-#ifndef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifndef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
     FFMPEG_ENUMERATE_BUNDLED_FUNCTIONS(FFMPEG_FUNCTION_POINTER)
 #endif
 #undef FFMPEG_FUNCTION_POINTER
@@ -128,7 +128,7 @@ struct MEDIACODECS_API FFmpegFunctions {
 
     bool is_bundled() const;
 
-#ifdef LADYBIRD_SYSTEM_FFMPEG_NAMESPACE
+#ifdef WEBROXI_SYSTEM_FFMPEG_NAMESPACE
     // Null if the library lacks any of the functions.
     static FFmpegFunctions const* resolved_from_library(void* library_handle);
 #else

@@ -1,4 +1,4 @@
-// Copyright (c) 2026-present, the Ladybird developers.
+﻿// Copyright (c) 2026-present, the webroxi developers.
 
 // NB: The IPC compiler cannot check that each struct here lists every field of its C++ type. A field left out
 //     here does not cross IPC, as the browser data of the events deliberately does not.

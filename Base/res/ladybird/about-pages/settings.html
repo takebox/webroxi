@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html>
     <head>
         <title>Settings</title>
         <link rel="icon" type="image/png" href="resource://icons/48x48/app-browser.png" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/ladybird.css" />
-        <link rel="stylesheet" type="text/css" href="resource://ladybird/about-pages/webui.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/webroxi.css" />
+        <link rel="stylesheet" type="text/css" href="resource://webroxi/about-pages/webui.css" />
         <style>
             body {
                 font-size: 14px;
@@ -988,7 +988,7 @@
 
         <main class="settings-content">
             <p id="save-failed-note" class="save-failed-note" role="alert" hidden>
-                Ladybird couldn’t save your settings, so changes last only until you quit.
+                webroxi couldnâ€™t save your settings, so changes last only until you quit.
             </p>
             <p id="search-empty" class="search-empty" hidden>No settings match this search.</p>
             <div class="tab-panel active" id="tab-appearance" data-title="Appearance">
@@ -1068,13 +1068,13 @@
                             <label for="enable-force-dark">
                                 Force dark mode
                                 <p class="description">
-                                    Darken web pages that don’t provide a dark theme of their own.
+                                    Darken web pages that donâ€™t provide a dark theme of their own.
                                 </p>
                             </label>
                             <div class="setting-controls">
                                 <input id="enable-force-dark" type="checkbox" switch />
                                 <button id="force-dark-settings" class="secondary-button row-action" hidden>
-                                    Overrides…
+                                    Overridesâ€¦
                                 </button>
                             </div>
                         </div>
@@ -1165,7 +1165,7 @@
                             <div class="setting-controls">
                                 <select id="default-zoom-level"></select>
                                 <button id="zoom-settings" class="secondary-button row-action" hidden>
-                                    Overrides…
+                                    Overridesâ€¦
                                 </button>
                             </div>
                         </div>
@@ -1187,7 +1187,7 @@
                                 aria-labelledby="search-engine-title"
                             ></div>
                             <div class="list-footer">
-                                <button id="search-settings" class="link-button">Custom search engines…</button>
+                                <button id="search-settings" class="link-button">Custom search enginesâ€¦</button>
                             </div>
                         </div>
                         <div class="card-group inline-container control-row search-suggestions-row">
@@ -1247,7 +1247,7 @@
                                     Languages that websites are asked to use, in order of preference.
                                 </p>
                             </label>
-                            <button id="languages-settings" class="secondary-button">Edit…</button>
+                            <button id="languages-settings" class="secondary-button">Editâ€¦</button>
                         </div>
                         <div class="card-group inline-container control-row">
                             <label for="enable-autoscroll">
@@ -1277,7 +1277,7 @@
                     <div class="card-body">
                         <div class="card-group inline-container control-row">
                             <label for="discard-hidden-tabs-after">
-                                Unload tabs you haven’t looked at
+                                Unload tabs you havenâ€™t looked at
                                 <p class="description">
                                     Free the memory of tabs in the background. A tab reloads when you return to it. Tabs
                                     that play sound, download, or have unsaved changes stay loaded.
@@ -1318,7 +1318,7 @@
                         <p id="browsing-data-total-size" class="card-group"></p>
                         <div class="card-group inline-container control-row">
                             <label for="browsing-data-settings">Clear browsing data</label>
-                            <button id="browsing-data-settings" class="secondary-button">Clear…</button>
+                            <button id="browsing-data-settings" class="secondary-button">Clearâ€¦</button>
                         </div>
                     </div>
                 </div>
@@ -1341,13 +1341,13 @@
                     <div class="card-body">
                         <div class="card-group inline-container control-row">
                             <label for="passkeys-show">
-                                Passkeys in Ladybird
+                                Passkeys in webroxi
                                 <p id="passkeys-description" class="description">
-                                    Ladybird keeps the passkeys that you create with it on this device. Passkeys on a
+                                    webroxi keeps the passkeys that you create with it on this device. Passkeys on a
                                     security key are not listed here.
                                 </p>
                             </label>
-                            <button id="passkeys-show" class="secondary-button">Show…</button>
+                            <button id="passkeys-show" class="secondary-button">Showâ€¦</button>
                         </div>
                         <div id="passkeys-list"></div>
                     </div>
@@ -1355,7 +1355,7 @@
 
                 <h3 class="card-title">Automatic connections</h3>
                 <p class="description">
-                    Services are automatic connections Ladybird makes for browser features in the background. These
+                    Services are automatic connections webroxi makes for browser features in the background. These
                     controls do not affect normal browsing or actions you explicitly request, such as updating filter
                     lists.
                 </p>
@@ -1381,7 +1381,7 @@
                         <label for="update-checks">
                             Update checks
                             <p id="update-checks-description" class="description">
-                                Ladybird tells you when a newer version is available. Shares your version and system
+                                webroxi tells you when a newer version is available. Shares your version and system
                                 type, without an identifier.
                             </p>
                         </label>
@@ -1410,7 +1410,7 @@
                                     <option value="block-audio">Block audio</option>
                                     <option value="block-audio-and-video">Block audio and video</option>
                                 </select>
-                                <button id="autoplay-settings" class="secondary-button row-action">Exceptions…</button>
+                                <button id="autoplay-settings" class="secondary-button row-action">Exceptionsâ€¦</button>
                             </div>
                         </div>
                         <div class="card-group inline-container control-row">
@@ -1420,7 +1420,7 @@
                             </label>
                             <div class="setting-controls">
                                 <input id="camera-policy" type="checkbox" switch />
-                                <button id="camera-settings" class="secondary-button row-action">Exceptions…</button>
+                                <button id="camera-settings" class="secondary-button row-action">Exceptionsâ€¦</button>
                             </div>
                         </div>
                         <div class="card-group inline-container control-row">
@@ -1431,7 +1431,7 @@
                             <div class="setting-controls">
                                 <input id="geolocation-policy" type="checkbox" switch />
                                 <button id="geolocation-settings" class="secondary-button row-action">
-                                    Exceptions…
+                                    Exceptionsâ€¦
                                 </button>
                             </div>
                         </div>
@@ -1443,7 +1443,7 @@
                             <div class="setting-controls">
                                 <input id="microphone-policy" type="checkbox" switch />
                                 <button id="microphone-settings" class="secondary-button row-action">
-                                    Exceptions…
+                                    Exceptionsâ€¦
                                 </button>
                             </div>
                         </div>
@@ -1455,7 +1455,7 @@
                             <div class="setting-controls">
                                 <input id="notifications-policy" type="checkbox" switch />
                                 <button id="notifications-settings" class="secondary-button row-action">
-                                    Exceptions…
+                                    Exceptionsâ€¦
                                 </button>
                             </div>
                         </div>
@@ -1491,7 +1491,7 @@
                                     aria-expanded="false"
                                     aria-controls="add-filter-list-form"
                                 >
-                                    Add filter list…
+                                    Add filter listâ€¦
                                 </button>
                             </span>
                         </div>
@@ -1520,7 +1520,7 @@
                                     hidden
                                 />
                                 <button id="import-local-content-blocker-list" class="secondary-button">
-                                    Import list…
+                                    Import listâ€¦
                                 </button>
                             </div>
                             <p id="local-content-blocker-list-status" class="description" role="status"></p>
@@ -1674,7 +1674,7 @@
                 <div id="languages-list" class="dialog-list"></div>
                 <div class="dialog-controls">
                     <select id="languages-select">
-                        <option value="">Select a language to add…</option>
+                        <option value="">Select a language to addâ€¦</option>
                     </select>
                     <button id="languages-add" class="primary-button" disabled>Add</button>
                 </div>
@@ -1811,7 +1811,7 @@
 
         <script>
             // FIXME: When we support per-glyph font fallbacks, replace these SVGs with analogous code points.
-            //        https://github.com/LadybirdBrowser/ladybird/issues/864
+            //        https://github.com/webroxiBrowser/webroxi/issues/864
             const upwardArrowSVG =
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
             const downwardArrowSVG =
@@ -1841,23 +1841,23 @@
             };
         </script>
 
-        <script src="resource://ladybird/about-pages/settings/advanced.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/appearance.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/blocking.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/browsing-behavior.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/content.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/feedback.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/languages.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/network.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/permissions.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/privacy.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/search.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/services.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/startup.js" type="module"></script>
-        <script src="resource://ladybird/about-pages/settings/tabs.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/advanced.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/appearance.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/blocking.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/browsing-behavior.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/content.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/feedback.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/languages.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/network.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/permissions.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/privacy.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/search.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/services.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/startup.js" type="module"></script>
+        <script src="resource://webroxi/about-pages/settings/tabs.js" type="module"></script>
 
         <script type="module">
-            import { tabForDeepLink } from "resource://ladybird/about-pages/settings/dialog-deep-link.js";
+            import { tabForDeepLink } from "resource://webroxi/about-pages/settings/dialog-deep-link.js";
 
             const tabButtons = [...document.querySelectorAll(".tab-button")];
             const searchInput = document.querySelector("#settings-search");
@@ -2049,8 +2049,8 @@
             });
 
             document.addEventListener("WebUILoaded", () => {
-                ladybird.sendMessage("loadFeatures");
-                ladybird.sendMessage("loadCurrentSettings");
+                webroxi.sendMessage("loadFeatures");
+                webroxi.sendMessage("loadCurrentSettings");
             });
         </script>
     </body>

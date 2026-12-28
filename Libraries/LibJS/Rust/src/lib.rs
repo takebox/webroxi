@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,43 +13,43 @@
 //!
 //! ```text
 //! Source code (Latin-1 or UTF-16)
-//!     │
-//!     ▼
-//! ┌─────────────────────────────────────────────────────┐
-//! │  Parser (parser/)                                   │
-//! │  Lexes and parses into flat columns, analyzes       │
-//! │  scopes, and resolves identifiers                   │
-//! └──────────────────────┬──────────────────────────────┘
-//!                        │ syntax tree (ast.rs)
-//!                        ▼
-//! ┌─────────────────────────────────────────────────────┐
-//! │  Codegen (bytecode/codegen/)                        │
-//! │  Sweeps the rows of the tree, emits bytecode        │
-//! └──────────────────────┬──────────────────────────────┘
-//!                        │ assembled bytecode
-//!                        ▼
-//! ┌─────────────────────────────────────────────────────┐
-//! │  Runtime (host.rs)                                  │
-//! │  Creates an executable from the compiled program    │
-//! └─────────────────────────────────────────────────────┘
+//!     â”‚
+//!     â–¼
+//! â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+//! â”‚  Parser (parser/)                                   â”‚
+//! â”‚  Lexes and parses into flat columns, analyzes       â”‚
+//! â”‚  scopes, and resolves identifiers                   â”‚
+//! â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+//!                        â”‚ syntax tree (ast.rs)
+//!                        â–¼
+//! â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+//! â”‚  Codegen (bytecode/codegen/)                        â”‚
+//! â”‚  Sweeps the rows of the tree, emits bytecode        â”‚
+//! â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+//!                        â”‚ assembled bytecode
+//!                        â–¼
+//! â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+//! â”‚  Runtime (host.rs)                                  â”‚
+//! â”‚  Creates an executable from the compiled program    â”‚
+//! â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 //! ```
 //!
 //! ## Module overview
 //!
-//! - `compile.rs` — Parse and compile pipeline shared by every runtime
-//! - `host.rs` — Functions every embedding runtime provides to the frontend
-//! - `token.rs` — Token types
-//! - `tokenize.rs` — Tokens of a source without parsing it, for syntax highlighting
-//! - `lexer.rs` — Tokenizer: UTF-16 input → Token stream, for tokenize.rs
-//! - `parser/` — Parse jobs and what is kept of them; the parser, the columns of its syntax tree, scope analysis and
+//! - `compile.rs` â€” Parse and compile pipeline shared by every runtime
+//! - `host.rs` â€” Functions every embedding runtime provides to the frontend
+//! - `token.rs` â€” Token types
+//! - `tokenize.rs` â€” Tokens of a source without parsing it, for syntax highlighting
+//! - `lexer.rs` â€” Tokenizer: UTF-16 input â†’ Token stream, for tokenize.rs
+//! - `parser/` â€” Parse jobs and what is kept of them; the parser, the columns of its syntax tree, scope analysis and
 //!   identifier resolution are the `libjs_parser` crate (Libraries/LibJS/Parser/Rust)
-//! - `ast.rs` — The syntax tree and the typed views that everything after the parser reads it through
-//! - `bytecode/` — Bytecode generator, instruction types, and dumper
-//! - `breakpoint_positions.rs` — Where in a source a debugger can stop
-//! - `interpreter/`, `runtime/`, `gc/`, `layout/`, `embedding/` — The runtime and its embedding ABI
+//! - `ast.rs` â€” The syntax tree and the typed views that everything after the parser reads it through
+//! - `bytecode/` â€” Bytecode generator, instruction types, and dumper
+//! - `breakpoint_positions.rs` â€” Where in a source a debugger can stop
+//! - `interpreter/`, `runtime/`, `gc/`, `layout/`, `embedding/` â€” The runtime and its embedding ABI
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[path = "../../../RustDemangle.rs"]
 mod rust_demangle;

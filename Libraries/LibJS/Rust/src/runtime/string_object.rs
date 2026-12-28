@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -87,14 +87,14 @@ impl StringObject {
         primitive_string: Gc<PrimitiveString>,
         prototype: Gc<Object>,
     ) -> Gc<StringObject> {
-        // 1. Let S be MakeBasicObject(« [[Prototype]], [[Extensible]], [[StringData]] »).
+        // 1. Let S be MakeBasicObject(Â« [[Prototype]], [[Extensible]], [[StringData]] Â»).
         // 2. Set S.[[Prototype]] to prototype.
         // 3. Set S.[[StringData]] to value.
         // 4. Set S.[[GetOwnProperty]] as specified in 10.4.3.1.
         // 5. Set S.[[DefineOwnProperty]] as specified in 10.4.3.2.
         // 6. Set S.[[OwnPropertyKeys]] as specified in 10.4.3.3.
         // 7. Let length be the length of value.
-        // 8. Perform ! DefinePropertyOrThrow(S, "length", PropertyDescriptor { [[Value]]: 𝔽(length), [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]: false }).
+        // 8. Perform ! DefinePropertyOrThrow(S, "length", PropertyDescriptor { [[Value]]: ð”½(length), [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]: false }).
         // 9. Return S.
         realm.create_object(vm, |_| {
             StringObject::new(vm, realm, Self::CLASS, primitive_string, prototype)
@@ -154,7 +154,7 @@ impl StringObject {
 
         // 3. If index is undefined, return undefined.
         // 4. If index is not an integral Number, return undefined.
-        // 5. If index is -0𝔽, return undefined.
+        // 5. If index is -0ð”½, return undefined.
         if !index.is_index() {
             return None;
         }
@@ -166,13 +166,13 @@ impl StringObject {
         // 8. Let len be the length of str.
         let length = primitive_string.length_in_utf16_code_units();
 
-        // 9. If ℝ(index) < 0 or len ≤ ℝ(index), return undefined.
+        // 9. If â„(index) < 0 or len â‰¤ â„(index), return undefined.
         let index = index.as_index() as usize;
         if length <= index {
             return None;
         }
 
-        // 10. Let resultStr be the substring of str from ℝ(index) to ℝ(index) + 1.
+        // 10. Let resultStr be the substring of str from â„(index) to â„(index) + 1.
         let result_str = PrimitiveString::create_from_substring(vm, primitive_string, index, 1);
 
         // 11. Return the PropertyDescriptor { [[Value]]: resultStr, [[Writable]]: false, [[Enumerable]]: true, [[Configurable]]: false }.
@@ -249,13 +249,13 @@ impl StringObject {
 
         // 5. For each integer i starting with 0 such that i < len, in ascending order, do
         for i in 0..length {
-            // a. Add ! ToString(𝔽(i)) as the last element of keys.
+            // a. Add ! ToString(ð”½(i)) as the last element of keys.
             keys.push(Value::from_string(PrimitiveString::create_from_unsigned_integer(
                 vm, i as u64,
             )));
         }
 
-        // 6. For each own property key P of O such that P is an array index and ! ToIntegerOrInfinity(P) ≥ len, in ascending numeric index order, do
+        // 6. For each own property key P of O such that P is an array index and ! ToIntegerOrInfinity(P) â‰¥ len, in ascending numeric index order, do
         {
             let indices = object.indexed_indices();
             for index in indices {

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -138,7 +138,7 @@ fn normalize_field(value: f64) -> f64 {
 impl Duration {
     fn new(vm: &Vm, realm: Gc<Realm>, fields: DurationFields, prototype: Gc<Object>) -> Duration {
         // NOTE: The spec stores these fields as mathematical values. VERIFY() that we have finite, integral values in them,
-        //       and normalize any negative zeros caused by floating point math. This is usually done using ℝ(𝔽(value)) at
+        //       and normalize any negative zeros caused by floating point math. This is usually done using â„(ð”½(value)) at
         //       the call site.
         let fields = fields.map(normalize_field);
         Duration {
@@ -272,7 +272,7 @@ impl PartialDuration {
     }
 }
 
-// maxTimeDuration = 2**53 × 10**9 - 1 = 9,007,199,254,740,991,999,999,999
+// maxTimeDuration = 2**53 Ã— 10**9 - 1 = 9,007,199,254,740,991,999,999,999
 pub static MAX_TIME_DURATION: LazyLock<TimeDuration> =
     LazyLock::new(|| "9007199254740991999999999".parse().expect("a valid integer"));
 
@@ -575,7 +575,7 @@ pub fn temporal_duration_from_internal(
     //     point arithmetic. It can be implemented in C++ using std::fma(). String manipulation will also give an exact
     //     result, since the multiplication is by a power of 10.
 
-    // 12. Return ? CreateTemporalDuration(internalDuration.[[Date]].[[Years]], internalDuration.[[Date]].[[Months]], internalDuration.[[Date]].[[Weeks]], internalDuration.[[Date]].[[Days]] + days × sign, hours × sign, minutes × sign, seconds × sign, milliseconds × sign, microseconds × sign, nanoseconds × sign).
+    // 12. Return ? CreateTemporalDuration(internalDuration.[[Date]].[[Years]], internalDuration.[[Date]].[[Months]], internalDuration.[[Date]].[[Weeks]], internalDuration.[[Date]].[[Days]] + days Ã— sign, hours Ã— sign, minutes Ã— sign, seconds Ã— sign, milliseconds Ã— sign, microseconds Ã— sign, nanoseconds Ã— sign).
     create_temporal_duration(
         vm,
         DurationFields {
@@ -613,7 +613,7 @@ pub fn create_date_duration_record(
         return vm.throw_completion(ErrorKind::RangeError, ErrorType::TemporalInvalidDuration, &[]);
     }
 
-    // 2. Return Date Duration Record { [[Years]]: ℝ(𝔽(years)), [[Months]]: ℝ(𝔽(months)), [[Weeks]]: ℝ(𝔽(weeks)), [[Days]]: ℝ(𝔽(days))  }.
+    // 2. Return Date Duration Record { [[Years]]: â„(ð”½(years)), [[Months]]: â„(ð”½(months)), [[Weeks]]: â„(ð”½(weeks)), [[Days]]: â„(ð”½(days))  }.
     Ok(DateDuration {
         years,
         months,
@@ -648,7 +648,7 @@ pub fn combine_date_and_time_duration(date_duration: DateDuration, time_duration
     // 2. Let timeSign be TimeDurationSign(timeDuration).
     let time_sign = time_duration_sign(&time_duration);
 
-    // 3. Assert: If dateSign ≠ 0 and timeSign ≠ 0, dateSign = timeSign.
+    // 3. Assert: If dateSign â‰  0 and timeSign â‰  0, dateSign = timeSign.
     if date_sign != 0 && time_sign != 0 {
         assert!(date_sign == time_sign);
     }
@@ -759,7 +759,7 @@ pub fn to_temporal_duration(vm: &Vm, item: Value) -> ThrowCompletionOr<Gc<Durati
 }
 
 fn sign_of_values(values: &[f64]) -> i8 {
-    // 1. For each value v of « ... », do
+    // 1. For each value v of Â« ... Â», do
     for &value in values {
         // a. If v < 0, return -1.
         if value < 0.0 {
@@ -778,7 +778,7 @@ fn sign_of_values(values: &[f64]) -> i8 {
 
 // 7.5.13 DurationSign ( duration ), https://tc39.es/proposal-temporal/#sec-durationsign
 pub fn duration_sign(duration: &Duration) -> i8 {
-    // 1. For each value v of « duration.[[Years]], duration.[[Months]], duration.[[Weeks]], duration.[[Days]], duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]], duration.[[Milliseconds]], duration.[[Microseconds]], duration.[[Nanoseconds]] », do
+    // 1. For each value v of Â« duration.[[Years]], duration.[[Months]], duration.[[Weeks]], duration.[[Days]], duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]], duration.[[Milliseconds]], duration.[[Microseconds]], duration.[[Nanoseconds]] Â», do
     //     a. If v < 0, return -1.
     //     b. If v > 0, return 1.
     // 2. Return 0.
@@ -787,7 +787,7 @@ pub fn duration_sign(duration: &Duration) -> i8 {
 
 // 7.5.14 DateDurationSign ( dateDuration ), https://tc39.es/proposal-temporal/#sec-temporal-datedurationsign
 pub fn date_duration_sign(date_duration: &DateDuration) -> i8 {
-    // 1. For each value v of « dateDuration.[[Years]], dateDuration.[[Months]], dateDuration.[[Weeks]], dateDuration.[[Days]] », do
+    // 1. For each value v of Â« dateDuration.[[Years]], dateDuration.[[Months]], dateDuration.[[Weeks]], dateDuration.[[Days]] Â», do
     //     a. If v < 0, return -1.
     //     b. If v > 0, return 1.
     // 2. Return 0.
@@ -804,7 +804,7 @@ pub fn internal_duration_sign(internal_duration: &InternalDuration) -> i8 {
     // 1. Let dateSign be DateDurationSign(internalDuration.[[Date]]).
     let date_sign = date_duration_sign(&internal_duration.date);
 
-    // 2. If dateSign ≠ 0, return dateSign.
+    // 2. If dateSign â‰  0, return dateSign.
     if date_sign != 0 {
         return date_sign;
     }
@@ -818,9 +818,9 @@ pub fn is_valid_duration(fields: &DurationFields) -> bool {
     // 1. Let sign be 0.
     let mut sign = 0;
 
-    // 2. For each value v of « years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds », do
+    // 2. For each value v of Â« years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds Â», do
     for value in fields.values() {
-        // a. Assert: 𝔽(v) is finite.
+        // a. Assert: ð”½(v) is finite.
         assert!(value.is_finite());
 
         // b. If v < 0, then
@@ -845,22 +845,22 @@ pub fn is_valid_duration(fields: &DurationFields) -> bool {
         }
     }
 
-    // 3. If abs(years) ≥ 2**32, return false.
+    // 3. If abs(years) â‰¥ 2**32, return false.
     if fields.years.abs() > f64::from(u32::MAX) {
         return false;
     }
 
-    // 4. If abs(months) ≥ 2**32, return false.
+    // 4. If abs(months) â‰¥ 2**32, return false.
     if fields.months.abs() > f64::from(u32::MAX) {
         return false;
     }
 
-    // 5. If abs(weeks) ≥ 2**32, return false.
+    // 5. If abs(weeks) â‰¥ 2**32, return false.
     if fields.weeks.abs() > f64::from(u32::MAX) {
         return false;
     }
 
-    // 6. Let normalizedNanoseconds be days × 86,400 × 10**9 + hours × 3600 × 10**9 + minutes × 60 × 10**9 + seconds × 10**9 + ℝ(𝔽(milliseconds)) × 10**6 + ℝ(𝔽(microseconds)) × 10**3 + ℝ(𝔽(nanoseconds)).
+    // 6. Let normalizedNanoseconds be days Ã— 86,400 Ã— 10**9 + hours Ã— 3600 Ã— 10**9 + minutes Ã— 60 Ã— 10**9 + seconds Ã— 10**9 + â„(ð”½(milliseconds)) Ã— 10**6 + â„(ð”½(microseconds)) Ã— 10**3 + â„(ð”½(nanoseconds)).
     // 7. NOTE: The above step cannot be implemented directly using 64-bit floating-point arithmetic. Multiplying by
     //          10**-3, 10**-6, and 10**-9 respectively may be imprecise when milliseconds, microseconds, or nanoseconds
     //          is an unsafe integer. The step can be implemented by using 128-bit integers and performing all arithmetic
@@ -875,7 +875,7 @@ pub fn is_valid_duration(fields: &DurationFields) -> bool {
         + big_integer_from_double(fields.microseconds) * &*NANOSECONDS_PER_MICROSECOND
         + big_integer_from_double(fields.nanoseconds);
 
-    // 8. If abs(normalizedNanoseconds) ≥ 10**9 × 2**53, return false.
+    // 8. If abs(normalizedNanoseconds) â‰¥ 10**9 Ã— 2**53, return false.
     if magnitude_exceeds_max_time_duration(&normalized_nanoseconds) {
         return false;
     }
@@ -886,47 +886,47 @@ pub fn is_valid_duration(fields: &DurationFields) -> bool {
 
 // 7.5.17 DefaultTemporalLargestUnit ( duration ), https://tc39.es/proposal-temporal/#sec-temporal-defaulttemporallargestunit
 pub fn default_temporal_largest_unit(duration: &Duration) -> Unit {
-    // 1. If duration.[[Years]] ≠ 0, return YEAR.
+    // 1. If duration.[[Years]] â‰  0, return YEAR.
     if duration.years() != 0.0 {
         return Unit::Year;
     }
 
-    // 2. If duration.[[Months]] ≠ 0, return MONTH.
+    // 2. If duration.[[Months]] â‰  0, return MONTH.
     if duration.months() != 0.0 {
         return Unit::Month;
     }
 
-    // 3. If duration.[[Weeks]] ≠ 0, return WEEK.
+    // 3. If duration.[[Weeks]] â‰  0, return WEEK.
     if duration.weeks() != 0.0 {
         return Unit::Week;
     }
 
-    // 4. If duration.[[Days]] ≠ 0, return DAY.
+    // 4. If duration.[[Days]] â‰  0, return DAY.
     if duration.days() != 0.0 {
         return Unit::Day;
     }
 
-    // 5. If duration.[[Hours]] ≠ 0, return HOUR.
+    // 5. If duration.[[Hours]] â‰  0, return HOUR.
     if duration.hours() != 0.0 {
         return Unit::Hour;
     }
 
-    // 6. If duration.[[Minutes]] ≠ 0, return MINUTE.
+    // 6. If duration.[[Minutes]] â‰  0, return MINUTE.
     if duration.minutes() != 0.0 {
         return Unit::Minute;
     }
 
-    // 7. If duration.[[Seconds]] ≠ 0, return SECOND.
+    // 7. If duration.[[Seconds]] â‰  0, return SECOND.
     if duration.seconds() != 0.0 {
         return Unit::Second;
     }
 
-    // 8. If duration.[[Milliseconds]] ≠ 0, return MILLISECOND.
+    // 8. If duration.[[Milliseconds]] â‰  0, return MILLISECOND.
     if duration.milliseconds() != 0.0 {
         return Unit::Millisecond;
     }
 
-    // 9. If duration.[[Microseconds]] ≠ 0, return MICROSECOND.
+    // 9. If duration.[[Microseconds]] â‰  0, return MICROSECOND.
     if duration.microseconds() != 0.0 {
         return Unit::Microsecond;
     }
@@ -1033,17 +1033,17 @@ pub fn create_temporal_duration(
     // 2. If newTarget is not present, set newTarget to %Temporal.Duration%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_duration_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.Duration.prototype%", « [[InitializedTemporalDuration]], [[Years]], [[Months]], [[Weeks]], [[Days]], [[Hours]], [[Minutes]], [[Seconds]], [[Milliseconds]], [[Microseconds]], [[Nanoseconds]] »).
-    // 4. Set object.[[Years]] to ℝ(𝔽(years)).
-    // 5. Set object.[[Months]] to ℝ(𝔽(months)).
-    // 6. Set object.[[Weeks]] to ℝ(𝔽(weeks)).
-    // 7. Set object.[[Days]] to ℝ(𝔽(days)).
-    // 8. Set object.[[Hours]] to ℝ(𝔽(hours)).
-    // 9. Set object.[[Minutes]] to ℝ(𝔽(minutes)).
-    // 10. Set object.[[Seconds]] to ℝ(𝔽(seconds)).
-    // 11. Set object.[[Milliseconds]] to ℝ(𝔽(milliseconds)).
-    // 12. Set object.[[Microseconds]] to ℝ(𝔽(microseconds)).
-    // 13. Set object.[[Nanoseconds]] to ℝ(𝔽(nanoseconds)).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.Duration.prototype%", Â« [[InitializedTemporalDuration]], [[Years]], [[Months]], [[Weeks]], [[Days]], [[Hours]], [[Minutes]], [[Seconds]], [[Milliseconds]], [[Microseconds]], [[Nanoseconds]] Â»).
+    // 4. Set object.[[Years]] to â„(ð”½(years)).
+    // 5. Set object.[[Months]] to â„(ð”½(months)).
+    // 6. Set object.[[Weeks]] to â„(ð”½(weeks)).
+    // 7. Set object.[[Days]] to â„(ð”½(days)).
+    // 8. Set object.[[Hours]] to â„(ð”½(hours)).
+    // 9. Set object.[[Minutes]] to â„(ð”½(minutes)).
+    // 10. Set object.[[Seconds]] to â„(ð”½(seconds)).
+    // 11. Set object.[[Milliseconds]] to â„(ð”½(milliseconds)).
+    // 12. Set object.[[Microseconds]] to â„(ð”½(microseconds)).
+    // 13. Set object.[[Nanoseconds]] to â„(ð”½(nanoseconds)).
     let object = ordinary_create_from_constructor_of(
         vm,
         realm,
@@ -1071,22 +1071,22 @@ pub fn time_duration_from_components(
     microseconds: f64,
     nanoseconds: f64,
 ) -> TimeDuration {
-    // 1. Set minutes to minutes + hours × 60.
+    // 1. Set minutes to minutes + hours Ã— 60.
     let total_minutes = big_integer_from_double(minutes) + big_integer_from_double(hours) * 60;
 
-    // 2. Set seconds to seconds + minutes × 60.
+    // 2. Set seconds to seconds + minutes Ã— 60.
     let total_seconds = big_integer_from_double(seconds) + total_minutes * 60;
 
-    // 3. Set milliseconds to milliseconds + seconds × 1000.
+    // 3. Set milliseconds to milliseconds + seconds Ã— 1000.
     let total_milliseconds = big_integer_from_double(milliseconds) + total_seconds * 1000;
 
-    // 4. Set microseconds to microseconds + milliseconds × 1000.
+    // 4. Set microseconds to microseconds + milliseconds Ã— 1000.
     let total_microseconds = big_integer_from_double(microseconds) + total_milliseconds * 1000;
 
-    // 5. Set nanoseconds to nanoseconds + microseconds × 1000.
+    // 5. Set nanoseconds to nanoseconds + microseconds Ã— 1000.
     let total_nanoseconds = big_integer_from_double(nanoseconds) + total_microseconds * 1000;
 
-    // 6. Assert: abs(nanoseconds) ≤ maxTimeDuration.
+    // 6. Assert: abs(nanoseconds) â‰¤ maxTimeDuration.
     assert!(!magnitude_exceeds_max_time_duration(&total_nanoseconds));
 
     // 7. Return nanoseconds.
@@ -1113,7 +1113,7 @@ pub fn add_24_hour_days_to_time_duration(
     time_duration: &TimeDuration,
     days: f64,
 ) -> ThrowCompletionOr<TimeDuration> {
-    // 1. Let result be d + days × nsPerDay.
+    // 1. Let result be d + days Ã— nsPerDay.
     let result = time_duration + big_integer_from_double(days) * &*NANOSECONDS_PER_DAY;
 
     // 2. If abs(result) > maxTimeDuration, throw a RangeError exception.
@@ -1130,7 +1130,7 @@ pub fn add_time_duration_to_epoch_nanoseconds(
     duration: &TimeDuration,
     epoch_nanoseconds: &SignedBigInteger,
 ) -> SignedBigInteger {
-    // 1. Return epochNs + ℤ(d).
+    // 1. Return epochNs + â„¤(d).
     epoch_nanoseconds + duration
 }
 
@@ -1152,10 +1152,10 @@ pub fn compare_time_duration(one: &TimeDuration, two: &TimeDuration) -> i8 {
 
 // 7.5.26 TimeDurationFromEpochNanosecondsDifference ( one, two ), https://tc39.es/proposal-temporal/#sec-temporal-timedurationfromepochnanosecondsdifference
 pub fn time_duration_from_epoch_nanoseconds_difference(one: &SignedBigInteger, two: &SignedBigInteger) -> TimeDuration {
-    // 1. Let result be ℝ(one) - ℝ(two).
+    // 1. Let result be â„(one) - â„(two).
     let result = one - two;
 
-    // 2. Assert: abs(result) ≤ maxTimeDuration.
+    // 2. Assert: abs(result) â‰¤ maxTimeDuration.
     assert!(!magnitude_exceeds_max_time_duration(&result));
 
     // 3. Return result.
@@ -1250,7 +1250,7 @@ pub fn round_time_duration(
     // 1. Let divisor be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains unit.
     let divisor = temporal_unit_length_in_nanoseconds(unit);
 
-    // 2. Return ? RoundTimeDurationToIncrement(timeDuration, divisor × increment, roundingMode).
+    // 2. Return ? RoundTimeDurationToIncrement(timeDuration, divisor Ã— increment, roundingMode).
     round_time_duration_to_increment(vm, time_duration, &(divisor * increment), rounding_mode)
 }
 
@@ -1259,7 +1259,7 @@ pub fn total_time_duration(time_duration: &TimeDuration, unit: Unit) -> BigFract
     // 1. Let divisor be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains unit.
     let divisor = temporal_unit_length_in_nanoseconds(unit);
 
-    // 2. NOTE: The following step cannot be implemented directly using floating-point arithmetic when 𝔽(timeDuration) is
+    // 2. NOTE: The following step cannot be implemented directly using floating-point arithmetic when ð”½(timeDuration) is
     //    not a safe integer. The division can be implemented in C++ with the __float128 type if the compiler supports it,
     //    or with software emulation such as in the SoftFP library.
 
@@ -1303,14 +1303,14 @@ pub fn compute_nudge_window(
         // b. If additionalShift is false, then
         //     i. Let r1 be years.
         // c. Else,
-        //     i. Let r1 be years + increment × sign.
+        //     i. Let r1 be years + increment Ã— sign.
         let r1 = if additional_shift {
             years + signed_increment
         } else {
             years
         };
 
-        // d. Let r2 be r1 + increment × sign.
+        // d. Let r2 be r1 + increment Ã— sign.
         let r2 = r1 + signed_increment;
 
         // e. Let startDuration be ? CreateDateDurationRecord(r1, 0, 0, 0).
@@ -1328,14 +1328,14 @@ pub fn compute_nudge_window(
         // b. If additionalShift is false, then
         //     i. Let r1 be months.
         // c. Else,
-        //     i. Let r1 be months + increment × sign.
+        //     i. Let r1 be months + increment Ã— sign.
         let r1 = if additional_shift {
             months + signed_increment
         } else {
             months
         };
 
-        // d. Let r2 be r1 + increment × sign.
+        // d. Let r2 be r1 + increment Ã— sign.
         let r2 = r1 + signed_increment;
 
         // e. Let startDuration be ? AdjustDateDurationRecord(duration.[[Date]], 0, 0, r1).
@@ -1365,7 +1365,7 @@ pub fn compute_nudge_window(
         // f. Let r1 be weeks.
         let r1 = weeks;
 
-        // g. Let r2 be weeks + increment × sign.
+        // g. Let r2 be weeks + increment Ã— sign.
         let r2 = weeks + signed_increment;
 
         // h. Let startDuration be ? AdjustDateDurationRecord(duration.[[Date]], 0, r1).
@@ -1386,7 +1386,7 @@ pub fn compute_nudge_window(
         // c. Let r1 be days.
         let r1 = days;
 
-        // d. Let r2 be days + increment × sign.
+        // d. Let r2 be days + increment Ã— sign.
         let r2 = days + signed_increment;
 
         // e. Let startDuration be ? AdjustDateDurationRecord(duration.[[Date]], r1).
@@ -1397,11 +1397,11 @@ pub fn compute_nudge_window(
         (r1, r2, start_date_duration, end_date_duration)
     };
 
-    // 5. Assert: If sign = 1, r1 ≥ 0 and r1 < r2.
+    // 5. Assert: If sign = 1, r1 â‰¥ 0 and r1 < r2.
     if sign == 1 {
         assert!(r1 >= 0.0 && r1 < r2);
     }
-    // 6. Assert: If sign = -1, r1 ≤ 0 and r1 > r2.
+    // 6. Assert: If sign = -1, r1 â‰¤ 0 and r1 > r2.
     else if sign == -1 {
         assert!(r1 <= 0.0 && r1 > r2);
     }
@@ -1518,12 +1518,12 @@ pub fn nudge_to_calendar_unit(
 
     // 5. If sign = 1, then
     if sign == 1 {
-        // a. If startEpochNs ≤ destEpochNs ≤ endEpochNs is false, then
+        // a. If startEpochNs â‰¤ destEpochNs â‰¤ endEpochNs is false, then
         if nudge_window.start_epoch_ns > *dest_epoch_ns || *dest_epoch_ns > nudge_window.end_epoch_ns {
             // i. Set nudgeWindow to ? ComputeNudgeWindow(sign, duration, originEpochNs, isoDateTime, timeZone, calendar, increment, unit, true).
             nudge_window = recompute_nudge_window()?;
 
-            // ii. Assert: nudgeWindow.[[StartEpochNs]] ≤ destEpochNs ≤ nudgeWindow.[[EndEpochNs]].
+            // ii. Assert: nudgeWindow.[[StartEpochNs]] â‰¤ destEpochNs â‰¤ nudgeWindow.[[EndEpochNs]].
             assert!(nudge_window.start_epoch_ns <= *dest_epoch_ns);
             assert!(*dest_epoch_ns <= nudge_window.end_epoch_ns);
 
@@ -1533,12 +1533,12 @@ pub fn nudge_to_calendar_unit(
     }
     // 6. Else,
     else {
-        // a. If endEpochNs ≤ destEpochNs ≤ startEpochNs is false, then
+        // a. If endEpochNs â‰¤ destEpochNs â‰¤ startEpochNs is false, then
         if nudge_window.end_epoch_ns > *dest_epoch_ns || *dest_epoch_ns > nudge_window.start_epoch_ns {
             // i. Set nudgeWindow to ? ComputeNudgeWindow(sign, duration, originEpochNs, isoDateTime, timeZone, calendar, increment, unit, true).
             nudge_window = recompute_nudge_window()?;
 
-            // ii. Assert: nudgeWindow.[[EndEpochNs]] ≤ destEpochNs ≤ nudgeWindow.[[StartEpochNs]].
+            // ii. Assert: nudgeWindow.[[EndEpochNs]] â‰¤ destEpochNs â‰¤ nudgeWindow.[[StartEpochNs]].
             assert!(nudge_window.end_epoch_ns <= *dest_epoch_ns);
             assert!(*dest_epoch_ns <= nudge_window.start_epoch_ns);
 
@@ -1564,7 +1564,7 @@ pub fn nudge_to_calendar_unit(
     // 12. Let endDuration be nudgeWindow.[[EndDuration]].
     let end_duration = nudge_window.end_duration;
 
-    // 13. Assert: startEpochNs ≠ endEpochNs.
+    // 13. Assert: startEpochNs â‰  endEpochNs.
     assert!(start_epoch_ns != end_epoch_ns);
 
     // 14. Let progress be (destEpochNs - startEpochNs) / (endEpochNs - startEpochNs).
@@ -1572,7 +1572,7 @@ pub fn nudge_to_calendar_unit(
     let progress_denominator = &end_epoch_ns - &start_epoch_ns;
     let progress_equals_one = progress_numerator == progress_denominator;
 
-    // 15. Let total be r1 + progress × increment × sign.
+    // 15. Let total be r1 + progress Ã— increment Ã— sign.
     let mut total_numerator = progress_numerator * SignedBigInteger::from(increment);
 
     if sign == -1 {
@@ -1592,7 +1592,7 @@ pub fn nudge_to_calendar_unit(
     //     floating-point result for total. The division can be implemented in C++ with the __float128 type if the
     //     compiler supports it, or with software emulation such as in the SoftFP library.
 
-    // 17. Assert: 0 ≤ progress ≤ 1.
+    // 17. Assert: 0 â‰¤ progress â‰¤ 1.
 
     // 18. If sign < 0, let isNegative be NEGATIVE; else let isNegative be POSITIVE.
     let is_negative = if sign < 0 { Sign::Negative } else { Sign::Positive };
@@ -1607,7 +1607,7 @@ pub fn nudge_to_calendar_unit(
     }
     // 21. Else,
     else {
-        // a. Assert: abs(r1) ≤ abs(total) < abs(r2).
+        // a. Assert: abs(r1) â‰¤ abs(total) < abs(r2).
         assert!(r1.abs() <= total.abs());
         assert!(total.abs() <= r2.abs());
 
@@ -1691,7 +1691,7 @@ pub fn nudge_to_zoned_time(
     // 9. Let unitLength be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains unit.
     let unit_length = temporal_unit_length_in_nanoseconds(unit);
 
-    // 10. Let roundedTimeDuration be ? RoundTimeDurationToIncrement(duration.[[Time]], increment × unitLength, roundingMode).
+    // 10. Let roundedTimeDuration be ? RoundTimeDurationToIncrement(duration.[[Time]], increment Ã— unitLength, roundingMode).
     let unit_length_multiplied_by_increment = unit_length * SignedBigInteger::from(increment);
     let mut rounded_time_duration =
         round_time_duration_to_increment(vm, &duration.time, &unit_length_multiplied_by_increment, rounding_mode)?;
@@ -1699,9 +1699,9 @@ pub fn nudge_to_zoned_time(
     // 11. Let beyondDaySpan be ! AddTimeDuration(roundedTimeDuration, -daySpan).
     let beyond_day_span = add_time_duration(vm, &rounded_time_duration, &-day_span).must();
 
-    // 12. If TimeDurationSign(beyondDaySpan) ≠ -sign, then
+    // 12. If TimeDurationSign(beyondDaySpan) â‰  -sign, then
     let (did_round_beyond_day, day_delta, nudged_epoch_ns) = if time_duration_sign(&beyond_day_span) != -sign {
-        // c. Set roundedTimeDuration to ? RoundTimeDurationToIncrement(beyondDaySpan, increment × unitLength, roundingMode).
+        // c. Set roundedTimeDuration to ? RoundTimeDurationToIncrement(beyondDaySpan, increment Ã— unitLength, roundingMode).
         rounded_time_duration = round_time_duration_to_increment(
             vm,
             &beyond_day_span,
@@ -1767,7 +1767,7 @@ pub fn nudge_to_day_or_time(
     // 2. Let unitLength be the value in the "Length in Nanoseconds" column of the row of Table 21 whose "Value" column contains smallestUnit.
     let unit_length = temporal_unit_length_in_nanoseconds(smallest_unit);
 
-    // 3. Let roundedTime be ? RoundTimeDurationToIncrement(timeDuration, unitLength × increment, roundingMode).
+    // 3. Let roundedTime be ? RoundTimeDurationToIncrement(timeDuration, unitLength Ã— increment, roundingMode).
     let unit_length_multiplied_by_increment = unit_length * SignedBigInteger::from(increment);
     let rounded_time =
         round_time_duration_to_increment(vm, &time_duration, &unit_length_multiplied_by_increment, rounding_mode)?;
@@ -1863,7 +1863,7 @@ pub fn bubble_relative_duration(
     // 5. Let done be false.
     let mut done = false;
 
-    // 6. Repeat, while unitIndex ≥ largestUnitIndex and done is false,
+    // 6. Repeat, while unitIndex â‰¥ largestUnitIndex and done is false,
     while unit_index >= largest_unit_index && !done {
         // a. Let unit be the value in the "Value" column of Table 21 in the row whose ordinal index is unitIndex.
         let unit = Unit::from_index(unit_index as usize);
@@ -1916,7 +1916,7 @@ pub fn bubble_relative_duration(
             // ix. If beyondEnd < 0, let beyondEndSign be -1; else if beyondEnd > 0, let beyondEndSign be 1; else let beyondEndSign be 0.
             let beyond_end_sign = time_duration_sign(&beyond_end);
 
-            // x. If beyondEndSign ≠ -sign, then
+            // x. If beyondEndSign â‰  -sign, then
             if beyond_end_sign != -sign {
                 // 1. Set duration to CombineDateAndTimeDuration(endDuration, 0).
                 duration = combine_date_and_time_duration(end_duration, TimeDuration::zero());
@@ -2085,25 +2085,25 @@ pub fn temporal_duration_to_string(duration: &Duration, precision: Precision) ->
     // 2. Let datePart be the empty String.
     let mut date_part = String::new();
 
-    // 3. If duration.[[Years]] ≠ 0, then
+    // 3. If duration.[[Years]] â‰  0, then
     if duration.years() != 0.0 {
         // a. Set datePart to the string concatenation of abs(duration.[[Years]]) formatted as a decimal number and the
         //    code unit 0x0059 (LATIN CAPITAL LETTER Y).
         date_part.push_str(&format!("{}Y", AkDouble(duration.years().abs())));
     }
-    // 4. If duration.[[Months]] ≠ 0, then
+    // 4. If duration.[[Months]] â‰  0, then
     if duration.months() != 0.0 {
         // a. Set datePart to the string concatenation of datePart, abs(duration.[[Months]]) formatted as a decimal number,
         //    and the code unit 0x004D (LATIN CAPITAL LETTER M).
         date_part.push_str(&format!("{}M", AkDouble(duration.months().abs())));
     }
-    // 5. If duration.[[Weeks]] ≠ 0, then
+    // 5. If duration.[[Weeks]] â‰  0, then
     if duration.weeks() != 0.0 {
         // a. Set datePart to the string concatenation of datePart, abs(duration.[[Weeks]]) formatted as a decimal number,
         //    and the code unit 0x0057 (LATIN CAPITAL LETTER W).
         date_part.push_str(&format!("{}W", AkDouble(duration.weeks().abs())));
     }
-    // 6. If duration.[[Days]] ≠ 0, then
+    // 6. If duration.[[Days]] â‰  0, then
     if duration.days() != 0.0 {
         // a. Set datePart to the string concatenation of datePart, abs(duration.[[Days]]) formatted as a decimal number,
         //    and the code unit 0x0044 (LATIN CAPITAL LETTER D).
@@ -2113,13 +2113,13 @@ pub fn temporal_duration_to_string(duration: &Duration, precision: Precision) ->
     // 7. Let timePart be the empty String.
     let mut time_part = String::new();
 
-    // 8. If duration.[[Hours]] ≠ 0, then
+    // 8. If duration.[[Hours]] â‰  0, then
     if duration.hours() != 0.0 {
         // a. Set timePart to the string concatenation of abs(duration.[[Hours]]) formatted as a decimal number and the
         //    code unit 0x0048 (LATIN CAPITAL LETTER H).
         time_part.push_str(&format!("{}H", AkDouble(duration.hours().abs())));
     }
-    // 9. If duration.[[Minutes]] ≠ 0, then
+    // 9. If duration.[[Minutes]] â‰  0, then
     if duration.minutes() != 0.0 {
         // a. Set timePart to the string concatenation of timePart, abs(duration.[[Minutes]]) formatted as a decimal number,
         //    and the code unit 0x004D (LATIN CAPITAL LETTER M).
@@ -2143,7 +2143,7 @@ pub fn temporal_duration_to_string(duration: &Duration, precision: Precision) ->
         duration.nanoseconds(),
     );
 
-    // 13. If secondsDuration ≠ 0, or zeroMinutesAndHigher is true, or precision is not auto, then
+    // 13. If secondsDuration â‰  0, or zeroMinutesAndHigher is true, or precision is not auto, then
     if !seconds_duration.is_zero() || zero_minutes_and_higher || precision != Precision::Auto {
         let quotient = &seconds_duration / &*NANOSECONDS_PER_SECOND;
         let remainder = &seconds_duration % &*NANOSECONDS_PER_SECOND;

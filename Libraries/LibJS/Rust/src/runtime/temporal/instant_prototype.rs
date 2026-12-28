@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -141,10 +141,10 @@ impl InstantPrototype {
         // 3. Let ns be instant.[[EpochNanoseconds]].
         let nanoseconds = instant.epoch_nanoseconds();
 
-        // 4. Let ms be floor(ℝ(ns) / 10**6).
+        // 4. Let ms be floor(â„(ns) / 10**6).
         let milliseconds = big_floor(nanoseconds.big_integer(), &NANOSECONDS_PER_MILLISECOND);
 
-        // 5. Return 𝔽(ms).
+        // 5. Return ð”½(ms).
         Ok(Value::from_f64(big_int_algorithms::to_double(&milliseconds)))
     }
 
@@ -289,16 +289,16 @@ impl InstantPrototype {
             // a. Let maximum be HoursPerDay.
             Unit::Hour => HOURS_PER_DAY,
             // 12. Else if smallestUnit is minute, then
-            // a. Let maximum be MinutesPerHour × HoursPerDay.
+            // a. Let maximum be MinutesPerHour Ã— HoursPerDay.
             Unit::Minute => MINUTES_PER_HOUR * HOURS_PER_DAY,
             // 13. Else if smallestUnit is second, then
-            // a. Let maximum be SecondsPerMinute × MinutesPerHour × HoursPerDay.
+            // a. Let maximum be SecondsPerMinute Ã— MinutesPerHour Ã— HoursPerDay.
             Unit::Second => SECONDS_PER_MINUTE * MINUTES_PER_HOUR * HOURS_PER_DAY,
             // 14. Else if smallestUnit is millisecond, then
-            // a. Let maximum be ℝ(msPerDay).
+            // a. Let maximum be â„(msPerDay).
             Unit::Millisecond => MS_PER_DAY,
             // 15. Else if smallestUnit is microsecond, then
-            // a. Let maximum be 10**3 × ℝ(msPerDay).
+            // a. Let maximum be 10**3 Ã— â„(msPerDay).
             Unit::Microsecond => 1000.0 * MS_PER_DAY,
             // 16. Else,
             // a. Assert: smallestUnit is nanosecond.
@@ -333,7 +333,7 @@ impl InstantPrototype {
         // 3. Set other to ? ToTemporalInstant(other).
         let other = to_temporal_instant(vm, vm.argument(0))?;
 
-        // 4. If instant.[[EpochNanoseconds]] ≠ other.[[EpochNanoseconds]], return false.
+        // 4. If instant.[[EpochNanoseconds]] â‰  other.[[EpochNanoseconds]], return false.
         // 5. Return true.
         Ok(Value::from_bool(
             instant.epoch_nanoseconds().big_integer() == other.epoch_nanoseconds().big_integer(),

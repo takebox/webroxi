@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -30,7 +30,7 @@
 namespace DevTools {
 
 #if defined(AK_OS_LINUX)
-static constexpr auto PROFILE_NAME = "LadybirdDevTools"sv;
+static constexpr auto PROFILE_NAME = "webroxiDevTools"sv;
 #endif
 
 static constexpr auto PROFILE_PREFS = R"~~~(
@@ -75,7 +75,7 @@ static constexpr auto USER_CHROME_CSS = R"~~~(
 
 static LexicalPath const& profile_directory()
 {
-    static NeverDestroyed<LexicalPath> path = LexicalPath::join(Core::StandardPaths::user_data_directory(), "Ladybird"sv, "DevTools"sv, "firefox-profile"sv);
+    static NeverDestroyed<LexicalPath> path = LexicalPath::join(Core::StandardPaths::user_data_directory(), "webroxi"sv, "DevTools"sv, "firefox-profile"sv);
     return *path;
 }
 
@@ -212,16 +212,16 @@ static ErrorOr<LexicalPath> ensure_confined_firefox_profile(FirefoxInstallation 
             .arguments = arguments,
         }));
         if (TRY(process.wait_for_termination()) != 0)
-            return Error::from_string_literal("Firefox failed to create the Ladybird DevTools profile");
+            return Error::from_string_literal("Firefox failed to create the webroxi DevTools profile");
 
         profile = TRY(find_firefox_profile(*installation.profiles_ini, PROFILE_NAME));
         if (!profile.has_value())
-            return Error::from_string_literal("Firefox did not register the Ladybird DevTools profile");
+            return Error::from_string_literal("Firefox did not register the webroxi DevTools profile");
     }
 
     auto profiles_directory = LexicalPath { installation.profiles_ini->dirname() };
     if (!profile->is_child_of(profiles_directory))
-        return Error::from_string_literal("The Ladybird DevTools profile is outside the Firefox sandbox");
+        return Error::from_string_literal("The webroxi DevTools profile is outside the Firefox sandbox");
 
     return profile.release_value();
 }
@@ -424,7 +424,7 @@ ErrorOr<void> FirefoxClient::ensure_running(u16 port, u64 tab_id)
 
 #if defined(AK_OS_MACOS)
     // Firefox ships as an application bundle, and it has to come up through LaunchServices: exec'd straight from its
-    // binary, its helper processes fail their startup handshakes — and it gives up before it opens a profile at all.
+    // binary, its helper processes fail their startup handshakes â€” and it gives up before it opens a profile at all.
     if (auto bundle = installation->executable.parent().parent().parent(); bundle.basename().ends_with(".app"sv)) {
         m_process_id = TRY(launch_macos_application(bundle.string(), arguments));
         m_process.clear();

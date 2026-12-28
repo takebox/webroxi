@@ -1,4 +1,4 @@
-name: Build and Test
+﻿name: Build and Test
 
 on:
   workflow_call:
@@ -155,7 +155,7 @@ jobs:
           : "${AWS_SECRET_ACCESS_KEY:?Set the VCPKG_R2_SECRET_ACCESS_KEY secret}"
 
           aws --endpoint-url "$R2_ENDPOINT" s3 cp "$VCPKG_ASSET_STAGE/" \
-            s3://ladybird-vcpkg-assets/source-assets/ \
+            s3://webroxi-vcpkg-assets/source-assets/ \
             --recursive --only-show-errors \
             --cache-control 'public, max-age=31536000, immutable'
 
@@ -167,14 +167,14 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           "${{ env.pythonLocation }}/bin/python" Meta/package-macos-test-bundle.py \
-            --build-dir Build --install-dir Install --output ladybird-app-bundle.tar.gz
+            --build-dir Build --install-dir Install --output webroxi-app-bundle.tar.gz
 
       - name: Upload the macOS app bundle
         if: ${{ inputs.os_name == 'macOS' && inputs.build_preset == 'Sanitizer' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ladybird-app-bundle-${{ inputs.os_name }}-${{ inputs.arch }}-${{ inputs.build_preset }}
-          path: ladybird-app-bundle.tar.gz
+          name: webroxi-app-bundle-${{ inputs.os_name }}-${{ inputs.arch }}-${{ inputs.build_preset }}
+          path: webroxi-app-bundle.tar.gz
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
@@ -239,9 +239,9 @@ jobs:
           export UBSAN_OPTIONS="log_path=\"${GITHUB_WORKSPACE}/Build/ubsan.log\""
           Meta/WPT.sh run --test-list Tests/LibWeb/WPT/ci-smoke-tests.txt
         env:
-          BUILD_LADYBIRD: 'false'
-          LADYBIRD_BINARY: ${{ github.workspace }}/Build/bin/ladybird
-          WEBDRIVER_BINARY: ${{ github.workspace }}/Build/bin/ladybird-driver
+          BUILD_WEBROXI: 'false'
+          WEBROXI_BINARY: ${{ github.workspace }}/Build/bin/webroxi
+          WEBDRIVER_BINARY: ${{ github.workspace }}/Build/bin/webroxi-driver
           WPT_PROCESSES: '4'
 
       - name: Test
@@ -262,7 +262,7 @@ jobs:
       # - Sanitizer's ASan-instrumented Qt-on-XCB hits a buffer overflow in libxkbcommon-x11.
       # - All_Debug's ENABLE_ALL_THE_DEBUG_MACROS log volume starves the Qt event loop, so AT-SPI2 registration never
       #   completes within any reasonable wait window.
-      # Release builds hit neither problem — so we run these tests on the Release runner.
+      # Release builds hit neither problem â€” so we run these tests on the Release runner.
       - name: Test - LibWeb AT-SPI2 bridge (Release)
         if: ${{ inputs.os_name == 'Linux' && inputs.build_preset == 'Release' }}
         working-directory: ${{ github.workspace }}

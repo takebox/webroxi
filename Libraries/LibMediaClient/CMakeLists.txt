@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Client.cpp
     RemoteLiveSource.cpp
     RemoteMediaStream.cpp
@@ -14,5 +14,5 @@ set(GENERATED_SOURCES
     ../../Services/MediaServer/MediaServerEndpoint.h
 )
 
-ladybird_lib(LibMediaClient mediaclient)
+webroxi_lib(LibMediaClient mediaclient)
 target_link_libraries(LibMediaClient PRIVATE LibCore LibGfx LibIPC LibMedia)

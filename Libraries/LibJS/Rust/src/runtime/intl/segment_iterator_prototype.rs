@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -90,7 +90,7 @@ impl SegmentIteratorPrototype {
         // 6. Let len be the length of string.
         let length = string_view.length_in_code_units();
 
-        // 7. If startIndex ≥ len, then
+        // 7. If startIndex â‰¥ len, then
         if start_index >= length {
             // a. Return CreateIterResultObject(undefined, true).
             return Ok(Value::from_object(create_iterator_result_object(

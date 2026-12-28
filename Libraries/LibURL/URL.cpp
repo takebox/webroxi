@@ -1,7 +1,7 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, Max Wipfli <mail@maxwipfli.ch>
- * Copyright (c) 2024, Sam Atkins <sam@ladybird.org>
+ * Copyright (c) 2024, Sam Atkins <sam@webroxi.org>
  * Copyright (c) 2023-2026, Shannon Booth <shannon@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -450,9 +450,9 @@ extern "C" bool url_rust_file_scheme_urls_have_tuple_origins()
 // https://url.spec.whatwg.org/#concept-url-origin
 Origin URL::origin() const
 {
-    // The origin of a URL url is the origin returned by running these steps, switching on url’s scheme:
+    // The origin of a URL url is the origin returned by running these steps, switching on urlâ€™s scheme:
     // -> "blob"
-    //     1. If url’s blob URL entry is non-null, then return url’s blob URL entry’s environment’s origin.
+    //     1. If urlâ€™s blob URL entry is non-null, then return urlâ€™s blob URL entryâ€™s environmentâ€™s origin.
     if (scheme() == "blob"sv && blob_url_entry().has_value())
         return blob_url_entry()->environment.origin;
 

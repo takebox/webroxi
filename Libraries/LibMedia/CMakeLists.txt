@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Audio/AudioRingBuffer.cpp
     Audio/WSOLAAlgorithm.cpp
     Audio/WSOLAInternals.cpp
@@ -95,7 +95,7 @@ endif()
 compile_ipc(VideoPresentation/VideoPresentationClient.ipc VideoPresentation/VideoPresentationClientEndpoint.h)
 compile_ipc(VideoPresentation/VideoPresentationServer.ipc VideoPresentation/VideoPresentationServerEndpoint.h)
 
-ladybird_lib(LibMedia media EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibMedia media EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibMedia PRIVATE LibCore LibCrypto LibIPC LibGfx LibThreading LibUnicode)
 target_link_libraries(LibMedia PUBLIC LibAudio LibMediaCodecs)
 
@@ -117,7 +117,7 @@ target_sources(LibMedia PRIVATE
 
 if (LINUX AND NOT ANDROID)
     # LibMediaCodecs loads the bundled FFmpeg, and every call goes through its functions.
-    ladybird_use_bundled_ffmpeg_headers(LibMedia)
+    webroxi_use_bundled_ffmpeg_headers(LibMedia)
 elseif (NOT ANDROID)
     target_link_libraries(LibMedia PRIVATE PkgConfig::AVCODEC PkgConfig::AVUTIL PkgConfig::LIBSWRESAMPLE)
 else()

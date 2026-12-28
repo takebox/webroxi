@@ -1,4 +1,4 @@
-# Style-update capture
+﻿# Style-update capture
 
 `Meta/style-update-capture.py` drives a built headless `WebDriver` over a deterministic
 workload and records, per interval, the style engine's phase clocks, its physical-work
@@ -41,11 +41,11 @@ and they do not depend on how fast the machine is.
 A capture is one JSON document. `runs[]` holds one entry per configuration and repetition;
 each `samples[]` entry is one interval, with:
 
-* `kind` — `setup`, `mutation`, `other` for the flushes between mutations, and the
+* `kind` â€” `setup`, `mutation`, `other` for the flushes between mutations, and the
   `run-total` and `suite-total` summary rows, which overlap the detail rows beneath them.
-* `before` and `after` — the raw ledger snapshots that bracket the interval.
-* `counters` — their difference, per lane, including the physical-work fields.
-* `metrics` — the flattened numbers the comparison reports, keyed `rust.<clock>` and
+* `before` and `after` â€” the raw ledger snapshots that bracket the interval.
+* `counters` â€” their difference, per lane, including the physical-work fields.
+* `metrics` â€” the flattened numbers the comparison reports, keyed `rust.<clock>` and
   `cpp.<clock>`, plus `mutationMicroseconds`, `observationMicroseconds`, `cpuMicroseconds`
   and `rssBytes`.
 
@@ -94,13 +94,13 @@ from another day. Machines drift; a paired capture does not care.
 
 Build the two versions into separate trees, or keep two sets of the built shared libraries
 and swap the one the helper binaries load. Either way the two configurations must differ in
-the code under test and nothing else — same compiler, same flags, same helper binaries.
+the code under test and nothing else â€” same compiler, same flags, same helper binaries.
 
 Point one capture at both:
 
 ```
 Meta/style-update-capture.py capture paired.json --runs 5 \
-    --config before=Build/before/bin/ladybird-driver --config after=Build/after/bin/ladybird-driver
+    --config before=Build/before/bin/webroxi-driver --config after=Build/after/bin/webroxi-driver
 Meta/style-update-capture.py compare paired.json paired.json --a before --b after
 ```
 

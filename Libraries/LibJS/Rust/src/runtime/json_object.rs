@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -355,7 +355,7 @@ pub struct JsonStringifyCache {
 
 impl JsonStringifyCache {
     #[cfg_attr(
-        ladybird_gc_lints,
+        webroxi_gc_lints,
         expect(gc_container_on_stack, reason = "the VM makes its caches before its heap")
     )]
     pub(crate) fn new() -> Self {
@@ -1544,7 +1544,7 @@ impl JSONObject {
 
             // b. If IsCallable(toJSON) is true, then
             if to_json.is_function() {
-                // i. Set value to ? Call(toJSON, value, « key »).
+                // i. Set value to ? Call(toJSON, value, Â« key Â»).
                 let key_string = Value::from_string(PrimitiveString::create(vm, key.to_utf16_string()));
                 value = call(vm, to_json, value, &[key_string])?;
             }
@@ -1552,7 +1552,7 @@ impl JSONObject {
 
         // 3. If state.[[ReplacerFunction]] is not undefined, then
         if let Some(replacer_function) = state.replacer_function {
-            // a. Set value to ? Call(state.[[ReplacerFunction]], holder, « key, value »).
+            // a. Set value to ? Call(state.[[ReplacerFunction]], holder, Â« key, value Â»).
             let key_string = Value::from_string(PrimitiveString::create(vm, key.to_utf16_string()));
             let holder = holder.expect("a replacer function has a holder to see");
             value = call_function_object(vm, replacer_function, Value::from_object(holder), &[key_string, value])?;
@@ -2196,7 +2196,7 @@ impl JSONObject {
             }
         }
 
-        // 6. Return ? Call(reviver, holder, « name, value, context »).
+        // 6. Return ? Call(reviver, holder, Â« name, value, context Â»).
         let name_string = Value::from_string(PrimitiveString::create(vm, name.to_utf16_string()));
         call_function_object(
             vm,
@@ -2248,7 +2248,7 @@ impl JSONObject {
             parse_result.is_string() || parse_result.is_number() || parse_result.is_boolean() || parse_result.is_null()
         );
 
-        // 7. Let internalSlotsList be « [[IsRawJSON]] ».
+        // 7. Let internalSlotsList be Â« [[IsRawJSON]] Â».
         // 8. Let obj be OrdinaryObjectCreate(null, internalSlotsList).
         let object = RawJSONObject::create(vm, realm, None);
 

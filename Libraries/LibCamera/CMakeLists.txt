@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     CaptureStream.cpp
     ClientConnection.cpp
     DeviceInfo.cpp
@@ -17,5 +17,5 @@ compile_ipc(CameraServer.ipc CameraServerEndpoint.h)
 compile_ipc(../../Services/CameraServer/CameraServerControl.ipc ../../Services/CameraServer/CameraServerControlEndpoint.h)
 compile_ipc(../../Services/CameraServer/CameraServerControlClient.ipc ../../Services/CameraServer/CameraServerControlClientEndpoint.h)
 
-ladybird_lib(LibCamera camera)
+webroxi_lib(LibCamera camera)
 target_link_libraries(LibCamera PRIVATE LibCore LibIPC)

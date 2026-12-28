@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1342,7 +1342,7 @@ impl Object {
         }
 
         #[cfg_attr(
-            ladybird_gc_lints,
+            webroxi_gc_lints,
             expect(
                 gc_container_on_stack,
                 reason = "the keys are those of `shape`, which keeps their symbols alive"
@@ -1501,7 +1501,7 @@ impl Object {
             // i. Assert: kind is key+value.
             assert!(kind == PropertyKind::KeyAndValue);
 
-            // ii. Let entry be CreateArrayFromList(« key, value »).
+            // ii. Let entry be CreateArrayFromList(Â« key, value Â»).
             let realm = vm
                 .current_realm()
                 .expect("there is a current realm to create the entry in");
@@ -2070,7 +2070,7 @@ impl Object {
             );
         };
 
-        // d. Perform ? Call(setter, O, « value »).
+        // d. Perform ? Call(setter, O, Â« value Â»).
         call_function_object(vm, setter, Value::from_object(self.as_gc()), &[value])?;
 
         // 6. Return unused.
@@ -3019,7 +3019,7 @@ impl Object {
 
         update_inline_cache_for_property_change(cacheable_metadata, false);
 
-        // 6. Perform ? Call(setter, Receiver, « V »).
+        // 6. Perform ? Call(setter, Receiver, Â« V Â»).
         call_function_object(vm, setter, accessor_this_value(&setter, receiver), &[value])?;
 
         // 7. Return true.
@@ -3834,11 +3834,11 @@ impl Object {
 
         let method_names = if preferred_type == PreferredType::String {
             // 1. If hint is string, then
-            // a. Let methodNames be « "toString", "valueOf" ».
+            // a. Let methodNames be Â« "toString", "valueOf" Â».
             [SpecialPropertyKey::ToString, SpecialPropertyKey::ValueOf]
         } else {
             // 2. Else,
-            // a. Let methodNames be « "valueOf", "toString" ».
+            // a. Let methodNames be Â« "valueOf", "toString" Â».
             [SpecialPropertyKey::ValueOf, SpecialPropertyKey::ToString]
         };
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -150,7 +150,7 @@ impl IteratorConstructor {
         // 3. Let closure be a new Abstract Closure with no parameters that captures iterables and performs the following steps when called:
         let closure = IteratorHelperClosure::Concat { iterables };
 
-        // 4. Let gen be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
+        // 4. Let gen be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
         // 5. Set gen.[[UnderlyingIterators]] to a new empty List.
         let gen_ = IteratorHelper::create(vm, realm, &MarkedVec::new(vm), closure);
 
@@ -180,7 +180,7 @@ impl IteratorConstructor {
             return Ok(Value::from_object(iterator_record.iterator()));
         }
 
-        // 4. Let wrapper be OrdinaryObjectCreate(%WrapForValidIteratorPrototype%, « [[Iterated]] »).
+        // 4. Let wrapper be OrdinaryObjectCreate(%WrapForValidIteratorPrototype%, Â« [[Iterated]] Â»).
         // 5. Set wrapper.[[Iterated]] to iteratorRecord.
         let wrapper = Iterator::create(
             vm,
@@ -245,7 +245,7 @@ impl IteratorConstructor {
             // i. Let iter be Completion(GetIteratorFlattenable(next, REJECT-PRIMITIVES)).
             let iterator = get_iterator_flattenable(vm, next, PrimitiveHandling::RejectPrimitives);
 
-            // ii. Let needClosing be the list-concatenation of « inputIter » and iters.
+            // ii. Let needClosing be the list-concatenation of Â« inputIter Â» and iters.
             // iii. IfAbruptCloseIterators(iter, needClosing).
             let iterator = match iterator {
                 // NB: We don't use TRY_OR_CLOSE_ITERATORS above in order to avoid creating a separate vector for the
@@ -639,7 +639,7 @@ impl ZipIterator {
         // ii. Assert: openIters is not empty.
         assert!(self.open_iterator_count() != 0);
 
-        // iii. For each integer i such that 0 ≤ i < iterCount, in ascending order, do
+        // iii. For each integer i such that 0 â‰¤ i < iterCount, in ascending order, do
         for i in 0..iterator_count {
             let result;
 
@@ -689,7 +689,7 @@ impl ZipIterator {
 
                                 // iii. Else if mode is "strict", then
                                 ZipMode::Strict => {
-                                    // 1. If i ≠ 0, then
+                                    // 1. If i â‰  0, then
                                     if i != 0 {
                                         // i. Return ? IteratorCloseAll(openIters, ThrowCompletion(a newly created TypeError object)).
                                         let error = vm.throw_completion::<Value>(
@@ -700,7 +700,7 @@ impl ZipIterator {
                                         return self.close_all_open_iterators(vm, Completion::from(error));
                                     }
 
-                                    // 2. For each integer k such that 1 ≤ k < iterCount, in ascending order, do
+                                    // 2. For each integer k such that 1 â‰¤ k < iterCount, in ascending order, do
                                     for k in 1..iterator_count {
                                         // i. Assert: iters[k] is not null.
                                         let iterator_k = self.iterators.borrow()[k]
@@ -844,7 +844,7 @@ impl ZipIterator {
                 // a. Let obj be OrdinaryObjectCreate(null).
                 let object = Object::create(vm, realm, None);
 
-                // b. For each integer i such that 0 ≤ i < iterCount, in ascending order, do
+                // b. For each integer i such that 0 â‰¤ i < iterCount, in ascending order, do
                 for i in 0..iterator_count {
                     // i. Perform ! CreateDataPropertyOrThrow(obj, keys[i], results[i]).
                     let result = results.get(i).expect("there is a result per iterator");
@@ -867,7 +867,7 @@ fn iterator_zip(vm: &Vm, realm: Gc<Realm>, zip_iterator: Gc<ZipIterator>) -> Gc<
     //    padding, and finishResults, and performs the following steps when called:
     let closure = IteratorHelperClosure::Zip { zip_iterator };
 
-    // 4. Let gen be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, « [[UnderlyingIterators]] »).
+    // 4. Let gen be CreateIteratorFromClosure(closure, "Iterator Helper", %IteratorHelperPrototype%, Â« [[UnderlyingIterators]] Â»).
     // 5. Set gen.[[UnderlyingIterators]] to openIters.
     // 6. Return gen.
     IteratorHelper::create(vm, realm, &zip_iterator.open_iterators(vm), closure)

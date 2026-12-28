@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (c) 2024-2025, Altomani Gianluca <altomanigianluca@gmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

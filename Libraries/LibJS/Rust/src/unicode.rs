@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 //! The text transformations of LibUnicode, through its C exports, so the runtime maps case and normalizes text with
-//! the same ICU data as the rest of Ladybird.
+//! the same ICU data as the rest of webroxi.
 
 use core::ffi::c_void;
 

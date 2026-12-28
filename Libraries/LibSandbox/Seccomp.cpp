@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -2351,7 +2351,7 @@ void SeccompPolicy::append_allow_socket_options(u32 syscall_number, u32 level, R
     append(SECCOMP_LOAD_SYSCALL_NR);
 }
 
-// NB: This group covers sockets that the process already has. The Browser mints every Ladybird IPC
+// NB: This group covers sockets that the process already has. The Browser mints every webroxi IPC
 //     channel with socketpair() and hands the helper a connected descriptor, so no sandboxed helper
 //     needs to create or connect a socket of its own to talk to us.
 void SeccompPolicy::allow_ipc()

@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
-# Copyright (c) 2021-2026, Sam Atkins <sam@ladybird.org>
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
+# Copyright (c) 2021-2026, Sam Atkins <sam@webroxi.org>
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -99,11 +99,11 @@ def is_animatable_property(properties: dict, property_name: str) -> bool:
 
 def format_numeric_range(type_name: str, min_val: str, max_val: str) -> tuple[str, str]:
     if type_name == "integer":
-        min_str = "AK::NumericLimits<i32>::min()" if min_val == "-∞" else min_val
-        max_str = "AK::NumericLimits<i32>::max()" if max_val == "∞" else max_val
+        min_str = "AK::NumericLimits<i32>::min()" if min_val == "-âˆž" else min_val
+        max_str = "AK::NumericLimits<i32>::max()" if max_val == "âˆž" else max_val
     else:
-        min_str = "AK::NumericLimits<float>::lowest()" if min_val == "-∞" else min_val
-        max_str = "AK::NumericLimits<float>::max()" if max_val == "∞" else max_val
+        min_str = "AK::NumericLimits<float>::lowest()" if min_val == "-âˆž" else min_val
+        max_str = "AK::NumericLimits<float>::max()" if max_val == "âˆž" else max_val
     return min_str, max_str
 
 
@@ -495,7 +495,7 @@ NumericRangesByValueType property_accepted_ranges_by_value_type(PropertyID prope
             type_name = type_parts[0]
             if type_name == "custom-ident":
                 continue
-            # Drop brackets: "[-∞,∞]" -> "-∞,∞"
+            # Drop brackets: "[-âˆž,âˆž]" -> "-âˆž,âˆž"
             type_range = type_parts[1][1:-1]
             limits = type_range.split(",")
             if len(limits) != 2:

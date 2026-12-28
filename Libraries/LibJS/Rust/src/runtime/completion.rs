@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -151,7 +151,7 @@ pub fn r#await(vm: &Vm, value: Value) -> ThrowCompletionOr<Value> {
     });
 
     // 3. Let fulfilledClosure be a new Abstract Closure with parameters (value) that captures asyncContext and performs the following steps when called:
-    // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", « »).
+    // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", Â« Â»).
     let on_fulfilled = NativeFunction::create_anonymous(
         vm,
         awaited_completion,
@@ -178,7 +178,7 @@ pub fn r#await(vm: &Vm, value: Value) -> ThrowCompletionOr<Value> {
     );
 
     // 5. Let rejectedClosure be a new Abstract Closure with parameters (reason) that captures asyncContext and performs the following steps when called:
-    // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+    // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
     let on_rejected = NativeFunction::create_anonymous(
         vm,
         awaited_completion,

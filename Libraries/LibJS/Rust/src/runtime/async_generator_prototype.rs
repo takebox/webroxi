@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -154,7 +154,7 @@ impl AsyncGeneratorPrototype {
             // a. Let iteratorResult be CreateIterResultObject(undefined, true).
             let iterator_result = create_iterator_result_object(vm, realm, Value::UNDEFINED, true);
 
-            // b. Perform ! Call(promiseCapability.[[Resolve]], undefined, « iteratorResult »).
+            // b. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« iteratorResult Â»).
             call_function_object(
                 vm,
                 promise_capability.resolve(),
@@ -278,7 +278,7 @@ impl AsyncGeneratorPrototype {
 
         // 7. If state is completed, then
         if state == AsyncGeneratorState::Completed {
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « exception »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« exception Â»).
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[exception]).must();
 
             // b. Return promiseCapability.[[Promise]].

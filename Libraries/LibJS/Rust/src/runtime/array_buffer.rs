@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1267,10 +1267,10 @@ impl ArrayBuffer {
                 // h. Append Chosen Value Record { [[Event]]: readEvent, [[ChosenValue]]: rawValue } to execution.[[ChosenValues]].
                 // AD-HOC: We don't model the abstract memory model (candidate execution, event list, chosen values). Instead,
                 //         we realize the read directly on the shared block with an atomic load: sequentially consistent for
-                //         SeqCst order (Atomics.load), and relaxed for a typed-array element read — which the memory model
+                //         SeqCst order (Atomics.load), and relaxed for a typed-array element read â€” which the memory model
                 //         requires to be tear-free (NoTear) for integer element types, and which a relaxed atomic provides
                 //         without the UB of a non-atomic read racing another agent's write. A DataView read may be unaligned,
-                //         and the model permits it to tear — so it takes the plain read of the non-shared case.
+                //         and the model permits it to tear â€” so it takes the plain read of the non-shared case.
                 if order == Order::SeqCst || is_typed_array {
                     let ordering = if order == Order::SeqCst {
                         Ordering::SeqCst
@@ -1349,10 +1349,10 @@ impl ArrayBuffer {
             // d. Append WriteSharedMemory { [[Order]]: order, [[NoTear]]: noTear, [[Block]]: block, [[ByteIndex]]: byteIndex, [[ElementSize]]: elementSize, [[Payload]]: rawBytes } to eventsRecord.[[EventList]].
             // AD-HOC: We don't model the abstract memory model (candidate execution, event list). Instead, we realize the
             //         write directly on the shared block with an atomic store: sequentially consistent for SeqCst order
-            //         (Atomics.store), and relaxed for a typed-array element write — which the memory model requires to be
+            //         (Atomics.store), and relaxed for a typed-array element write â€” which the memory model requires to be
             //         tear-free (NoTear) for integer element types, and which a relaxed atomic provides without the UB of a
             //         non-atomic write racing another agent. A DataView write may be unaligned, and the model permits it to
-            //         tear — so it takes the plain write of the non-shared case.
+            //         tear â€” so it takes the plain write of the non-shared case.
             if order == Order::SeqCst || is_typed_array {
                 let ordering = if order == Order::SeqCst {
                     Ordering::SeqCst
@@ -1561,7 +1561,7 @@ fn create_shared_byte_data_block(vm: &Vm, size: usize, capacity: Option<usize>) 
 
     // 2. Let execution be the [[CandidateExecution]] field of the surrounding agent's Agent Record.
     // 3. Let eventsRecord be the Agent Events Record of execution.[[EventsRecords]] whose [[AgentSignifier]] is AgentSignifier().
-    // 4. Let zero be « 0 ».
+    // 4. Let zero be Â« 0 Â».
     // 5. For each index i of db, do
     // a. Append WriteSharedMemory { [[Order]]: init, [[NoTear]]: true, [[Block]]: db, [[ByteIndex]]: i, [[ElementSize]]: 1, [[Payload]]: zero } to eventsRecord.[[EventList]].
     // 6. Return db.
@@ -1579,7 +1579,7 @@ pub fn allocate_array_buffer(
 ) -> ThrowCompletionOr<Gc<ArrayBuffer>> {
     let realm = vm.current_realm().expect("AllocateArrayBuffer runs in a realm");
 
-    // 1. Let slots be « [[ArrayBufferData]], [[ArrayBufferByteLength]], [[ArrayBufferDetachKey]] ».
+    // 1. Let slots be Â« [[ArrayBufferData]], [[ArrayBufferByteLength]], [[ArrayBufferDetachKey]] Â».
 
     // 2. If maxByteLength is present and maxByteLength is not empty, let allocatingResizableBuffer be true; otherwise let allocatingResizableBuffer be false.
 
@@ -1781,7 +1781,7 @@ pub fn allocate_shared_array_buffer(
 ) -> ThrowCompletionOr<Gc<ArrayBuffer>> {
     let realm = vm.current_realm().expect("AllocateSharedArrayBuffer runs in a realm");
 
-    // 1. Let slots be « [[ArrayBufferData]] ».
+    // 1. Let slots be Â« [[ArrayBufferData]] Â».
 
     // 2. If maxByteLength is present and maxByteLength is not empty, let allocatingGrowableBuffer be true; otherwise let allocatingGrowableBuffer be false.
 
@@ -1824,11 +1824,11 @@ pub fn allocate_shared_array_buffer(
 
     // 9. If allocatingGrowableBuffer is true, then
     if let Some(max_byte_length) = max_byte_length {
-        // a. Assert: byteLength ≤ maxByteLength.
+        // a. Assert: byteLength â‰¤ maxByteLength.
         assert!(byte_length <= max_byte_length);
 
         // FIXME: b. Let byteLengthBlock be ? CreateSharedByteDataBlock(8).
-        // FIXME: c. Perform SetValueInBuffer(byteLengthBlock, 0, biguint64, ℤ(byteLength), true, seq-cst).
+        // FIXME: c. Perform SetValueInBuffer(byteLengthBlock, 0, biguint64, â„¤(byteLength), true, seq-cst).
         // FIXME: d. Set obj.[[ArrayBufferByteLengthData]] to byteLengthBlock.
 
         // e. Set obj.[[ArrayBufferMaxByteLength]] to maxByteLength.
@@ -1848,7 +1848,7 @@ pub fn array_buffer_byte_length(array_buffer: &ArrayBuffer, _order: Order) -> us
     // FIXME:     a. Let bufferByteLengthBlock be arrayBuffer.[[ArrayBufferByteLengthData]].
     // FIXME:     b. Let rawLength be GetRawBytesFromSharedBlock(bufferByteLengthBlock, 0, biguint64, true, order).
     // FIXME:     c. Let isLittleEndian be the value of the [[LittleEndian]] field of the surrounding agent's Agent Record.
-    // FIXME:     d. Return ℝ(RawBytesToNumeric(biguint64, rawLength, isLittleEndian)).
+    // FIXME:     d. Return â„(RawBytesToNumeric(biguint64, rawLength, isLittleEndian)).
 
     // 2. Assert: IsDetachedBuffer(arrayBuffer) is false.
     assert!(!array_buffer.is_detached());
@@ -2029,7 +2029,7 @@ fn number_from_element_bits(element_type: ElementType, little_endian_value: u64)
         // 6. If IsUnsignedElementType(type) is true, then
         //     a. Let intValue be the byte elements of rawBytes concatenated and interpreted as a bit string encoding of an unsigned little-endian binary number.
         // 7. Else,
-        //     a. Let intValue be the byte elements of rawBytes concatenated and interpreted as a bit string encoding of a binary little-endian two's complement number of bit length elementSize × 8.
+        //     a. Let intValue be the byte elements of rawBytes concatenated and interpreted as a bit string encoding of a binary little-endian two's complement number of bit length elementSize Ã— 8.
         //
         // 9. Otherwise, return the Number value that corresponds to intValue.
         ElementType::Uint8 | ElementType::Uint8Clamped => f64::from(little_endian_value as u8),

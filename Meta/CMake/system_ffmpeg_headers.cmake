@@ -1,10 +1,10 @@
-# The Vulkan video decoder reaches into FFmpeg's structs, which are laid out differently in each major version. These
-# are the headers of the releases other than the one Ladybird is built against, so that it can do so in a system
+﻿# The Vulkan video decoder reaches into FFmpeg's structs, which are laid out differently in each major version. These
+# are the headers of the releases other than the one webroxi is built against, so that it can do so in a system
 # FFmpeg of any of those versions.
 
 include(${CMAKE_CURRENT_LIST_DIR}/utils.cmake)
 
-set(SYSTEM_FFMPEG_HEADERS_CACHE_PATH "${LADYBIRD_CACHE_DIR}/FFmpegHeaders" CACHE PATH "Download location for FFmpeg release archives")
+set(SYSTEM_FFMPEG_HEADERS_CACHE_PATH "${WEBROXI_CACHE_DIR}/FFmpegHeaders" CACHE PATH "Download location for FFmpeg release archives")
 
 # The libavcodec major version, the release whose headers stand for it, and the SHA-256 of that release's archive.
 set(system_ffmpeg_releases
@@ -15,7 +15,7 @@ set(system_ffmpeg_releases
 )
 
 # pkg-config's answer for the version is cached from the first configuration, so the headers themselves say which
-# version Ladybird is built against.
+# version webroxi is built against.
 find_file(system_ffmpeg_built_against_version_header libavcodec/version_major.h HINTS ${AVCODEC_INCLUDE_DIRS} NO_CACHE REQUIRED)
 file(STRINGS "${system_ffmpeg_built_against_version_header}" system_ffmpeg_built_against_major REGEX "#define LIBAVCODEC_VERSION_MAJOR")
 string(REGEX MATCH "[0-9]+" system_ffmpeg_built_against_major "${system_ffmpeg_built_against_major}")

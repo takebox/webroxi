@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2024, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2024, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
  * Copyright (c) 2022, the SerenityOS developers.
  *
@@ -67,7 +67,7 @@ public:
     void shutdown();
     virtual void die() { }
 
-    // Tells the connection that its peer owns this process — i.e. that the process exists only to serve that peer, and
+    // Tells the connection that its peer owns this process â€” i.e. that the process exists only to serve that peer, and
     // that die() ends it, right away or once its event loop unwinds. Such a process has nothing left to do once that
     // peer has closed the connection. So, the connection then shuts down rather than be used any further: It drops
     // whatever the peer sent before closing, rather than dispatch that to handlers that'd find the connection closed
@@ -77,7 +77,7 @@ public:
     // there: Gecko SetAbortOnError, Blink TerminateSelfOnDisconnect, WebKit
     // setDidCloseOnConnectionWorkQueueCallback/setShouldExitOnSyncMessageSendFailure.
     // NB: Those all exit from their IO thread, which also ends a process whose main thread is stuck in script. This
-    // acts on the connection's own thread only — so it doesn't.
+    // acts on the connection's own thread only â€” so it doesn't.
     void set_peer_owns_this_process(bool value) { m_peer_owns_this_process = value; }
 
     Transport& transport() const { return *m_transport; }

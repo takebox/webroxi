@@ -1,4 +1,4 @@
-import { registerDialogDeepLink } from "./dialog-deep-link.js";
+﻿import { registerDialogDeepLink } from "./dialog-deep-link.js";
 
 const defaultZoomLevel = document.querySelector("#default-zoom-level");
 const enableForceDark = document.querySelector("#enable-force-dark");
@@ -54,7 +54,7 @@ function renderHostSettings() {
         reset.textContent = "Use default";
         reset.setAttribute("aria-label", `Use default for ${host}`);
         reset.addEventListener("click", () => {
-            ladybird.sendMessage("resetHostSetting", { setting: CURRENT_HOST_SETTING, host });
+            webroxi.sendMessage("resetHostSetting", { setting: CURRENT_HOST_SETTING, host });
         });
         row.append(label, savedValue, reset);
         hostSettingsList.appendChild(row);
@@ -83,7 +83,7 @@ document.querySelector("#host-settings-close").addEventListener("click", () => {
 });
 
 hostSettingsResetAll.addEventListener("click", () => {
-    ladybird.sendMessage("resetHostSetting", { setting: CURRENT_HOST_SETTING });
+    webroxi.sendMessage("resetHostSetting", { setting: CURRENT_HOST_SETTING });
 });
 
 const loadSettings = settings => {
@@ -142,12 +142,12 @@ function snapToClosestFactor(value) {
 
 defaultZoomLevel.addEventListener("change", () => {
     CONTENT.defaultZoomLevelFactor = parseFloat(defaultZoomLevel.value);
-    ladybird.sendMessage("setContentSettings", CONTENT);
+    webroxi.sendMessage("setContentSettings", CONTENT);
 });
 
 enableForceDark.addEventListener("change", () => {
     CONTENT.enableForceDark = enableForceDark.checked;
-    ladybird.sendMessage("setContentSettings", CONTENT);
+    webroxi.sendMessage("setContentSettings", CONTENT);
 });
 
 document.addEventListener("WebUIMessage", event => {

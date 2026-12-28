@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
 """Capture live style-update phases; compare matched intervals without adding nested clocks.
@@ -8,8 +8,8 @@
 Uses only Python's standard library and a built headless WebDriver, on Linux
 and macOS alike. Examples:
   Meta/style-update-capture.py capture connected.json --runs 3 --scenario connected
-  Meta/style-update-capture.py capture paired.json --config A=Build/a/bin/ladybird-driver \
-      --config B=Build/b/bin/ladybird-driver --runs 3
+  Meta/style-update-capture.py capture paired.json --config A=Build/a/bin/webroxi-driver \
+      --config B=Build/b/bin/webroxi-driver --runs 3
   Meta/style-update-capture.py compare paired.json paired.json --a A --b B
   Meta/style-update-capture.py capture bench.json --stylebench-url http://localhost:8000/
 
@@ -67,15 +67,15 @@ PHASES = {
 
 
 # Builds from before the processes were renamed are watched and measured too, so that they can be compared with newer ones.
-RENDERER_PROCESSES = ("ladybird-render", "WebContent")
+RENDERER_PROCESSES = ("webroxi-render", "WebContent")
 WATCHED_PROCESSES = (
     "js",
     "test-web",
     "test262-runner",
     *RENDERER_PROCESSES,
-    "ladybird",
-    "ladybird-driver",
-    "Ladybird",
+    "webroxi",
+    "webroxi-driver",
+    "webroxi",
     "WebDriver",
 )
 PS_FORMAT = "pid=,pgid=,rss=,time=,lstart=,comm="
@@ -400,15 +400,15 @@ def cpu_governors():
 
 
 def configuration(executable):
-    # On macOS the executables are in bin/Ladybird.app/Contents/MacOS rather than in bin.
+    # On macOS the executables are in bin/webroxi.app/Contents/MacOS rather than in bin.
     if executable.parent.name == "MacOS" and executable.parents[2].suffix == ".app":
         build = executable.parents[4]
     else:
         build = executable.parent.parent
     paths = [
         executable,
-        executable.parent / "ladybird",
-        executable.parent / "Ladybird",
+        executable.parent / "webroxi",
+        executable.parent / "webroxi",
         *(executable.parent / name for name in RENDERER_PROCESSES),
         *(build / "libexec" / name for name in RENDERER_PROCESSES),
         *web_libraries(build),
@@ -417,7 +417,7 @@ def configuration(executable):
     hashed_files = set()
     for path in paths:
         if path.is_file():
-            # On a case-insensitive file system, ladybird and Ladybird are the same file.
+            # On a case-insensitive file system, webroxi and webroxi are the same file.
             file_id = (path.stat().st_dev, path.stat().st_ino)
             if file_id in hashed_files:
                 continue
@@ -451,9 +451,9 @@ def capture(args):
         raise RuntimeError("Other browser/test processes are running:\n" + "\n".join(stray))
     configs = {}
     if platform.system() == "Darwin":
-        default_webdriver = "Build/release/bin/Ladybird.app/Contents/MacOS/ladybird-driver"
+        default_webdriver = "Build/release/bin/webroxi.app/Contents/MacOS/webroxi-driver"
     else:
-        default_webdriver = "Build/release/bin/ladybird-driver"
+        default_webdriver = "Build/release/bin/webroxi-driver"
     for config in args.config or [f"release={default_webdriver}"]:
         name, path = config.split("=", 1)
         if not name or name in configs or not all(c.isalnum() or c in "-_" for c in name):

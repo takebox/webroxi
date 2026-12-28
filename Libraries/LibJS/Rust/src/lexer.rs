@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1165,7 +1165,7 @@ impl<'a> Lexer<'a> {
                 let tt = parse_two_char_token(ch0, ch1);
                 if tt != TokenType::Invalid {
                     // https://tc39.es/ecma262/#sec-punctuators
-                    // OptionalChainingPunctuator :: `?.` [lookahead ∉ DecimalDigit]
+                    // OptionalChainingPunctuator :: `?.` [lookahead âˆ‰ DecimalDigit]
                     // This prevents `a?.3:b` from being parsed as optional chaining.
                     if !(tt == TokenType::QuestionMarkPeriod
                         && self.position + 1 < self.source_len()

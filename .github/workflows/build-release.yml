@@ -1,4 +1,4 @@
-name: Build Release
+﻿name: Build Release
 
 run-name: Build Release ${{ inputs.version }} from ${{ inputs.ref }}
 
@@ -18,7 +18,7 @@ on:
 
 jobs:
   Source:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     name: Source
     runs-on: blacksmith-2vcpu-ubuntu-2404
 
@@ -40,7 +40,7 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          name="ladybird${RELEASE_VERSION:+-${RELEASE_VERSION}}"
+          name="webroxi${RELEASE_VERSION:+-${RELEASE_VERSION}}"
           git archive --prefix= --add-virtual-file="${name}/REVISION:$(git rev-parse HEAD)" --prefix="${name}/" \
             --output="${name}-source.tar" HEAD
           xz -9 -T0 "${name}-source.tar"
@@ -60,7 +60,7 @@ jobs:
           if-no-files-found: error
 
   Build:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     name: ${{ matrix.system }}, ${{ matrix.arch }}, Distribution, Clang
     needs: Source
     runs-on: ${{ fromJSON(matrix.runner_labels) }}
@@ -97,7 +97,7 @@ jobs:
             os_name: 'Linux'
             arch: 'x86_64'
             runner_labels: '["blacksmith-16vcpu-ubuntu-2404"]'
-            container: &ci_container '{"image":"ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01","options":"--ulimit core=1"}'
+            container: &ci_container '{"image":"ghcr.io/webroxibrowser/webroxi-ci:2026.12.01","options":"--ulimit core=1"}'
             packages: 'DEB'
 
           - system: 'Ubuntu 26.04'
@@ -134,7 +134,7 @@ jobs:
           artifact-ids: ${{ needs.Source.outputs.artifact-id }}
 
       - name: Install xz to unpack the source
-        if: ${{ startsWith(matrix.system, 'Ubuntu') && !contains(matrix.container, 'ladybird-ci') }}
+        if: ${{ startsWith(matrix.system, 'Ubuntu') && !contains(matrix.container, 'webroxi-ci') }}
         run: |
           apt-get update -o APT::Update::Error-Mode=any
           apt-get install -y --no-install-recommends xz-utils
@@ -145,7 +145,7 @@ jobs:
           rm ./*-source.tar.xz
 
       - name: Install the build dependencies
-        if: ${{ matrix.os_name == 'Linux' && !contains(matrix.container, 'ladybird-ci') }}
+        if: ${{ matrix.os_name == 'Linux' && !contains(matrix.container, 'webroxi-ci') }}
         run: ./Meta/Docker/ci/install-build-dependencies.sh
 
       - name: Build
@@ -162,7 +162,7 @@ jobs:
         if: ${{ matrix.archives }}
         working-directory: ${{ github.workspace }}/Build
         run: |
-          cpack -G TXZ -B packages -D CPACK_COMPONENTS_ALL="ladybird_Runtime;ladybird_Symbols" \
+          cpack -G TXZ -B packages -D CPACK_COMPONENTS_ALL="webroxi_Runtime;webroxi_Symbols" \
             -D CPACK_ARCHIVE_COMPRESSION_LEVEL=9 -D CPACK_COMPONENT_INCLUDE_TOPLEVEL_DIRECTORY=ON
 
       - name: Package for ${{ matrix.system }}
@@ -170,9 +170,9 @@ jobs:
         working-directory: ${{ github.workspace }}/Build
         run: |
           cpack -G "${{ matrix.packages }}" -B packages \
-            -D CPACK_COMPONENTS_ALL="ladybird_Runtime;ladybird_SystemIntegration;ladybird_SystemSymbols"
+            -D CPACK_COMPONENTS_ALL="webroxi_Runtime;webroxi_SystemIntegration;webroxi_SystemSymbols"
 
-      # The AppImage is built on Ubuntu 24.04, the oldest system that Ladybird builds for, so that it runs on systems with
+      # The AppImage is built on Ubuntu 24.04, the oldest system that webroxi builds for, so that it runs on systems with
       # the same glibc or newer.
       - name: Package the AppImage
         if: ${{ matrix.appimage && inputs.version != '' }}
@@ -193,7 +193,7 @@ jobs:
         run: |
           cmake --build . --target third_party_sources
           mkdir -p packages
-          mv third-party-sources.tar "packages/ladybird-${RELEASE_VERSION}-${SYSTEM// /-}-${ARCH}-third-party-sources.tar"
+          mv third-party-sources.tar "packages/webroxi-${RELEASE_VERSION}-${SYSTEM// /-}-${ARCH}-third-party-sources.tar"
 
       - name: Attest
         if: ${{ inputs.version != '' }}
@@ -211,8 +211,8 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           path: |
-            Build/packages/ladybird-*.tar.xz
-            !Build/packages/ladybird-symbols-*.tar.xz
+            Build/packages/webroxi-*.tar.xz
+            !Build/packages/webroxi-symbols-*.tar.xz
           archive: false
           if-no-files-found: error
 
@@ -220,7 +220,7 @@ jobs:
         if: ${{ matrix.archives }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird-symbols-*.tar.xz
+          path: Build/packages/webroxi-symbols-*.tar.xz
           archive: false
           if-no-files-found: error
 
@@ -228,7 +228,7 @@ jobs:
         if: ${{ matrix.packages == 'DEB' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird_*.deb
+          path: Build/packages/webroxi_*.deb
           archive: false
           if-no-files-found: error
 
@@ -236,7 +236,7 @@ jobs:
         if: ${{ matrix.packages == 'DEB' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird-dbgsym_*.deb
+          path: Build/packages/webroxi-dbgsym_*.deb
           archive: false
           if-no-files-found: error
 
@@ -245,8 +245,8 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           path: |
-            Build/packages/ladybird-*.rpm
-            !Build/packages/ladybird-debuginfo-*.rpm
+            Build/packages/webroxi-*.rpm
+            !Build/packages/webroxi-debuginfo-*.rpm
           archive: false
           if-no-files-found: error
 
@@ -254,7 +254,7 @@ jobs:
         if: ${{ matrix.packages == 'RPM' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird-debuginfo-*.rpm
+          path: Build/packages/webroxi-debuginfo-*.rpm
           archive: false
           if-no-files-found: error
 
@@ -262,7 +262,7 @@ jobs:
         if: ${{ matrix.appimage && inputs.version != '' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird-*.AppImage
+          path: Build/packages/webroxi-*.AppImage
           archive: false
           if-no-files-found: error
 
@@ -270,7 +270,7 @@ jobs:
         if: ${{ inputs.version != '' }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: Build/packages/ladybird-*-third-party-sources.tar
+          path: Build/packages/webroxi-*-third-party-sources.tar
           archive: false
           if-no-files-found: error
 
@@ -296,7 +296,7 @@ jobs:
           if-no-files-found: ignore
 
   Flatpak:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     name: Flatpak, ${{ matrix.arch }}
     needs: Source
     runs-on: ${{ fromJSON(matrix.runner_labels) }}
@@ -321,9 +321,9 @@ jobs:
       artifact-metadata: write
 
     env:
-      BUNDLE: ladybird-${{ inputs.version && format('{0}-', inputs.version) }}Linux-${{ matrix.arch }}.flatpak
-      DEBUG_BUNDLE: ladybird-${{ inputs.version && format('{0}-', inputs.version) }}Linux-${{ matrix.arch }}-debug.flatpak
-      THIRD_PARTY_SOURCES: ladybird-${{ inputs.version }}-Flatpak-${{ matrix.arch }}-third-party-sources.tar
+      BUNDLE: webroxi-${{ inputs.version && format('{0}-', inputs.version) }}Linux-${{ matrix.arch }}.flatpak
+      DEBUG_BUNDLE: webroxi-${{ inputs.version && format('{0}-', inputs.version) }}Linux-${{ matrix.arch }}-debug.flatpak
+      THIRD_PARTY_SOURCES: webroxi-${{ inputs.version }}-Flatpak-${{ matrix.arch }}-third-party-sources.tar
 
     steps:
       - name: Download the source
@@ -356,11 +356,11 @@ jobs:
           import json
           import os
 
-          path = "Meta/CMake/flatpak/org.ladybird.Ladybird.json"
+          path = "Meta/CMake/flatpak/org.webroxi.webroxi.json"
           with open(path) as file:
               manifest = json.load(file)
-          ladybird = next(module for module in manifest["modules"] if module["name"] == "Ladybird")
-          ladybird["config-opts"].append(f"-DLADYBIRD_VERSION={os.environ['RELEASE_VERSION']}")
+          webroxi = next(module for module in manifest["modules"] if module["name"] == "webroxi")
+          webroxi["config-opts"].append(f"-DWEBROXI_VERSION={os.environ['RELEASE_VERSION']}")
           with open(path, "w") as file:
               json.dump(manifest, file, indent=4)
           SCRIPT
@@ -370,7 +370,7 @@ jobs:
         with:
           bundle: ${{ env.BUNDLE }}
           build-debug-bundle: true
-          manifest-path: Meta/CMake/flatpak/org.ladybird.Ladybird.json
+          manifest-path: Meta/CMake/flatpak/org.webroxi.webroxi.json
           arch: ${{ matrix.arch }}
           cache: false
           upload-artifact: false
@@ -379,7 +379,7 @@ jobs:
       - name: Package the source code of the LGPL libraries
         if: ${{ inputs.version != '' }}
         run: |
-          python3 Meta/generate-licenses.py --flatpak-manifest Meta/CMake/flatpak/org.ladybird.Ladybird.json \
+          python3 Meta/generate-licenses.py --flatpak-manifest Meta/CMake/flatpak/org.webroxi.webroxi.json \
             --third-party-sources "$THIRD_PARTY_SOURCES"
 
       - name: Attest

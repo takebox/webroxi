@@ -1,4 +1,4 @@
-# Copyright (c) 2026-present, the Ladybird developers.
+﻿# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -1907,7 +1907,7 @@ def write_default_to_json(out: TextIO, context: GenerationContext, interface: In
         CallContext::new(vm, realm).with_brand(|cx| {{
             // 4. Let result be OrdinaryObjectCreate(%Object.prototype%).
             let result = create_dictionary_object(cx);
-            // 5. For each key → value of map:
+            // 5. For each key â†’ value of map:
 {values.getvalue()}            // 6. Return result.
             Ok(Value::from_object(result))
         }})

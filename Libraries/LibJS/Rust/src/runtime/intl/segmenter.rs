@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -108,13 +108,13 @@ impl Segmenter {
 impl IntlObject for Segmenter {
     // 19.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.segmenter-internal-slots
     fn relevant_extension_keys(&self) -> &'static [&'static str] {
-        // The value of the [[RelevantExtensionKeys]] internal slot is « ».
+        // The value of the [[RelevantExtensionKeys]] internal slot is Â« Â».
         &[]
     }
 
     // 19.2.3 Internal slots, https://tc39.es/ecma402/#sec-intl.segmenter-internal-slots
     fn resolution_option_descriptors<'vm>(&self, _: &'vm Vm) -> Vec<ResolutionOptionDescriptor<'vm>> {
-        // The value of the [[ResolutionOptionDescriptors]] internal slot is « ».
+        // The value of the [[ResolutionOptionDescriptors]] internal slot is Â« Â».
         Vec::new()
     }
 }
@@ -136,10 +136,10 @@ pub fn create_segment_data_object(
     // 1. Let len be the length of string.
     let length = string.length_in_code_units();
 
-    // 2. Assert: startIndex ≥ 0.
+    // 2. Assert: startIndex â‰¥ 0.
     // NOTE: This is always true because the type is size_t.
 
-    // 3. Assert: endIndex ≤ len.
+    // 3. Assert: endIndex â‰¤ len.
     assert!(end_index <= length);
 
     // 4. Assert: startIndex < endIndex.
@@ -156,7 +156,7 @@ pub fn create_segment_data_object(
         .create_data_property_or_throw(vm, &names.segment, Value::from_string(segment))
         .must();
 
-    // 8. Perform ! CreateDataPropertyOrThrow(result, "index", 𝔽(startIndex)).
+    // 8. Perform ! CreateDataPropertyOrThrow(result, "index", ð”½(startIndex)).
     result
         .create_data_property_or_throw(vm, &names.index, Value::from_f64(start_index as f64))
         .must();

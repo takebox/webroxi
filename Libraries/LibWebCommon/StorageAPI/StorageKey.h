@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2024, Andrew Kaster <andrew@ladybird.org>
+﻿/*
+ * Copyright (c) 2024, Andrew Kaster <andrew@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -31,7 +31,7 @@ struct StorageKey {
     friend bool operator==(StorageKey const& a, StorageKey const& b)
     {
         // To determine whether a storage key A equals storage key B, run these steps:
-        // 1. If A’s origin is not same origin with B’s origin, then return false.
+        // 1. If Aâ€™s origin is not same origin with Bâ€™s origin, then return false.
         // 2. Return true.
         return a.origin.is_same_origin(b.origin);
     }

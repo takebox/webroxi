@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -33,20 +33,20 @@
     X(pow)
 
 #define AK_DECLARE_UNARY_MATH_FUNCTION(function) \
-    double ladybird_math_##function(double x);   \
-    float ladybird_math_##function##f(float x);
+    double webroxi_math_##function(double x);   \
+    float webroxi_math_##function##f(float x);
 
 #define AK_DECLARE_BINARY_MATH_FUNCTION(function)        \
-    double ladybird_math_##function(double x, double y); \
-    float ladybird_math_##function##f(float x, float y);
+    double webroxi_math_##function(double x, double y); \
+    float webroxi_math_##function##f(float x, float y);
 
 extern "C" {
 
 AK_ENUMERATE_UNARY_MATH_FUNCTIONS(AK_DECLARE_UNARY_MATH_FUNCTION)
 AK_ENUMERATE_BINARY_MATH_FUNCTIONS(AK_DECLARE_BINARY_MATH_FUNCTION)
 
-void ladybird_math_sincos(double x, double* sin_value, double* cos_value);
-void ladybird_math_sincosf(float x, float* sin_value, float* cos_value);
+void webroxi_math_sincos(double x, double* sin_value, double* cos_value);
+void webroxi_math_sincosf(float x, float* sin_value, float* cos_value);
 }
 
 #undef AK_DECLARE_BINARY_MATH_FUNCTION

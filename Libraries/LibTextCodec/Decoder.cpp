@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2020, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2022, Jelle Raaijmakers <jelle@ladybird.org>
+﻿/*
+ * Copyright (c) 2020, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2022, Jelle Raaijmakers <jelle@webroxi.org>
  * Copyright (c) 2023, Sam Atkins <atkinssj@serenityos.org>
  * Copyright (c) 2024, Simon Wanner <simon@skyrising.xyz>
  *
@@ -184,7 +184,7 @@ ErrorOr<String> decode_to_utf8(ReadonlyBytes input, Decoder fallback_decoder, Er
 {
     auto decoder = decoder_for_decode(fallback_decoder, input);
 
-    // 3. Process a queue with an instance of encoding’s decoder, ioQueue, output, and "replacement".
+    // 3. Process a queue with an instance of encodingâ€™s decoder, ioQueue, output, and "replacement".
     // 4. Return output.
     // NB: XML documents decode with the fatal error mode instead.
     return decoder.to_utf8(input, error_mode);
@@ -205,7 +205,7 @@ ErrorOr<Utf16String> utf8_decode_to_utf16(ReadonlyBytes input)
     if (StringView { input }.starts_with("\xEF\xBB\xBF"sv))
         input = input.slice(3);
 
-    // 3. Process a queue with an instance of UTF-8’s decoder, ioQueue, output, and "replacement".
+    // 3. Process a queue with an instance of UTF-8â€™s decoder, ioQueue, output, and "replacement".
     // 4. Return output.
     return decoder_for("UTF-8"sv)->to_utf16(input);
 }
@@ -244,8 +244,8 @@ ErrorOr<Utf16String> StreamingDecoder::decode(ReadonlyBytes input, Flush flush)
 // https://infra.spec.whatwg.org/#isomorphic-decode
 String isomorphic_decode(StringView input)
 {
-    // To isomorphic decode a byte sequence input, return a string whose code point length is equal to input’s length
-    // and whose code points have the same values as the values of input’s bytes, in the same order.
+    // To isomorphic decode a byte sequence input, return a string whose code point length is equal to inputâ€™s length
+    // and whose code points have the same values as the values of inputâ€™s bytes, in the same order.
     // NB: This is essentially spec-speak for "Decode as ISO-8859-1 / Latin-1".
     StringBuilder builder(input.length());
 
@@ -258,8 +258,8 @@ String isomorphic_decode(StringView input)
 // https://infra.spec.whatwg.org/#isomorphic-decode
 Utf16String isomorphic_decode_to_utf16(StringView input)
 {
-    // To isomorphic decode a byte sequence input, return a string whose code point length is equal to input’s length
-    // and whose code points have the same values as the values of input’s bytes, in the same order.
+    // To isomorphic decode a byte sequence input, return a string whose code point length is equal to inputâ€™s length
+    // and whose code points have the same values as the values of inputâ€™s bytes, in the same order.
     // NB: This is essentially spec-speak for "Decode as ISO-8859-1 / Latin-1".
     Utf16StringBuilder builder(input.length());
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -143,7 +143,7 @@ impl BoundFunction {
             ),
         };
 
-        // 2. Let internalSlotsList be the list-concatenation of « [[Prototype]], [[Extensible]] » and the internal slots listed in Table 34.
+        // 2. Let internalSlotsList be the list-concatenation of Â« [[Prototype]], [[Extensible]] Â» and the internal slots listed in Table 34.
         // 3. Let obj be MakeBasicObject(internalSlotsList).
         // 4. Set obj.[[Prototype]] to proto.
         // 5. Set obj.[[Call]] as described in 10.4.1.1.

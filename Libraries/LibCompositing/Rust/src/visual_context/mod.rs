@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -711,7 +711,7 @@ pub fn resolve_sorting_contexts_over_nodes(
 }
 
 unsafe extern "C" {
-    fn ladybird_gfx_process_next_structural_epoch() -> u64;
+    fn webroxi_gfx_process_next_structural_epoch() -> u64;
 }
 
 pub fn allocate_structural_epoch() -> u64 {
@@ -719,7 +719,7 @@ pub fn allocate_structural_epoch() -> u64 {
     // here would let a tree one copy built and a plan the other prepared agree on an epoch they do
     // not share. See `LibGfx/RustProcessState.cpp`.
     // SAFETY: The counter is an atomic on the other side of the boundary.
-    unsafe { ladybird_gfx_process_next_structural_epoch() }
+    unsafe { webroxi_gfx_process_next_structural_epoch() }
 }
 
 pub fn resolve_leaf_to_context_matrices(

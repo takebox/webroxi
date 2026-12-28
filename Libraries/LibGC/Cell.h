@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2020-2024, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2020-2024, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -55,8 +55,8 @@ template<typename T>
 struct IsVisitable;
 
 #if defined(AK_COMPILER_CLANG)
-#    define GC_ALLOW_CELL_DESTRUCTOR [[clang::annotate("ladybird::allow_cell_destructor")]]
-#    define GC_VISITS_THROUGH_FOREIGN_IMPLEMENTATION [[clang::annotate("ladybird::visits_through_foreign_implementation")]]
+#    define GC_ALLOW_CELL_DESTRUCTOR [[clang::annotate("webroxi::allow_cell_destructor")]]
+#    define GC_VISITS_THROUGH_FOREIGN_IMPLEMENTATION [[clang::annotate("webroxi::visits_through_foreign_implementation")]]
 #else
 #    define GC_ALLOW_CELL_DESTRUCTOR
 #    define GC_VISITS_THROUGH_FOREIGN_IMPLEMENTATION

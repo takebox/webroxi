@@ -1,4 +1,4 @@
-FROM ubuntu:26.04
+﻿FROM ubuntu:26.04
 
 ARG GCC_VERSION=16
 ARG LLVM_VERSION=22
@@ -16,8 +16,8 @@ ENV PATH=/opt/cargo/bin:$PATH
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-COPY rust-toolchain.toml /tmp/ladybird/rust-toolchain.toml
-COPY install-build-dependencies.sh /tmp/ladybird/Meta/Docker/ci/install-build-dependencies.sh
+COPY rust-toolchain.toml /tmp/webroxi/rust-toolchain.toml
+COPY install-build-dependencies.sh /tmp/webroxi/Meta/Docker/ci/install-build-dependencies.sh
 
 RUN apt-get update -o APT::Update::Error-Mode=any \
     && apt-get install -y --no-install-recommends \
@@ -29,7 +29,7 @@ RUN apt-get update -o APT::Update::Error-Mode=any \
     && UBUNTU_RELEASE="$(lsb_release -cs)" \
     && curl -fsSL https://apt.kitware.com/keys/kitware-archive-latest.asc | gpg --dearmor -o /usr/share/keyrings/kitware-archive-keyring.gpg \
     && echo "deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ ${UBUNTU_RELEASE} main" > /etc/apt/sources.list.d/kitware.list \
-    && /tmp/ladybird/Meta/Docker/ci/install-build-dependencies.sh \
+    && /tmp/webroxi/Meta/Docker/ci/install-build-dependencies.sh \
     && apt-get install -y --no-install-recommends \
         at-spi2-core \
         ccache \
@@ -62,4 +62,4 @@ RUN apt-get update -o APT::Update::Error-Mode=any \
     && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-${GCC_VERSION} 100 \
     && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-${GCC_VERSION} 100 \
     && npm install -g prettier@3.8.1 \
-    && rm -rf /opt/rustup/downloads /opt/rustup/tmp /opt/cargo/registry /tmp/ladybird /var/lib/apt/lists/*
+    && rm -rf /opt/rustup/downloads /opt/rustup/tmp /opt/cargo/registry /tmp/webroxi /var/lib/apt/lists/*

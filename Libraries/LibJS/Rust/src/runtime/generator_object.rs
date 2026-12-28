@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -154,7 +154,7 @@ impl GeneratorObject {
             realm.intrinsics().generator_prototype()
         } else {
             // 1. Let _generator_ be ? OrdinaryCreateFromConstructor(_functionObject_, *"%GeneratorPrototype%"*,
-            //    « [[GeneratorState]], [[GeneratorContext]], [[GeneratorBrand]] »).
+            //    Â« [[GeneratorState]], [[GeneratorContext]], [[GeneratorBrand]] Â»).
             get_prototype_from_constructor(vm, generating_function.as_function_object(), |intrinsics, _| {
                 intrinsics.generator_prototype()
             })

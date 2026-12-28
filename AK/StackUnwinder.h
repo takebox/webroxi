@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2024, Sönke Holz <sholz8530@gmail.com>
+﻿/*
+ * Copyright (c) 2024, SÃ¶nke Holz <sholz8530@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -73,8 +73,8 @@ private:
 }
 
 // Adding a walker a second time does nothing.
-extern "C" void ladybird_add_stack_frame_walker(AK::StackFrameWalker);
+extern "C" void webroxi_add_stack_frame_walker(AK::StackFrameWalker);
 
 // Marks the frames that are in a call that returns to `return_address` as frames whose frame record leads to a caller on
 // another stack, which may be at any address. Adding an address a second time does nothing.
-extern "C" void ladybird_add_stack_crossing(FlatPtr return_address);
+extern "C" void webroxi_add_stack_crossing(FlatPtr return_address);

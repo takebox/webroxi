@@ -1,10 +1,10 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-//! The content hashes of a painted layer’s tiles, which alone decide whether a tile is rastered again.
+//! The content hashes of a painted layerâ€™s tiles, which alone decide whether a tile is rastered again.
 //!
 //! A tile's content hash covers what it holds: the records of the layer that can show in it, as the geometry of the
 //! layer's raster space places their visual contexts, and the frame state those records read. A chunk is placed once for
@@ -839,7 +839,7 @@ impl LayerBoundToListAndGeometry {
     }
 }
 
-/// What a painted layer’s tiles hold, kept from frame to frame while the layer is bound to one list and one
+/// What a painted layerâ€™s tiles hold, kept from frame to frame while the layer is bound to one list and one
 /// geometry: the tiles keyed so far, binned against the list, the geometry and the layer of the stack they are bound to.
 /// Every tile is keyed again where a value of the frame that some tile of the layer can read changed.
 pub struct LayerTileKeys {

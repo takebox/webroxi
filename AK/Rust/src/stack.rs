@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -35,10 +35,10 @@ pub type StackFrameWalker = unsafe extern "C" fn(
     caller: *mut StackFrame,
 ) -> bool;
 
-#[cfg(ladybird_links_ak)]
+#[cfg(webroxi_links_ak)]
 unsafe extern "C" {
-    fn ladybird_add_stack_frame_walker(walker: StackFrameWalker);
-    fn ladybird_add_stack_crossing(return_address: usize);
+    fn webroxi_add_stack_frame_walker(walker: StackFrameWalker);
+    fn webroxi_add_stack_crossing(return_address: usize);
 }
 
 /// Adds a walker, which a walk of the native stack asks for the caller of a frame. Adding a walker a second time does
@@ -51,11 +51,11 @@ unsafe extern "C" {
 /// included.
 pub unsafe fn add_stack_frame_walker(walker: StackFrameWalker) {
     // SAFETY: Any thread may add a walker, which stays valid for as long as the process runs.
-    #[cfg(ladybird_links_ak)]
+    #[cfg(webroxi_links_ak)]
     unsafe {
-        ladybird_add_stack_frame_walker(walker);
+        webroxi_add_stack_frame_walker(walker);
     }
-    #[cfg(not(ladybird_links_ak))]
+    #[cfg(not(webroxi_links_ak))]
     let _ = walker;
 }
 
@@ -69,11 +69,11 @@ pub unsafe fn add_stack_frame_walker(walker: StackFrameWalker) {
 /// stack, and the code there must stay for as long as the process runs.
 pub unsafe fn add_stack_crossing(return_address: usize) {
     // SAFETY: Any thread may add an address, and the caller keeps the rest of the contract.
-    #[cfg(ladybird_links_ak)]
+    #[cfg(webroxi_links_ak)]
     unsafe {
-        ladybird_add_stack_crossing(return_address);
+        webroxi_add_stack_crossing(return_address);
     }
-    #[cfg(not(ladybird_links_ak))]
+    #[cfg(not(webroxi_links_ak))]
     let _ = return_address;
 }
 

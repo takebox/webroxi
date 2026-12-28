@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -126,11 +126,11 @@ impl DisposableStackPrototype {
 
         // 5. Let closure be a new Abstract Closure with no parameters that captures value and onDispose and performs the following steps when called:
         let closure = |vm: &Vm, &(value, on_dispose): &(Value, Gc<FunctionObject>)| {
-            // a. Return ? Call(onDispose, undefined, « value »).
+            // a. Return ? Call(onDispose, undefined, Â« value Â»).
             call_function_object(vm, on_dispose, Value::UNDEFINED, &[value])
         };
 
-        // 6. Let F be CreateBuiltinFunction(closure, 0, "", « »).
+        // 6. Let F be CreateBuiltinFunction(closure, 0, "", Â« Â»).
         let function = NativeFunction::create(
             vm,
             (value, on_dispose.as_function()),
@@ -243,7 +243,7 @@ impl DisposableStackPrototype {
             );
         }
 
-        // 4. Let newDisposableStack be ? OrdinaryCreateFromConstructor(%DisposableStack%, "%DisposableStack.prototype%", « [[DisposableState]], [[DisposeCapability]] »).
+        // 4. Let newDisposableStack be ? OrdinaryCreateFromConstructor(%DisposableStack%, "%DisposableStack.prototype%", Â« [[DisposableState]], [[DisposeCapability]] Â»).
         // 5. Set newDisposableStack.[[DisposableState]] to pending.
         let new_disposable_stack = ordinary_create_from_constructor_of(
             vm,

@@ -1,10 +1,10 @@
-prefix=${pcfiledir}/../..
+﻿prefix=${pcfiledir}/../..
 includedir=${prefix}/include
 libdir=${prefix}/lib
 
 Name: va
 Description: VA-API headers, and a library that forwards to the system's libva
 Version: @VA_API_VERSION@
-Libs: -L${libdir} -lva-ladybird
+Libs: -L${libdir} -lva-webroxi
 Libs.private: -ldl -lpthread
 Cflags: -I${includedir}

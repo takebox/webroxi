@@ -1,21 +1,21 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
-"""Verify which Ladybird Web APIs can receive a SharedArrayBuffer.
+"""Verify which webroxi Web APIs can receive a SharedArrayBuffer.
 
 This script outputs its results in six sections, numbered [1] through [6].
 
 Sections [1] through [4] of the script's output report the results for checking these claims:
 
-  A. Ladybird's WebIDL bindings generator implements the https://webidl.spec.whatwg.org/#js-arraybuffer buffer-source
+  A. webroxi's WebIDL bindings generator implements the https://webidl.spec.whatwg.org/#js-arraybuffer buffer-source
      conversion steps, which say a SAB must be rejected with a TypeError unless the IDL type is annotated [AllowShared].
   B. So the set of entry points that can ever hand shared memory to an implementation is exactly the set that's
-     annotated with [AllowShared]; everything else throws at the bindings layer — before any implementation code runs.
+     annotated with [AllowShared]; everything else throws at the bindings layer â€” before any implementation code runs.
 
 Rationale: If that holds, auditing "is our glue SharedArrayBuffer-safe?" only has to cover the [AllowShared] entry
-points — not every API taking a BufferSource.
+points â€” not every API taking a BufferSource.
 
 But, ES builtins have no bindings layer, and a Web API can take a buffer with no conversion running at all:
 ReadableStreamDefaultController.enqueue() takes an "any", so an author can enqueue a view onto shared memory, and the
@@ -26,11 +26,11 @@ So, sections [5] and [6] of the script's output report the results for checking 
   C. Only two members of JS::ArrayBuffer hand out a pointer surface at all: data_at(), which points into the bytes, and
      shared_buffer(), which hands over the cross-process mapping for structured clone to transfer. Everything else that
      reads bytes copies them out. So, every place in the engine that could read shared memory while another agent writes
-     it calls one of those two — and those places can be listed.
+     it calls one of those two â€” and those places can be listed.
   D. That claim is only worthwhile if it stays true. So this script verifies that, by classifying every public member
-     of ArrayBuffer against a table — and FAILS if it finds one it doesn't know. A new raw accessor will break the run.
+     of ArrayBuffer against a table â€” and FAILS if it finds one it doesn't know. A new raw accessor will break the run.
 
-Usage:  ./Meta/verify-sab-exposure.py [path-to-ladybird-checkout]
+Usage:  ./Meta/verify-sab-exposure.py [path-to-webroxi-checkout]
 """
 
 import pathlib
@@ -78,7 +78,7 @@ GENERATOR_REL = "Meta/Generators/libweb_bindings/to_idl_value.py"
 def classify_idl_occurrence(line):
     """Is this buffer-source occurrence a parameter, or a return type/attribute?
 
-    Only a parameter converts an incoming JS value — so only a parameter can carry an SAB into an implementation. IDL
+    Only a parameter converts an incoming JS value â€” so only a parameter can carry an SAB into an implementation. IDL
     has a regular-enough shape for a positional heuristic: Anything inside a method signature's parentheses is a
     parameter; anything else is a return type or an attribute.
     """
@@ -95,14 +95,14 @@ def classify_idl_occurrence(line):
 
 
 def fail(message) -> NoReturn:
-    print(f"\n❌ FAILED: {message}", file=sys.stderr)
+    print(f"\nâŒ FAILED: {message}", file=sys.stderr)
     sys.exit(1)
 
 
 def find_generated_bindings(root):
     """Return (directory, cpp_files) for the most-recently generated bindings.
 
-    Reports every candidate, because picking the wrong build directory silently produces a count of zero — which reads
+    Reports every candidate, because picking the wrong build directory silently produces a count of zero â€” which reads
     like "the check does not exist", rather than "you are looking at the wrong place".
     """
     candidates = []
@@ -115,11 +115,11 @@ def find_generated_bindings(root):
     if not candidates:
         fail(
             "no generated bindings found under Build/*/Libraries/LibWeb/Bindings.\n"
-            "            Build the project first (./Meta/ladybird.py build).\n"
+            "            Build the project first (./Meta/webroxi.py build).\n"
             "            NOTE: an old build may hold a Build/*/Lagom/Libraries/LibWeb/Bindings\n"
             "            directory of *Constructor.cpp / *Prototype.cpp files. That's output from\n"
             "            a C++ generator removed in efe144552ce (2026-06-06); ignore it. Grepping\n"
-            "            it finds no rejections at all — which reads like the check doesn't exist.\n"
+            "            it finds no rejections at all â€” which reads like the check doesn't exist.\n"
         )
 
     print("Generated-bindings candidates:")
@@ -135,26 +135,26 @@ def find_generated_bindings(root):
 def check_freshness(root, bindings_mtime):
     generator = root / GENERATOR_REL
     if not generator.exists():
-        fail(f"generator not found at {GENERATOR_REL} — is this a Ladybird checkout?")
+        fail(f"generator not found at {GENERATOR_REL} â€” is this a webroxi checkout?")
     if generator.stat().st_mtime > bindings_mtime:
         fail(
             f"{GENERATOR_REL} is NEWER than the generated bindings.\n"
             "            The bindings are stale; rebuild before trusting this analysis."
         )
-    print(f"✅ Freshness: generated bindings are newer than {GENERATOR_REL}.\n")
+    print(f"âœ… Freshness: generated bindings are newer than {GENERATOR_REL}.\n")
 
 
 # Every public member of JS::ArrayBuffer, and what it does with the bytes. The audit in [5] and [6] rests on this table
-# being complete — so check_arraybuffer_surface() fails on anything not listed here.
+# being complete â€” so check_arraybuffer_surface() fails on anything not listed here.
 ARRAYBUFFER_MEMBERS = {
     # Hands out a live pointer into the bytes. *The* hazard for shared memory: whatever the caller does with that
     # pointer, another agent may be writing underneath it.
     "data_at": "RAW",
-    # Hands out the cross-process mapping itself — which is a pointer surface of its own (AnonymousBuffer exposes
+    # Hands out the cross-process mapping itself â€” which is a pointer surface of its own (AnonymousBuffer exposes
     # data<T>()). Its purpose is transfer, not reading: structured clone passes the descriptor to the other agent so
-    # both reference one [[ArrayBufferData]] — instead of copying the bytes.
+    # both reference one [[ArrayBufferData]] â€” instead of copying the bytes.
     "shared_buffer": "RAW",
-    # Hands out the whole block by const reference — and DataBlock::data_at() is public, so this is a pointer surface
+    # Hands out the whole block by const reference â€” and DataBlock::data_at() is public, so this is a pointer surface
     # too. Structured clone reads it to alias a same-process clone onto the source's storage (the block's handle and
     # owner, not its bytes).
     "data_block": "RAW",
@@ -164,7 +164,7 @@ ARRAYBUFFER_MEMBERS = {
     "copy_data_to": "COPY",
     # Snapshots for shared buffers; hands out a pointer only for unshared ones.
     "with_readonly_bytes": "COPY",
-    # Writes into the buffer. Racy against a concurrent reader by nature — that's what writing to shared memory means —
+    # Writes into the buffer. Racy against a concurrent reader by nature â€” that's what writing to shared memory means â€”
     # so not a read-stability question.
     "overwrite": "WRITE",
     "move_data": "WRITE",
@@ -172,7 +172,7 @@ ARRAYBUFFER_MEMBERS = {
     "get_value": "ELEMENT",
     "set_value": "ELEMENT",
     "get_modify_set_value": "ELEMENT",
-    # Move the whole block in or out. detach_and_take_data_block() detaches first, and an SAB can't be detached — so,
+    # Move the whole block in or out. detach_and_take_data_block() detaches first, and an SAB can't be detached â€” so,
     # it's not a path to shared bytes.
     "detach_and_take_data_block": "BLOCK",
     "set_data_block": "BLOCK",
@@ -203,7 +203,7 @@ ARRAYBUFFER_MEMBERS = {
 }
 
 # Language constructs that can precede the declared name in a signature (a decltype(auto) return type, a cast).
-# Deliberately only real C++ keywords: putting a plausible member name here would silently shrink the audit — which is
+# Deliberately only real C++ keywords: putting a plausible member name here would silently shrink the audit â€” which is
 # the failure check_arraybuffer_surface() exists to prevent.
 CPP_CONSTRUCTS = {
     "decltype",
@@ -217,9 +217,9 @@ CPP_CONSTRUCTS = {
 }
 
 # What correct handling of the shared case looks like in each element-access primitive. They don't all do it the same
-# way — and requiring one shape of evidence from all three would report correct code as broken: get_value()/set_value()
+# way â€” and requiring one shape of evidence from all three would report correct code as broken: get_value()/set_value()
 # choose between an atomic access and a plain byte copy, so they have to ask whether the buffer is shared.
-# get_modify_set_value() never asks — it always hands the operation a span aliasing the live bytes, and the operation
+# get_modify_set_value() never asks â€” it always hands the operation a span aliasing the live bytes, and the operation
 # itself performs the atomic read-modify-write. What would break it is the opposite mistake: handing over a copy, so an
 # Atomics.* RMW would silently run on private memory.
 ELEMENT_PRIMITIVE_EVIDENCE = {
@@ -242,7 +242,7 @@ ELEMENT_PRIMITIVE_EVIDENCE = {
     },
 }
 
-# The TypedArray wrapper each element-access primitive is reached through. Their names are unambiguous — unlike the
+# The TypedArray wrapper each element-access primitive is reached through. Their names are unambiguous â€” unlike the
 # primitives' own.
 ENTRY_POINT_FOR_PRIMITIVE = {
     "get_value": "get_value_from_buffer",
@@ -257,7 +257,7 @@ def check_arraybuffer_surface(root):
     """Confirm no member beyond the known ones hands out a live pointer.
 
     The output of [5] and [6] enumerates callers of the raw accessors. That's only an audit if the set of raw accessors
-    is itself complete. So, parse the class — and fail on any member this script hasn't been taught about.
+    is itself complete. So, parse the class â€” and fail on any member this script hasn't been taught about.
     """
     header = root / ARRAYBUFFER_HEADER
     if not header.exists():
@@ -266,7 +266,7 @@ def check_arraybuffer_surface(root):
 
     start = next((n for n, line in enumerate(text) if line.startswith("class JS_API ArrayBuffer final")), None)
     if start is None:
-        fail("could not find 'class JS_API ArrayBuffer final' — the class was renamed?")
+        fail("could not find 'class JS_API ArrayBuffer final' â€” the class was renamed?")
     public_body, seen_public = [], False
     for line in text[start:]:
         stripped = line.strip()
@@ -284,7 +284,7 @@ def check_arraybuffer_surface(root):
             public_body.append(line)
 
     # Member declarations: at one indent level inside the class, the declared name is the first identifier followed by
-    # '(' before the body brace. Anything after '{' is an inline body — calls made there aren't members of this class.
+    # '(' before the body brace. Anything after '{' is an inline body â€” calls made there aren't members of this class.
     declared = set()
     for line in public_body:
         if not re.match(r"^    [A-Za-z_~\[]", line):
@@ -309,7 +309,7 @@ def check_arraybuffer_surface(root):
     classified = len(declared)
     print()
     members = ", ".join(n + "()" for n in raw)
-    print(f"✅ Raw-access surface: JS::ArrayBuffer's only pointer-returning member(s): {members}")
+    print(f"âœ… Raw-access surface: JS::ArrayBuffer's only pointer-returning member(s): {members}")
     print(
         f"   (all {classified} public members classified; m_data_block is private, so\n"
         "   DataBlock's own data() isn't reachable from outside the class)\n"
@@ -348,21 +348,21 @@ def audit_raw_byte_access(root, enforcing_stems, allow_shared_stems):
             # chunk from a stream), or it opts in.
             if lib == "LibWeb":
                 if path.stem in allow_shared_stems:
-                    note = "[✅ AllowShared: shared memory reaches here by design]"
+                    note = "[âœ… AllowShared: shared memory reaches here by design]"
                 elif path.stem in enforcing_stems:
-                    note = "[✅ binding rejects SharedArrayBuffer]"
+                    note = "[âœ… binding rejects SharedArrayBuffer]"
                 else:
-                    note = "[⚠️ no rejection emitted for this interface — how does the buffer arrive?]"
+                    note = "[âš ï¸ no rejection emitted for this interface â€” how does the buffer arrive?]"
                     ungated.append((path, n, line))
             else:
-                note = "[ℹ️ no bindings layer]"
+                note = "[â„¹ï¸ no bindings layer]"
             print(f"    {path}:{n}  {note}")
             print(f"      {line[:96]}")
         print()
 
     if ungated:
-        print(f"⚠️ {len(ungated)} LibWeb call site(s) in an interface whose binding emits no rejection.")
-        print("   That's not automatically a bug; the interface *may* take no buffer-source parameter — such")
+        print(f"âš ï¸ {len(ungated)} LibWeb call site(s) in an interface whose binding emits no rejection.")
+        print("   That's not automatically a bug; the interface *may* take no buffer-source parameter â€” such")
         print("   that nothing needed rejecting. But it *does* mean the bindings aren't what keeps shared")
         print("   memory away from this code. So, to confirm where each buffer comes from, check this code:")
         print()
@@ -370,7 +370,7 @@ def audit_raw_byte_access(root, enforcing_stems, allow_shared_stems):
             print(f"       {path}:{n}")
         print()
     else:
-        print("✅ Every LibWeb call site sits in an interface whose binding rejects a")
+        print("âœ… Every LibWeb call site sits in an interface whose binding rejects a")
         print("   SharedArrayBuffer. The LibJS ones have no bindings layer by nature.")
         print()
 
@@ -391,7 +391,7 @@ def audit_element_access(root):
     The previous section covered code that holds a live pointer into the bytes. This one covers a different hazard: The
     element-access primitives read/write in place, and the memory model has rules about how they must do that for shared
     memory (IsNoTearConfiguration, and the atomicity Atomics.* depends on). They don't all satisfy those rules the same
-    way — so a single blanket test would misjudge them. See ELEMENT_PRIMITIVE_EVIDENCE for what each one must show.
+    way â€” so a single blanket test would misjudge them. See ELEMENT_PRIMITIVE_EVIDENCE for what each one must show.
     """
     header = (root / ARRAYBUFFER_HEADER).read_text(encoding="utf-8")
     element_primitives = [n for n, kind in ARRAYBUFFER_MEMBERS.items() if kind == "ELEMENT"]
@@ -421,11 +421,11 @@ def audit_element_access(root):
 
         problem = None
         if evidence["require"] not in body:
-            problem = f"⚠️ {evidence['missing']}"
+            problem = f"âš ï¸ {evidence['missing']}"
         elif evidence.get("forbid") and evidence["forbid"] in body:
-            problem = f"⚠️ {evidence['forbid']} in the body — it would {evidence['if_forbidden']}"
+            problem = f"âš ï¸ {evidence['forbid']} in the body â€” it would {evidence['if_forbidden']}"
 
-        print(f"  {name:<24} {problem if problem else '✅ ' + evidence['how']}")
+        print(f"  {name:<24} {problem if problem else 'âœ… ' + evidence['how']}")
         for line in body.splitlines():
             if re.search(r"FIXME|TODO", line) and "shared" in line.lower():
                 print(f"      {line.strip()[:92]}")
@@ -434,10 +434,10 @@ def audit_element_access(root):
 
     print()
     if unhandled:
-        print(f"⚠️ {len(unhandled)} primitive(s) don't show what correct handling of shared memory")
+        print(f"âš ï¸ {len(unhandled)} primitive(s) don't show what correct handling of shared memory")
         print("  looks like for them. Trace their callers:")
         for name in unhandled:
-            # Search the TypedArray wrapper that fronts each primitive — not the primitive's own name: set_value() and
+            # Search the TypedArray wrapper that fronts each primitive â€” not the primitive's own name: set_value() and
             # friends are common method names, and matching them directly buries the answer in dozens of unrelated
             # LibWeb classes.
             entry_point = ENTRY_POINT_FOR_PRIMITIVE.get(name)
@@ -452,21 +452,21 @@ def audit_element_access(root):
             for caller in sorted(callers):
                 print(f"         {caller}")
     else:
-        print("✅ Every element-access primitive handles shared memory the way its own design requires.")
+        print("âœ… Every element-access primitive handles shared memory the way its own design requires.")
     return unhandled
 
 
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     if not (root / "Meta" / "Generators" / "libweb_bindings").is_dir():
-        fail(f"{root} does not look like a Ladybird checkout.")
+        fail(f"{root} does not look like a webroxi checkout.")
 
     print("=" * 72)
-    print("Which Ladybird Web APIs can receive a SharedArrayBuffer?")
+    print("Which webroxi Web APIs can receive a SharedArrayBuffer?")
     print("=" * 72)
     print(f"Checkout: {root}\n")
-    print("Indicators: ✅ checked and holds        ⚠️ needs attention")
-    print("            ℹ️ nothing here to check    ❌ this run proves nothing")
+    print("Indicators: âœ… checked and holds        âš ï¸ needs attention")
+    print("            â„¹ï¸ nothing here to check    âŒ this run proves nothing")
     print()
 
     bindings_dir, generated, bindings_mtime = find_generated_bindings(root)
@@ -503,9 +503,9 @@ def main():
 
     # --- Section [3]. Cross-check: every IDL using buffer sources is accounted for. ---
     #
-    # Only an *incoming parameter* converts a JS value — so, only a parameter can carry an SAB into an implementation. A
-    # buffer-source used as a return type or a readonly attribute is produced by us — never converted from script — so,
-    # it needs no rejection. Classify each occurrence to prove that — rather than leaving it to the reader.
+    # Only an *incoming parameter* converts a JS value â€” so, only a parameter can carry an SAB into an implementation. A
+    # buffer-source used as a return type or a readonly attribute is produced by us â€” never converted from script â€” so,
+    # it needs no rejection. Classify each occurrence to prove that â€” rather than leaving it to the reader.
     print("\n" + "-" * 72)
     print("[3] Cross-check: IDL declaring buffer-source types, with no rejection")
     print("    emitted and no [AllowShared] opt-in")
@@ -575,13 +575,13 @@ def main():
 
     print()
     if parameter_uses:
-        print(f"⚠️ {len(parameter_uses)} PARAMETER use(s) with no rejection and no opt-in.")
+        print(f"âš ï¸ {len(parameter_uses)} PARAMETER use(s) with no rejection and no opt-in.")
         print("  These would be real gaps: a SharedArrayBuffer could reach the")
         print("  implementation without the bindings rejecting it. Investigate:")
         for idl, line in parameter_uses:
             print(f"       {idl.relative_to(root)}: {line[:80]}")
     else:
-        print("✅ All occurrences are return types or attributes — values we produce,")
+        print("âœ… All occurrences are return types or attributes â€” values we produce,")
         print("   never converted from an incoming JS value. No gaps.")
 
     # --- Section [4]. Negative control. ---
@@ -594,18 +594,18 @@ def main():
         # A control that did not run is not a control that passed. Without it, nothing above is established: a run
         # that cannot show the generator still rejects an un-opted-in API says nothing about the ones it calls gated.
         control_failed = True
-        print(f"⚠️ skipped: {control.relative_to(root)} is not present, so the control did not run.")
+        print(f"âš ï¸ skipped: {control.relative_to(root)} is not present, so the control did not run.")
     else:
         lines = control.read_text(encoding="utf-8").splitlines()
         hit = next((n for n, line in enumerate(lines, 1) if EMITTED_CHECK in line), None)
         if hit is None:
             control_failed = True
-            print(f"❌ {control.relative_to(root)} emits no rejection anywhere.")
+            print(f"âŒ {control.relative_to(root)} emits no rejection anywhere.")
             print("  getRandomValues() takes a BufferSource with no [AllowShared], so the")
             print("  generator should have gated it. Either it has stopped honoring the")
             print("  annotation, or these bindings are stale. Nothing above can be trusted.")
         else:
-            print(f"✅ {control.relative_to(root)}:{hit}")
+            print(f"âœ… {control.relative_to(root)}:{hit}")
             for ctx in lines[max(0, hit - 3) : hit + 1]:
                 print(f"    {ctx.strip()[:104]}")
 
@@ -616,16 +616,16 @@ def main():
     print("CONCLUSION")
     print("=" * 72)
     print(f"{len(enforcing)} of {len(generated)} generated bindings reject a SharedArrayBuffer.")
-    print(f"{len(allow_shared)} IDL file(s) opt in via [AllowShared] — the only Web API")
+    print(f"{len(allow_shared)} IDL file(s) opt in via [AllowShared] â€” the only Web API")
     print("entry points through which shared memory can reach an implementation.")
     print()
     flagged = len(parameter_uses) + len(ungated) + len(unhandled)
     if control_failed:
-        print("❌ The negative control did not pass — so, treat everything above as unverified.")
+        print("âŒ The negative control did not pass â€” so, treat everything above as unverified.")
     elif flagged:
-        print(f"⚠️ {flagged} item(s) above need attention; search this output for ⚠️ (needs-attention) markers.")
+        print(f"âš ï¸ {flagged} item(s) above need attention; search this output for âš ï¸ (needs-attention) markers.")
     else:
-        print("✅ Nothing above needs fixing: every buffer-source parameter is gated, every")
+        print("âœ… Nothing above needs fixing: every buffer-source parameter is gated, every")
         print("  raw-access caller is accounted for, and every element-access primitive")
         print("  handles shared memory the way its own design requires.")
 

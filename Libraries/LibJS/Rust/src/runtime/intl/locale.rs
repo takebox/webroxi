@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -175,7 +175,7 @@ impl Locale {
     /// 15.2.2 Internal slots, https://tc39.es/ecma402/#sec-intl.locale-internal-slots
     pub const fn locale_extension_keys() -> &'static [&'static str] {
         // The value of the [[LocaleExtensionKeys]] internal slot is a List that must include all elements of
-        // « "ca", "co", "fw", "hc", "nu" », must additionally include any element of « "kf", "kn" » that is also an
+        // Â« "ca", "co", "fw", "hc", "nu" Â», must additionally include any element of Â« "kf", "kn" Â» that is also an
         // element of %Intl.Collator%.[[RelevantExtensionKeys]], and must not include any other elements.
         &["ca", "co", "fw", "hc", "kf", "kn", "nu"]
     }
@@ -238,7 +238,7 @@ pub fn calendars_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
 
     // 1. If loc.[[Calendar]] is not undefined, then
     if let Some(calendar) = locale_object.calendar() {
-        // a. Return CreateArrayFromList(« loc.[[Calendar]] »).
+        // a. Return CreateArrayFromList(Â« loc.[[Calendar]] Â»).
         return create_array_from_single_string(vm, realm, calendar);
     }
 
@@ -252,7 +252,7 @@ pub fn calendars_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
     // 7. Let list be a List of unique calendar types in canonical form (6.9), sorted in descending preference of those
     //    in common use for date and time formatting in lookupRegion. The list is empty if no calendar preference data
     //    for lookupRegion is available.
-    // 8. If list is empty, set list to « "gregory" ».
+    // 8. If list is empty, set list to Â« "gregory" Â».
     let list = unicode::available_calendars_of_locale(Utf16View::of_string(&locale_object.locale()));
 
     // 9. Return CreateArrayFromList(list).
@@ -328,11 +328,11 @@ pub fn collations_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
 
     // 1. If loc.[[Collation]] is not undefined, then
     if let Some(collation) = locale_object.collation() {
-        // a. Return CreateArrayFromList(« loc.[[Collation]] »).
+        // a. Return CreateArrayFromList(Â« loc.[[Collation]] Â»).
         return create_array_from_single_string(vm, realm, collation);
     }
 
-    // 2. Let match be LookupMatchingLocaleByPrefix(%Intl.Collator%.[[AvailableLocales]], « loc.[[Locale]] »).
+    // 2. Let match be LookupMatchingLocaleByPrefix(%Intl.Collator%.[[AvailableLocales]], Â« loc.[[Locale]] Â»).
     let matched = lookup_matching_locale_by_prefix(&[locale_object.locale()]);
 
     // 3. If match is not undefined, then
@@ -351,7 +351,7 @@ pub fn collations_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
     }
     // 4. Else,
     else {
-        // a. Let list be « "emoji", "eor" ».
+        // a. Let list be Â« "emoji", "eor" Â».
         vec![Utf16String::from_utf8("emoji"), Utf16String::from_utf8("eor")]
     };
 
@@ -368,13 +368,13 @@ pub fn hour_cycles_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
 
     // 1. If loc.[[HourCycle]] is not undefined, then
     if let Some(hour_cycle) = locale_object.hour_cycle() {
-        // a. Return CreateArrayFromList(« loc.[[HourCycle]] »).
+        // a. Return CreateArrayFromList(Â« loc.[[HourCycle]] Â»).
         return create_array_from_single_string(vm, realm, hour_cycle);
     }
 
     // 2. Let preference be RegionPreference(loc.[[Locale]]).
-    // 3. If preference.[[RegionOverride]] is not undefined, let preferredRegions be « preference.[[RegionOverride]],
-    //    preference.[[Region]] »; else let preferredRegions be « preference.[[Region]] ».
+    // 3. If preference.[[RegionOverride]] is not undefined, let preferredRegions be Â« preference.[[RegionOverride]],
+    //    preference.[[Region]] Â»; else let preferredRegions be Â« preference.[[Region]] Â».
     // 4. Let hourCycles be a new empty List.
     // 5. Let language be GetLocaleLanguage(loc.[[Locale]]).
     // 6. For each String region of preferredRegions, do
@@ -387,7 +387,7 @@ pub fn hour_cycles_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array> {
     //         i. Set hourCycles to a List of unique hour cycle identifiers, which must be lower case Strings indicating
     //            either the 12-hour format ("h11", "h12") or the 24-hour format ("h23", "h24"), sorted in descending
     //            preference of those in common use for date and time formatting in region region.
-    // 7. If hourCycles is empty, set hourCycles to « "h23" ».
+    // 7. If hourCycles is empty, set hourCycles to Â« "h23" Â».
     // NB: ICU applies the "rg" region override and the likely subtags of the locale itself, but it does not look at
     //     the "sd" subdivision. So when the locale has no region subtag, we give it the region of its subdivision.
     let mut locale = locale_object.locale();
@@ -410,11 +410,11 @@ pub fn numbering_systems_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array>
 
     // 1. If loc.[[NumberingSystem]] is not undefined, then
     if let Some(numbering_system) = locale_object.numbering_system() {
-        // a. Return CreateArrayFromList(« loc.[[NumberingSystem]] »).
+        // a. Return CreateArrayFromList(Â« loc.[[NumberingSystem]] Â»).
         return create_array_from_single_string(vm, realm, numbering_system);
     }
 
-    // 2. Let match be LookupMatchingLocaleByPrefix(%Intl.NumberFormat%.[[AvailableLocales]], « loc.[[Locale]] »).
+    // 2. Let match be LookupMatchingLocaleByPrefix(%Intl.NumberFormat%.[[AvailableLocales]], Â« loc.[[Locale]] Â»).
     let matched = lookup_matching_locale_by_prefix(&[locale_object.locale()]);
 
     // 3. If match is not undefined, then
@@ -425,11 +425,11 @@ pub fn numbering_systems_of_locale(vm: &Vm, locale_object: &Locale) -> Gc<Array>
             // c. Let numberingSystems be foundLocaleData.[[nu]].
             let numbering_systems = unicode::available_number_systems_of_locale(Utf16View::of_string(&matched.locale));
 
-            // d. Let list be « numberingSystems[0] ».
+            // d. Let list be Â« numberingSystems[0] Â».
             numbering_systems.into_iter().next()
         })
         // 4. Else,
-        //     a. Let list be « "latn" ».
+        //     a. Let list be Â« "latn" Â».
         .unwrap_or_else(|| Utf16String::from_utf8("latn"));
 
     // 5. Return CreateArrayFromList(list).

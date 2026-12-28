@@ -1,8 +1,8 @@
-/*
- * Copyright (c) 2018-2025, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2025, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2021, sin-ack <sin-ack@protonmail.com>
  * Copyright (c) 2024-2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
- * Copyright (c) 2025, Jelle Raaijmakers <jelle@ladybird.org>
+ * Copyright (c) 2025, Jelle Raaijmakers <jelle@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -18,13 +18,13 @@
 
 // The Unicode lookups that shaping in Rust makes. Declared here so that each definition has a previous declaration.
 extern "C" {
-bool ladybird_gfx_code_point_has_cursive_script_extension(u32);
-bool ladybird_gfx_code_point_is_default_ignorable(u32);
+bool webroxi_gfx_code_point_has_cursive_script_extension(u32);
+bool webroxi_gfx_code_point_is_default_ignorable(u32);
 }
 
 // Whether one of the script extensions of the code point is a cursive script:
 // https://drafts.csswg.org/css-text-3/#cursive-script
-extern "C" bool ladybird_gfx_code_point_has_cursive_script_extension(u32 code_point)
+extern "C" bool webroxi_gfx_code_point_has_cursive_script_extension(u32 code_point)
 {
     static auto const cursive_scripts = [] {
         constexpr Array names { "Arab"sv, "Rohg"sv, "Mand"sv, "Mong"sv, "Nkoo"sv, "Phag"sv, "Syrc"sv };
@@ -36,7 +36,7 @@ extern "C" bool ladybird_gfx_code_point_has_cursive_script_extension(u32 code_po
     return any_of(cursive_scripts, [&](auto script) { return Unicode::code_point_has_script_extension(code_point, script); });
 }
 
-extern "C" bool ladybird_gfx_code_point_is_default_ignorable(u32 code_point)
+extern "C" bool webroxi_gfx_code_point_is_default_ignorable(u32 code_point)
 {
     return Unicode::code_point_has_default_ignorable_code_point_property(code_point);
 }
@@ -45,7 +45,7 @@ extern "C" bool ladybird_gfx_code_point_is_default_ignorable(u32 code_point)
 // namespace of its declaration in RustFFI.h, whose copy of UnicodeTextMappingOutput it takes.
 namespace Gfx::FFI {
 
-extern "C" void ladybird_gfx_apply_case_mapping(u16 const* text, size_t length, u8 mapping, u16 const* locale, size_t locale_length, UnicodeTextMappingOutput output)
+extern "C" void webroxi_gfx_apply_case_mapping(u16 const* text, size_t length, u8 mapping, u16 const* locale, size_t locale_length, UnicodeTextMappingOutput output)
 {
     unicode_apply_case_mapping(text, length, mapping, locale, locale_length, false, { output.context, output.allocate_text, output.append_edit });
 }

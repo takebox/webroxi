@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -380,7 +380,7 @@ impl RegExpObject {
         // 20. Set obj.[[RegExpRecord]] to rer.
         // 21. Set obj.[[RegExpMatcher]] to CompilePattern of parseResult with argument rer.
 
-        // 22. Perform ? Set(obj, "lastIndex", +0𝔽, true).
+        // 22. Perform ? Set(obj, "lastIndex", +0ð”½, true).
         self.base
             .set(vm, &vm.names.lastIndex, Value::from_i32(0), ShouldThrowExceptions::Yes)?;
 
@@ -481,7 +481,7 @@ pub fn regexp_create(vm: &Vm, pattern: Value, flags: Value) -> ThrowCompletionOr
 pub fn regexp_alloc(vm: &Vm, realm: Gc<Realm>, new_target: Gc<FunctionObject>) -> ThrowCompletionOr<Gc<RegExpObject>> {
     let current_realm = vm.current_realm().expect("RegExpAlloc runs in a realm");
 
-    // 1. Let obj be ? OrdinaryCreateFromConstructor(newTarget, "%RegExp.prototype%", « [[OriginalSource]], [[OriginalFlags]], [[RegExpRecord]], [[RegExpMatcher]] »).
+    // 1. Let obj be ? OrdinaryCreateFromConstructor(newTarget, "%RegExp.prototype%", Â« [[OriginalSource]], [[OriginalFlags]], [[RegExpRecord]], [[RegExpMatcher]] Â»).
     let regexp_object = ordinary_create_from_constructor_of(
         vm,
         current_realm,
@@ -493,7 +493,7 @@ pub fn regexp_alloc(vm: &Vm, realm: Gc<Realm>, new_target: Gc<FunctionObject>) -
     // 2. Let thisRealm be the current Realm Record.
     let this_realm = vm.current_realm().expect("RegExpAlloc runs in a realm");
 
-    // 3. Set the value of obj’s [[Realm]] internal slot to thisRealm.
+    // 3. Set the value of objâ€™s [[Realm]] internal slot to thisRealm.
     regexp_object.set_realm(this_realm);
 
     // 4. If SameValue(newTarget, thisRealm.[[Intrinsics]].[[%RegExp%]]) is true, then
@@ -501,12 +501,12 @@ pub fn regexp_alloc(vm: &Vm, realm: Gc<Realm>, new_target: Gc<FunctionObject>) -
         Value::from_object(new_target),
         Value::from_object(this_realm.intrinsics().regexp_constructor(vm)),
     ) {
-        // i. Set the value of obj’s [[LegacyFeaturesEnabled]] internal slot to true.
+        // i. Set the value of objâ€™s [[LegacyFeaturesEnabled]] internal slot to true.
         regexp_object.set_legacy_features_enabled(true);
     }
     // 5. Else,
     else {
-        // i. Set the value of obj’s [[LegacyFeaturesEnabled]] internal slot to false.
+        // i. Set the value of objâ€™s [[LegacyFeaturesEnabled]] internal slot to false.
         regexp_object.set_legacy_features_enabled(false);
     }
 

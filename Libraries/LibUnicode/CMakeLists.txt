@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Bidi.cpp
     Calendar.cpp
     Calendars/AdjustedEraCalendar.cpp
@@ -32,7 +32,7 @@ set(SOURCES
 
 set(GENERATED_SOURCES ${CURRENT_LIB_GENERATED})
 
-ladybird_lib(LibUnicode unicode)
+webroxi_lib(LibUnicode unicode)
 
 target_link_libraries(LibUnicode PRIVATE ICU::i18n ICU::uc ICU::data)
 

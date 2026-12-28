@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -95,7 +95,7 @@ impl CollatorConstructor {
         let locales_value = vm.argument(0);
         let options_value = vm.argument(1);
 
-        // 2. Let internalSlotsList be « [[InitializedCollator]], [[Locale]], [[Usage]], [[Collation]], [[Numeric]], [[CaseFirst]], [[Sensitivity]], [[IgnorePunctuation]], [[BoundCompare]] ».
+        // 2. Let internalSlotsList be Â« [[InitializedCollator]], [[Locale]], [[Usage]], [[Collation]], [[Numeric]], [[CaseFirst]], [[Sensitivity]], [[IgnorePunctuation]], [[BoundCompare]] Â».
         // 3. Let collator be ? OrdinaryCreateFromConstructor(newTarget, "%Intl.Collator.prototype%", internalSlotsList).
         let collator = ordinary_create_from_constructor_of(
             vm,
@@ -114,7 +114,7 @@ impl CollatorConstructor {
         // 6. Set options to ? CoerceOptionsToObject(options).
         let options = coerce_options_to_object(vm, options_value)?;
 
-        // 7. Let usage be ? GetOption(options, "usage", string, « "sort", "search" », "sort").
+        // 7. Let usage be ? GetOption(options, "usage", string, Â« "sort", "search" Â», "sort").
         let usage = get_option(
             vm,
             &options,
@@ -177,7 +177,7 @@ impl CollatorConstructor {
             OptionDefault::Empty
         };
 
-        // 20. Set collator.[[Sensitivity]] to ? GetOption(options, "sensitivity", string, « "base", "accent", "case", "variant" », defaultSensitivity).
+        // 20. Set collator.[[Sensitivity]] to ? GetOption(options, "sensitivity", string, Â« "base", "accent", "case", "variant" Â», defaultSensitivity).
         let sensitivity_value = get_option(
             vm,
             &options,

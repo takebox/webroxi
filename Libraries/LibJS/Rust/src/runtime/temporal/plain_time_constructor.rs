@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -161,7 +161,7 @@ impl PlainTimeConstructor {
         // 2. Set two to ? ToTemporalTime(two).
         let two = to_temporal_time(vm, vm.argument(1), Value::UNDEFINED)?;
 
-        // 3. Return 𝔽(CompareTimeRecord(one.[[Time]], two.[[Time]])).
+        // 3. Return ð”½(CompareTimeRecord(one.[[Time]], two.[[Time]])).
         Ok(Value::from_i32(i32::from(compare_time_record(
             &one.time(),
             &two.time(),

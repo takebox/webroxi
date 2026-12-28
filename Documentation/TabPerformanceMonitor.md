@@ -1,10 +1,10 @@
-<!-- Copyright (c) 2026-present, the Ladybird developers. -->
+﻿<!-- Copyright (c) 2026-present, the webroxi developers. -->
 <!-- SPDX-License-Identifier: BSD-2-Clause -->
 
 # Tab performance monitor
 
 Enable **Show Tab Performance Monitor** in the **Debug** menu, which **Show
-Debug menu** in **Settings → Advanced** turns on, or set
+Debug menu** in **Settings â†’ Advanced** turns on, or set
 `debug.ui.show_tab_performance_monitor` to `true`. It defaults to `false`.
 A row of its own below the page displays the current tab's statistics.
 Each tab retains its own CPU history while monitoring is enabled.
@@ -46,7 +46,7 @@ counter differencing and windowing independently of the UI and OS APIs.
 * **FPS:** Accepted compositor backing-store swaps over the last second,
   including compositor-driven animation. This measures frames delivered to
   the frontend, not hardware display scanout or `requestAnimationFrame` calls.
-  After a second without a frame the value is `FPS —`. FPS uses neutral text.
+  After a second without a frame the value is `FPS â€”`. FPS uses neutral text.
 
 CPU, memory and FPS values use neutral text. Labels use 65% opacity and
 the sparkline uses a subdued stroke. Network download is blue and upload

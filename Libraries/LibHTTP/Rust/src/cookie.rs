@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -695,8 +695,8 @@ mod tests {
         let cookie = parse("=b").unwrap();
         assert_eq!((cookie.name.as_str(), cookie.value.as_str()), ("", "b"));
 
-        let cookie = parse("é=ü").unwrap();
-        assert_eq!((cookie.name.as_str(), cookie.value.as_str()), ("é", "ü"));
+        let cookie = parse("Ã©=Ã¼").unwrap();
+        assert_eq!((cookie.name.as_str(), cookie.value.as_str()), ("Ã©", "Ã¼"));
 
         assert_eq!(parse("a=b\x01"), None);
         assert_eq!(parse("a=b\n"), None);
@@ -738,7 +738,7 @@ mod tests {
         assert_eq!(domain("a=b; Domain=..example.com"), Some(".example.com".into()));
         assert_eq!(domain("a=b; Domain=."), Some(".".into()));
         assert_eq!(domain("a=b; Domain="), Some(String::new()));
-        assert_eq!(parse("a=b; Domain=exämple.com"), None);
+        assert_eq!(parse("a=b; Domain=exÃ¤mple.com"), None);
     }
 
     #[test]
@@ -970,7 +970,7 @@ mod tests {
         assert_eq!(
             error(CookieToValidate {
                 host_only: false,
-                domain: "exämple.com",
+                domain: "exÃ¤mple.com",
                 ..cookie
             }),
             "Domain must be a string of ASCII characters"

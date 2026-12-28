@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -103,7 +103,7 @@ pub enum Operation {
     },
     /// `dst = op src`.
     Unary { op: UnaryOp, dst: Operand, src: Operand },
-    /// `src = src ± 1`, and for the postfix forms first `old_value =
+    /// `src = src Â± 1`, and for the postfix forms first `old_value =
     /// ToNumeric(src)`.
     Update {
         op: UpdateOp,

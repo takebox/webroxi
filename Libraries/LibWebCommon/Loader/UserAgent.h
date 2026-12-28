@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2024, Tim Flynn <trflynn89@serenityos.org>
  * Copyright (c) 2024, Jamie Mansfield <jmansfield@cadixdev.org>
  *
@@ -62,7 +62,7 @@ namespace Web {
 #    error Unknown OS
 #endif
 
-#define ENGINE_NAME "Ladybird"
+#define ENGINE_NAME "webroxi"
 
 // NB: Some web servers treat us very badly unless we pretend to be one of the major browsers.
 //     This token is appended to the User-Agent string to improve compatibility.

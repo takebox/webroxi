@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2020, Emanuele Torre <torreemanuele6@gmail.com>
  * Copyright (c) 2021, Sam Atkins <atkinssj@serenityos.org>
  *
@@ -62,7 +62,7 @@ public:
     void output_debug_message(LogLevel log_level, StringView output) const;
     void output_debug_message(LogLevel log_level, Utf16View output) const;
 
-    // What a page logs also goes to the terminal Ladybird runs in, so control characters other than a newline or a
+    // What a page logs also goes to the terminal webroxi runs in, so control characters other than a newline or a
     // tab are written as escapes (\x1b): Written as they are, they would take effect there, e.g. clearing the screen.
     static ByteString escape_for_terminal(StringView);
     static ByteString escape_for_terminal(Utf16View);

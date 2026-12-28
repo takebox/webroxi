@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -107,7 +107,7 @@ static void add_style(FcPattern* pattern, u16 weight, u16 width, u8 slope)
 // A family name that no font has. Put after the requested family, it splits the families of a pattern after
 // substitution: the configuration puts the families that it substitutes for the requested family, such as the fonts
 // that an alias stands for, before it, and the families that it adds to every pattern as defaults after it.
-static constexpr char const* end_of_substitutes = "ladybird-end-of-family-substitutes";
+static constexpr char const* end_of_substitutes = "webroxi-end-of-family-substitutes";
 
 static Optional<MatchedFile> matched_file(FcPattern* font)
 {

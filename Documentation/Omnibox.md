@@ -1,6 +1,6 @@
-# Omnibox
+﻿# Omnibox
 
-Ladybird's omnibox combines URL entry, search, history, bookmarks, adaptive learning, and remote
+webroxi's omnibox combines URL entry, search, history, bookmarks, adaptive learning, and remote
 search suggestions. The implementation is used by the UI frontend through `LibWebView`.
 
 The central rule is that ordering, automatic selection, and inline completion are separate

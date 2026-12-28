@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 //! The time zones of LibUnicode (Libraries/LibUnicode/TimeZone.h), through its C exports, so the runtime resolves
-//! time zones and their offsets with the same ICU data as the rest of Ladybird.
+//! time zones and their offsets with the same ICU data as the rest of webroxi.
 
 use core::ffi::c_void;
 use std::sync::OnceLock;

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -385,7 +385,7 @@ impl Value {
         match self.tag() {
             // 1. If argument is a Boolean, return argument.
             nan_box::BOOLEAN_TAG => self.as_bool(),
-            // 2. If argument is any of undefined, null, +0𝔽, -0𝔽, NaN, 0ℤ, or the empty String, return false.
+            // 2. If argument is any of undefined, null, +0ð”½, -0ð”½, NaN, 0â„¤, or the empty String, return false.
             nan_box::UNDEFINED_TAG | nan_box::NULL_TAG => false,
             nan_box::INT32_TAG => self.as_i32() != 0,
             nan_box::STRING_TAG => !self.as_string().is_empty(),
@@ -444,7 +444,7 @@ impl Value {
                     PreferredType::Number => "number",
                 };
 
-                // iv. Let result be ? Call(exoticToPrim, input, « hint »).
+                // iv. Let result be ? Call(exoticToPrim, input, Â« hint Â»).
                 let hint_string = Value::from_string(PrimitiveString::create_from_utf8(vm, hint));
                 let result = call_function_object(vm, exotic_to_primitive, self, &[hint_string])?;
 
@@ -560,9 +560,9 @@ impl Value {
             }
             // 3. If argument is undefined, return NaN.
             nan_box::UNDEFINED_TAG => Ok(Value::from_f64(f64::NAN)),
-            // 4. If argument is either null or false, return +0𝔽.
+            // 4. If argument is either null or false, return +0ð”½.
             nan_box::NULL_TAG => Ok(Value::from_i32(0)),
-            // 5. If argument is true, return 1𝔽.
+            // 5. If argument is true, return 1ð”½.
             nan_box::BOOLEAN_TAG => Ok(Value::from_i32(i32::from(self.as_bool()))),
             // 6. If argument is a String, return StringToNumber(argument).
             nan_box::STRING_TAG => Ok(Value::from_f64(
@@ -681,8 +681,8 @@ impl Value {
         // 1. Let n be ? ToBigInt(argument).
         let bigint = self.to_bigint(vm)?;
 
-        // 2. Let int64bit be ℝ(n) modulo 2^64.
-        // 3. If int64bit ≥ 2^63, return ℤ(int64bit - 2^64); otherwise return ℤ(int64bit).
+        // 2. Let int64bit be â„(n) modulo 2^64.
+        // 3. If int64bit â‰¥ 2^63, return â„¤(int64bit - 2^64); otherwise return â„¤(int64bit).
         Ok(big_int_algorithms::to_u64(bigint.big_integer()) as i64)
     }
 
@@ -691,8 +691,8 @@ impl Value {
         // 1. Let n be ? ToBigInt(argument).
         let bigint = self.to_bigint(vm)?;
 
-        // 2. Let int64bit be ℝ(n) modulo 2^64.
-        // 3. Return ℤ(int64bit).
+        // 2. Let int64bit be â„(n) modulo 2^64.
+        // 3. Return â„¤(int64bit).
         Ok(big_int_algorithms::to_u64(bigint.big_integer()))
     }
 
@@ -825,8 +825,8 @@ impl Value {
         // 1. Let len be ? ToIntegerOrInfinity(argument).
         let len = self.to_integer_or_infinity(vm)?;
 
-        // 2. If len ≤ 0, return +0𝔽.
-        // 3. Return 𝔽(min(len, 2^53 - 1)).
+        // 2. If len â‰¤ 0, return +0ð”½.
+        // 3. Return ð”½(min(len, 2^53 - 1)).
         Ok(value_conversions::to_length(len))
     }
 
@@ -1079,7 +1079,7 @@ fn string_to_bigint(vm: &Vm, string: &PrimitiveString) -> Option<Gc<BigInt>> {
     // 1-5.
     let bigint = value_conversions::string_to_bigint(&code_units)?;
 
-    // 6. Return ℤ(mv).
+    // 6. Return â„¤(mv).
     Some(BigInt::create(vm, bigint))
 }
 
@@ -1298,7 +1298,7 @@ pub fn bitwise_not(vm: &Vm, lhs: Value) -> ThrowCompletionOr<Value> {
     // b. Return BigInt::bitwiseNOT(oldValue).
 
     // 6.1.6.2.2 BigInt::bitwiseNOT ( x ), https://tc39.es/ecma262/#sec-numeric-types-bigint-bitwiseNOT
-    // 1. Return -x - 1ℤ.
+    // 1. Return -x - 1â„¤.
     let result = !old_value.as_bigint().big_integer();
     Ok(create_bigint_value(vm, result))
 }
@@ -1343,12 +1343,12 @@ pub fn unary_minus(vm: &Vm, lhs: Value) -> ThrowCompletionOr<Value> {
     // b. Return BigInt::unaryMinus(oldValue).
 
     // 6.1.6.2.1 BigInt::unaryMinus ( x ), https://tc39.es/ecma262/#sec-numeric-types-bigint-unaryMinus
-    // 1. If x is 0ℤ, return 0ℤ.
+    // 1. If x is 0â„¤, return 0â„¤.
     if old_value.as_bigint().big_integer().is_zero() {
         return Ok(create_bigint_value(vm, SignedBigInteger::zero()));
     }
 
-    // 2. Return the BigInt value that represents the negation of ℝ(x).
+    // 2. Return the BigInt value that represents the negation of â„(x).
     let big_integer_negated = -old_value.as_bigint().big_integer();
     Ok(create_bigint_value(vm, big_integer_negated))
 }
@@ -1377,7 +1377,7 @@ pub fn left_shift(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> {
         // 2. Let rnum be ! ToUint32(y).
         let rhs_u32 = rhs_numeric.to_u32(vm).must();
 
-        // 3. Let shiftCount be ℝ(rnum) modulo 32.
+        // 3. Let shiftCount be â„(rnum) modulo 32.
         let shift_count = rhs_u32 % 32;
 
         // 4. Return the result of left shifting lnum by shiftCount bits. The mathematical value of the result is
@@ -1387,9 +1387,9 @@ pub fn left_shift(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> {
     if both_bigint(lhs_numeric, rhs_numeric) {
         // AD-HOC: Prevent allocating huge amounts of memory.
         // 6.1.6.2.9 BigInt::leftShift ( x, y ), https://tc39.es/ecma262/#sec-numeric-types-bigint-leftShift
-        // 1. If y < 0ℤ, then
-        //    a. Return the BigInt value that represents ℝ(x) / 2^-y, rounding down to the nearest integer, including for negative numbers.
-        // 2. Return the BigInt value that represents ℝ(x) × 2^y.
+        // 1. If y < 0â„¤, then
+        //    a. Return the BigInt value that represents â„(x) / 2^-y, rounding down to the nearest integer, including for negative numbers.
+        // 2. Return the BigInt value that represents â„(x) Ã— 2^y.
         let result = big_int_algorithms::left_shift(
             lhs_numeric.as_bigint().big_integer(),
             rhs_numeric.as_bigint().big_integer(),
@@ -1432,7 +1432,7 @@ pub fn right_shift(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> 
         // 2. Let rnum be ! ToUint32(y).
         let rhs_u32 = rhs_numeric.to_u32(vm).must();
 
-        // 3. Let shiftCount be ℝ(rnum) modulo 32.
+        // 3. Let shiftCount be â„(rnum) modulo 32.
         let shift_count = rhs_u32 % 32;
 
         // 4. Return the result of performing a sign-extending right shift of lnum by shiftCount bits.
@@ -1479,7 +1479,7 @@ pub fn unsigned_right_shift(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionO
         // 2. Let rnum be ! ToUint32(y).
         let rhs_u32 = rhs_numeric.to_u32(vm).must();
 
-        // 3. Let shiftCount be ℝ(rnum) modulo 32.
+        // 3. Let shiftCount be â„(rnum) modulo 32.
         let shift_count = rhs_u32 % 32;
 
         // 4. Return the result of performing a zero-filling right shift of lnum by shiftCount bits.
@@ -1657,11 +1657,11 @@ pub fn div(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> {
     }
     if both_bigint(lhs_numeric, rhs_numeric) {
         // 6.1.6.2.5 BigInt::divide ( x, y ), https://tc39.es/ecma262/#sec-numeric-types-bigint-divide
-        // 1. If y is 0ℤ, throw a RangeError exception.
+        // 1. If y is 0â„¤, throw a RangeError exception.
         if rhs_numeric.as_bigint().big_integer().is_zero() {
             return vm.throw_completion(ErrorKind::RangeError, ErrorType::DivisionByZero, &[]);
         }
-        // 2. Let quotient be ℝ(x) / ℝ(y).
+        // 2. Let quotient be â„(x) / â„(y).
         // 3. Return the BigInt value that represents quotient rounded towards 0 to the next integer value.
         let result = lhs_numeric.as_bigint().big_integer() / rhs_numeric.as_bigint().big_integer();
         return Ok(create_bigint_value(vm, result));
@@ -1712,14 +1712,14 @@ pub fn r#mod(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> {
     }
     if both_bigint(lhs_numeric, rhs_numeric) {
         // 6.1.6.2.6 BigInt::remainder ( n, d ), https://tc39.es/ecma262/#sec-numeric-types-bigint-remainder
-        // 1. If d is 0ℤ, throw a RangeError exception.
+        // 1. If d is 0â„¤, throw a RangeError exception.
         if rhs_numeric.as_bigint().big_integer().is_zero() {
             return vm.throw_completion(ErrorKind::RangeError, ErrorType::DivisionByZero, &[]);
         }
-        // 2. If n is 0ℤ, return 0ℤ.
-        // 3. Let quotient be ℝ(n) / ℝ(d).
+        // 2. If n is 0â„¤, return 0â„¤.
+        // 3. Let quotient be â„(n) / â„(d).
         // 4. Let q be the BigInt whose sign is the sign of quotient and whose magnitude is floor(abs(quotient)).
-        // 5. Return n - (d × q).
+        // 5. Return n - (d Ã— q).
         let result = lhs_numeric.as_bigint().big_integer() % rhs_numeric.as_bigint().big_integer();
         return Ok(create_bigint_value(vm, result));
     }
@@ -1752,10 +1752,10 @@ pub fn exp(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<Value> {
     }
     if both_bigint(lhs_numeric, rhs_numeric) {
         // 6.1.6.2.3 BigInt::exponentiate ( base, exponent ), https://tc39.es/ecma262/#sec-numeric-types-bigint-exponentiate
-        // 1. If exponent < 0ℤ, throw a RangeError exception.
+        // 1. If exponent < 0â„¤, throw a RangeError exception.
         // AD-HOC: Prevent allocating huge amounts of memory.
-        // 2. If base is 0ℤ and exponent is 0ℤ, return 1ℤ.
-        // 3. Return the BigInt value that represents ℝ(base) raised to the power ℝ(exponent).
+        // 2. If base is 0â„¤ and exponent is 0â„¤, return 1â„¤.
+        // 3. Return the BigInt value that represents â„(base) raised to the power â„(exponent).
         let result = big_int_algorithms::exponentiate(
             lhs_numeric.as_bigint().big_integer(),
             rhs_numeric.as_bigint().big_integer(),
@@ -1813,7 +1813,7 @@ pub fn instance_of(vm: &Vm, value: Value, target: Value) -> ThrowCompletionOr<Va
         if is_ordinary_has_instance_builtin(instance_of_handler) {
             return ordinary_has_instance(vm, value, target);
         }
-        // a. Return ToBoolean(? Call(instOfHandler, target, « V »)).
+        // a. Return ToBoolean(? Call(instOfHandler, target, Â« V Â»)).
         return Ok(Value::from_bool(
             call_function_object(vm, instance_of_handler, target, &[value])?.to_boolean(),
         ));
@@ -1915,11 +1915,11 @@ pub fn same_value(lhs: Value, rhs: Value) -> bool {
         if lhs.is_nan() && rhs.is_nan() {
             return true;
         }
-        // 2. If x is +0𝔽 and y is -0𝔽, return false.
+        // 2. If x is +0ð”½ and y is -0ð”½, return false.
         if lhs.is_positive_zero() && rhs.is_negative_zero() {
             return false;
         }
-        // 3. If x is -0𝔽 and y is +0𝔽, return false.
+        // 3. If x is -0ð”½ and y is +0ð”½, return false.
         if lhs.is_negative_zero() && rhs.is_positive_zero() {
             return false;
         }
@@ -1963,7 +1963,7 @@ pub fn same_value_non_number(lhs: Value, rhs: Value) -> bool {
         // a. Return BigInt::equal(x, y).
 
         // 6.1.6.2.13 BigInt::equal ( x, y ), https://tc39.es/ecma262/#sec-numeric-types-bigint-equal
-        // 1. If ℝ(x) = ℝ(y), return true; otherwise return false.
+        // 1. If â„(x) = â„(y), return true; otherwise return false.
         return lhs.as_bigint().big_integer() == rhs.as_bigint().big_integer();
     }
 
@@ -2002,8 +2002,8 @@ pub fn is_strictly_equal(lhs: Value, rhs: Value) -> bool {
             return false;
         }
         // 3. If x is the same Number value as y, return true.
-        // 4. If x is +0𝔽 and y is -0𝔽, return true.
-        // 5. If x is -0𝔽 and y is +0𝔽, return true.
+        // 4. If x is +0ð”½ and y is -0ð”½, return true.
+        // 5. If x is -0ð”½ and y is +0ð”½, return true.
         // 6. Return false.
         return lhs.as_f64() == rhs.as_f64();
     }
@@ -2096,12 +2096,12 @@ pub fn is_loosely_equal(vm: &Vm, lhs: Value, rhs: Value) -> ThrowCompletionOr<bo
 
     // 13. If Type(x) is BigInt and Type(y) is Number, or if Type(x) is Number and Type(y) is BigInt, then
     if (lhs.is_bigint() && rhs.is_number()) || (lhs.is_number() && rhs.is_bigint()) {
-        // a. If x or y are any of NaN, +∞𝔽, or -∞𝔽, return false.
+        // a. If x or y are any of NaN, +âˆžð”½, or -âˆžð”½, return false.
         if lhs.is_nan() || lhs.is_infinity() || rhs.is_nan() || rhs.is_infinity() {
             return Ok(false);
         }
 
-        // b. If ℝ(x) = ℝ(y), return true; otherwise return false.
+        // b. If â„(x) = â„(y), return true; otherwise return false.
         if (lhs.is_number() && !lhs.is_integral_number()) || (rhs.is_number() && !rhs.is_integral_number()) {
             return Ok(false);
         }
@@ -2149,7 +2149,7 @@ pub fn is_less_than(vm: &Vm, lhs: Value, rhs: Value, left_first: bool) -> ThrowC
 
         // a. Let lx be the length of px.
         // b. Let ly be the length of py.
-        // c. For each integer i such that 0 ≤ i < min(lx, ly), in ascending order, do
+        // c. For each integer i such that 0 â‰¤ i < min(lx, ly), in ascending order, do
         //     i. Let cx be the integer that is the numeric value of the code unit at index i within px.
         //     ii. Let cy be the integer that is the numeric value of the code unit at index i within py.
         //     iii. If cx < cy, return true.
@@ -2209,12 +2209,12 @@ pub fn is_less_than(vm: &Vm, lhs: Value, rhs: Value, left_first: bool) -> ThrowC
         return Ok(TriState::Unknown);
     }
 
-    // i. If nx is -∞𝔽 or ny is +∞𝔽, return true.
+    // i. If nx is -âˆžð”½ or ny is +âˆžð”½, return true.
     if x_numeric.is_positive_infinity() || y_numeric.is_negative_infinity() {
         return Ok(TriState::False);
     }
 
-    // j. If nx is +∞𝔽 or ny is -∞𝔽, return false.
+    // j. If nx is +âˆžð”½ or ny is -âˆžð”½, return false.
     if x_numeric.is_negative_infinity() || y_numeric.is_positive_infinity() {
         return Ok(TriState::True);
     }
@@ -2243,7 +2243,7 @@ pub fn is_less_than(vm: &Vm, lhs: Value, rhs: Value, left_first: bool) -> ThrowC
     // g. Assert: nx is a BigInt and ny is a Number, or nx is a Number and ny is a BigInt.
     assert!((x_numeric.is_number() && y_numeric.is_bigint()) || (x_numeric.is_bigint() && y_numeric.is_number()));
 
-    // k. If ℝ(nx) < ℝ(ny), return true; otherwise return false.
+    // k. If â„(nx) < â„(ny), return true; otherwise return false.
     assert!(!x_numeric.is_nan() && !y_numeric.is_nan());
     let x_lower_than_y = if x_numeric.is_number() {
         big_int_algorithms::compare_to_double(y_numeric.as_bigint().big_integer(), x_numeric.as_f64())
@@ -2354,13 +2354,13 @@ pub fn append_number_to_string(builder: &mut impl NumberStringBuilder, value: f6
         return;
     }
 
-    // 2. If x is +0𝔽 or -0𝔽, return "0".
+    // 2. If x is +0ð”½ or -0ð”½, return "0".
     if value == 0.0 {
         builder.append_ascii(b"0");
         return;
     }
 
-    // 4. If x is +∞𝔽, return "Infinity".
+    // 4. If x is +âˆžð”½, return "Infinity".
     if value.is_infinite() {
         builder.append_ascii(if value > 0.0 { b"Infinity" } else { b"-Infinity" });
         return;
@@ -2373,7 +2373,7 @@ pub fn append_number_to_string(builder: &mut impl NumberStringBuilder, value: f6
         return;
     }
 
-    // 5. Let n, k, and s be integers such that k ≥ 1, radix ^ (k - 1) ≤ s < radix ^ k, 𝔽(s × radix ^ (n - k)) is x,
+    // 5. Let n, k, and s be integers such that k â‰¥ 1, radix ^ (k - 1) â‰¤ s < radix ^ k, ð”½(s Ã— radix ^ (n - k)) is x,
     //    and k is as small as possible.
     let ak::DecimalExponentialForm {
         sign: is_negative,
@@ -2385,15 +2385,15 @@ pub fn append_number_to_string(builder: &mut impl NumberStringBuilder, value: f6
     let k = digits.len() as i32;
     let n = exponent + k;
 
-    // 3. If x < -0𝔽, return the string-concatenation of "-" and Number::toString(-x, radix).
+    // 3. If x < -0ð”½, return the string-concatenation of "-" and Number::toString(-x, radix).
     if is_negative {
         builder.append_ascii(b"-");
     }
 
-    // 6. If radix ≠ 10 or n is in the inclusive interval from -5 to 21, then
+    // 6. If radix â‰  10 or n is in the inclusive interval from -5 to 21, then
     if (-5..=21).contains(&n) {
         if n >= k {
-            // a. If n ≥ k, return the k digits of s followed by n - k zeros.
+            // a. If n â‰¥ k, return the k digits of s followed by n - k zeros.
             builder.append_ascii(digits);
             builder.append_repeated_ascii(b'0', (n - k) as usize);
         } else if n > 0 {

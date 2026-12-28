@@ -1,8 +1,8 @@
-{
-    "name": "Ladybird Development",
-    "id": "ladybird",
+﻿{
+    "name": "webroxi Development",
+    "id": "webroxi",
     "version": "2.0.1",
-    "description": "Enable development of Ladybird libraries and applications",
+    "description": "Enable development of webroxi libraries and applications",
     "options": {
         "distro": {
             "type": "string",

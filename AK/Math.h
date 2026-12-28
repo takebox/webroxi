@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021, Leon Albrecht <leon2002.la@gmail.com>.
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -80,9 +80,9 @@ AK_MATH_BINARY_FUNCTION(remainder)
 // NB: These forward to LLVM libc, so that their results are the same on every platform.
 #define AK_MATH_LLVM_LIBC(function, args...)      \
     if constexpr (IsSame<T, float>)               \
-        return ladybird_math_##function##f(args); \
+        return webroxi_math_##function##f(args); \
     else if constexpr (IsSame<T, double>)         \
-        return ladybird_math_##function(args);    \
+        return webroxi_math_##function(args);    \
     else                                          \
         static_assert(DependentFalse<T>, "LLVM libc has no " #function " for this floating point type");
 
@@ -145,9 +145,9 @@ template<FloatingPoint T>
 void sincos(T angle, T& sin_value, T& cos_value)
 {
     if constexpr (IsSame<T, float>)
-        ladybird_math_sincosf(angle, &sin_value, &cos_value);
+        webroxi_math_sincosf(angle, &sin_value, &cos_value);
     else if constexpr (IsSame<T, double>)
-        ladybird_math_sincos(angle, &sin_value, &cos_value);
+        webroxi_math_sincos(angle, &sin_value, &cos_value);
     else
         static_assert(DependentFalse<T>, "LLVM libc has no sincos for this floating point type");
 }

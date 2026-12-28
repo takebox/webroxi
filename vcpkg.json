@@ -1,4 +1,4 @@
-{
+﻿{
   "builtin-baseline": "944dee83774536dd280cf459f41989584b9ef86a",
   "dependencies": [
     {
@@ -49,7 +49,7 @@
         "opus",
         "vpx",
         "zlib",
-        "ladybird-components",
+        "webroxi-components",
         {
           "name": "vaapi",
           "platform": "linux"
@@ -360,7 +360,7 @@
     {
       "name": "freetype",
       "version": "2.13.3#0",
-      "$comment": "freetype is not updated yet to avoid major font rendering differences. See: https://github.com/LadybirdBrowser/ladybird/pull/10165#issuecomment-4747336594"
+      "$comment": "freetype is not updated yet to avoid major font rendering differences. See: https://github.com/webroxiBrowser/webroxi/pull/10165#issuecomment-4747336594"
     },
     {
       "name": "glslang",
@@ -370,7 +370,7 @@
     {
       "name": "harfbuzz",
       "version": "10.2.0#0",
-      "$comment": "harfbuzz is not updated to avoid conflicts with Qt. See: https://github.com/LadybirdBrowser/ladybird/pull/5273"
+      "$comment": "harfbuzz is not updated to avoid conflicts with Qt. See: https://github.com/webroxiBrowser/webroxi/pull/5273"
     },
     {
       "name": "icu",

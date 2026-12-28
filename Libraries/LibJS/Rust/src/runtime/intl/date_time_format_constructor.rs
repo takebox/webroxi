@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -234,7 +234,7 @@ pub fn create_date_time_format(
     let realm = vm.current_realm().expect("CreateDateTimeFormat runs in a realm");
     let names = &vm.names;
 
-    // 1. Let dateTimeFormat be ? OrdinaryCreateFromConstructor(newTarget, "%Intl.DateTimeFormat.prototype%", « [[InitializedDateTimeFormat]], [[Locale]], [[Calendar]], [[NumberingSystem]], [[TimeZone]], [[HourCycle]], [[DateStyle]], [[TimeStyle]], [[DateTimeFormat]], [[BoundFormat]] »).
+    // 1. Let dateTimeFormat be ? OrdinaryCreateFromConstructor(newTarget, "%Intl.DateTimeFormat.prototype%", Â« [[InitializedDateTimeFormat]], [[Locale]], [[Calendar]], [[NumberingSystem]], [[TimeZone]], [[HourCycle]], [[DateStyle]], [[TimeStyle]], [[DateTimeFormat]], [[BoundFormat]] Â»).
     let date_time_format = ordinary_create_from_constructor_of(
         vm,
         realm,
@@ -260,7 +260,7 @@ pub fn create_date_time_format(
         }
     };
 
-    // 4. Let optionsResolution be ? ResolveOptions(%Intl.DateTimeFormat%, %Intl.DateTimeFormat%.[[LocaleData]], locales, options, « COERCE-OPTIONS », modifyResolutionOptions).
+    // 4. Let optionsResolution be ? ResolveOptions(%Intl.DateTimeFormat%, %Intl.DateTimeFormat%.[[LocaleData]], locales, options, Â« COERCE-OPTIONS Â», modifyResolutionOptions).
     // 5. Set options to optionsResolution.[[Options]].
     // 6. Let r be optionsResolution.[[ResolvedLocale]].
     let ResolvedOptions {
@@ -379,7 +379,7 @@ pub fn create_date_time_format(
             // c. Let offsetNanoseconds be ? ParseDateTimeUTCOffset(timeZone).
             let offset_nanoseconds = parse_date_time_utc_offset_from_parse_result(&parse_result);
 
-            // d. Let offsetMinutes be offsetNanoseconds / (6 × 10**10).
+            // d. Let offsetMinutes be offsetNanoseconds / (6 Ã— 10**10).
             offset_nanoseconds / 60_000_000_000.0
         });
     let is_time_zone_offset_string = offset_minutes.is_some();
@@ -478,7 +478,7 @@ pub fn create_date_time_format(
         Ok(())
     })?;
 
-    // 27. Let formatMatcher be ? GetOption(options, "formatMatcher", string, « "basic", "best fit" », "best fit").
+    // 27. Let formatMatcher be ? GetOption(options, "formatMatcher", string, Â« "basic", "best fit" Â», "best fit").
     get_option(
         vm,
         &options,
@@ -488,7 +488,7 @@ pub fn create_date_time_format(
         OptionDefault::string("best fit"),
     )?;
 
-    // 28. Let dateStyle be ? GetOption(options, "dateStyle", string, « "full", "long", "medium", "short" », undefined).
+    // 28. Let dateStyle be ? GetOption(options, "dateStyle", string, Â« "full", "long", "medium", "short" Â», undefined).
     let date_style = get_option(
         vm,
         &options,
@@ -503,7 +503,7 @@ pub fn create_date_time_format(
         date_time_format.set_date_style(date_style.as_string().utf16_string_view());
     }
 
-    // 30. Let timeStyle be ? GetOption(options, "timeStyle", string, « "full", "long", "medium", "short" », undefined).
+    // 30. Let timeStyle be ? GetOption(options, "timeStyle", string, Â« "full", "long", "medium", "short" Â», undefined).
     let time_style = get_option(
         vm,
         &options,
@@ -566,16 +566,16 @@ pub fn create_date_time_format(
 
         // f. If dateStyle is not undefined, then
         if !date_style.is_undefined() {
-            // i. Set dateTimeFormat.[[TemporalPlainDateFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, « "weekday", "era", "year", "month", "day" »).
+            // i. Set dateTimeFormat.[[TemporalPlainDateFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, Â« "weekday", "era", "year", "month", "day" Â»).
             let temporal_plain_date_format =
                 adjust_date_time_style_format(vm, &best_format, &[Weekday, Era, Year, Month, Day]);
             date_time_format.set_temporal_plain_date_format(Some(temporal_plain_date_format));
 
-            // ii. Set dateTimeFormat.[[TemporalPlainYearMonthFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, « "era", "year", "month" »).
+            // ii. Set dateTimeFormat.[[TemporalPlainYearMonthFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, Â« "era", "year", "month" Â»).
             let temporal_plain_year_month_format = adjust_date_time_style_format(vm, &best_format, &[Era, Year, Month]);
             date_time_format.set_temporal_plain_year_month_format(Some(temporal_plain_year_month_format));
 
-            // iii. Set dateTimeFormat.[[TemporalPlainMonthDayFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, « "month", "day" »).
+            // iii. Set dateTimeFormat.[[TemporalPlainMonthDayFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, Â« "month", "day" Â»).
             let temporal_plain_month_day_format = adjust_date_time_style_format(vm, &best_format, &[Month, Day]);
             date_time_format.set_temporal_plain_month_day_format(Some(temporal_plain_month_day_format));
         }
@@ -588,7 +588,7 @@ pub fn create_date_time_format(
 
         // h. If timeStyle is not undefined, then
         if !time_style.is_undefined() {
-            // i. Set dateTimeFormat.[[TemporalPlainTimeFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, « "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" »).
+            // i. Set dateTimeFormat.[[TemporalPlainTimeFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, Â« "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" Â»).
             let temporal_plain_time_format = adjust_date_time_style_format(
                 vm,
                 &best_format,
@@ -601,7 +601,7 @@ pub fn create_date_time_format(
             // i. Set dateTimeFormat.[[TemporalPlainTimeFormat]] to null.
         }
 
-        // j. Set dateTimeFormat.[[TemporalPlainDateTimeFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, « "weekday", "era", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" »).
+        // j. Set dateTimeFormat.[[TemporalPlainDateTimeFormat]] to AdjustDateTimeStyleFormat(formats, bestFormat, formatMatcher, Â« "weekday", "era", "year", "month", "day", "dayPeriod", "hour", "minute", "second", "fractionalSecondDigits" Â»).
         let temporal_plain_date_time_format = adjust_date_time_style_format(
             vm,
             &best_format,
@@ -714,7 +714,7 @@ pub fn create_date_time_format(
 
 // 11.1.3 FormatOffsetTimeZoneIdentifier ( offsetMinutes ), https://tc39.es/ecma402/#sec-formatoffsettimezoneidentifier
 pub fn format_offset_time_zone_identifier(offset_minutes: f64) -> Utf16String {
-    // 1. If offsetMinutes ≥ 0, let sign be the code unit 0x002B (PLUS SIGN); otherwise, let sign be the code unit 0x002D (HYPHEN-MINUS).
+    // 1. If offsetMinutes â‰¥ 0, let sign be the code unit 0x002B (PLUS SIGN); otherwise, let sign be the code unit 0x002D (HYPHEN-MINUS).
     let sign = if offset_minutes >= 0.0 { '+' } else { '-' };
 
     // 2. Let absoluteMinutes be abs(offsetMinutes).

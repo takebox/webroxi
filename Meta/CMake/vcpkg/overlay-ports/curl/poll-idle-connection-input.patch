@@ -1,4 +1,4 @@
-From: Ladybird backport of curl/curl@ef6b17cf12d4
+﻿From: webroxi backport of curl/curl@ef6b17cf12d4
 Subject: conncache: poll an idle connection for pending input on every reuse
 
 diff --git a/lib/conncache.c b/lib/conncache.c

@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
 # Copyright (c) 2025, ayeteadoe <ayeteadoe@gmail.com>
-# Copyright (c) 2025, Tim Flynn <trflynn89@ladybird.org>
+# Copyright (c) 2025, Tim Flynn <trflynn89@webroxi.org>
 # Copyright (c) 2025, Nicolas Danelon <nicolasdanelon@gmail.com>
-# Copyright (c) 2026, Ali Mohammad Pur <ali@ladybird.org>
+# Copyright (c) 2026, Ali Mohammad Pur <ali@webroxi.org>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -26,14 +26,14 @@ from Utils.host_platform import Platform
 from Utils.utils import run_command
 from Utils.vcpkg_deps import build_dependencies
 
-LADYBIRD_SOURCE_DIR = Path(__file__).resolve().parent.parent
+WEBROXI_SOURCE_DIR = Path(__file__).resolve().parent.parent
 
 
 def main():
     platform = Platform()
     (default_cc, default_cxx) = platform.default_compiler()
 
-    parser = argparse.ArgumentParser(description="Ladybird")
+    parser = argparse.ArgumentParser(description="webroxi")
     subparsers = parser.add_subparsers(dest="command")
 
     preset_parser = argparse.ArgumentParser(add_help=False)
@@ -151,24 +151,24 @@ def main():
         return
 
     if platform.host_system != HostSystem.Windows and os.geteuid() == 0:
-        print("Do not run ladybird.py as root, your Build directory will become root-owned", file=sys.stderr)
+        print("Do not run webroxi.py as root, your Build directory will become root-owned", file=sys.stderr)
         sys.exit(1)
     elif (
         platform.host_system == HostSystem.Windows
         and "VCINSTALLDIR" not in os.environ
         and not (args.command == "run" and args.no_build)
     ):
-        print("ladybird.py must be run from a Visual Studio enabled environment", file=sys.stderr)
+        print("webroxi.py must be run from a Visual Studio enabled environment", file=sys.stderr)
         sys.exit(1)
 
     if "target" in args:
-        if args.target == "Ladybird":
-            args.target = "ladybird"
+        if args.target == "webroxi":
+            args.target = "webroxi"
         # Accept a helper's executable name in place of its target name.
         targets_by_executable_name = {name: target for target, name in HELPER_EXECUTABLE_NAMES.items()}
         args.target = targets_by_executable_name.get(args.target, args.target)
         if not args.target and args.command not in ("build", "rebuild"):
-            args.target = "ladybird"
+            args.target = "webroxi"
 
     if args.command == "build":
         build_dir = configure_main(platform, args.preset, args.cc, args.cxx, args.jobs)
@@ -241,7 +241,7 @@ def configure_main(platform: Platform, preset: str, cc: str, cxx: str, jobs: Opt
         (cc, cxx) = pick_host_compiler(platform, cc, cxx)
         vcpkg_triplet = build_dependencies(platform, preset, build_preset_dir, cc, cxx, jobs)
 
-    if build_preset_dir.joinpath("build.ninja").exists() or build_preset_dir.joinpath("ladybird.sln").exists():
+    if build_preset_dir.joinpath("build.ninja").exists() or build_preset_dir.joinpath("webroxi.sln").exists():
         return build_preset_dir
 
     validate_cmake_version()
@@ -254,7 +254,7 @@ def configure_main(platform: Platform, preset: str, cc: str, cxx: str, jobs: Opt
         "--preset",
         preset,
         "-S",
-        LADYBIRD_SOURCE_DIR,
+        WEBROXI_SOURCE_DIR,
         "-B",
         build_preset_dir,
         f"-DCMAKE_C_COMPILER={cc}",
@@ -274,7 +274,7 @@ def configure_main(platform: Platform, preset: str, cc: str, cxx: str, jobs: Opt
         config_args.extend(configure_skia_jemalloc())
 
     # FIXME: Improve error reporting for vcpkg install failures
-    # https://github.com/LadybirdBrowser/ladybird/blob/master/Documentation/BuildInstructionsLadybird.md#unable-to-find-a-build-program-corresponding-to-ninja
+    # https://github.com/webroxiBrowser/webroxi/blob/master/Documentation/BuildInstructionswebroxi.md#unable-to-find-a-build-program-corresponding-to-ninja
     run_command(config_args, exit_on_failure=True)
 
     return build_preset_dir
@@ -289,7 +289,7 @@ def configure_skia_jemalloc() -> list[str]:
     page_size = resource.getpagesize()
     gn = shutil.which("gn") or None
 
-    # https://github.com/LadybirdBrowser/ladybird/issues/261
+    # https://github.com/webroxiBrowser/webroxi/issues/261
     if page_size != 4096 and gn is None:
         print("GN not found! Please build GN from source and put it in $PATH", file=sys.stderr)
         sys.exit(1)
@@ -316,13 +316,13 @@ def configure_skia_jemalloc() -> list[str]:
 
 
 def configure_build_env(platform: Platform, preset: str, jobs: Optional[str] = None) -> tuple[Path, Path]:
-    ladybird_main_source_dir = find_main_ladybird_source_dir()
+    webroxi_main_source_dir = find_main_webroxi_source_dir()
 
-    os.environ["LADYBIRD_SOURCE_DIR"] = str(LADYBIRD_SOURCE_DIR)
-    os.environ["LADYBIRD_MAIN_SOURCE_DIR"] = str(ladybird_main_source_dir)
+    os.environ["WEBROXI_SOURCE_DIR"] = str(WEBROXI_SOURCE_DIR)
+    os.environ["WEBROXI_MAIN_SOURCE_DIR"] = str(webroxi_main_source_dir)
 
-    build_root_dir = LADYBIRD_SOURCE_DIR / "Build"
-    main_build_root_dir = ladybird_main_source_dir / "Build"
+    build_root_dir = WEBROXI_SOURCE_DIR / "Build"
+    main_build_root_dir = webroxi_main_source_dir / "Build"
 
     BUILD_PRESETS = {
         "All_Debug": build_root_dir / "alldebug",
@@ -389,20 +389,20 @@ def validate_cmake_version():
         sys.exit(1)
 
 
-def find_main_ladybird_source_dir() -> Path:
+def find_main_webroxi_source_dir() -> Path:
     """
     Detects if this checkout is a git worktree and, if so, finds the main worktree to be used for a shared vcpkg build.
     """
-    git_path = LADYBIRD_SOURCE_DIR / ".git"
+    git_path = WEBROXI_SOURCE_DIR / ".git"
     if not git_path.is_file():
-        return LADYBIRD_SOURCE_DIR
+        return WEBROXI_SOURCE_DIR
 
     with open(git_path, "r") as git_file:
         git_root = git_file.read()
 
     segments = git_root.split(":", 1)
     if len(segments) != 2:
-        return LADYBIRD_SOURCE_DIR
+        return WEBROXI_SOURCE_DIR
 
     main_worktree = Path(segments[1].strip())
     main_worktree = main_worktree.parent.parent
@@ -461,26 +461,26 @@ def test_main(build_dir: Path, preset: str, jobs: Optional[str], pattern: Option
 
 # The executables of these targets have other names, which share a prefix so that tools like pgrep find all of them.
 HELPER_EXECUTABLE_NAMES = {
-    "AudioServer": "ladybird-audio",
-    "CameraServer": "ladybird-camera",
-    "Compositor": "ladybird-gpu",
-    "Hub": "ladybird-hub",
-    "ImageDecoder": "ladybird-image",
-    "MediaServer": "ladybird-media",
-    "ProcessReaper": "ladybird-reaper",
-    "RequestServer": "ladybird-net",
-    "SystemProbe": "ladybird-probe",
-    "VideoDecoderServer": "ladybird-video",
-    "WebContent": "ladybird-render",
-    "WebDriver": "ladybird-driver",
-    "WebRTCClient": "ladybird-webrtc",
+    "AudioServer": "webroxi-audio",
+    "CameraServer": "webroxi-camera",
+    "Compositor": "webroxi-gpu",
+    "Hub": "webroxi-hub",
+    "ImageDecoder": "webroxi-image",
+    "MediaServer": "webroxi-media",
+    "ProcessReaper": "webroxi-reaper",
+    "RequestServer": "webroxi-net",
+    "SystemProbe": "webroxi-probe",
+    "VideoDecoderServer": "webroxi-video",
+    "WebContent": "webroxi-render",
+    "WebDriver": "webroxi-driver",
+    "WebRTCClient": "webroxi-webrtc",
 }
 
 
 def executable_path(host_system: HostSystem, build_dir: Path, target: str) -> Path:
     name = HELPER_EXECUTABLE_NAMES.get(target, target)
-    if host_system == HostSystem.macOS and (target == "ladybird" or target in HELPER_EXECUTABLE_NAMES):
-        return build_dir.joinpath("bin", "Ladybird.app", "Contents", "MacOS", name)
+    if host_system == HostSystem.macOS and (target == "webroxi" or target in HELPER_EXECUTABLE_NAMES):
+        return build_dir.joinpath("bin", "webroxi.app", "Contents", "MacOS", name)
     # Elsewhere, the helpers are built into libexec, except on Windows, where everything is next to the browser.
     if host_system != HostSystem.Windows and target in HELPER_EXECUTABLE_NAMES and target != "WebDriver":
         return build_dir.joinpath("libexec", name)
@@ -493,7 +493,7 @@ def run_main(host_system: HostSystem, build_dir: Path, target: str, args: list[s
     run_args.extend(args)
 
     if host_system == HostSystem.Windows:
-        os.environ["LADYBIRD_ATTACH_CONSOLE"] = "1"
+        os.environ["WEBROXI_ATTACH_CONSOLE"] = "1"
 
     try:
         run_command(run_args, exit_on_failure=True)
@@ -512,8 +512,8 @@ def debug_main(host_system: HostSystem, build_dir: Path, target: str, debugger: 
     for cmd in debugger_commands:
         gdb_args.extend(["-ex" if debugger == "gdb" else "-o", cmd])
 
-    if target == "ladybird" and host_system == HostSystem.macOS:
-        gdb_args.append(str(build_dir.joinpath("bin", "Ladybird.app")))
+    if target == "webroxi" and host_system == HostSystem.macOS:
+        gdb_args.append(str(build_dir.joinpath("bin", "webroxi.app")))
     elif host_system == HostSystem.Windows:
         gdb_args.append(str(build_dir.joinpath("bin", HELPER_EXECUTABLE_NAMES.get(target, target) + ".exe")))
     else:
@@ -529,8 +529,8 @@ def profile_main(host_system: HostSystem, build_dir: Path, target: str, args: li
 
     valgrind_args = ["valgrind", "--tool=callgrind", "--instr-atstart=yes"]
 
-    if target == "ladybird" and host_system == HostSystem.macOS:
-        valgrind_args.append(str(build_dir.joinpath("bin", "Ladybird.app")))
+    if target == "webroxi" and host_system == HostSystem.macOS:
+        valgrind_args.append(str(build_dir.joinpath("bin", "webroxi.app")))
     else:
         valgrind_args.append(str(executable_path(host_system, build_dir, target)))
 
@@ -543,7 +543,7 @@ def clean_main(platform: Platform, preset: str):
     build_preset_dir, _ = configure_build_env(platform, preset)
     shutil.rmtree(str(build_preset_dir), ignore_errors=True)
 
-    user_vars_cmake_module = LADYBIRD_SOURCE_DIR.joinpath("Meta", "CMake", "vcpkg", "user-variables.cmake")
+    user_vars_cmake_module = WEBROXI_SOURCE_DIR.joinpath("Meta", "CMake", "vcpkg", "user-variables.cmake")
     user_vars_cmake_module.unlink(missing_ok=True)
 
 

@@ -1,4 +1,4 @@
-const contentBlockerLists = document.querySelector("#content-blocker-lists");
+﻿const contentBlockerLists = document.querySelector("#content-blocker-lists");
 const languageLists = document.querySelector("#language-content-blocker-lists");
 const updateLists = document.querySelector("#update-content-blocker-lists");
 const addFilterList = document.querySelector("#add-filter-list");
@@ -40,13 +40,13 @@ function createListRow(list, removable = false) {
 
     toggle.checked = list.enabled;
     toggle.addEventListener("change", () => {
-        ladybird.sendMessage("setContentBlockerListEnabled", { identifier: list.identifier, enabled: toggle.checked });
+        webroxi.sendMessage("setContentBlockerListEnabled", { identifier: list.identifier, enabled: toggle.checked });
     });
 
     const remove = row.querySelector("button");
     if (removable) {
         remove.setAttribute("aria-label", `Remove ${name}`);
-        remove.addEventListener("click", () => ladybird.sendMessage("removeContentBlockerList", list.identifier));
+        remove.addEventListener("click", () => webroxi.sendMessage("removeContentBlockerList", list.identifier));
     } else {
         remove.remove();
     }
@@ -71,7 +71,7 @@ function createDisabledSiteRow(site) {
     turnBackOn.textContent = "Turn back on";
     turnBackOn.setAttribute("aria-label", `Turn content blocking back on for ${site}`);
     turnBackOn.addEventListener("click", () => {
-        ladybird.sendMessage("setContentBlockerEnabledForSite", { site, enabled: true });
+        webroxi.sendMessage("setContentBlockerEnabledForSite", { site, enabled: true });
     });
 
     row.append(tile, name, turnBackOn);
@@ -106,11 +106,11 @@ function loadSettings(settings) {
 
     if (Object.hasOwn(settings, "contentBlockerListUpdateInProgress")) {
         updateLists.disabled = settings.contentBlockerListUpdateInProgress;
-        updateLists.innerText = settings.contentBlockerListUpdateInProgress ? "Updating…" : "Update enabled lists";
+        updateLists.innerText = settings.contentBlockerListUpdateInProgress ? "Updatingâ€¦" : "Update enabled lists";
 
         clearInterval(updateTimer);
         if (settings.contentBlockerListUpdateInProgress) {
-            updateTimer = setInterval(() => ladybird.sendMessage("refreshSettings"), 1000);
+            updateTimer = setInterval(() => webroxi.sendMessage("refreshSettings"), 1000);
         }
     }
 }
@@ -122,7 +122,7 @@ addFilterList.addEventListener("click", () => {
 });
 
 enableContentBlocking.addEventListener("change", () => {
-    ladybird.sendMessage("setContentBlockerEnabled", enableContentBlocking.checked);
+    webroxi.sendMessage("setContentBlockerEnabled", enableContentBlocking.checked);
 });
 
 addSubscription.addEventListener("click", () => {
@@ -135,12 +135,12 @@ addSubscription.addEventListener("click", () => {
         subscriptionStatus.innerText = "Enter an HTTP or HTTPS URL.";
         return;
     }
-    ladybird.sendMessage("addCustomContentBlockerSubscription", subscriptionUrl.value);
+    webroxi.sendMessage("addCustomContentBlockerSubscription", subscriptionUrl.value);
     subscriptionUrl.value = "";
 });
 
 updateLists.addEventListener("click", () => {
-    ladybird.sendMessage("updateContentBlockerLists");
+    webroxi.sendMessage("updateContentBlockerLists");
 });
 
 importLocalList.addEventListener("click", () => localListPicker.click());
@@ -172,7 +172,7 @@ localListPicker.addEventListener("change", async () => {
         localListPicker.value = "";
         return;
     }
-    ladybird.sendMessage("importLocalContentBlockerList", data);
+    webroxi.sendMessage("importLocalContentBlockerList", data);
     localListPicker.value = "";
 });
 
@@ -182,7 +182,7 @@ saveCustomFilters.addEventListener("click", () => {
         customFilters.focus();
         return;
     }
-    ladybird.sendMessage("setCustomContentBlockerFilters", customFilters.value);
+    webroxi.sendMessage("setCustomContentBlockerFilters", customFilters.value);
     customFiltersStatus.innerText = "Saved";
 });
 

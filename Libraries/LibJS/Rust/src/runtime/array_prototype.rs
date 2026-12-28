@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -602,7 +602,7 @@ impl ArrayPrototype {
         // 2. Let len be ? LengthOfArrayLike(O).
         let length = length_of_array_like(vm, &object)?;
 
-        // 3. If len is 0, return -1𝔽.
+        // 3. If len is 0, return -1ð”½.
         if length == 0 {
             return Ok(Value::from_i32(-1));
         }
@@ -615,19 +615,19 @@ impl ArrayPrototype {
             assert!(n == 0.0);
         }
 
-        // 6. If n is +∞, return -1𝔽.
+        // 6. If n is +âˆž, return -1ð”½.
         if n == f64::INFINITY {
             return Ok(Value::from_i32(-1));
         }
 
-        // 7. Else if n is -∞, set n to 0.
+        // 7. Else if n is -âˆž, set n to 0.
         if n == f64::NEG_INFINITY {
             n = 0.0;
         }
 
         let mut k: u64;
 
-        // 8. If n ≥ 0, then
+        // 8. If n â‰¥ 0, then
         if n >= 0.0 {
             // AD-HOC: A fromIndex at or beyond len matches nothing. Return before converting it to an unsigned type.
             if n >= length as f64 {
@@ -660,18 +660,18 @@ impl ArrayPrototype {
         while k < length {
             let property_key = property_key(k);
 
-            // a. Let kPresent be ? HasProperty(O, ! ToString(𝔽(k))).
+            // a. Let kPresent be ? HasProperty(O, ! ToString(ð”½(k))).
             let k_present = object.has_property(vm, &property_key)?;
 
             // b. If kPresent is true, then
             if k_present {
-                // i. Let elementK be ? Get(O, ! ToString(𝔽(k))).
+                // i. Let elementK be ? Get(O, ! ToString(ð”½(k))).
                 let element_k = object.get(vm, &property_key)?;
 
                 // ii. Let same be IsStrictlyEqual(searchElement, elementK).
                 let same = is_strictly_equal(search_element, element_k);
 
-                // iii. If same is true, return 𝔽(k).
+                // iii. If same is true, return ð”½(k).
                 if same {
                     return Ok(number(k));
                 }
@@ -681,7 +681,7 @@ impl ArrayPrototype {
             k += 1;
         }
 
-        // 11. Return -1𝔽.
+        // 11. Return -1ð”½.
         Ok(Value::from_i32(-1))
     }
 
@@ -723,7 +723,7 @@ impl ArrayPrototype {
                 builder.append(separator);
             }
 
-            // b. Let element be ? Get(obj, ! ToString(𝔽(k))).
+            // b. Let element be ? Get(obj, ! ToString(ð”½(k))).
             // OPTIMIZATION: Read the elements of objects whose indexed storage nothing intercepts directly. Converting
             //               an element may run code that changes the object, so this is checked for every element.
             let element = match own_plain_indexed_element(&this_object, k) {
@@ -787,7 +787,7 @@ impl ArrayPrototype {
         // 2. Let len be ? LengthOfArrayLike(O).
         let length = length_of_array_like(vm, &object)?;
 
-        // 3. If len is 0, return -1𝔽.
+        // 3. If len is 0, return -1ð”½.
         if length == 0 {
             return Ok(Value::from_i32(-1));
         }
@@ -799,14 +799,14 @@ impl ArrayPrototype {
             length as f64 - 1.0
         };
 
-        // 5. If n is -∞, return -1𝔽.
+        // 5. If n is -âˆž, return -1ð”½.
         if n == f64::NEG_INFINITY {
             return Ok(Value::from_i32(-1));
         }
 
         let mut k: i64;
 
-        // 6. If n ≥ 0, then
+        // 6. If n â‰¥ 0, then
         if n >= 0.0 {
             // a. Let k be min(n, len - 1).
             k = min(n, length as f64 - 1.0) as i64;
@@ -821,22 +821,22 @@ impl ArrayPrototype {
             k = if relative_k < 0.0 { -1 } else { relative_k as i64 };
         }
 
-        // 8. Repeat, while k ≥ 0,
+        // 8. Repeat, while k â‰¥ 0,
         while k >= 0 {
             let property_key = property_key(k as u64);
 
-            // a. Let kPresent be ? HasProperty(O, ! ToString(𝔽(k))).
+            // a. Let kPresent be ? HasProperty(O, ! ToString(ð”½(k))).
             let k_present = object.has_property(vm, &property_key)?;
 
             // b. If kPresent is true, then
             if k_present {
-                // i. Let elementK be ? Get(O, ! ToString(𝔽(k))).
+                // i. Let elementK be ? Get(O, ! ToString(ð”½(k))).
                 let element_k = object.get(vm, &property_key)?;
 
                 // ii. Let same be IsStrictlyEqual(searchElement, elementK).
                 let same = is_strictly_equal(search_element, element_k);
 
-                // iii. If same is true, return 𝔽(k).
+                // iii. If same is true, return ð”½(k).
                 if same {
                     return Ok(number(k as u64));
                 }
@@ -846,7 +846,7 @@ impl ArrayPrototype {
             k -= 1;
         }
 
-        // 9. Return -1𝔽.
+        // 9. Return -1ð”½.
         Ok(Value::from_i32(-1))
     }
 
@@ -1092,7 +1092,7 @@ impl ArrayPrototype {
         // 3. Let len be ? LengthOfArrayLike(obj).
         let length = length_of_array_like(vm, &object)?;
 
-        // AD-HOC: Step 8.a says "Perform ? Set(obj, ! ToString(𝔽(j)), sortedList[j], true)." All major engines skip
+        // AD-HOC: Step 8.a says "Perform ? Set(obj, ! ToString(ð”½(j)), sortedList[j], true)." All major engines skip
         // indexed reads and writes for lengths below two. Sites rely on this when sorting frozen singletons.
         // https://github.com/tc39/ecma262/issues/4101
         if length < 2 {
@@ -1117,7 +1117,7 @@ impl ArrayPrototype {
 
         // 8. Repeat, while j < itemCount,
         while j < item_count {
-            // a. Perform ? Set(obj, ! ToString(𝔽(j)), sortedList[j], true).
+            // a. Perform ? Set(obj, ! ToString(ð”½(j)), sortedList[j], true).
             let sorted_value = sorted_list.get(j as usize).expect("j is below the item count");
             object.set(vm, &property_key(j), sorted_value, ShouldThrowExceptions::Yes)?;
             // b. Set j to j + 1.
@@ -1127,7 +1127,7 @@ impl ArrayPrototype {
         // 9. NOTE: The call to SortIndexedProperties in step 5 uses skip-holes. The remaining indices are deleted to preserve the number of holes that were detected and excluded from the sort.
         // 10. Repeat, while j < len,
         while j < length {
-            // a. Perform ? DeletePropertyOrThrow(obj, ! ToString(𝔽(j))).
+            // a. Perform ? DeletePropertyOrThrow(obj, ! ToString(ð”½(j))).
             object.delete_property_or_throw(vm, &property_key(j))?;
             // b. Set j to j + 1.
             j += 1;
@@ -1148,7 +1148,7 @@ impl ArrayPrototype {
         // 3. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = vm.argument(0).to_integer_or_infinity(vm)?;
 
-        // 4. If relativeStart = -∞, let actualStart be 0.
+        // 4. If relativeStart = -âˆž, let actualStart be 0.
         let actual_start = if relative_start == f64::NEG_INFINITY {
             0
         }
@@ -1274,7 +1274,7 @@ impl ArrayPrototype {
         // 13. Let k be 0.
         // 14. Repeat, while k < actualDeleteCount,
         for k in 0..actual_delete_count {
-            // a. Let from be ! ToString(𝔽(actualStart + k)).
+            // a. Let from be ! ToString(ð”½(actualStart + k)).
             let from = property_key(actual_start + k);
 
             // b. If ? HasProperty(O, from) is true, then
@@ -1282,14 +1282,14 @@ impl ArrayPrototype {
                 // i. Let fromValue be ? Get(O, from).
                 let from_value = this_object.get(vm, &from)?;
 
-                // ii. Perform ? CreateDataPropertyOrThrow(A, ! ToString(𝔽(k)), fromValue).
+                // ii. Perform ? CreateDataPropertyOrThrow(A, ! ToString(ð”½(k)), fromValue).
                 removed_elements.create_data_property_or_throw(vm, &property_key(k), from_value)?;
             }
 
             // c. Set k to k + 1.
         }
 
-        // 15. Perform ? Set(A, "length", 𝔽(actualDeleteCount), true).
+        // 15. Perform ? Set(A, "length", ð”½(actualDeleteCount), true).
         removed_elements.set(
             vm,
             &vm.names.length,
@@ -1302,10 +1302,10 @@ impl ArrayPrototype {
             // a. Set k to actualStart.
             // b. Repeat, while k < (len - actualDeleteCount),
             for k in actual_start..initial_length - actual_delete_count {
-                // i. Let from be ! ToString(𝔽(k + actualDeleteCount)).
+                // i. Let from be ! ToString(ð”½(k + actualDeleteCount)).
                 let from = property_key(k + actual_delete_count);
 
-                // ii. Let to be ! ToString(𝔽(k + itemCount)).
+                // ii. Let to be ! ToString(ð”½(k + itemCount)).
                 let to = property_key(k + item_count);
 
                 // iii. If ? HasProperty(O, from) is true, then
@@ -1329,7 +1329,7 @@ impl ArrayPrototype {
             // d. Repeat, while k > (len - actualDeleteCount + itemCount),
             let mut k = initial_length;
             while k > initial_length - actual_delete_count + item_count {
-                // i. Perform ? DeletePropertyOrThrow(O, ! ToString(𝔽(k - 1))).
+                // i. Perform ? DeletePropertyOrThrow(O, ! ToString(ð”½(k - 1))).
                 this_object.delete_property_or_throw(vm, &property_key(k - 1))?;
 
                 // ii. Set k to k - 1.
@@ -1342,10 +1342,10 @@ impl ArrayPrototype {
             // b. Repeat, while k > actualStart,
             let mut k = initial_length - actual_delete_count;
             while k > actual_start {
-                // i. Let from be ! ToString(𝔽(k + actualDeleteCount - 1)).
+                // i. Let from be ! ToString(ð”½(k + actualDeleteCount - 1)).
                 let from = property_key(k + actual_delete_count - 1);
 
-                // ii. Let to be ! ToString(𝔽(k + itemCount - 1)).
+                // ii. Let to be ! ToString(ð”½(k + itemCount - 1)).
                 let to = property_key(k + item_count - 1);
 
                 // iii. If ? HasProperty(O, from) is true, then
@@ -1372,13 +1372,13 @@ impl ArrayPrototype {
         for (k, element_index) in (actual_start..).zip(2..vm.argument_count()) {
             let element = vm.argument(element_index);
 
-            // a. Perform ? Set(O, ! ToString(𝔽(k)), E, true).
+            // a. Perform ? Set(O, ! ToString(ð”½(k)), E, true).
             this_object.set(vm, &property_key(k), element, ShouldThrowExceptions::Yes)?;
 
             // b. Set k to k + 1.
         }
 
-        // 20. Perform ? Set(O, "length", 𝔽(len - actualDeleteCount + itemCount), true).
+        // 20. Perform ? Set(O, "length", ð”½(len - actualDeleteCount + itemCount), true).
         this_object.set(
             vm,
             &vm.names.length,
@@ -1426,7 +1426,7 @@ impl ArrayPrototype {
 
             // c. If nextElement is not undefined or null, then
             if !value.is_nullish() {
-                // i. Let S be ? ToString(? Invoke(nextElement, "toLocaleString", « locales, options »)).
+                // i. Let S be ? ToString(? Invoke(nextElement, "toLocaleString", Â« locales, options Â»)).
                 let locale_string_result = value.invoke(vm, &vm.names.toLocaleString, &[locales, options])?;
 
                 // ii. Set R to the string-concatenation of R and S.
@@ -1454,16 +1454,16 @@ impl ArrayPrototype {
         // 2. Let len be ? LengthOfArrayLike(O).
         let length = length_of_array_like(vm, &object)?;
 
-        // 3. Let A be ? ArrayCreate(𝔽(len)).
+        // 3. Let A be ? ArrayCreate(ð”½(len)).
         let array = Array::create(vm, realm, length, None)?;
 
         // 4. Let k be 0.
         // 5. Repeat, while k < len,
         for k in 0..length {
-            // a. Let from be ! ToString(𝔽(len - k - 1)).
+            // a. Let from be ! ToString(ð”½(len - k - 1)).
             let from = property_key(length - k - 1);
 
-            // b. Let Pk be ! ToString(𝔽(k)).
+            // b. Let Pk be ! ToString(ð”½(k)).
             let property_key = property_key(k);
 
             // c. Let fromValue be ? Get(O, from).
@@ -1498,7 +1498,7 @@ impl ArrayPrototype {
         // 3. Let len be ? LengthOfArrayLike(O).
         let length = length_of_array_like(vm, &object)?;
 
-        // 4. Let A be ? ArrayCreate(𝔽(len)).
+        // 4. Let A be ? ArrayCreate(ð”½(len)).
         let array = Array::create(vm, realm, length, None)?;
 
         // 5. Let SortCompare be a new Abstract Closure with parameters (x, y) that captures comparefn and performs the following steps when called:
@@ -1514,7 +1514,7 @@ impl ArrayPrototype {
         // 7. Let j be 0.
         // 8. Repeat, while j < len,
         for j in 0..length {
-            // a. Perform ! CreateDataPropertyOrThrow(A, ! ToString(𝔽(j)), sortedList[j]).
+            // a. Perform ! CreateDataPropertyOrThrow(A, ! ToString(ð”½(j)), sortedList[j]).
             let sorted_value = sorted_list
                 .get(j as usize)
                 .expect("reading through holes sorts every index");
@@ -1545,7 +1545,7 @@ impl ArrayPrototype {
         // 3. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 4. If relativeStart is -∞, let actualStart be 0.
+        // 4. If relativeStart is -âˆž, let actualStart be 0.
         let actual_start = if relative_start == f64::NEG_INFINITY {
             0
         }
@@ -1600,7 +1600,7 @@ impl ArrayPrototype {
 
         let new_length = new_length_double as u64;
 
-        // 13. Let A be ? ArrayCreate(𝔽(newLen)).
+        // 13. Let A be ? ArrayCreate(ð”½(newLen)).
         let array = Array::create(vm, realm, new_length, None)?;
 
         // 14. Let i be 0.
@@ -1611,7 +1611,7 @@ impl ArrayPrototype {
 
         // 16. Repeat, while i < actualStart,
         while i < actual_start {
-            // a. Let Pi be ! ToString(𝔽(i)).
+            // a. Let Pi be ! ToString(ð”½(i)).
             let property_key = property_key(i);
 
             // b. Let iValue be ? Get(O, Pi).
@@ -1628,7 +1628,7 @@ impl ArrayPrototype {
         for element_index in 2..vm.argument_count() {
             let element = vm.argument(element_index);
 
-            // a. Let Pi be ! ToString(𝔽(i)).
+            // a. Let Pi be ! ToString(ð”½(i)).
             let property_key = property_key(i);
 
             // b. Perform ! CreateDataPropertyOrThrow(A, Pi, E).
@@ -1640,10 +1640,10 @@ impl ArrayPrototype {
 
         // 18. Repeat, while i < newLen,
         while i < new_length {
-            // a. Let Pi be ! ToString(𝔽(i)).
+            // a. Let Pi be ! ToString(ð”½(i)).
             let property_key = property_key(i);
 
-            // b. Let from be ! ToString(𝔽(r)).
+            // b. Let from be ! ToString(ð”½(r)).
             let from = self::property_key(r);
 
             // c. Let fromValue be ? Get(O, from).
@@ -1752,7 +1752,7 @@ impl ArrayPrototype {
         // 3. Let relativeIndex be ? ToIntegerOrInfinity(index).
         let relative_index = index.to_integer_or_infinity(vm)?;
 
-        // 4. If relativeIndex ≥ 0, let actualIndex be relativeIndex.
+        // 4. If relativeIndex â‰¥ 0, let actualIndex be relativeIndex.
         let actual_index = if relative_index >= 0.0 {
             relative_index
         }
@@ -1761,7 +1761,7 @@ impl ArrayPrototype {
             length as f64 + relative_index
         };
 
-        // 6. If actualIndex ≥ len or actualIndex < 0, throw a RangeError exception.
+        // 6. If actualIndex â‰¥ len or actualIndex < 0, throw a RangeError exception.
         if actual_index >= length as f64 || actual_index < 0.0 {
             return vm.throw_completion(
                 ErrorKind::RangeError,
@@ -1770,13 +1770,13 @@ impl ArrayPrototype {
             );
         }
 
-        // 7. Let A be ? ArrayCreate(𝔽(len)).
+        // 7. Let A be ? ArrayCreate(ð”½(len)).
         let array = Array::create(vm, realm, length, None)?;
 
         // 8. Let k be 0.
         // 9. Repeat, while k < len,
         for k in 0..length {
-            // a. Let Pk be ! ToString(𝔽(k)).
+            // a. Let Pk be ! ToString(ð”½(k)).
             let property_key = property_key(k);
 
             // b. If k is actualIndex, let fromValue be value.
@@ -1807,7 +1807,7 @@ pub(crate) fn array_species_create(vm: &Vm, original_array: &Object, length: u64
 
     // OPTIMIZATION: For an array of this realm without an own constructor, the steps below Get %Array% as the
     //               constructor and as its @@species, as long as the realm watches that they are, and Construct(%Array%,
-    //               « length ») is ArrayCreate(length).
+    //               Â« length Â») is ArrayCreate(length).
     if original_array.is::<Array>()
         && original_array.shape().prototype() == Some(realm.array_prototype())
         && original_array.shape().lookup(&vm.names.constructor).is_none()
@@ -1843,7 +1843,7 @@ pub(crate) fn array_species_create(vm: &Vm, original_array: &Object, length: u64
     }
 
     // OPTIMIZATION: Get(%Array%, @@species) of the intrinsic getter returns %Array% itself, and Construct(%Array%,
-    //               « length ») is ArrayCreate(length), since %Array%.prototype cannot change.
+    //               Â« length Â») is ArrayCreate(length), since %Array%.prototype cannot change.
     if constructor.is_object()
         && let Some(realm) = vm.current_realm()
         && constructor.as_object() == realm.intrinsics().array_constructor(vm).upcast()

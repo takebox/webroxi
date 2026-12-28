@@ -1,4 +1,4 @@
-const tabLayoutGroup = document.querySelector("#tab-layout-group");
+﻿const tabLayoutGroup = document.querySelector("#tab-layout-group");
 const tabLayoutInputs = tabLayoutGroup.querySelectorAll('input[name="tab-layout"]');
 const verticalTabsExpandOnHover = document.querySelector("#vertical-tabs-expand-on-hover");
 const verticalTabsPosition = document.querySelector("#vertical-tabs-position");
@@ -57,7 +57,7 @@ const loadSettings = settings => {
 };
 
 function saveTabSettings() {
-    ladybird.sendMessage("setTabSettings", TAB_SETTINGS);
+    webroxi.sendMessage("setTabSettings", TAB_SETTINGS);
 }
 
 for (const input of tabLayoutInputs) {

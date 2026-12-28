@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -85,7 +85,7 @@ impl FinalizationRegistryConstructor {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::NotAFunction, &[&cleanup_callback]);
         }
 
-        // 3. Let finalizationRegistry be ? OrdinaryCreateFromConstructor(NewTarget, "%FinalizationRegistry.prototype%", « [[Realm]], [[CleanupCallback]], [[Cells]] »).
+        // 3. Let finalizationRegistry be ? OrdinaryCreateFromConstructor(NewTarget, "%FinalizationRegistry.prototype%", Â« [[Realm]], [[CleanupCallback]], [[Cells]] Â»).
         // 4. Let fn be the active function object.
         // NOTE: This is not necessary, the active function object is `this`.
         // 5. Set finalizationRegistry.[[Realm]] to fn.[[Realm]].

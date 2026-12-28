@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -400,7 +400,7 @@ impl Console {
             trace.label = self.value_vector_to_string(vm, &formatted_data)?;
         }
 
-        // 3. Perform Printer("trace", « trace »).
+        // 3. Perform Printer("trace", Â« trace Â»).
         client.printer(vm, LogLevel::Trace, PrinterArguments::Trace(trace))
     }
 
@@ -420,7 +420,7 @@ impl Console {
         // NOTE: Generic formatting is performed by ConsoleClient::printer().
         let object = vm.argument(0);
 
-        // 2. Perform Printer("dir", « object », options).
+        // 2. Perform Printer("dir", Â« object Â», options).
         if let Some(client) = self.client.get() {
             let printer_arguments = MarkedVec::new(vm);
             printer_arguments.push(object);
@@ -476,7 +476,7 @@ impl Console {
         // 4. Let concat be the concatenation of label, U+003A (:), U+0020 SPACE, and ToString(map[label]).
         let concat = message_with_label(vm, "", &label, &format!(": {count}"));
 
-        // 5. Perform Logger("count", « concat »).
+        // 5. Perform Logger("count", Â« concat Â»).
         let concat_as_vector = MarkedVec::new(vm);
         concat_as_vector.push(concat);
         if let Some(client) = self.client.get() {
@@ -505,7 +505,7 @@ impl Console {
             // 1. Let message be a string without any formatting specifiers indicating generically
             //    that the given label does not have an associated count.
             let message = message_with_label(vm, "\"", &label, "\" doesn't have a count");
-            // 2. Perform Logger("countReset", « message »);
+            // 2. Perform Logger("countReset", Â« message Â»);
             let message_as_vector = MarkedVec::new(vm);
             message_as_vector.push(message);
             if let Some(client) = self.client.get() {
@@ -540,7 +540,7 @@ impl Console {
         // 4. Optionally, if the environment supports interactive groups, group should be expanded by default.
         // NOTE: This is handled in Printer.
 
-        // 5. Perform Printer("group", « group »).
+        // 5. Perform Printer("group", Â« group Â»).
         if let Some(client) = self.client.get() {
             client.printer(vm, LogLevel::Group, PrinterArguments::Group(group.clone()))?;
         }
@@ -575,7 +575,7 @@ impl Console {
         // 4. Optionally, if the environment supports interactive groups, group should be collapsed by default.
         // NOTE: This is handled in Printer.
 
-        // 5. Perform Printer("groupCollapsed", « group »).
+        // 5. Perform Printer("groupCollapsed", Â« group Â»).
         if let Some(client) = self.client.get() {
             client.printer(vm, LogLevel::GroupCollapsed, PrinterArguments::Group(group.clone()))?;
         }
@@ -693,7 +693,7 @@ impl Console {
         // 5. Let concat be the concatenation of label, U+003A (:), U+0020 SPACE, and duration.
         let concat = message_with_label(vm, "", &label, &format!(": {duration}"));
 
-        // 6. Perform Printer("timeEnd", « concat »).
+        // 6. Perform Printer("timeEnd", Â« concat Â»).
         if let Some(client) = self.client.get() {
             let concat_as_vector = MarkedVec::new(vm);
             concat_as_vector.push(concat);
@@ -1118,7 +1118,7 @@ impl ConsoleClient {
         // 3. Let rest be all elements following first in args.
         let rest_size = args.len() - 1;
 
-        // 4. If rest is empty, perform Printer(logLevel, « first ») and return.
+        // 4. If rest is empty, perform Printer(logLevel, Â« first Â») and return.
         if rest_size == 0 {
             let first_as_vector = MarkedVec::new(vm);
             first_as_vector.push(first);
@@ -1136,7 +1136,7 @@ impl ConsoleClient {
     pub fn formatter<'vm>(&self, vm: &'vm Vm, args: &MarkedVec<'_, Value>) -> ThrowCompletionOr<MarkedVec<'vm, Value>> {
         let realm = self.console.realm();
 
-        // 1. If args’s size is 1, return args.
+        // 1. If argsâ€™s size is 1, return args.
         if args.len() == 1 {
             return Ok(copy_of(vm, args));
         }
@@ -1183,7 +1183,7 @@ impl ConsoleClient {
         let specifier = u8::try_from(specifier).expect("the specifier is ASCII");
         let converted: Option<Value>;
 
-        // 1. If specifier is %s, let converted be the result of Call(%String%, undefined, « current »).
+        // 1. If specifier is %s, let converted be the result of Call(%String%, undefined, Â« current Â»).
         if specifier == b's' {
             converted = Some(call(
                 vm,
@@ -1198,7 +1198,7 @@ impl ConsoleClient {
             if current.is_symbol() {
                 converted = Some(Value::from_f64(f64::NAN));
             }
-            // 2. Otherwise, let converted be the result of Call(%parseInt%, undefined, « current, 10 »).
+            // 2. Otherwise, let converted be the result of Call(%parseInt%, undefined, Â« current, 10 Â»).
             else {
                 converted = Some(call(
                     vm,
@@ -1214,7 +1214,7 @@ impl ConsoleClient {
             if current.is_symbol() {
                 converted = Some(Value::from_f64(f64::NAN));
             }
-            // 2. Otherwise, let converted be the result of Call(% parseFloat %, undefined, « current »).
+            // 2. Otherwise, let converted be the result of Call(% parseFloat %, undefined, Â« current Â»).
             else {
                 converted = Some(call(
                     vm,

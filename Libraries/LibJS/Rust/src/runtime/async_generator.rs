@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -83,7 +83,7 @@ impl AsyncGenerator {
         execution_context: OwnedExecutionContext,
     ) -> Gc<AsyncGenerator> {
         // 2. Let _generator_ be ? OrdinaryCreateFromConstructor(_functionObject_, *"%AsyncGeneratorPrototype%"*,
-        //    « [[AsyncGeneratorState]], [[AsyncGeneratorContext]], [[AsyncGeneratorQueue]], [[GeneratorBrand]] »).
+        //    Â« [[AsyncGeneratorState]], [[AsyncGeneratorContext]], [[AsyncGeneratorQueue]], [[GeneratorBrand]] Â»).
         let generating_function_prototype_object =
             get_prototype_from_constructor(vm, generating_function.as_function_object(), |intrinsics, _| {
                 intrinsics.async_generator_prototype()
@@ -210,7 +210,7 @@ impl AsyncGenerator {
 
         // 3. Let fulfilledClosure be a new Abstract Closure with parameters (v) that captures asyncContext and performs the
         //    following steps when called:
-        // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", « »).
+        // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", Â« Â»).
         let on_fulfilled = NativeFunction::create_anonymous(
             vm,
             self.as_gc(),
@@ -240,7 +240,7 @@ impl AsyncGenerator {
 
         // 5. Let rejectedClosure be a new Abstract Closure with parameters (reason) that captures asyncContext and performs the
         //    following steps when called:
-        // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+        // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
         let on_rejected = NativeFunction::create_anonymous(
             vm,
             self.as_gc(),
@@ -509,7 +509,7 @@ impl AsyncGenerator {
 
         // 11. Let fulfilledClosure be a new Abstract Closure with parameters (value) that captures gen and performs
         //    the following steps when called:
-        // 12. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", « »).
+        // 12. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", Â« Â»).
         let on_fulfilled = NativeFunction::create_anonymous(
             vm,
             self.as_gc(),
@@ -534,7 +534,7 @@ impl AsyncGenerator {
 
         // 13. Let rejectedClosure be a new Abstract Closure with parameters (reason) that captures gen and performs
         //    the following steps when called:
-        // 14. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+        // 14. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
         let on_rejected = NativeFunction::create_anonymous(
             vm,
             self.as_gc(),
@@ -594,7 +594,7 @@ impl AsyncGenerator {
 
         // 6. If completion.[[Type]] is throw, then
         if completion.completion_type() == CompletionType::Throw {
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « value »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« value Â»).
             call_function_object(vm, promise_capability.reject(), Value::UNDEFINED, &[value]).must();
         }
         // 7. Else,
@@ -612,7 +612,7 @@ impl AsyncGenerator {
             let iterator_result_realm = realm.unwrap_or_else(|| vm.current_realm().expect("there is a current realm"));
             let iterator_result = create_iterator_result_object(vm, iterator_result_realm, value, done);
 
-            // d. Perform ! Call(promiseCapability.[[Resolve]], undefined, « iteratorResult »).
+            // d. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« iteratorResult Â»).
             call_function_object(
                 vm,
                 promise_capability.resolve(),

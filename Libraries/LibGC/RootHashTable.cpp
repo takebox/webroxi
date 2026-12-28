@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2026, Luke Wilde <luke@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2026, Luke Wilde <luke@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -120,7 +120,7 @@ pub fn to_temporal_year_month(vm: &Vm, item: Value, options: Value) -> ThrowComp
         // b. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(item).
         let calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // c. Let fields be ? PrepareCalendarFields(calendar, item, « YEAR, MONTH, MONTH-CODE », «», «»).
+        // c. Let fields be ? PrepareCalendarFields(calendar, item, Â« YEAR, MONTH, MONTH-CODE Â», Â«Â», Â«Â»).
         let mut fields = prepare_calendar_fields(
             vm,
             Utf16View::of_string(&calendar),
@@ -148,7 +148,7 @@ pub fn to_temporal_year_month(vm: &Vm, item: Value, options: Value) -> ThrowComp
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidPlainYearMonth, &[]);
     }
 
-    // 4. Let result be ? ParseISODateTime(item, « TemporalYearMonthString »).
+    // 4. Let result be ? ParseISODateTime(item, Â« TemporalYearMonthString Â»).
     let item_string = item.as_string().utf16_string();
     let parse_result = parse_iso_date_time(
         vm,
@@ -247,7 +247,7 @@ pub fn create_temporal_year_month(
     // 2. If newTarget is not present, set newTarget to %Temporal.PlainYearMonth%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_plain_year_month_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainYearMonth.prototype%", « [[InitializedTemporalYearMonth]], [[ISODate]], [[Calendar]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainYearMonth.prototype%", Â« [[InitializedTemporalYearMonth]], [[ISODate]], [[Calendar]] Â»).
     // 4. Set object.[[ISODate]] to isoDate.
     // 5. Set object.[[Calendar]] to calendar.
     let object = ordinary_create_from_constructor_of(
@@ -317,7 +317,7 @@ pub fn difference_temporal_plain_year_month(
     // 4. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 5. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATE, « WEEK, DAY », MONTH, YEAR).
+    // 5. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATE, Â« WEEK, DAY Â», MONTH, YEAR).
     let settings = get_difference_settings(
         vm,
         operation,
@@ -360,7 +360,7 @@ pub fn difference_temporal_plain_year_month(
     // 15. Let duration be CombineDateAndTimeDuration(yearsMonthsDifference, 0).
     let mut duration = combine_date_and_time_duration(years_months_difference, TimeDuration::default());
 
-    // 16. If settings.[[SmallestUnit]] is not MONTH or settings.[[RoundingIncrement]] ≠ 1, then
+    // 16. If settings.[[SmallestUnit]] is not MONTH or settings.[[RoundingIncrement]] â‰  1, then
     if settings.smallest_unit != Unit::Month || settings.rounding_increment != 1 {
         // a. Let isoDateTime be CombineISODateAndTimeRecord(thisDate, MidnightTimeRecord()).
         let iso_date_time = combine_iso_date_and_time_record(this_date, midnight_time_record());
@@ -430,7 +430,7 @@ pub fn add_duration_to_year_month(
     // 6. Let durationToAdd be internalDuration.[[Date]].
     let duration_to_add = &internal_duration.date;
 
-    // 7. If durationToAdd.[[Weeks]] ≠ 0, or durationToAdd.[[Days]] ≠ 0, or internalDuration.[[Time]] ≠ 0, throw a RangeError exception.
+    // 7. If durationToAdd.[[Weeks]] â‰  0, or durationToAdd.[[Days]] â‰  0, or internalDuration.[[Time]] â‰  0, throw a RangeError exception.
     if duration_to_add.weeks != 0.0 || duration_to_add.days != 0.0 || !internal_duration.time.is_zero() {
         let operation_string = if operation == ArithmeticOperation::Add {
             "added to"

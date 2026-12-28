@@ -1,4 +1,4 @@
-vcpkg_from_github(
+﻿vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ffmpeg/ffmpeg
     REF "n${VERSION}"
@@ -17,7 +17,7 @@ vcpkg_from_github(
         0049-fix-twolame-pkgconfig.patch
         0050-fix-test-ld-absolute-lib-paths.patch
         0051-fix-msvc-undef-flags.patch
-        0100-ladybird-symbol-version-nodes.patch
+        0100-webroxi-symbol-version-nodes.patch
         0102-vulkan-av1-clear-unused-ref-frame-mvs.patch
 )
 
@@ -35,8 +35,8 @@ endif()
 
 set(OPTIONS "--enable-pic --disable-doc --enable-runtime-cpudetect --disable-autodetect")
 
-# Ladybird: suffix the libraries so a system FFmpeg can be loaded alongside them.
-set(FFMPEG_LIBRARY_SUFFIX "-ladybird")
+# webroxi: suffix the libraries so a system FFmpeg can be loaded alongside them.
+set(FFMPEG_LIBRARY_SUFFIX "-webroxi")
 set(OPTIONS "${OPTIONS} --build-suffix=${FFMPEG_LIBRARY_SUFFIX}")
 
 if(VCPKG_TARGET_IS_MINGW)
@@ -275,8 +275,8 @@ else()
     set(ENABLE_SWRESAMPLE OFF)
 endif()
 
-# Ladybird: build only the components LibMedia uses.
-if("ladybird-components" IN_LIST FEATURES)
+# webroxi: build only the components LibMedia uses.
+if("webroxi-components" IN_LIST FEATURES)
     set(OPTIONS "${OPTIONS} --disable-everything --disable-network")
     set(OPTIONS "${OPTIONS} --enable-decoder=vp8,vp9,libdav1d,theora,vorbis,opus,flac,mp3float,pcm_u8,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw")
     set(OPTIONS "${OPTIONS} --enable-parser=vp8,vp9,av1,mpegaudio")

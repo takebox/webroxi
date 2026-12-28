@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (c) 2025, stelar7 <dudedbz@gmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

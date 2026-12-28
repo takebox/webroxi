@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -205,14 +205,14 @@ impl FunctionObject {
 
     // 10.2.10 SetFunctionLength ( F, length ), https://tc39.es/ecma262/#sec-setfunctionlength
     pub fn set_function_length(&self, vm: &Vm, length: f64) {
-        // "length (a non-negative integer or +∞)"
+        // "length (a non-negative integer or +âˆž)"
         assert!(length.trunc() == length || length == f64::INFINITY);
 
         // 1. Assert: F is an extensible object that does not have a "length" own property.
         assert!(self.extensible());
         assert!(!self.storage_has(&vm.names.length));
 
-        // 2. Perform ! DefinePropertyOrThrow(F, "length", PropertyDescriptor { [[Value]]: 𝔽(length), [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]: true }).
+        // 2. Perform ! DefinePropertyOrThrow(F, "length", PropertyDescriptor { [[Value]]: ð”½(length), [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]: true }).
         let mut descriptor = PropertyDescriptor {
             value: Some(Value::from_f64(length)),
             writable: Some(false),

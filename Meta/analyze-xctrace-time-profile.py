@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
 """Summarize inclusive stack weights from an exported xctrace Time Profiler table."""
@@ -60,7 +60,7 @@ def inclusive_weights(path):
                     names = tagged_backtraces[reference]
                     continue
                 # xctrace 16.0 (Xcode 26) nests a backtrace element inside each tagged-backtrace, and xctrace 27.0
-                # (Xcode 27) puts the frame elements directly under it — so resolve whichever element holds the frames.
+                # (Xcode 27) puts the frame elements directly under it â€” so resolve whichever element holds the frames.
                 backtrace = column.find("backtrace")
                 names = _resolve_backtrace(column if backtrace is None else backtrace, frames, backtraces)
                 if identity := column.get("id"):

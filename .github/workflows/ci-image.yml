@@ -1,4 +1,4 @@
-name: Build CI Image
+﻿name: Build CI Image
 
 on:
   pull_request:
@@ -22,11 +22,11 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/ladybirdbrowser/ladybird-ci
+  IMAGE_NAME: ghcr.io/webroxibrowser/webroxi-ci
 
 jobs:
   prepare:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     runs-on: blacksmith-2vcpu-ubuntu-2404
 
     outputs:
@@ -61,7 +61,7 @@ jobs:
           fi
 
   build:
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     needs: prepare
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
@@ -107,12 +107,12 @@ jobs:
             ${{ env.IMAGE_NAME }}:${{ needs.prepare.outputs.ci_image_version }}-${{ matrix.arch_suffix }}
             ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}-${{ matrix.arch_suffix }}
           labels: |
-            org.opencontainers.image.source=https://github.com/LadybirdBrowser/ladybird
-            org.opencontainers.image.description=Ladybird Linux CI build image
+            org.opencontainers.image.source=https://github.com/webroxiBrowser/webroxi
+            org.opencontainers.image.description=webroxi Linux CI build image
             org.opencontainers.image.version=${{ needs.prepare.outputs.ci_image_version }}
 
   publish-manifest:
-    if: github.repository == 'LadybirdBrowser/ladybird' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'webroxiBrowser/webroxi' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [prepare, build]
     runs-on: blacksmith-2vcpu-ubuntu-2404
 

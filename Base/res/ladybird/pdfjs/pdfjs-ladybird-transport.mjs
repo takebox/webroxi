@@ -1,10 +1,10 @@
-async function openPdf(response) {
+﻿async function openPdf(response) {
     await window.PDFViewerApplication.initializedPromise;
 
-    const workerSrc = "resource://ladybird/pdfjs/build/pdf.worker.mjs";
+    const workerSrc = "resource://webroxi/pdfjs/build/pdf.worker.mjs";
     window.PDFViewerApplicationOptions.set("workerSrc", workerSrc);
 
-    const rendererSrc = "resource://ladybird/pdfjs/build/pdf.renderer.mjs";
+    const rendererSrc = "resource://webroxi/pdfjs/build/pdf.renderer.mjs";
     window.PDFViewerApplicationOptions.set("rendererSrc", rendererSrc);
 
     const sourceUrl = response.url;
@@ -17,7 +17,7 @@ async function openPdf(response) {
     window.PDFViewerApplication.eventBus.on(
         "pagerendered",
         event => {
-            if (!event.error) document.documentElement.setAttribute("data-ladybird-page-rendered", "");
+            if (!event.error) document.documentElement.setAttribute("data-webroxi-page-rendered", "");
         },
         { once: true }
     );
@@ -39,5 +39,5 @@ async function openPdf(response) {
         transport.onDataProgressiveDone();
     }
 }
-document.addEventListener("ladybirdpdf", ({ detail: response }) => openPdf(response), { once: true });
-document.dispatchEvent(new CustomEvent("ladybirdviewerready"));
+document.addEventListener("webroxipdf", ({ detail: response }) => openPdf(response), { once: true });
+document.dispatchEvent(new CustomEvent("webroxiviewerready"));

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2019-2023, Shannon Booth <shannon@serenityos.org>
  * Copyright (c) 2024, Lucas Chollet <lucas.chollet@serenityos.org>
  *
@@ -78,8 +78,8 @@ Array<char, 4> format_to_8bit_compatible(u8 value)
 {
     // This function formats to the shortest string that roundtrips at 8 bits.
     // As an example:
-    //      127 / 255 = 0.498 ± 0.001
-    //      128 / 255 = 0.502 ± 0.001
+    //      127 / 255 = 0.498 Â± 0.001
+    //      128 / 255 = 0.502 Â± 0.001
     // But round(.5 * 255) == 128, so this function returns (note that it's only the fractional part):
     //      127 -> "498"
     //      128 -> "5"

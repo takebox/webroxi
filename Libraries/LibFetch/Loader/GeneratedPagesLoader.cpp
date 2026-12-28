@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2023, Bastiaan van der Plaat <bastiaan.v.d.plaat@gmail.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -20,7 +20,7 @@ ErrorOr<String> load_error_page(URL::URL const& url, StringView error_message, M
 {
     // Generate HTML error page from error template file
     // FIXME: Use an actual templating engine (our own one when it's built, preferably with a way to check these usages at compile time)
-    auto template_file = TRY(Core::Resource::load_from_uri("resource://ladybird/templates/error.html"sv));
+    auto template_file = TRY(Core::Resource::load_from_uri("resource://webroxi/templates/error.html"sv));
     StringBuilder builder;
     SourceGenerator generator { builder, '%', '%' };
     generator.set("failed_url", escape_html_entities(url.to_byte_string()));
@@ -36,7 +36,7 @@ ErrorOr<String> load_error_page(URL::URL const& url, StringView error_message, M
     // NB: The engine handles a click on the "Go back" button.
     generator.set("action_id", is_certificate_error ? "go-back"sv : "try-again"sv);
     generator.set("action_handler", is_certificate_error ? ""sv : "location.href = this.dataset.url"sv);
-    generator.set("heading", is_certificate_error ? "Can’t connect securely to"sv : "Can’t reach"sv);
+    generator.set("heading", is_certificate_error ? "Canâ€™t connect securely to"sv : "Canâ€™t reach"sv);
     generator.set("error_message", is_certificate_error ? ByteString {} : escape_html_entities(error_message));
     generator.set("certificate_details", is_certificate_error ? escape_html_entities(error_message) : ByteString {});
     generator.set("certificate_details_hidden", is_certificate_error ? ""sv : "hidden"sv);
@@ -45,13 +45,13 @@ ErrorOr<String> load_error_page(URL::URL const& url, StringView error_message, M
     case MentionCertificateSetting::No:
         break;
     case MentionCertificateSetting::SelfSigned:
-        certificate_setting_hint = "To review certificates like this one, turn on “Offer to trust self-signed certificates” in Settings, under Advanced."sv;
+        certificate_setting_hint = "To review certificates like this one, turn on â€œOffer to trust self-signed certificatesâ€ in Settings, under Advanced."sv;
         break;
     case MentionCertificateSetting::Invalid:
-        certificate_setting_hint = "To be asked about certificates like this one too, turn on “Offer to trust any certificate that fails verification” in Settings, under Advanced."sv;
+        certificate_setting_hint = "To be asked about certificates like this one too, turn on â€œOffer to trust any certificate that fails verificationâ€ in Settings, under Advanced."sv;
         break;
     case MentionCertificateSetting::Both:
-        certificate_setting_hint = "To review certificates like this one, turn on “Offer to trust self-signed certificates” and then “Offer to trust any certificate that fails verification” in Settings, under Advanced."sv;
+        certificate_setting_hint = "To review certificates like this one, turn on â€œOffer to trust self-signed certificatesâ€ and then â€œOffer to trust any certificate that fails verificationâ€ in Settings, under Advanced."sv;
         break;
     }
     generator.set("certificate_setting_hint", certificate_setting_hint);
@@ -119,7 +119,7 @@ ErrorOr<String> load_file_directory_page(URL::URL const& url)
 
     // Generate HTML directory page from directory template file
     // FIXME: Use an actual templating engine (our own one when it's built, preferably with a way to check these usages at compile time)
-    auto template_file = TRY(Core::Resource::load_from_uri("resource://ladybird/templates/directory.html"sv));
+    auto template_file = TRY(Core::Resource::load_from_uri("resource://webroxi/templates/directory.html"sv));
     StringBuilder builder;
     SourceGenerator generator { builder, '%', '%' };
     generator.set("path", escape_html_entities(display_name(lexical_path.string())));

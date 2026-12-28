@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -83,7 +83,7 @@ impl BooleanConstructor {
         // 1. Let b be ToBoolean(value).
         let b = value.to_boolean();
 
-        // 3. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Boolean.prototype%", « [[BooleanData]] »).
+        // 3. Let O be ? OrdinaryCreateFromConstructor(NewTarget, "%Boolean.prototype%", Â« [[BooleanData]] Â»).
         // 4. Set O.[[BooleanData]] to b.
         // 5. Return O.
         let prototype = get_prototype_from_constructor(vm, new_target, Intrinsics::boolean_prototype)?;

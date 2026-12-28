@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 // NB: Property keys of array indices are the numbers themselves here: `k in object` and `object[k]` convert k with
-//     ToPropertyKey, which is ! ToString(𝔽(k)) for these integers.
+//     ToPropertyKey, which is ! ToString(ð”½(k)) for these integers.
 
 /**
  * 23.1.3.6 Array.prototype.every ( callback [ , thisArg ] ), https://tc39.es/ecma262/#sec-array.prototype.every
@@ -23,14 +23,14 @@ function every(callback, thisArg) {
     // 4. Let k be 0.
     // 5. Repeat, while k < length,
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Let testResult be ToBoolean(? Call(callback, thisArg, « kValue, 𝔽(k), obj »)).
+            // ii. Let testResult be ToBoolean(? Call(callback, thisArg, Â« kValue, ð”½(k), obj Â»)).
             // iii. If testResult is false, return false.
             if (!Call(callback, thisArg, kValue, k, object)) return false;
         }
@@ -64,17 +64,17 @@ function filter(callback, thisArg) {
 
     // 7. Repeat, while k < length,
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Let selected be ToBoolean(? Call(callback, thisArg, « kValue, 𝔽(k), obj »)).
+            // ii. Let selected be ToBoolean(? Call(callback, thisArg, Â« kValue, ð”½(k), obj Â»)).
             // iii. If selected is true, then
             if (Call(callback, thisArg, kValue, k, object)) {
-                // 1. Perform ? CreateDataPropertyOrThrow(array, ! ToString(𝔽(to)), kValue).
+                // 1. Perform ? CreateDataPropertyOrThrow(array, ! ToString(ð”½(to)), kValue).
                 CreateDataPropertyOrThrow(array, to, kValue);
 
                 // 2. Set to to to + 1.
@@ -111,17 +111,17 @@ function find(predicate, thisArg) {
     //       ascending order.
     // 4. For each integer k of indices, do
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. NOTE: If obj is a TypedArray, the following invocation of Get will return a normal completion.
         // c. Let kValue be ? Get(obj, propertyKey).
         const kValue = object[k];
 
-        // d. Let testResult be ? Call(predicate, thisArg, « kValue, 𝔽(k), obj »).
-        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: 𝔽(k), [[Value]]: kValue }.
+        // d. Let testResult be ? Call(predicate, thisArg, Â« kValue, ð”½(k), obj Â»).
+        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: ð”½(k), [[Value]]: kValue }.
         if (Call(predicate, thisArg, kValue, k, object)) return kValue;
     }
 
-    // 5. Return the Record { [[Index]]: -1𝔽, [[Value]]: undefined }.
+    // 5. Return the Record { [[Index]]: -1ð”½, [[Value]]: undefined }.
     return undefined;
 }
 
@@ -147,17 +147,17 @@ function findIndex(predicate, thisArg) {
     //       ascending order.
     // 4. For each integer k of indices, do
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. NOTE: If obj is a TypedArray, the following invocation of Get will return a normal completion.
         // c. Let kValue be ? Get(obj, propertyKey).
         const kValue = object[k];
 
-        // d. Let testResult be ? Call(predicate, thisArg, « kValue, 𝔽(k), obj »).
-        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: 𝔽(k), [[Value]]: kValue }.
+        // d. Let testResult be ? Call(predicate, thisArg, Â« kValue, ð”½(k), obj Â»).
+        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: ð”½(k), [[Value]]: kValue }.
         if (Call(predicate, thisArg, kValue, k, object)) return k;
     }
 
-    // 5. Return the Record { [[Index]]: -1𝔽, [[Value]]: undefined }.
+    // 5. Return the Record { [[Index]]: -1ð”½, [[Value]]: undefined }.
     return -1;
 }
 
@@ -183,17 +183,17 @@ function findLast(predicate, thisArg) {
     //       descending order.
     // 4. For each integer k of indices, do
     for (let k = length - 1; k >= 0; --k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. NOTE: If obj is a TypedArray, the following invocation of Get will return a normal completion.
         // c. Let kValue be ? Get(obj, propertyKey).
         const kValue = object[k];
 
-        // d. Let testResult be ? Call(predicate, thisArg, « kValue, 𝔽(k), obj »).
-        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: 𝔽(k), [[Value]]: kValue }.
+        // d. Let testResult be ? Call(predicate, thisArg, Â« kValue, ð”½(k), obj Â»).
+        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: ð”½(k), [[Value]]: kValue }.
         if (Call(predicate, thisArg, kValue, k, object)) return kValue;
     }
 
-    // 5. Return the Record { [[Index]]: -1𝔽, [[Value]]: undefined }.
+    // 5. Return the Record { [[Index]]: -1ð”½, [[Value]]: undefined }.
     return undefined;
 }
 
@@ -219,17 +219,17 @@ function findLastIndex(predicate, thisArg) {
     //       descending order.
     // 4. For each integer k of indices, do
     for (let k = length - 1; k >= 0; --k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. NOTE: If obj is a TypedArray, the following invocation of Get will return a normal completion.
         // c. Let kValue be ? Get(obj, propertyKey).
         const kValue = object[k];
 
-        // d. Let testResult be ? Call(predicate, thisArg, « kValue, 𝔽(k), obj »).
-        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: 𝔽(k), [[Value]]: kValue }.
+        // d. Let testResult be ? Call(predicate, thisArg, Â« kValue, ð”½(k), obj Â»).
+        // e. If ToBoolean(testResult) is true, return the Record { [[Index]]: ð”½(k), [[Value]]: kValue }.
         if (Call(predicate, thisArg, kValue, k, object)) return k;
     }
 
-    // 5. Return the Record { [[Index]]: -1𝔽, [[Value]]: undefined }.
+    // 5. Return the Record { [[Index]]: -1ð”½, [[Value]]: undefined }.
     return -1;
 }
 
@@ -249,14 +249,14 @@ function forEach(callback, thisArg) {
     // 4. Let k be 0.
     // 5. Repeat, while k < length,
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Perform ? Call(callback, thisArg, « kValue, 𝔽(k), obj »).
+            // ii. Perform ? Call(callback, thisArg, Â« kValue, ð”½(k), obj Â»).
             Call(callback, thisArg, kValue, k, object);
         }
 
@@ -286,14 +286,14 @@ function map(callback, thisArg) {
     // 5. Let k be 0.
     // 6. Repeat, while k < length,
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Let mappedValue be ? Call(callback, thisArg, « kValue, 𝔽(k), obj »).
+            // ii. Let mappedValue be ? Call(callback, thisArg, Â« kValue, ð”½(k), obj Â»).
             const mappedValue = Call(callback, thisArg, kValue, k, object);
 
             // iii. Perform ? CreateDataPropertyOrThrow(array, propertyKey, mappedValue).
@@ -343,7 +343,7 @@ function reduce(callback, initialValue) {
 
         // b. Repeat, while kPresent is false and k < length,
         while (!kPresent && k < length) {
-            // i. Let propertyKey be ! ToString(𝔽(k)).
+            // i. Let propertyKey be ! ToString(ð”½(k)).
             // ii. Set kPresent to ? HasProperty(obj, propertyKey).
             kPresent = k in object;
 
@@ -363,14 +363,14 @@ function reduce(callback, initialValue) {
 
     // 9. Repeat, while k < length,
     for (; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Set accumulator to ? Call(callback, undefined, « accumulator, kValue, 𝔽(k), obj »).
+            // ii. Set accumulator to ? Call(callback, undefined, Â« accumulator, kValue, ð”½(k), obj Â»).
             accumulator = Call(callback, undefined, accumulator, kValue, k, object);
         }
 
@@ -415,9 +415,9 @@ function reduceRight(callback, initialValue) {
         // a. Let kPresent be false.
         let kPresent = false;
 
-        // b. Repeat, while kPresent is false and k ≥ 0,
+        // b. Repeat, while kPresent is false and k â‰¥ 0,
         while (!kPresent && k >= 0) {
-            // i. Let propertyKey be ! ToString(𝔽(k)).
+            // i. Let propertyKey be ! ToString(ð”½(k)).
             // ii. Set kPresent to ? HasProperty(obj, propertyKey).
             kPresent = k in object;
 
@@ -435,16 +435,16 @@ function reduceRight(callback, initialValue) {
         if (!kPresent) ThrowTypeError("Reduce of empty array with no initial value");
     }
 
-    // 9. Repeat, while k ≥ 0,
+    // 9. Repeat, while k â‰¥ 0,
     for (; k >= 0; --k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Set accumulator to ? Call(callback, undefined, « accumulator, kValue, 𝔽(k), obj »).
+            // ii. Set accumulator to ? Call(callback, undefined, Â« accumulator, kValue, ð”½(k), obj Â»).
             accumulator = Call(callback, undefined, accumulator, kValue, k, object);
         }
 
@@ -471,14 +471,14 @@ function some(callback, thisArg) {
     // 4. Let k be 0.
     // 5. Repeat, while k < length,
     for (let k = 0; k < length; ++k) {
-        // a. Let propertyKey be ! ToString(𝔽(k)).
+        // a. Let propertyKey be ! ToString(ð”½(k)).
         // b. Let kPresent be ? HasProperty(obj, propertyKey).
         // c. If kPresent is true, then
         if (k in object) {
             // i. Let kValue be ? Get(obj, propertyKey).
             const kValue = object[k];
 
-            // ii. Let testResult be ToBoolean(? Call(callback, thisArg, « kValue, 𝔽(k), obj »)).
+            // ii. Let testResult be ToBoolean(? Call(callback, thisArg, Â« kValue, ð”½(k), obj Â»)).
             // iii. If testResult is true, return true.
             if (Call(callback, thisArg, kValue, k, object)) return true;
         }

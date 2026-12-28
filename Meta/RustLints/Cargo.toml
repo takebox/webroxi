@@ -1,10 +1,10 @@
-[package]
-name = "ladybird_rust_lints"
+﻿[package]
+name = "webroxi_rust_lints"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "ladybird-rust-lints"
+name = "webroxi-rust-lints"
 path = "src/main.rs"
 
 [[test]]

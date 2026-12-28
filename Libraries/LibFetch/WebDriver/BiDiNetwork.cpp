@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -103,7 +103,7 @@ JsonArray get_the_network_intercepts(BiDiSessionState const& state, StringView p
     if (scope == state.enabled_event_contexts.end() || (scope->value.has_value() && !scope->value->contains_slow(top_level_navigable_id)))
         return intercepts;
 
-    // 5. For each intercept id → intercept of session intercepts:
+    // 5. For each intercept id â†’ intercept of session intercepts:
     for (auto const& intercept : state.network_intercepts) {
         if (intercept.browsing_contexts.has_value() && !intercept.browsing_contexts->contains_slow(top_level_navigable_id))
             continue;

@@ -1,5 +1,5 @@
-[package]
-name = "ladybird_webrtc"
+﻿[package]
+name = "webroxi_webrtc"
 version = "0.1.0"
 edition = "2024"
 
@@ -32,7 +32,7 @@ default = []
 test-tools = ["dep:cpal", "dep:audiopus"]
 
 [build-dependencies]
-ladybird_build_support = { path = "../../../Meta/RustBuildSupport" }
+webroxi_build_support = { path = "../../../Meta/RustBuildSupport" }
 
 [lints]
 workspace = true

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -101,7 +101,7 @@ fn is_ascii_digit(code_unit: u16) -> bool {
 const DOUBLE_MANTISSA_BITS: u32 = 52;
 const DOUBLE_EXPONENT_BIAS: i32 = 1023;
 
-/// The exact value of a finite double, significand × 2^exponent, from the fields AK::FloatExtractor exposes.
+/// The exact value of a finite double, significand Ã— 2^exponent, from the fields AK::FloatExtractor exposes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BinaryDecomposition {
     pub significand: u64,

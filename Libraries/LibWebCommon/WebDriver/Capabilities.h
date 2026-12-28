@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2022-2025, Tim Flynn <trflynn89@ladybird.org>
+﻿/*
+ * Copyright (c) 2022-2025, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -44,8 +44,8 @@ enum class InterfaceMode {
 };
 WEBCOMMON_API void set_default_interface_mode(InterfaceMode);
 
-struct WEBCOMMON_API LadybirdOptions {
-    explicit LadybirdOptions(JsonObject const& capabilities);
+struct WEBCOMMON_API webroxiOptions {
+    explicit webroxiOptions(JsonObject const& capabilities);
 
     bool headless { false };
     bool enable_test_hooks { false };

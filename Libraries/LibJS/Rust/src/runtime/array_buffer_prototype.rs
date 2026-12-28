@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -152,9 +152,9 @@ impl ArrayBufferPrototype {
         }
 
         // NOTE: These steps are done in byte_length()
-        // 4. If IsDetachedBuffer(O) is true, return +0𝔽.
+        // 4. If IsDetachedBuffer(O) is true, return +0ð”½.
         // 5. Let length be O.[[ArrayBufferByteLength]].
-        // 6. Return 𝔽(length).
+        // 6. Return ð”½(length).
         Ok(Value::from_f64(array_buffer_object.byte_length() as f64))
     }
 
@@ -184,7 +184,7 @@ impl ArrayBufferPrototype {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::SharedArrayBuffer, &[]);
         }
 
-        // 4. If IsDetachedBuffer(O) is true, return +0𝔽.
+        // 4. If IsDetachedBuffer(O) is true, return +0ð”½.
         if array_buffer_object.is_detached() {
             return Ok(Value::from_i32(0));
         }
@@ -200,7 +200,7 @@ impl ArrayBufferPrototype {
             array_buffer_object.max_byte_length()
         };
 
-        // 7. Return 𝔽(length).
+        // 7. Return ð”½(length).
         Ok(Value::from_f64(length as f64))
     }
 
@@ -311,7 +311,7 @@ impl ArrayBufferPrototype {
         // 6. Let relativeStart be ? ToIntegerOrInfinity(start).
         let relative_start = start.to_integer_or_infinity(vm)?;
 
-        // 7. If relativeStart is -∞, let first be 0.
+        // 7. If relativeStart is -âˆž, let first be 0.
         let first = if relative_start == f64::NEG_INFINITY {
             0.0
         }
@@ -331,7 +331,7 @@ impl ArrayBufferPrototype {
             end.to_integer_or_infinity(vm)?
         };
 
-        // 11. If relativeEnd is -∞, let final be 0.
+        // 11. If relativeEnd is -âˆž, let final be 0.
         let final_ = if relative_end == f64::NEG_INFINITY {
             0.0
         }
@@ -354,7 +354,7 @@ impl ArrayBufferPrototype {
             realm.intrinsics().array_buffer_constructor(vm),
         )?;
 
-        // 16. Let new be ? Construct(ctor, « 𝔽(newLen) »).
+        // 16. Let new be ? Construct(ctor, Â« ð”½(newLen) Â»).
         let new_array_buffer = construct(vm, constructor, &[Value::from_f64(new_length)], None)?;
 
         // 17. Perform ? RequireInternalSlot(new, [[ArrayBufferData]]).

@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -18,7 +18,7 @@
 static AK::RustSymbolDemangler s_rust_symbol_demangler;
 
 // Every Rust crate registers its demangler on startup, see Libraries/RustDemangle.rs.
-void ladybird_set_rust_symbol_demangler(AK::RustSymbolDemangler demangler)
+void webroxi_set_rust_symbol_demangler(AK::RustSymbolDemangler demangler)
 {
     __atomic_store_n(&s_rust_symbol_demangler, demangler, __ATOMIC_RELEASE);
 }

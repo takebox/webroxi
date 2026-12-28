@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -227,7 +227,7 @@ pub fn evaluate_linear_easing(points: &[FfiLinearEasingPoint], input_progress: f
     // an input progress value inputProgress, and an optional before flag (defaulting to false),
     // perform the following:
 
-    // 1. Let points be func’s control points.
+    // 1. Let points be funcâ€™s control points.
 
     // 2. If points holds only a single item, return the output progress value of that item.
     if points.len() == 1 {
@@ -235,7 +235,7 @@ pub fn evaluate_linear_easing(points: &[FfiLinearEasingPoint], input_progress: f
     }
 
     // 3. If inputProgress matches the input progress value of the first point in points,
-    // and the before flag is true, return the first point’s output progress value.
+    // and the before flag is true, return the first pointâ€™s output progress value.
     if input_progress == points[0].input && before_flag {
         return points[0].output;
     }
@@ -250,7 +250,7 @@ pub fn evaluate_linear_easing(points: &[FfiLinearEasingPoint], input_progress: f
     let (a, b) = if input_progress < points[0].input {
         // 1. If inputProgress is smaller than any input progress value in points,
         // let A and B be the first two items in points.
-        // If A and B have the same input progress value, return A’s output progress value.
+        // If A and B have the same input progress value, return Aâ€™s output progress value.
         let (a, b) = (&points[0], &points[1]);
         if a.input == b.input {
             return a.output;
@@ -259,7 +259,7 @@ pub fn evaluate_linear_easing(points: &[FfiLinearEasingPoint], input_progress: f
     } else if input_progress > points[points.len() - 1].input {
         // 2. If inputProgress is larger than any input progress value in points,
         // let A and B be the last two items in points.
-        // If A and B have the same input progress value, return B’s output progress value.
+        // If A and B have the same input progress value, return Bâ€™s output progress value.
         let (a, b) = (&points[points.len() - 2], &points[points.len() - 1]);
         if a.input == b.input {
             return b.output;
@@ -284,7 +284,7 @@ pub fn evaluate_linear_easing(points: &[FfiLinearEasingPoint], input_progress: f
     a.output + factor * (b.output - a.output)
 }
 
-// The a, b and c of a·t³ + b·t² + c·t, which is a coordinate of the curve at the parameter t.
+// The a, b and c of aÂ·tÂ³ + bÂ·tÂ² + cÂ·t, which is a coordinate of the curve at the parameter t.
 fn cubic_bezier_coefficients(first: f64, second: f64) -> (f64, f64, f64) {
     (
         1.0 - 3.0 * second + 3.0 * first,
@@ -302,7 +302,7 @@ fn cubic_bezier_at(first: f64, second: f64, parameter: f64) -> f64 {
 /// falling.
 fn parameters_where_cubic_bezier_turns(first: f64, second: f64) -> impl Iterator<Item = f64> {
     let (a, b, c) = cubic_bezier_coefficients(first, second);
-    // The derivative is 3a·t² + 2b·t + c.
+    // The derivative is 3aÂ·tÂ² + 2bÂ·t + c.
     let roots = if a.abs() < 1e-12 {
         [-c / (2.0 * b), f64::NAN]
     } else {
@@ -336,7 +336,7 @@ pub fn evaluate_cubic_bezier_easing(x1: f64, y1: f64, x2: f64, y2: f64, input_pr
             return y2 / x2 * input_progress;
         }
 
-        // 3. Otherwise, let the output progress value be zero for all input progress values in the range [-∞, 0).
+        // 3. Otherwise, let the output progress value be zero for all input progress values in the range [-âˆž, 0).
         return 0.0;
     }
 
@@ -353,7 +353,7 @@ pub fn evaluate_cubic_bezier_easing(x1: f64, y1: f64, x2: f64, y2: f64, input_pr
             return (1.0 - y1) / (1.0 - x1) * (input_progress - 1.0) + 1.0;
         }
 
-        // 3. Otherwise, let the output progress value be one for all input progress values in the range (1, ∞].
+        // 3. Otherwise, let the output progress value be one for all input progress values in the range (1, âˆž].
         return 1.0;
     }
 
@@ -412,14 +412,14 @@ pub fn evaluate_steps_easing(interval_count: i32, position: u8, input_progress: 
 
     // 3. If both of the following conditions are true:
     //    - the before flag is set, and
-    //    - input progress value × steps mod 1 equals zero (that is, if input progress value × steps is integral), then
+    //    - input progress value Ã— steps mod 1 equals zero (that is, if input progress value Ã— steps is integral), then
     //    decrement current step by one.
     let step_progress = input_progress * f64::from(interval_count);
     if before_flag && step_progress.trunc() == step_progress {
         current_step -= 1.0;
     }
 
-    // 4. If input progress value ≥ 0 and current step < 0, let current step be zero.
+    // 4. If input progress value â‰¥ 0 and current step < 0, let current step be zero.
     if input_progress >= 0.0 && current_step < 0.0 {
         current_step = 0.0;
     }
@@ -435,7 +435,7 @@ pub fn evaluate_steps_easing(interval_count: i32, position: u8, input_progress: 
         _ => interval_count,
     };
 
-    // 6. If input progress value ≤ 1 and current step > jumps, let current step be jumps.
+    // 6. If input progress value â‰¤ 1 and current step > jumps, let current step be jumps.
     if input_progress <= 1.0 && current_step > f64::from(jumps) {
         current_step = f64::from(jumps);
     }

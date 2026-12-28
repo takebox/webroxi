@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -83,12 +83,12 @@ static Utf16View substring_view(Utf16View view, size_t start)
 Optional<Utf16FlyString> get_the_effective_directive_for_request(NonnullRefPtr<Fetch::Infrastructure::Request const> request)
 {
     // Each fetch directive controls a specific destination of request. Given a request request, the following algorithm
-    // returns either null or the name of the request’s effective directive:
-    // 1. If request’s initiator is "prefetch" or "prerender", return default-src.
+    // returns either null or the name of the requestâ€™s effective directive:
+    // 1. If requestâ€™s initiator is "prefetch" or "prerender", return default-src.
     if (request->initiator() == Fetch::Infrastructure::Request::Initiator::Prefetch || request->initiator() == Fetch::Infrastructure::Request::Initiator::Prerender)
         return Names::DefaultSrc;
 
-    // 2. Switch on request’s destination, and execute the associated steps:
+    // 2. Switch on requestâ€™s destination, and execute the associated steps:
     // the empty string
     //      1. Return connect-src.
     if (!request->destination().has_value())
@@ -171,7 +171,7 @@ Optional<Utf16FlyString> get_the_effective_directive_for_request(NonnullRefPtr<F
         return OptionalNone {};
     // 3. Return connect-src.
     // Spec Note: The algorithm returns connect-src as a default fallback. This is intended for new fetch destinations
-    //            that are added and which don’t explicitly fall into one of the other categories.
+    //            that are added and which donâ€™t explicitly fall into one of the other categories.
     default:
         return Names::ConnectSrc;
     }
@@ -252,7 +252,7 @@ Vector<Utf16FlyString> get_fetch_directive_fallback_list(Optional<Utf16FlyString
 // https://w3c.github.io/webappsec-csp/#should-directive-execute
 ShouldExecute should_fetch_directive_execute(Optional<Utf16FlyString> effective_directive_name, Utf16FlyString const& directive_name, Policy const& policy)
 {
-    // 1. Let directive fallback list be the result of executing § 6.8.3 Get fetch directive fallback list on effective
+    // 1. Let directive fallback list be the result of executing Â§ 6.8.3 Get fetch directive fallback list on effective
     //    directive name.
     auto const& directive_fallback_list = get_fetch_directive_fallback_list(effective_directive_name);
 
@@ -387,7 +387,7 @@ static MatchResult host_part_matches(Utf16View pattern, Optional<URL::Host> cons
 
 // https://w3c.github.io/webappsec-csp/#port-part-matches
 // An ASCII string input port-part matches URL url if a CSP source expression that contained the first as a port-part
-// could potentially match a URL containing the latter’s port and scheme. For example, "80" port-part matches
+// could potentially match a URL containing the latterâ€™s port and scheme. For example, "80" port-part matches
 // matches http://example.com.
 static MatchResult port_part_matches(Optional<Utf16View> input, URL::URL const& url)
 {
@@ -415,13 +415,13 @@ static MatchResult port_part_matches(Optional<Utf16View> input, URL::URL const& 
         normalized_input = static_cast<u16>(port);
     }
 
-    // 4. If normalizedInput equals url’s port, return "Matches".
+    // 4. If normalizedInput equals urlâ€™s port, return "Matches".
     if (normalized_input == url.port())
         return MatchResult::Matches;
 
-    // 5. If url’s port is null:
+    // 5. If urlâ€™s port is null:
     if (!url.port().has_value()) {
-        // 1. Let defaultPort be the default port for url’s scheme.
+        // 1. Let defaultPort be the default port for urlâ€™s scheme.
         auto default_port = URL::default_port_for_scheme(url.scheme());
 
         // 2. If normalizedInput equals defaultPort, return "Matches".
@@ -507,8 +507,8 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
     //            "'self'", for instance, will have distinct meaning depending on that bit of context.
 
     // 1. If expression is the string "*", return "Matches" if one or more of the following conditions is met:
-    //    1. url’s scheme is an HTTP(S) scheme.
-    //    2. url’s scheme is the same as origin’s scheme.
+    //    1. urlâ€™s scheme is an HTTP(S) scheme.
+    //    2. urlâ€™s scheme is the same as originâ€™s scheme.
     // Spec Note: This logic means that in order to allow a resource from a non-HTTP(S) scheme, it has to be either
     //            explicitly specified (e.g. default-src * data: custom-scheme-1: custom-scheme-2:), or the protected
     //            resource must be loaded from the same scheme.
@@ -523,7 +523,7 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
     auto scheme_source_parse_result = parse_source_expression(Production::SchemeSource, expression);
     auto host_source_parse_result = parse_source_expression(Production::HostSource, expression);
     if (scheme_source_parse_result.has_value() || host_source_parse_result.has_value()) {
-        // 1. If expression has a scheme-part, and it does not scheme-part match url’s scheme, return "Does Not Match".
+        // 1. If expression has a scheme-part, and it does not scheme-part match urlâ€™s scheme, return "Does Not Match".
         auto maybe_scheme_part = scheme_source_parse_result.has_value()
             ? scheme_source_parse_result->scheme_part
             : host_source_parse_result->scheme_part;
@@ -540,23 +540,23 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
 
     // 3. If expression matches the host-source grammar:
     if (host_source_parse_result.has_value()) {
-        // 1. If url’s host is null, return "Does Not Match".
+        // 1. If urlâ€™s host is null, return "Does Not Match".
         if (!url.host().has_value())
             return MatchResult::DoesNotMatch;
 
-        // 2. If expression does not have a scheme-part, and origin’s scheme does not scheme-part match url’s scheme,
+        // 2. If expression does not have a scheme-part, and originâ€™s scheme does not scheme-part match urlâ€™s scheme,
         //    return "Does Not Match".
         // Spec Note: As with scheme-part above, we allow schemeless host-source expressions to be upgraded from
         //            insecure schemes to secure schemes.
         if (!host_source_parse_result->scheme_part.has_value() && scheme_part_matches(origin_scheme, url.scheme()) == MatchResult::DoesNotMatch)
             return MatchResult::DoesNotMatch;
 
-        // 3. If expression’s host-part does not host-part match url’s host, return "Does Not Match".
+        // 3. If expressionâ€™s host-part does not host-part match urlâ€™s host, return "Does Not Match".
         VERIFY(host_source_parse_result->host_part.has_value());
         if (host_part_matches(host_source_parse_result->host_part.value(), url.host()) == MatchResult::DoesNotMatch)
             return MatchResult::DoesNotMatch;
 
-        // 4. Let port-part be expression’s port-part if present, and null otherwise.
+        // 4. Let port-part be expressionâ€™s port-part if present, and null otherwise.
         auto port_part = host_source_parse_result->port_part;
 
         // 5. If port-part does not port-part match url, return "Does Not Match".
@@ -565,7 +565,7 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
 
         // 6. If expression contains a non-empty path-part, and redirect count is 0, then:
         if (host_source_parse_result->path_part.has_value() && !host_source_parse_result->path_part->is_empty() && redirect_count == 0) {
-            // 1. Let path be the resulting of joining url’s path on the U+002F SOLIDUS character (/).
+            // 1. Let path be the resulting of joining urlâ€™s path on the U+002F SOLIDUS character (/).
             // FIXME: File spec issue that if path_part is only '/', then plainly joining will always fail to match.
             //        It should likely use the URL path serializer instead.
             StringBuilder builder;
@@ -573,7 +573,7 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
             builder.join('/', url.path_segments());
             auto path = MUST(builder.to_string());
 
-            // 2. If expression’s path-part does not path-part match path, return "Does Not Match".
+            // 2. If expressionâ€™s path-part does not path-part match path, return "Does Not Match".
             if (path_part_matches(host_source_parse_result->path_part.value(), path) == MatchResult::DoesNotMatch)
                 return MatchResult::DoesNotMatch;
         }
@@ -589,11 +589,11 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
     //            particular scheme or a port that matches the origin of the protected resource, as this seems
     //            sufficient to deal with upgrades that can be reasonably expected to succeed.
     if (expression.equals_ignoring_ascii_case(KeywordSources::Self.view())) {
-        // 1. origin is the same as url’s origin
+        // 1. origin is the same as urlâ€™s origin
         if (origin.is_same_origin(url.origin()))
             return MatchResult::Matches;
 
-        // 2. origin’s host is the same as url’s host, origin’s port and url’s port are either the same or the default
+        // 2. originâ€™s host is the same as urlâ€™s host, originâ€™s port and urlâ€™s port are either the same or the default
         //    ports for their respective schemes, and one or more of the following conditions is met:
         auto origin_default_port = URL::default_port_for_scheme(origin_scheme);
         auto url_default_port = URL::default_port_for_scheme(url.scheme());
@@ -607,11 +607,11 @@ MatchResult does_url_match_expression_in_origin_with_redirect_count(URL::URL con
         }
 
         if (origin_host == url.host() && (origin_port == url.port() || (origin_port == origin_default_port && url.port() == url_default_port))) {
-            // 1. url’s scheme is "https" or "wss"
+            // 1. urlâ€™s scheme is "https" or "wss"
             if (url.scheme() == "https"sv || url.scheme() == "wss"sv)
                 return MatchResult::Matches;
 
-            // 2. origin’s scheme is "http" and url’s scheme is "http" or "ws"
+            // 2. originâ€™s scheme is "http" and urlâ€™s scheme is "http" or "ws"
             if (origin_scheme == "http"sv && (url.scheme() == "http"sv || url.scheme() == "ws"sv))
                 return MatchResult::Matches;
         }
@@ -633,17 +633,17 @@ MatchResult does_url_match_source_list_in_origin_with_redirect_count(URL::URL co
     if (source_list.is_empty())
         return MatchResult::DoesNotMatch;
 
-    // 3. If source list’s size is 1, and source list[0] is an ASCII case-insensitive match for the string "'none'",
+    // 3. If source listâ€™s size is 1, and source list[0] is an ASCII case-insensitive match for the string "'none'",
     //    return "Does Not Match".
-    // Spec Note: The 'none' keyword has no effect when other source expressions are present. That is, the list « 'none' »
-    //            does not match any URL. A list consisting of « 'none', https://example.com », on the other hand, would
+    // Spec Note: The 'none' keyword has no effect when other source expressions are present. That is, the list Â« 'none' Â»
+    //            does not match any URL. A list consisting of Â« 'none', https://example.com Â», on the other hand, would
     //            match https://example.com/.
     if (source_list.size() == 1 && source_list.first().equals_ignoring_ascii_case(u"'none'"sv))
         return MatchResult::DoesNotMatch;
 
     // 4. For each expression of source list:
     for (auto const& expression : source_list) {
-        // 1. If § 6.7.2.8 Does url match expression in origin with redirect count? returns "Matches" when executed
+        // 1. If Â§ 6.7.2.8 Does url match expression in origin with redirect count? returns "Matches" when executed
         //    upon url, expression, origin, and redirect count, return "Matches".
         if (does_url_match_expression_in_origin_with_redirect_count(url, expression, origin, redirect_count) == MatchResult::Matches)
             return MatchResult::Matches;
@@ -657,8 +657,8 @@ MatchResult does_url_match_source_list_in_origin_with_redirect_count(URL::URL co
 MatchResult does_request_match_source_list(NonnullRefPtr<Fetch::Infrastructure::Request const> request, Vector<Utf16String> const& source_list, Policy const& policy)
 {
     // Given a request request, a source list source list, and a policy policy, this algorithm returns the result of
-    // executing § 6.7.2.7 Does url match source list in origin with redirect count? on request’s current url, source
-    // list, policy’s self-origin, and request’s redirect count.
+    // executing Â§ 6.7.2.7 Does url match source list in origin with redirect count? on requestâ€™s current url, source
+    // list, policyâ€™s self-origin, and requestâ€™s redirect count.
     // Spec Note: This is generally used in directives' pre-request check algorithms to verify that a given request is
     //            reasonable.
     return does_url_match_source_list_in_origin_with_redirect_count(request->current_url(), source_list, policy.self_origin(), request->redirect_count());
@@ -668,8 +668,8 @@ MatchResult does_request_match_source_list(NonnullRefPtr<Fetch::Infrastructure::
 MatchResult does_response_match_source_list(NonnullRefPtr<Fetch::Infrastructure::Response const> response, NonnullRefPtr<Fetch::Infrastructure::Request const> request, Vector<Utf16String> const& source_list, Policy const& policy)
 {
     // Given a request request, and a source list source list, and a policy policy, this algorithm returns the result
-    // of executing § 6.7.2.7 Does url match source list in origin with redirect count? on response’s url, source list,
-    // policy’s self-origin, and request’s redirect count.
+    // of executing Â§ 6.7.2.7 Does url match source list in origin with redirect count? on responseâ€™s url, source list,
+    // policyâ€™s self-origin, and requestâ€™s redirect count.
     // Spec Note: This is generally used in directives' post-request check algorithms to verify that a given response
     //            is reasonable.
     // FIXME: File spec issue that it does specify to pass in response here.
@@ -689,7 +689,7 @@ MatchResult does_nonce_match_source_list(Utf16View nonce, Vector<Utf16String> co
 
     // 3. For each expression of source list:
     for (auto const& expression : source_list) {
-        // 1. If expression matches the nonce-source grammar, and nonce is identical to expression’s base64-value part,
+        // 1. If expression matches the nonce-source grammar, and nonce is identical to expressionâ€™s base64-value part,
         //    return "Matches".
         auto nonce_source_match_result = parse_source_expression(Production::NonceSource, expression);
         if (nonce_source_match_result.has_value()) {
@@ -705,7 +705,7 @@ MatchResult does_nonce_match_source_list(Utf16View nonce, Vector<Utf16String> co
 
 // https://w3c.github.io/webappsec-csp/#match-integrity-metadata-to-source-list
 // Spec Note: Here, we verify only whether the integrity metadata is a non-empty subset of the hash-source sources in
-//            source list. We rely on the browser’s enforcement of Subresource Integrity [SRI] to block non-matching
+//            source list. We rely on the browserâ€™s enforcement of Subresource Integrity [SRI] to block non-matching
 //            resources upon response.
 static MatchResult does_integrity_metadata_match_source_list(Utf16View integrity_metadata, Vector<Utf16String> const& source_list)
 {
@@ -724,7 +724,7 @@ static MatchResult does_integrity_metadata_match_source_list(Utf16View integrity
     if (integrity_expressions.is_empty())
         return MatchResult::DoesNotMatch;
 
-    // 4. Let integrity sources be the result of executing the algorithm defined in SRI § 3.3.3 Parse metadata. on
+    // 4. Let integrity sources be the result of executing the algorithm defined in SRI Â§ 3.3.3 Parse metadata. on
     //    integrity metadata. [SRI]
     auto integrity_sources = MUST(SRI::parse_metadata(integrity_metadata));
 
@@ -738,7 +738,7 @@ static MatchResult does_integrity_metadata_match_source_list(Utf16View integrity
     // 6. For each source of integrity sources:
     for (auto const& source : integrity_sources) {
         // 1. If integrity expressions does not contain a source expression whose hash-algorithm is an ASCII
-        //    case-insensitive match for source’s hash-algorithm, and whose base64-value is identical to source’s
+        //    case-insensitive match for sourceâ€™s hash-algorithm, and whose base64-value is identical to sourceâ€™s
         //    base64-value, return "Does Not Match".
         auto maybe_match = integrity_expressions.find_if([&source](auto const& integrity_expression) {
             VERIFY(integrity_expression.hash_algorithm.has_value());
@@ -759,28 +759,28 @@ static MatchResult does_integrity_metadata_match_source_list(Utf16View integrity
 // https://w3c.github.io/webappsec-csp/#script-pre-request
 Directive::Result script_directives_pre_request_check(NonnullRefPtr<Fetch::Infrastructure::Request const> request, Directive const& directive, Policy const& policy)
 {
-    // 1. If request’s destination is script-like:
+    // 1. If requestâ€™s destination is script-like:
     if (request->destination_is_script_like()) {
-        // 1. If the result of executing § 6.7.2.3 Does nonce match source list? on request’s cryptographic nonce
-        //    metadata and this directive’s value is "Matches", return "Allowed".
+        // 1. If the result of executing Â§ 6.7.2.3 Does nonce match source list? on requestâ€™s cryptographic nonce
+        //    metadata and this directiveâ€™s value is "Matches", return "Allowed".
         if (does_nonce_match_source_list(request->cryptographic_nonce_metadata(), directive.value()) == MatchResult::Matches)
             return Directive::Result::Allowed;
 
-        // 2. If the result of executing § 6.7.2.4 Does integrity metadata match source list? on request’s integrity
-        //    metadata and this directive’s value is "Matches", return "Allowed".
+        // 2. If the result of executing Â§ 6.7.2.4 Does integrity metadata match source list? on requestâ€™s integrity
+        //    metadata and this directiveâ€™s value is "Matches", return "Allowed".
         if (does_integrity_metadata_match_source_list(request->integrity_metadata(), directive.value()) == MatchResult::Matches)
             return Directive::Result::Allowed;
 
-        // 3. If directive’s value contains a source expression that is an ASCII case-insensitive match for the
+        // 3. If directiveâ€™s value contains a source expression that is an ASCII case-insensitive match for the
         //    "'strict-dynamic'" keyword-source:
-        // Spec Note: "'strict-dynamic'" is explained in more detail in § 8.2 Usage of "'strict-dynamic'".
+        // Spec Note: "'strict-dynamic'" is explained in more detail in Â§ 8.2 Usage of "'strict-dynamic'".
         //            https://w3c.github.io/webappsec-csp/#strict-dynamic-usage
         auto maybe_strict_dynamic = directive.value().find_if([](auto const& directive_value) {
             return directive_value.equals_ignoring_ascii_case(KeywordSources::StrictDynamic.view());
         });
 
         if (!maybe_strict_dynamic.is_end()) {
-            // 1. If the request’s parser metadata is "parser-inserted", return "Blocked".
+            // 1. If the requestâ€™s parser metadata is "parser-inserted", return "Blocked".
             //    Otherwise, return "Allowed".
             if (request->parser_metadata() == Fetch::Infrastructure::Request::ParserMetadata::ParserInserted)
                 return Directive::Result::Blocked;
@@ -788,7 +788,7 @@ Directive::Result script_directives_pre_request_check(NonnullRefPtr<Fetch::Infra
             return Directive::Result::Allowed;
         }
 
-        // 4. If the result of executing § 6.7.2.5 Does request match source list? on request, directive’s value, and
+        // 4. If the result of executing Â§ 6.7.2.5 Does request match source list? on request, directiveâ€™s value, and
         //    policy, is "Does Not Match", return "Blocked".
         if (does_request_match_source_list(request, directive.value(), policy) == MatchResult::DoesNotMatch)
             return Directive::Result::Blocked;
@@ -801,26 +801,26 @@ Directive::Result script_directives_pre_request_check(NonnullRefPtr<Fetch::Infra
 // https://w3c.github.io/webappsec-csp/#script-post-request
 Directive::Result script_directives_post_request_check(NonnullRefPtr<Fetch::Infrastructure::Request const> request, NonnullRefPtr<Fetch::Infrastructure::Response const> response, Directive const& directive, Policy const& policy)
 {
-    // 1. If request’s destination is script-like:
+    // 1. If requestâ€™s destination is script-like:
     if (request->destination_is_script_like()) {
-        // 1. If the result of executing § 6.7.2.3 Does nonce match source list? on request’s cryptographic nonce
-        //    metadata and this directive’s value is "Matches", return "Allowed".
+        // 1. If the result of executing Â§ 6.7.2.3 Does nonce match source list? on requestâ€™s cryptographic nonce
+        //    metadata and this directiveâ€™s value is "Matches", return "Allowed".
         if (does_nonce_match_source_list(request->cryptographic_nonce_metadata(), directive.value()) == MatchResult::Matches)
             return Directive::Result::Allowed;
 
-        // 2. If the result of executing § 6.7.2.4 Does integrity metadata match source list? on request’s integrity
-        //    metadata and this directive’s value is "Matches", return "Allowed".
+        // 2. If the result of executing Â§ 6.7.2.4 Does integrity metadata match source list? on requestâ€™s integrity
+        //    metadata and this directiveâ€™s value is "Matches", return "Allowed".
         if (does_integrity_metadata_match_source_list(request->integrity_metadata(), directive.value()) == MatchResult::Matches)
             return Directive::Result::Allowed;
 
-        // 3. If directive’s value contains "'strict-dynamic'":
+        // 3. If directiveâ€™s value contains "'strict-dynamic'":
         // FIXME: Should this be case insensitive?
         auto maybe_strict_dynamic = directive.value().find_if([](auto const& directive_value) {
             return directive_value.equals_ignoring_ascii_case(KeywordSources::StrictDynamic.view());
         });
 
         if (!maybe_strict_dynamic.is_end()) {
-            // 1. If request’s parser metadata is not "parser-inserted", return "Allowed".
+            // 1. If requestâ€™s parser metadata is not "parser-inserted", return "Allowed".
             //    Otherwise, return "Blocked".
             if (request->parser_metadata() != Fetch::Infrastructure::Request::ParserMetadata::ParserInserted)
                 return Directive::Result::Allowed;
@@ -828,8 +828,8 @@ Directive::Result script_directives_post_request_check(NonnullRefPtr<Fetch::Infr
             return Directive::Result::Blocked;
         }
 
-        // 4. If the result of executing § 6.7.2.6 Does response to request match source list? on response, request,
-        //    directive’s value, and policy, is "Does Not Match", return "Blocked".
+        // 4. If the result of executing Â§ 6.7.2.6 Does response to request match source list? on response, request,
+        //    directiveâ€™s value, and policy, is "Does Not Match", return "Blocked".
         if (does_response_match_source_list(response, request, directive.value(), policy) == MatchResult::DoesNotMatch)
             return Directive::Result::Blocked;
     }
@@ -846,7 +846,7 @@ Directive::Result form_action_pre_navigation_check(Directive const& directive, N
 
     // 2. If navigation type is "form-submission":
     if (navigation_type == Directive::NavigationType::FormSubmission) {
-        // 1. If the result of executing § 6.7.2.5 Does request match source list? on request, this directive’s value,
+        // 1. If the result of executing Â§ 6.7.2.5 Does request match source list? on request, this directiveâ€™s value,
         //    and a policy, is "Does Not Match", return "Blocked".
         if (does_request_match_source_list(request, directive.value(), policy) == MatchResult::DoesNotMatch)
             return Directive::Result::Blocked;

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -296,7 +296,7 @@ fn promise_all_resolve_element(function: &PromiseResolvingElementFunction, vm: &
         // a. Let valuesArray be CreateArrayFromList(values).
         let values_array = function.values().create_array(vm, realm);
 
-        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, « valuesArray »).
+        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« valuesArray Â»).
         return call_function_object(
             vm,
             function.capability().resolve(),
@@ -355,7 +355,7 @@ fn promise_all_settled_resolve_element(
         // a. Let valuesArray be CreateArrayFromList(values).
         let values_array = function.values().create_array(vm, realm);
 
-        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, « valuesArray »).
+        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« valuesArray Â»).
         return call_function_object(
             vm,
             function.capability().resolve(),
@@ -411,7 +411,7 @@ fn promise_all_settled_reject_element(function: &PromiseResolvingElementFunction
         // a. Let valuesArray be CreateArrayFromList(values).
         let values_array = function.values().create_array(vm, realm);
 
-        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, « valuesArray »).
+        // b. Return ? Call(promiseCapability.[[Resolve]], undefined, Â« valuesArray Â»).
         return call_function_object(
             vm,
             function.capability().resolve(),
@@ -452,7 +452,7 @@ fn promise_any_reject_element(function: &PromiseResolvingElementFunction, vm: &V
             .define_property_or_throw(vm, &vm.names.errors, &mut descriptor)
             .must();
 
-        // c. Return ? Call(promiseCapability.[[Reject]], undefined, « error »).
+        // c. Return ? Call(promiseCapability.[[Reject]], undefined, Â« error Â»).
         return call_function_object(
             vm,
             function.capability().reject(),

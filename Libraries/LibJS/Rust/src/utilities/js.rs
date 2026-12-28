@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1857,7 +1857,7 @@ fn history_path() -> Result<CString, String> {
     Ok(CString::new(history_path).expect("a home directory has no NULs"))
 }
 
-/// What LibMain prints for the Error that ladybird_main() returns.
+/// What LibMain prints for the Error that webroxi_main() returns.
 fn report_runtime_error(error: &str) {
     eprintln!("\x1b[31;1mRuntime error\x1b[0m: {error}");
 }
@@ -1912,7 +1912,7 @@ fn read_file(path: &str) -> Result<Vec<u8>, ()> {
     Ok(file_contents)
 }
 
-fn ladybird_main(arguments: &[String], line_editor: Option<JSLineEditor>) -> c_int {
+fn webroxi_main(arguments: &[String], line_editor: Option<JSLineEditor>) -> c_int {
     let options = match parse_arguments(arguments, &mut StandardOutputWriter) {
         Ok(options) => options,
         Err(exit_code) => return exit_code,
@@ -2074,7 +2074,7 @@ pub unsafe extern "C" fn libjs_rust_js_main(
         .collect();
     // SAFETY: The caller passes NULL or a valid line editor.
     let line_editor = unsafe { line_editor.as_ref() }.copied();
-    let result = ladybird_main(&arguments, line_editor);
+    let result = webroxi_main(&arguments, line_editor);
     // Like exit(), which flushes C stdio.
     standard_output::flush();
     result

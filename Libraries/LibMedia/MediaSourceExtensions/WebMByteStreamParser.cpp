@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -65,7 +65,7 @@ Media::DecoderErrorOr<SegmentType> WebMByteStreamParser::sniff_segment_type(Medi
     Streamer streamer { cursor };
 
     auto element_id_or_error = streamer.read_element_id();
-    // Always restore cursor — sniffing must not consume bytes.
+    // Always restore cursor â€” sniffing must not consume bytes.
     TRY(cursor.seek(position_before, AK::SeekMode::SetPosition));
 
     if (element_id_or_error.is_error()) {

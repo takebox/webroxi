@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -148,7 +148,7 @@ impl BigIntPrototype {
         // 1. Let x be ? thisBigIntValue(this value).
         let bigint = this_bigint_value(vm, vm.this_value())?;
 
-        // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).
+        // 2. Let numberFormat be ? Construct(%NumberFormat%, Â« locales, options Â»).
         let number_format = construct(
             vm,
             realm.intrinsics().intl_number_format_constructor(vm),

@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
- * Copyright (c) 2022, Marc Luqué <marc.luque@outlook.com>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
+ * Copyright (c) 2022, Marc LuquÃ© <marc.luque@outlook.com>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

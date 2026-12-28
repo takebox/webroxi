@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -870,10 +870,10 @@ impl<'z> Compiler<'z> {
 
         match q.max {
             Some(max) if max == q.min => {
-                // Exact count {n} — already emitted above.
+                // Exact count {n} â€” already emitted above.
             }
             Some(max) => {
-                // Bounded: {min, max} — emit (max - min) optional copies.
+                // Bounded: {min, max} â€” emit (max - min) optional copies.
                 // Per ECMA-262 22.2.2.5.1 RepeatMatcher step 2.b: if the body matches
                 // zero-width and min is 0, the quantifier should act as if it matched 0
                 // times. The check must happen AFTER the body so it can explore non-empty
@@ -933,7 +933,7 @@ impl<'z> Compiler<'z> {
                 }
             }
             None => {
-                // Unbounded: {min,} — emit a loop.
+                // Unbounded: {min,} â€” emit a loop.
                 // We need a progress check to prevent infinite loops on zero-width matches.
                 // Per ECMA-262 22.2.2.5.1 RepeatMatcher step 2.b: the check happens AFTER
                 // the body matches, so the body gets a chance to explore non-empty alternatives
@@ -1236,7 +1236,7 @@ impl<'z> Compiler<'z> {
         // a split-based disjunction of each component.
         // For negated classes with a single builtin, emit the negated builtin directly.
         if negated {
-            // Optimization: [^\s] → \S, [^\d] → \D, [^\w] → \W
+            // Optimization: [^\s] â†’ \S, [^\d] â†’ \D, [^\w] â†’ \W
             if ranges.len() == 1
                 && let CharacterClassRange::BuiltinClass(bc) = &ranges[0]
             {

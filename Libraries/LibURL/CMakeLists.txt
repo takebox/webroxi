@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     Host.cpp
     Origin.cpp
     Parser.cpp
@@ -8,7 +8,7 @@ set(SOURCES
     URL.cpp
 )
 
-ladybird_lib(LibURL url)
+webroxi_lib(LibURL url)
 target_link_libraries(LibURL PRIVATE liburl_rust LibUnicode LibRegex PkgConfig::LIBPSL)
 
 import_rust_crate(MANIFEST_PATH Rust/Cargo.toml CRATE_NAME liburl_rust FEATURES allocator FFI_HEADER RustFFI.h)

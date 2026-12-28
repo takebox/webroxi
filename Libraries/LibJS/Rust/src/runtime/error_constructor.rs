@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -115,7 +115,7 @@ impl ErrorConstructor {
         let message = vm.argument(0);
         let options = vm.argument(1);
 
-        // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget, "%Error.prototype%", « [[ErrorData]] »).
+        // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget, "%Error.prototype%", Â« [[ErrorData]] Â»).
         let prototype = get_prototype_from_constructor(vm, new_target, Intrinsics::error_prototype)?;
         let error = realm.create_object(vm, |_| {
             Error::new_in_constructor(vm, realm, Error::CLASS, prototype, new_target)
@@ -277,7 +277,7 @@ macro_rules! define_native_error_constructors {
                     let message = vm.argument(0);
                     let options = vm.argument(1);
 
-                    // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget, "%NativeError.prototype%", « [[ErrorData]] »).
+                    // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget, "%NativeError.prototype%", Â« [[ErrorData]] Â»).
                     let prototype = get_prototype_from_constructor(vm, new_target, Intrinsics::$prototype)?;
                     let error = realm.create_object(vm, |_| $class::new_in_constructor(vm, realm, prototype, new_target));
 

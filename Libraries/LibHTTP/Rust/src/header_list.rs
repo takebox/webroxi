@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -214,9 +214,9 @@ pub trait HeaderListView {
 
     // https://wicg.github.io/background-fetch/#extract-content-range-values
     fn extract_content_range_values(&self) -> Option<ContentRangeValues> {
-        // 1. If response’s header list does not contain `Content-Range`, then return failure.
+        // 1. If responseâ€™s header list does not contain `Content-Range`, then return failure.
         // 2. Let contentRangeValue be the value of the first header whose name is a byte-case-insensitive match for
-        //    `Content-Range` in response’s header list.
+        //    `Content-Range` in responseâ€™s header list.
         let content_range_value = self.values_of(b"Content-Range").next()?;
 
         // 3. If parsing contentRangeValue per single byte content-range fails, then return failure.
@@ -294,7 +294,7 @@ impl HeaderList {
 
     // https://fetch.spec.whatwg.org/#concept-header-list-append
     pub fn append(&mut self, mut header: Header) {
-        // 1. If list contains name, then set name to the first such header’s name.
+        // 1. If list contains name, then set name to the first such headerâ€™s name.
         // NOTE: This reuses the casing of the name of the header already in list, if any. If there are multiple matched
         //       headers their names will all be identical.
         if let Some(position) = self.position(&header.name) {

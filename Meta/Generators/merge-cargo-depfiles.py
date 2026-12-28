@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 #
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -9,8 +9,8 @@ import subprocess
 
 from pathlib import Path
 
-LADYBIRD_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
-FLAP_SOURCE_DIR = LADYBIRD_SOURCE_DIR / "Libraries" / "LibJS" / "Flap"
+WEBROXI_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
+FLAP_SOURCE_DIR = WEBROXI_SOURCE_DIR / "Libraries" / "LibJS" / "Flap"
 
 
 def dependencies_from(depfile):
@@ -70,13 +70,13 @@ def escape_depfile_path(path):
 def cargo_manifests():
     try:
         manifests = subprocess.check_output(
-            ["git", "-C", str(LADYBIRD_SOURCE_DIR), "ls-files", "-z", "--", "Cargo.toml", "**/Cargo.toml"],
+            ["git", "-C", str(WEBROXI_SOURCE_DIR), "ls-files", "-z", "--", "Cargo.toml", "**/Cargo.toml"],
             stderr=subprocess.DEVNULL,
         ).split(b"\0")
     except (OSError, subprocess.CalledProcessError):
         manifests = []
 
-    return {(LADYBIRD_SOURCE_DIR / Path(manifest.decode())).resolve() for manifest in manifests if manifest}
+    return {(WEBROXI_SOURCE_DIR / Path(manifest.decode())).resolve() for manifest in manifests if manifest}
 
 
 def main():
@@ -86,7 +86,7 @@ def main():
     parser.add_argument("--target", type=Path, action="append", default=[])
     args = parser.parse_args()
 
-    sources = [LADYBIRD_SOURCE_DIR, FLAP_SOURCE_DIR]
+    sources = [WEBROXI_SOURCE_DIR, FLAP_SOURCE_DIR]
     dependencies = cargo_manifests()
 
     for target in args.target:
@@ -98,7 +98,7 @@ def main():
                 for candidate in candidates:
                     candidate = candidate.resolve()
 
-                    if candidate.exists() and is_within(LADYBIRD_SOURCE_DIR, candidate):
+                    if candidate.exists() and is_within(WEBROXI_SOURCE_DIR, candidate):
                         dependencies.add(candidate)
                         break
 

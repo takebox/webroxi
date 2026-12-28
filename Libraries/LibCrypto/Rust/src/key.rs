@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2023, stelar7 <dudedbz@gmail.com>
  * Copyright (c) 2024, Andrew Kaster <akaster@serenityos.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

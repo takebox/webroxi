@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -348,7 +348,7 @@ impl ObjectConstructor {
         // 3. Assert: obj is an extensible ordinary object with no own properties.
 
         // 4. Let closure be a new Abstract Closure with parameters (key, value) that captures obj and performs the following steps when called:
-        // 5. Let adder be CreateBuiltinFunction(closure, 2, "", « »).
+        // 5. Let adder be CreateBuiltinFunction(closure, 2, "", Â« Â»).
         // 6. Return ? AddEntriesFromIterable(obj, iterable, adder).
         let add_entry = |iterator_value: Value| -> ThrowCompletionOr<()> {
             if !iterator_value.is_object() {

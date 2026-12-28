@@ -1,4 +1,4 @@
-# LibJS's C++ API, which LibJS's users build against, is implemented over the embedding ABI of the Rust runtime. When
+﻿# LibJS's C++ API, which LibJS's users build against, is implemented over the embedding ABI of the Rust runtime. When
 # LibWeb is built, the API's objects and the runtime go into LibWeb's library, whose Rust crate builds the runtime, so
 # that a process has one copy of the runtime and LibWeb's Rust code depends on it directly. Without LibWeb, LibJS is a
 # library of its own, which exports only its own JS_API functions and keeps the runtime's symbols hidden.
@@ -104,19 +104,19 @@ add_lagom_library_install_rules(LibJSHeaders ALIAS_NAME JSHeaders)
 # LibJS's name, so that JS_API means the same wherever they are, and its guard is the define the objects are compiled
 # with, as it would be for a shared LibJS.
 add_library(LibJSObjects OBJECT ${SOURCES})
-ladybird_library_setup(LibJSObjects)
+webroxi_library_setup(LibJSObjects)
 target_link_libraries(LibJSObjects PUBLIC LibJSHeaders)
 target_link_libraries(LibJSObjects PRIVATE LibCore LibGC LibSyntax LibTextCodec)
 target_compile_definitions(LibJSObjects PRIVATE LibJS_EXPORTS)
 set_target_properties(LibJSObjects PROPERTIES DEFINE_SYMBOL LibJS_EXPORTS)
-ladybird_generate_export_header(LibJSObjects js BASE_NAME LibJS)
+webroxi_generate_export_header(LibJSObjects js BASE_NAME LibJS)
 
 if (LIBJS_FOLDED_INTO_LIBWEB)
     # LibJS is what a target that also uses LibWeb links: LibWeb's library holds the objects and the runtime.
     add_library(LibJS INTERFACE)
     target_link_libraries(LibJS INTERFACE LibWeb LibJSHeaders)
     set_target_properties(LibJS PROPERTIES EXPORT_NAME JS)
-    ladybird_install_library_headers(LibJS JS)
+    webroxi_install_library_headers(LibJS JS)
     add_lagom_library_install_rules(LibJS ALIAS_NAME JS)
 
     # Standalone JavaScript tools link the objects and an independent runtime archive, so building them does not
@@ -135,7 +135,7 @@ if (LIBJS_FOLDED_INTO_LIBWEB)
     endif()
 else()
     set(SOURCES $<TARGET_OBJECTS:LibJSObjects>)
-    ladybird_lib(LibJS js)
+    webroxi_lib(LibJS js)
     set_target_properties(LibJS PROPERTIES LINKER_LANGUAGE CXX WINDOWS_EXPORT_ALL_SYMBOLS OFF)
     target_link_libraries(LibJS PUBLIC LibJSHeaders)
     target_link_libraries(LibJS PRIVATE LibCore LibGC LibSyntax LibTextCodec)

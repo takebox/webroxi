@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2024, Matthew Olsson <mattco@serenityos.org>
  * Copyright (c) 2025, Idan Horowitz <idan.horowitz@serenityos.org>
  *
@@ -532,7 +532,7 @@ bool LibJSGCVisitor::VisitCXXRecordDecl(clang::CXXRecordDecl* record)
         auto const* visit_edges_method = record->lookup(name).find_first<clang::CXXMethodDecl>();
         // A struct that a foreign implementation lays out, such as an execution context of the Rust LibJS runtime, can
         // hand its visit to that implementation, which visits every member.
-        if (visit_edges_method && visit_edges_method->getBody() && !decl_has_annotation(visit_edges_method, "ladybird::visits_through_foreign_implementation")) {
+        if (visit_edges_method && visit_edges_method->getBody() && !decl_has_annotation(visit_edges_method, "webroxi::visits_through_foreign_implementation")) {
             // Verify that all GC pointer fields are visited
             if (!fields_that_need_visiting.empty() || !substruct_fields_that_need_visiting.empty()) {
                 MatchFinder field_access_finder;
@@ -602,7 +602,7 @@ bool LibJSGCVisitor::VisitCXXRecordDecl(clang::CXXRecordDecl* record)
             if (body->body_empty())
                 return;
         }
-        if (decl_has_annotation(destructor, "ladybird::allow_cell_destructor"))
+        if (decl_has_annotation(destructor, "webroxi::allow_cell_destructor"))
             return;
         auto diag_id = diag_engine.getCustomDiagID(clang::DiagnosticsEngine::Error,
             "GC::Cell-inheriting class %0 has a non-trivial destructor; override Cell::finalize() instead");

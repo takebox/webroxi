@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -25,7 +25,7 @@ use crate::runtime::primitive_string::PrimitiveString;
 use crate::runtime::property_attributes::{Attribute, PropertyAttributes};
 use crate::runtime::realm::Realm;
 
-/// %Number.prototype%, which is a Number object whose [[NumberData]] is +0𝔽.
+/// %Number.prototype%, which is a Number object whose [[NumberData]] is +0ð”½.
 #[repr(C)]
 #[derive(Trace)]
 pub struct NumberPrototype {
@@ -185,8 +185,8 @@ impl NumberPrototype {
             )));
         }
 
-        // 7-12. NB: number_prototype_algorithms::to_fixed() performs these steps, except for step 10, where x ≥ 10^21
-        //       and m is ! ToString(𝔽(x)).
+        // 7-12. NB: number_prototype_algorithms::to_fixed() performs these steps, except for step 10, where x â‰¥ 10^21
+        //       and m is ! ToString(ð”½(x)).
         match number_prototype_algorithms::to_fixed(number_value.as_f64(), fraction_digits as u32) {
             Some(result) => Ok(Value::from_string(PrimitiveString::create_from_utf8(vm, &result))),
             None => Ok(number_to_string_value(vm, number_value)),
@@ -203,7 +203,7 @@ impl NumberPrototype {
         // 1. Let x be ? thisNumberValue(this value).
         let number_value = this_number_value(vm, vm.this_value())?;
 
-        // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).
+        // 2. Let numberFormat be ? Construct(%NumberFormat%, Â« locales, options Â»).
         let number_format = construct(
             vm,
             realm.intrinsics().intl_number_format_constructor(vm),

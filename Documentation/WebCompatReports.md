@@ -1,6 +1,6 @@
-# Web compatibility reports
+﻿# Web compatibility reports
 
-A user who finds a website that Ladybird renders or runs incorrectly can report
+A user who finds a website that webroxi renders or runs incorrectly can report
 it with **Report Website Issue...** in the Help menu or in the page's context
 menu. The action is available for http and https pages that have not crashed,
 in private windows too.
@@ -17,7 +17,7 @@ otherwise fitted to the tab, where a click shows it in its actual size to drag
 around in.
 
 Reports always include the page URL, the user agent, the viewport size in CSS
-pixels, the device pixel ratio and zoom level, and the Ladybird version,
+pixels, the device pixel ratio and zoom level, and the webroxi version,
 platform, architecture, git commit and build configuration. The page's layout
 tree, stacking context tree and display list are dumped when the report starts.
 They are only included when the user checks **Include layout and painting

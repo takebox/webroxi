@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (c) 2021, Hunter Salyer <thefalsehonesty@gmail.com>
- * Copyright (c) 2025, Gregory Bertilson <gregory@ladybird.org>
+ * Copyright (c) 2025, Gregory Bertilson <gregory@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -401,7 +401,7 @@ public:
     void set_lacing(Lacing lacing) { m_lacing = lacing; }
     bool discardable() const { return m_discardable; }
     void set_discardable(bool discardable) { m_discardable = discardable; }
-    // The brightest light in the scene in cd/m², from HDR10+ carried alongside the block.
+    // The brightest light in the scene in cd/mÂ², from HDR10+ carried alongside the block.
     Optional<float> maximum_scene_luminance() const { return m_maximum_scene_luminance; }
     void set_maximum_scene_luminance(Optional<float> luminance) { m_maximum_scene_luminance = luminance; }
     size_t data_position() const { return m_data_position; }

@@ -1,6 +1,6 @@
-# Ladybird process architecture
+﻿# webroxi process architecture
 
-Ladybird uses a multi-process architecture to improve stability and security in the face of arbitrary (and possibly hostile) web content. Web content runs in sandboxed processes, and work that handles untrusted data, such as parsing images, is split off into further sandboxed helpers. A helper that crashes takes down as little as possible, and a compromised one reaches as little as possible.
+webroxi uses a multi-process architecture to improve stability and security in the face of arbitrary (and possibly hostile) web content. Web content runs in sandboxed processes, and work that handles untrusted data, such as parsing images, is split off into further sandboxed helpers. A helper that crashes takes down as little as possible, and a compromised one reaches as little as possible.
 
 ## Process overview
 
@@ -25,21 +25,21 @@ Ladybird uses a multi-process architecture to improve stability and security in 
 
 | Process | Executable | How many | Launched |
 | --- | --- | --- | --- |
-| **UI** | `ladybird` | One | By the user |
-| **Hub** | `ladybird-hub` | One | By **UI**, as it starts |
-| **Compositor** | `ladybird-gpu` | One | At startup, and again if it crashes |
-| **WebContent** | `ladybird-render` | One per set of documents that must share a process, see [site isolation](#site-isolation) | When a document needs one, with a spare kept ready for the next tab |
-| **RequestServer** | `ladybird-net` | One per browsing session and top-level site, plus one per session with no site | The default session's one with no site at startup, the others on first use |
-| **ImageDecoder** | `ladybird-image` | One per browsing session and site, or one for a single process | When a renderer first has an image to decode |
-| **MediaServer** | `ladybird-media` | One per renderer | When the renderer first needs one |
-| **AudioServer** | `ladybird-audio` | One per renderer | When the renderer first needs one |
-| **CameraServer** | `ladybird-camera` | One per renderer | When a page of the renderer first looks for a camera |
-| **VideoDecoderServer** | `ladybird-video` | One per MediaServer | When its **MediaServer** asks for one |
-| **WebRTCClient** | `ladybird-webrtc` | One per **WebContent** process | When the renderer first needs one |
+| **UI** | `webroxi` | One | By the user |
+| **Hub** | `webroxi-hub` | One | By **UI**, as it starts |
+| **Compositor** | `webroxi-gpu` | One | At startup, and again if it crashes |
+| **WebContent** | `webroxi-render` | One per set of documents that must share a process, see [site isolation](#site-isolation) | When a document needs one, with a spare kept ready for the next tab |
+| **RequestServer** | `webroxi-net` | One per browsing session and top-level site, plus one per session with no site | The default session's one with no site at startup, the others on first use |
+| **ImageDecoder** | `webroxi-image` | One per browsing session and site, or one for a single process | When a renderer first has an image to decode |
+| **MediaServer** | `webroxi-media` | One per renderer | When the renderer first needs one |
+| **AudioServer** | `webroxi-audio` | One per renderer | When the renderer first needs one |
+| **CameraServer** | `webroxi-camera` | One per renderer | When a page of the renderer first looks for a camera |
+| **VideoDecoderServer** | `webroxi-video` | One per MediaServer | When its **MediaServer** asks for one |
+| **WebRTCClient** | `webroxi-webrtc` | One per **WebContent** process | When the renderer first needs one |
 
-On macOS, the kernel does not end a process when its parent dies, so a small **ProcessReaper** helper ends the others when **Hub** is gone; its executable is `ladybird-reaper`.
+On macOS, the kernel does not end a process when its parent dies, so a small **ProcessReaper** helper ends the others when **Hub** is gone; its executable is `webroxi-reaper`.
 
-The executables share the `ladybird` prefix, so that `pgrep -l ladybird` lists all of them. Each name fits in the 15 characters that Linux keeps of a process name.
+The executables share the `webroxi` prefix, so that `pgrep -l webroxi` lists all of them. Each name fits in the 15 characters that Linux keeps of a process name.
 
 ### Process: UI
 
@@ -99,7 +99,7 @@ This process runs the WebRTC connections of a **WebContent** process, outside of
 
 ## Site isolation
 
-A renderer may be taken over by a page it hosts, so documents of different sites, cross-site frames included, are kept in different processes. The Memory section of `about:settings` chooses whether tabs of one origin or one site share a process. `--debug-process ladybird-render` turns isolation off, so that every document of a tab stays in the process a debugger is attached to.
+A renderer may be taken over by a page it hosts, so documents of different sites, cross-site frames included, are kept in different processes. The Memory section of `about:settings` chooses whether tabs of one origin or one site share a process. `--debug-process webroxi-render` turns isolation off, so that every document of a tab stays in the process a debugger is attached to.
 
 Documents that can script each other synchronously belong to one agent, and an agent runs in one process. A document with an opaque origin goes with the document that created it. Local file content and WebUI documents are kept in processes of their own, because those processes hold privileges that a website must not get.
 
@@ -133,19 +133,19 @@ On Windows, most of a sandbox is in how **Hub** creates the helper: on a token t
 
 Such a token is too little for a process to start on, so the first thread of a helper starts on a second token, which is allowed what **Hub** is, and gives it up in `Sandbox::enter()`, before anything from the network has reached the helper. Every helper is closed to every other helper, and **Hub** is closed to all of them. The job ends a helper once **Hub** is gone, lets it start no process, and keeps a helper in lockdown from the clipboard and the windows of other programs, unless **Hub** is itself in a job, which the system does not allow such a job to be inside of.
 
-A helper whose policy names no system service other than fonts, shared surfaces and the JIT is also kept from the window system: every call into the part of the kernel that draws and manages windows is refused, on every thread, from the helper's first instruction. **WebContent**, **ImageDecoder**, **RequestServer** and **WebRTCClient** run this way. Windows only holds a process to that if the process has never attached to the window system, and a process attaches as soon as `user32.dll` or `gdi32.dll` loads. So nothing that these helpers load at startup may import either library, directly or through another one such as `ole32.dll`, or the helper ends with `0xC0000142` before it runs. A library that needs one of them for a call that such a helper never makes says so with `ladybird_delay_load()` in its `CMakeLists.txt`, and the library is then loaded when it is first called.
+A helper whose policy names no system service other than fonts, shared surfaces and the JIT is also kept from the window system: every call into the part of the kernel that draws and manages windows is refused, on every thread, from the helper's first instruction. **WebContent**, **ImageDecoder**, **RequestServer** and **WebRTCClient** run this way. Windows only holds a process to that if the process has never attached to the window system, and a process attaches as soon as `user32.dll` or `gdi32.dll` loads. So nothing that these helpers load at startup may import either library, directly or through another one such as `ole32.dll`, or the helper ends with `0xC0000142` before it runs. A library that needs one of them for a call that such a helper never makes says so with `webroxi_delay_load()` in its `CMakeLists.txt`, and the library is then loaded when it is first called.
 
-A system call that a Linux sandbox kills the process for is always logged. Most refusals only make the call fail, though, and the process may never say so. To see those too, start Ladybird with `LADYBIRD_SANDBOX_DEBUG=1`. Every helper then logs each system call that its seccomp policy refuses without killing it, and confines its files with the broker even where Landlock exists, so that it can log each path that it refuses. The broker decides by path where Landlock decides by file, and it does not scope signals or abstract sockets, so a refusal that only Landlock causes does not happen in this mode.
+A system call that a Linux sandbox kills the process for is always logged. Most refusals only make the call fail, though, and the process may never say so. To see those too, start webroxi with `WEBROXI_SANDBOX_DEBUG=1`. Every helper then logs each system call that its seccomp policy refuses without killing it, and confines its files with the broker even where Landlock exists, so that it can log each path that it refuses. The broker decides by path where Landlock decides by file, and it does not scope signals or abstract sockets, so a refusal that only Landlock causes does not happen in this mode.
 
-On macOS, Seatbelt refuses quietly by default. With `LADYBIRD_SANDBOX_DEBUG=1`, each refusal is logged instead, and `sandboxd` writes a violation report with a backtrace of the helper to the system log, which `log stream --predicate 'process == "sandboxd"'` shows.
+On macOS, Seatbelt refuses quietly by default. With `WEBROXI_SANDBOX_DEBUG=1`, each refusal is logged instead, and `sandboxd` writes a violation report with a backtrace of the helper to the system log, which `log stream --predicate 'process == "sandboxd"'` shows.
 
 ## Class overview
 
 ```
 UI process
 
-    Ladybird::WebContentView           The widget showing a tab
-      Ladybird::RemoteView             What the UI knows of the tab's view, and how it reaches it
+    webroxi::WebContentView           The widget showing a tab
+      webroxi::RemoteView             What the UI knows of the tab's view, and how it reaches it
 
   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

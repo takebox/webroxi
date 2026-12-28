@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2023, Sam Atkins <atkinssj@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -13,7 +13,7 @@ Color accent_color(PreferredColorScheme)
     return Color(61, 174, 233);
 }
 
-// NB: The dark canvas is the page color of Ladybird's own pages, --page in ladybird.css.
+// NB: The dark canvas is the page color of webroxi's own pages, --page in webroxi.css.
 Color canvas(PreferredColorScheme scheme)
 {
     if (scheme == PreferredColorScheme::Dark) {

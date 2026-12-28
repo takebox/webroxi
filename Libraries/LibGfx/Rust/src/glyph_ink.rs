@@ -1,7 +1,7 @@
-/*
- * Copyright (c) 2018-2025, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2025, Andreas Kling <andreas@webroxi.org>
  * Copyright (c) 2024-2025, Aliaksandr Kalenik <kalenik.aliaksandr@gmail.com>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

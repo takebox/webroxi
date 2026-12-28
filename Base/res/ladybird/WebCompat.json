@@ -1,4 +1,4 @@
-[
+﻿[
     {
         "sites": [
             "https://cnn.com",
@@ -7,7 +7,7 @@
             "https://expressen.se"
         ],
         "user_agent": [
-            "hide_Ladybird"
+            "hide_webroxi"
         ]
     },
     {
@@ -15,7 +15,7 @@
             "https://twitch.tv"
         ],
         "user_agent": [
-            "hide_Ladybird",
+            "hide_webroxi",
             "hide_Chromium"
         ]
     },

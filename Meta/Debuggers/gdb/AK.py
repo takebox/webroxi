@@ -1,4 +1,4 @@
-# Copyright (c) 2021, Gunnar Beutner <gunnar@beutner.name>
+﻿# Copyright (c) 2021, Gunnar Beutner <gunnar@beutner.name>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -431,9 +431,9 @@ class AKHashMap:
         return f"AK::HashMap<{key}, {value}>"
 
 
-class LadybirdPrettyPrinterLocator(gdb.printing.PrettyPrinter):
+class webroxiPrettyPrinterLocator(gdb.printing.PrettyPrinter):
     def __init__(self):
-        super(LadybirdPrettyPrinterLocator, self).__init__("ladybird_pretty_printers", [])
+        super(webroxiPrettyPrinterLocator, self).__init__("webroxi_pretty_printers", [])
 
     def __call__(self, val):  # type: ignore[override]
         type = gdb.types.get_basic_type(val.type)
@@ -443,4 +443,4 @@ class LadybirdPrettyPrinterLocator(gdb.printing.PrettyPrinter):
         return handler(val)  # type: ignore[arg-type]
 
 
-gdb.printing.register_pretty_printer(None, LadybirdPrettyPrinterLocator(), replace=True)
+gdb.printing.register_pretty_printer(None, webroxiPrettyPrinterLocator(), replace=True)

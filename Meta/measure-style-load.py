@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Navigate to a URL N times through WebDriver and report how long the load took.
 
 Usage: measure-style-load.py <webdriver-port> <url> [runs]
@@ -6,7 +6,7 @@ Usage: measure-style-load.py <webdriver-port> <url> [runs]
 The minimum is the number to compare between two builds; the median says how noisy the machine was.
 Start the driver with:
 
-    ./bin/Ladybird.app/Contents/MacOS/ladybird-driver --headless -p 4540
+    ./bin/webroxi.app/Contents/MacOS/webroxi-driver --headless -p 4540
 """
 
 import json

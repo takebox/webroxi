@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -22,8 +22,8 @@
 
 namespace Crypto {
 
-static constexpr char const* name_of_provider = "ladybird-seed-source";
-static constexpr char const* name_of_seed_source = "LADYBIRD-SEED-SOURCE";
+static constexpr char const* name_of_provider = "webroxi-seed-source";
+static constexpr char const* name_of_seed_source = "WEBROXI-SEED-SOURCE";
 
 // NB: OpenSSL asks a seed source for no more than its generators need, which is far below this.
 static constexpr unsigned int strength_in_bits = 1024;
@@ -124,7 +124,7 @@ static OSSL_DISPATCH const s_functions_of_seed_source[] = {
 };
 
 static OSSL_ALGORITHM const s_generators_of_provider[] = {
-    { name_of_seed_source, "provider=ladybird-seed-source", s_functions_of_seed_source, nullptr },
+    { name_of_seed_source, "provider=webroxi-seed-source", s_functions_of_seed_source, nullptr },
     { nullptr, nullptr, nullptr, nullptr },
 };
 

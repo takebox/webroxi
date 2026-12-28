@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -157,12 +157,12 @@ pub fn number_to_bigint(number: f64) -> Result<BigInt, NumericOperationError> {
         return Err(NumericOperationError::BigIntFromNonIntegral);
     }
 
-    // 2. Return the BigInt value that represents ℝ(number).
+    // 2. Return the BigInt value that represents â„(number).
     let sign = if number < 0.0 { Sign::Minus } else { Sign::Plus };
     Ok(BigInt::from_biguint(sign, floor_of_magnitude(number)))
 }
 
-/// The low 64 bits of the magnitude, negated modulo 2^64 for negative values, which is ℝ(value) modulo 2^64.
+/// The low 64 bits of the magnitude, negated modulo 2^64 for negative values, which is â„(value) modulo 2^64.
 pub fn to_u64(value: &BigInt) -> u64 {
     let low_bits = value.magnitude().iter_u64_digits().next().unwrap_or(0);
     if value.sign() == Sign::Minus {
@@ -195,7 +195,7 @@ fn low_bits(value: &BigUint, bit_count: u64) -> BigUint {
     BigUint::new(digits)
 }
 
-/// Crypto::SignedBigInteger::mod_power_of_two: ℝ(value) modulo 2^power_of_two.
+/// Crypto::SignedBigInteger::mod_power_of_two: â„(value) modulo 2^power_of_two.
 pub fn mod_power_of_two(value: &BigInt, power_of_two: u64) -> Result<BigInt, NumericOperationError> {
     if power_of_two == 0 {
         return Ok(BigInt::zero());
@@ -247,7 +247,7 @@ pub fn as_int_n(bits: u64, bigint: &BigInt) -> Result<BigInt, NumericOperationEr
         return Ok(bigint.clone());
     }
 
-    // 3. Let mod be ℝ(bigint) modulo 2^bits.
+    // 3. Let mod be â„(bigint) modulo 2^bits.
     let modulo = mod_power_of_two(bigint, bits)?;
 
     // OPTIMIZATION: mod < 2^(bits-1)
@@ -255,30 +255,30 @@ pub fn as_int_n(bits: u64, bigint: &BigInt) -> Result<BigInt, NumericOperationEr
         return Ok(BigInt::zero());
     }
 
-    // 4. If mod ≥ 2^(bits-1), return ℤ(mod - 2^bits); ...
+    // 4. If mod â‰¥ 2^(bits-1), return â„¤(mod - 2^bits); ...
     if modulo.magnitude().bits() >= bits {
         // twos complement decode
         let decoded = bitwise_not_fill_to_one_based_index(modulo.magnitude(), bits)? + 1u32;
         return Ok(BigInt::from_biguint(Sign::Minus, decoded));
     }
 
-    // ... otherwise, return ℤ(mod).
+    // ... otherwise, return â„¤(mod).
     Ok(modulo)
 }
 
 /// 21.2.2.2 BigInt.asUintN ( bits, bigint ), https://tc39.es/ecma262/#sec-bigint.asuintn
 /// Step 3, given the results of ToIndex(bits) and ToBigInt(bigint).
 pub fn as_uint_n(bits: u64, bigint: &BigInt) -> Result<BigInt, NumericOperationError> {
-    // 3. Return the BigInt value that represents ℝ(bigint) modulo 2^bits.
+    // 3. Return the BigInt value that represents â„(bigint) modulo 2^bits.
     mod_power_of_two(bigint, bits)
 }
 
 /// 6.1.6.2.9 BigInt::leftShift ( x, y ), https://tc39.es/ecma262/#sec-numeric-types-bigint-leftShift
 pub fn left_shift(x: &BigInt, y: &BigInt) -> Result<BigInt, NumericOperationError> {
-    // 1. If y < 0ℤ, then
+    // 1. If y < 0â„¤, then
     if y.sign() == Sign::Minus {
-        // a. Return the BigInt value that represents ℝ(x) / 2^-y, rounding down to the nearest integer, including for negative numbers.
-        // NOTE: Since y is negative we can just do ℝ(x) / 2^|y|
+        // a. Return the BigInt value that represents â„(x) / 2^-y, rounding down to the nearest integer, including for negative numbers.
+        // NOTE: Since y is negative we can just do â„(x) / 2^|y|
         // NB: Shifting past the last bit of x leaves nothing of it, however far.
         let shift = y.magnitude().to_u64().map_or(x.bits(), |shift| shift.min(x.bits()));
         let quotient = BigInt::from_biguint(x.sign(), x.magnitude() >> shift);
@@ -292,7 +292,7 @@ pub fn left_shift(x: &BigInt, y: &BigInt) -> Result<BigInt, NumericOperationErro
         return Ok(quotient - 1);
     }
 
-    // 2. Return the BigInt value that represents ℝ(x) × 2^y.
+    // 2. Return the BigInt value that represents â„(x) Ã— 2^y.
     if x.is_zero() {
         return Ok(BigInt::zero());
     }
@@ -311,13 +311,13 @@ pub fn signed_right_shift(x: &BigInt, y: &BigInt) -> Result<BigInt, NumericOpera
 
 /// 6.1.6.2.3 BigInt::exponentiate ( base, exponent ), https://tc39.es/ecma262/#sec-numeric-types-bigint-exponentiate
 pub fn exponentiate(base: &BigInt, exponent: &BigInt) -> Result<BigInt, NumericOperationError> {
-    // 1. If exponent < 0ℤ, throw a RangeError exception.
+    // 1. If exponent < 0â„¤, throw a RangeError exception.
     if exponent.sign() == Sign::Minus {
         return Err(NumericOperationError::NegativeExponent);
     }
 
-    // 2. If base is 0ℤ and exponent is 0ℤ, return 1ℤ.
-    // 3. Return the BigInt value that represents ℝ(base) raised to the power ℝ(exponent).
+    // 2. If base is 0â„¤ and exponent is 0â„¤, return 1â„¤.
+    // 3. Return the BigInt value that represents â„(base) raised to the power â„(exponent).
     // NB: The powers of 0, 1 and -1 are known without computing them, however large the exponent.
     if base.is_zero() {
         return Ok(if exponent.is_zero() {

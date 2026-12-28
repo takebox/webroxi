@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,7 +12,7 @@
 
 namespace PlatformFeatures {
 
-// What a build of Ladybird can do, which decides the features that exist in it at all. CMake picks the code only some
+// What a build of webroxi can do, which decides the features that exist in it at all. CMake picks the code only some
 // builds can compile, and everything else asks this_build.
 struct Build {
     // The Compositor paints through Vulkan, on the GPU the system probe describes.

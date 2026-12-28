@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -373,7 +373,7 @@ fn udp_connection_whose_send_fails_is_replaced() {
     assert!(harness.done.is_empty());
 
     // The next lookup goes out on a new connection.
-    let later = harness.lookup_with("ladybird.org", &[ResourceType::A], LookupOptions::default());
+    let later = harness.lookup_with("webroxi.org", &[ResourceType::A], LookupOptions::default());
     assert_eq!(harness.connects.len(), 2);
     let second = harness.connects[1].connection;
     assert_ne!(second, first);
@@ -441,7 +441,7 @@ fn replaced_udp_connection_still_takes_a_late_answer() {
 fn udp_connection_that_answers_is_kept_when_a_query_is_retried() {
     let mut harness = Harness::udp();
     let answered = harness.lookup_with("example.com", &[ResourceType::A], LookupOptions::default());
-    let unanswered = harness.lookup_with("ladybird.org", &[ResourceType::A], LookupOptions::default());
+    let unanswered = harness.lookup_with("webroxi.org", &[ResourceType::A], LookupOptions::default());
     let connection = harness.connects[0].connection;
     harness.connected(connection);
     let writes = harness.take_writes();

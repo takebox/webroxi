@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -132,7 +132,7 @@ void RequestClient::release_request_transfer_lease(Badge<Request>, Request& requ
 {
     release_request_transfer_lease(transfer_lease);
 
-    // A request that has finished stays registered only for the sake of its lease — so it goes along with the lease.
+    // A request that has finished stays registered only for the sake of its lease â€” so it goes along with the lease.
     if (request.is_finished())
         m_requests.remove(request.id());
 }
@@ -244,11 +244,11 @@ void RequestClient::request_finished(u64 request_id, u64 total_size, RequestTimi
 
     request->did_finish({}, total_size, timing_info, network_error);
 
-    // A leased request stays registered after it finishes — just as RequestServer keeps a leased request alive after
-    // completion: Another client may still adopt it — and the request_transferred that follows has to find the request
+    // A leased request stays registered after it finishes â€” just as RequestServer keeps a leased request alive after
+    // completion: Another client may still adopt it â€” and the request_transferred that follows has to find the request
     // here to tear it down. It's unregistered when it's transferred, when its lease is released, or when it's stopped.
     // Gecko and WebKit work the same way: The process a navigation response is taken away from keeps its state for the
-    // request until the one notification telling it to let go — and nothing tears it down before that notification.
+    // request until the one notification telling it to let go â€” and nothing tears it down before that notification.
     if (!request->has_transfer_lease())
         m_requests.remove(request_id);
 }
@@ -306,7 +306,7 @@ void RequestClient::websocket_received_shared(u64 websocket_id, bool is_text, Co
 
     auto byte_buffer_or_error = ByteBuffer::copy(data.bytes());
     if (byte_buffer_or_error.is_error()) {
-        // NB: A WebSocket can't skip a message — so, the connection closes with 1009 (message too big) instead. And the
+        // NB: A WebSocket can't skip a message â€” so, the connection closes with 1009 (message too big) instead. And the
         // Closing state keeps the messages that are already on their way here from reaching the page.
         dbgln("websocket_received_shared: failed to copy {} bytes from shared buffer: {}", data.size(), byte_buffer_or_error.error());
         (*connection)->set_ready_state(WebSocket::ReadyState::Closing);

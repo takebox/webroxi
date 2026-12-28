@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -286,7 +286,7 @@ impl ProxyObject {
             return target.internal_get_prototype_of(vm);
         };
 
-        // 7. Let handlerProto be ? Call(trap, handler, « target »).
+        // 7. Let handlerProto be ? Call(trap, handler, Â« target Â»).
         let handler_proto = call_function_object(vm, trap, Value::from_object(handler), &[Value::from_object(target)])?;
 
         // 8. If Type(handlerProto) is neither Object nor Null, throw a TypeError exception.
@@ -340,7 +340,7 @@ impl ProxyObject {
 
         let prototype_value = prototype.map_or(Value::NULL, Value::from_object);
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, V »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target, V Â»)).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -397,7 +397,7 @@ impl ProxyObject {
             return target.is_extensible(vm);
         };
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target Â»)).
         let trap_result =
             call_function_object(vm, trap, Value::from_object(handler), &[Value::from_object(target)])?.to_boolean();
 
@@ -436,7 +436,7 @@ impl ProxyObject {
             return target.internal_prevent_extensions(vm);
         };
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target Â»)).
         let trap_result =
             call_function_object(vm, trap, Value::from_object(handler), &[Value::from_object(target)])?.to_boolean();
 
@@ -487,7 +487,7 @@ impl ProxyObject {
             return target.internal_get_own_property(vm, property_key);
         };
 
-        // 7. Let trapResultObj be ? Call(trap, handler, « target, P »).
+        // 7. Let trapResultObj be ? Call(trap, handler, Â« target, P Â»).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -624,7 +624,7 @@ impl ProxyObject {
         // 7. Let descObj be FromPropertyDescriptor(Desc).
         let descriptor_object = from_property_descriptor(vm, &Some(*property_descriptor));
 
-        // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, P, descObj »)).
+        // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target, P, descObj Â»)).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -744,7 +744,7 @@ impl ProxyObject {
             return target.internal_has_property(vm, property_key);
         };
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, P »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target, P Â»)).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -831,7 +831,7 @@ impl ProxyObject {
             return target.internal_get(vm, property_key, receiver, None, PropertyLookupPhase::OwnProperty);
         };
 
-        // 7. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
+        // 7. Let trapResult be ? Call(trap, handler, Â« target, P, Receiver Â»).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -929,7 +929,7 @@ impl ProxyObject {
             );
         };
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, P, V, Receiver »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target, P, V, Receiver Â»)).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -998,7 +998,7 @@ impl ProxyObject {
             return target.internal_delete(vm, property_key);
         };
 
-        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, P »)).
+        // 7. Let booleanTrapResult be ToBoolean(? Call(trap, handler, Â« target, P Â»)).
         let trap_result = call_function_object(
             vm,
             trap,
@@ -1065,11 +1065,11 @@ impl ProxyObject {
             return target.internal_own_property_keys(vm);
         };
 
-        // 7. Let trapResultArray be ? Call(trap, handler, « target »).
+        // 7. Let trapResultArray be ? Call(trap, handler, Â« target Â»).
         let trap_result_array =
             call_function_object(vm, trap, Value::from_object(handler), &[Value::from_object(target)])?;
 
-        // 8. Let trapResult be ? CreateListFromArrayLike(trapResultArray, « String, Symbol »).
+        // 8. Let trapResult be ? CreateListFromArrayLike(trapResultArray, Â« String, Symbol Â»).
         let unique_keys = RefCell::new(UniquePropertyKeys::default());
         let check_value = |value: Value| -> ThrowCompletionOr<()> {
             if !value.is_string() && !value.is_symbol() {
@@ -1256,7 +1256,7 @@ impl ProxyObject {
         let arguments_array =
             Self::with_arguments(vm, callee_context, |arguments| Array::create_from(vm, realm, arguments));
 
-        // 8. Return ? Call(trap, handler, « target, thisArgument, argArray »).
+        // 8. Return ? Call(trap, handler, Â« target, thisArgument, argArray Â»).
         call(
             vm,
             Value::from_object(trap),
@@ -1320,7 +1320,7 @@ impl ProxyObject {
         let arguments_array =
             Self::with_arguments(vm, callee_context, |arguments| Array::create_from(vm, realm, arguments));
 
-        // 9. Let newObj be ? Call(trap, handler, « target, argArray, newTarget »).
+        // 9. Let newObj be ? Call(trap, handler, Â« target, argArray, newTarget Â»).
         let new_object = call(
             vm,
             Value::from_object(trap),

@@ -1,8 +1,8 @@
-const REGISTRY = new Map();
+﻿const REGISTRY = new Map();
 let globalListenersInstalled = false;
 
 function syncDialogs() {
-    if (!window.ladybird) {
+    if (!window.webroxi) {
         return;
     }
 

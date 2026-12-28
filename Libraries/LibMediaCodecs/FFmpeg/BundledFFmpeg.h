@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -11,7 +11,7 @@
 
 namespace Media::FFmpeg {
 
-// Loads the FFmpeg that Ladybird is built with, which a process does before entering its sandbox and before decoding,
+// Loads the FFmpeg that webroxi is built with, which a process does before entering its sandbox and before decoding,
 // encoding or converting anything through it.
 MEDIACODECS_API ErrorOr<void> load_bundled_ffmpeg();
 

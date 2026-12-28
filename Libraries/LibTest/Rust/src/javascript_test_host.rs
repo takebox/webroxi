@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -14,7 +14,7 @@ use libjs_rust::runtime::realm::Realm;
 use crate::javascript_test_runner::JSFileResult;
 
 pub struct JavaScriptTestHost {
-    /// The tests to run without a test root argument, relative to LADYBIRD_SOURCE_DIR.
+    /// The tests to run without a test root argument, relative to WEBROXI_SOURCE_DIR.
     pub test_root_fragment: &'static str,
     /// The global functions the tests call besides the harness, each with a length of 1.
     pub global_functions: &'static [(&'static str, RawNativeFunctionPointer)],

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -270,7 +270,7 @@ impl Decode for u8 {
     }
 }
 
-// NB: A size_t encodes as the 64-bit number it is on every target Ladybird supports.
+// NB: A size_t encodes as the 64-bit number it is on every target webroxi supports.
 impl Encode for usize {
     #[inline]
     fn encode(&self, encoder: &mut Encoder) -> Result<(), EncodeError> {
@@ -810,10 +810,10 @@ mod tests {
 
     #[test]
     fn strings_go_as_their_size_and_bytes() {
-        let (value, bytes) = round_trip(&"héllo".to_string());
-        assert_eq!(value, "héllo");
+        let (value, bytes) = round_trip(&"hÃ©llo".to_string());
+        assert_eq!(value, "hÃ©llo");
         let mut expected = 6u32.to_ne_bytes().to_vec();
-        expected.extend_from_slice("héllo".as_bytes());
+        expected.extend_from_slice("hÃ©llo".as_bytes());
         assert_eq!(bytes, expected);
 
         let mut invalid = 1u32.to_ne_bytes().to_vec();
@@ -826,7 +826,7 @@ mod tests {
 
     #[test]
     fn cpp_strings_preserve_lone_surrogates() {
-        for bytes in [b"".as_slice(), "héllo".as_bytes(), b"a\xed\xa0\x80\xed\xbf\xbfb"] {
+        for bytes in [b"".as_slice(), "hÃ©llo".as_bytes(), b"a\xed\xa0\x80\xed\xbf\xbfb"] {
             let value = Utf8String::from_bytes(bytes.to_vec()).unwrap();
             let (decoded, encoded) = round_trip(&value);
             assert_eq!(decoded.as_bytes(), bytes);
@@ -838,7 +838,7 @@ mod tests {
             }
             assert_eq!(value.into_bytes(), bytes);
         }
-        assert_eq!(Utf8String::from("héllo").as_str(), Ok("héllo"));
+        assert_eq!(Utf8String::from("hÃ©llo").as_str(), Ok("hÃ©llo"));
         assert_eq!(Utf8String::from("hello".to_string()).into_string().unwrap(), "hello");
         for bytes in [
             b"\xff".as_slice(),
@@ -859,7 +859,7 @@ mod tests {
 
     #[test]
     fn utf8_validation_accepts_lonely_surrogates() {
-        assert_eq!(validate_utf8("héllo".as_bytes()), Ok(()));
+        assert_eq!(validate_utf8("hÃ©llo".as_bytes()), Ok(()));
         assert_eq!(validate_utf8(b"a\xed\xa0\x80\xed\xbf\xbfb"), Ok(()));
         for bytes in [
             b"\xed\xa0".as_slice(),

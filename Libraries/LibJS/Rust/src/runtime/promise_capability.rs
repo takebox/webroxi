@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -103,7 +103,7 @@ macro_rules! try_or_reject {
             // 1. If value is an abrupt completion, then
             Err(throw) => {
                 let throw: $crate::runtime::completion::Throw = throw;
-                // a. Perform ? Call(capability.[[Reject]], undefined, « value.[[Value]] »).
+                // a. Perform ? Call(capability.[[Reject]], undefined, Â« value.[[Value]] Â»).
                 $crate::runtime::abstract_operations::call_function_object(
                     $vm,
                     $capability.reject(),
@@ -129,7 +129,7 @@ macro_rules! try_or_must_reject {
             // 1. If value is an abrupt completion, then
             Err(throw) => {
                 let throw: $crate::runtime::completion::Throw = throw;
-                // a. Perform ? Call(capability.[[Reject]], undefined, « value.[[Value]] »).
+                // a. Perform ? Call(capability.[[Reject]], undefined, Â« value.[[Value]] Â»).
                 $crate::runtime::completion::Must::must($crate::runtime::abstract_operations::call_function_object(
                     $vm,
                     $capability.reject(),
@@ -196,7 +196,7 @@ pub fn new_promise_capability(vm: &Vm, constructor: Value) -> ThrowCompletionOr<
     });
 
     // 4. Let executorClosure be a new Abstract Closure with parameters (resolve, reject) that captures resolvingFunctions and performs the following steps when called:
-    // 5. Let executor be CreateBuiltinFunction(executorClosure, 2, "", « »).
+    // 5. Let executor be CreateBuiltinFunction(executorClosure, 2, "", Â« Â»).
     let executor = NativeFunction::create_anonymous(
         vm,
         resolving_functions,
@@ -235,7 +235,7 @@ pub fn new_promise_capability(vm: &Vm, constructor: Value) -> ThrowCompletionOr<
         2,
     );
 
-    // 6. Let promise be ? Construct(C, « executor »).
+    // 6. Let promise be ? Construct(C, Â« executor Â»).
     let promise = construct(vm, constructor.as_function(), &[Value::from_object(executor)], None)?;
 
     //  7. If IsCallable(resolvingFunctions.[[Resolve]]) is false, throw a TypeError exception.

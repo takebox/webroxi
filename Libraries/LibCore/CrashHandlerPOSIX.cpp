@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -281,7 +281,7 @@ u32 CrashHandler::capture_native_stack(void* context)
 }
 
 // ASan's hook for a call to a noreturn function looks up the thread's stack bounds first, which the sandbox refuses in
-// helper processes — so ASan would abort there before the report gets written. These handlers make that call, so they
+// helper processes â€” so ASan would abort there before the report gets written. These handlers make that call, so they
 // stay uninstrumented.
 NO_SANITIZE_ADDRESS void CrashHandler::handle_fatal_signal(int signal, siginfo_t* info, void* context)
 {

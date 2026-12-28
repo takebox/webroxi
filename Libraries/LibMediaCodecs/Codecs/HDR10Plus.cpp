@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -49,7 +49,7 @@ Optional<float> hdr10_plus_maximum_scene_luminance(ReadonlyBytes t35_message)
         reader.skip_bits(static_cast<size_t>(rows) * columns * ACTUAL_PEAK_LUMINANCE_BIT_COUNT);
     }
 
-    // The first window's maxscl, in units of 0.00001 of the 10000 cd/m² that the PQ curve peaks at.
+    // The first window's maxscl, in units of 0.00001 of the 10000 cd/mÂ² that the PQ curve peaks at.
     u32 maximum_component = 0;
     for (size_t component = 0; component < 3; component++)
         maximum_component = max(maximum_component, reader.read_bits<u32>(MAXSCL_BIT_COUNT));

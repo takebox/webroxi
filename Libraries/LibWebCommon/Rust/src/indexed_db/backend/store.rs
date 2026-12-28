@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -27,7 +27,7 @@ pub enum KeyPath {
 }
 
 /// Marks a key the backend hasn't generated yet; replaced only at the store's key path.
-pub const GENERATED_KEY_PLACEHOLDER: &[u8] = b"\xff\xfe\x00Ladybird generated key\x00\xfe\xff";
+pub const GENERATED_KEY_PLACEHOLDER: &[u8] = b"\xff\xfe\x00webroxi generated key\x00\xfe\xff";
 
 /// The keys an agent extracted from a value for one index, https://w3c.github.io/IndexedDB/#store-a-record-into-an-object-store
 #[derive(Clone, Encode, Decode)]
@@ -457,11 +457,11 @@ impl ObjectStore {
 
         // 5. For each index which references store:
         // NB: The agent extracts and validates index keys in steps 5.1 and 5.2.
-        // 5.3. If index’s multiEntry flag is false, or if index key is not an array key, and if index already contains
-        //      a record with key equal to index key, and index’s unique flag is true, then this operation failed with a
+        // 5.3. If indexâ€™s multiEntry flag is false, or if index key is not an array key, and if index already contains
+        //      a record with key equal to index key, and indexâ€™s unique flag is true, then this operation failed with a
         //      "ConstraintError" DOMException. Abort this algorithm without taking any further steps.
-        // 5.4. If index’s multiEntry flag is true and index key is an array key, and if index already contains a record
-        //      with key equal to any of the subkeys of index key, and index’s unique flag is true, then this operation
+        // 5.4. If indexâ€™s multiEntry flag is true and index key is an array key, and if index already contains a record
+        //      with key equal to any of the subkeys of index key, and indexâ€™s unique flag is true, then this operation
         //      failed with a "ConstraintError" DOMException. Abort this algorithm without taking any further steps.
         // NB: Check before mutating anything so constraint failures leave the store unchanged.
         for index in &self.indexes {
@@ -509,19 +509,19 @@ impl ObjectStore {
         }
 
         // 4. Store a record in store containing key as its key and ! StructuredSerializeForStorage(value) as its value.
-        //    The record is stored in the object store’s list of records such that the list is sorted according to the
+        //    The record is stored in the object storeâ€™s list of records such that the list is sorted according to the
         //    key of the records in ascending order.
         // NB: The agent serializes value before sending it to the backend.
         self.insert_record(ordered_key.clone(), value);
 
         // 5. For each index which references store:
-        // 5.5. If index’s multiEntry flag is false, or if index key is not an array key then store a record in
-        //      index containing index key as its key and key as its value. The record is stored in index’s list of
+        // 5.5. If indexâ€™s multiEntry flag is false, or if index key is not an array key then store a record in
+        //      index containing index key as its key and key as its value. The record is stored in indexâ€™s list of
         //      records such that the list is sorted primarily on the records keys, and secondarily on the records
         //      values, in ascending order.
-        // 5.6. If index’s multiEntry flag is true and index key is an array key, then for each subkey of the subkeys
+        // 5.6. If indexâ€™s multiEntry flag is true and index key is an array key, then for each subkey of the subkeys
         //      of index key store a record in index containing subkey as its key and key as its value. The records
-        //      are stored in index’s list of records such that the list is sorted primarily on the records keys, and
+        //      are stored in indexâ€™s list of records such that the list is sorted primarily on the records keys, and
         //      secondarily on the records values, in ascending order.
         // NB: The agent already split a multiEntry index's array key into its distinct subkeys.
         let keys_per_index: Vec<Vec<OrderedKey>> = self.indexes.iter().map(index_keys_for).collect();

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -66,7 +66,7 @@ define_object_class!(ArrayIterator, extends: [Object], methods: {
 impl ArrayIterator {
     // 23.1.5.1 CreateArrayIterator ( array, kind ), https://tc39.es/ecma262/#sec-createarrayiterator
     pub fn create(vm: &Vm, realm: Gc<Realm>, array: Value, iteration_kind: PropertyKind) -> Gc<ArrayIterator> {
-        // 1. Let iterator be OrdinaryObjectCreate(%ArrayIteratorPrototype%, « [[IteratedArrayLike]], [[ArrayLikeNextIndex]], [[ArrayLikeIterationKind]] »).
+        // 1. Let iterator be OrdinaryObjectCreate(%ArrayIteratorPrototype%, Â« [[IteratedArrayLike]], [[ArrayLikeNextIndex]], [[ArrayLikeIterationKind]] Â»).
         // 2. Set iterator.[[IteratedArrayLike]] to array.
         // 3. Set iterator.[[ArrayLikeNextIndex]] to 0.
         // 4. Set iterator.[[ArrayLikeIterationKind]] to kind.
@@ -135,7 +135,7 @@ impl ArrayIterator {
         // 9. Else,
         let length = iterated_array_like_length(vm, &array)?;
 
-        // 10. If index ≥ len, then
+        // 10. If index â‰¥ len, then
         if index >= length {
             // a. Set O.[[IteratedArrayLike]] to undefined.
             self.array.set(Value::UNDEFINED);
@@ -149,7 +149,7 @@ impl ArrayIterator {
         // 11. Set O.[[ArrayLikeNextIndex]] to index + 1.
         self.index.set(index + 1);
 
-        // 12. Let indexNumber be 𝔽(index).
+        // 12. Let indexNumber be ð”½(index).
         let index_number = Value::from_f64(index as f64);
 
         // 13. If kind is KEY, then
@@ -173,7 +173,7 @@ impl ArrayIterator {
                 // i. Assert: kind is KEY+VALUE.
                 assert!(kind == PropertyKind::KeyAndValue);
 
-                // ii. Let result be CreateArrayFromList(« indexNumber, elementValue »).
+                // ii. Let result be CreateArrayFromList(Â« indexNumber, elementValue Â»).
                 let realm = vm.current_realm().expect("an iterator steps in a realm");
                 Value::from_object(Array::create_from(vm, realm, &[index_number, element_value]))
             }

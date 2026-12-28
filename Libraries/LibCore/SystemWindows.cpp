@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2021-2022, Andreas Kling <kling@serenityos.org>
  * Copyright (c) 2021-2022, Kenneth Myhra <kennethmyhra@serenityos.org>
  * Copyright (c) 2021-2022, Sam Atkins <atkinssj@serenityos.org>
@@ -6,7 +6,7 @@
  * Copyright (c) 2023, Cameron Youell <cameronyouell@gmail.com>
  * Copyright (c) 2024-2025, stasoid <stasoid@yahoo.com>
  * Copyright (c) 2025, ayeteadoe <ayeteadoe@gmail.com>
- * Copyright (c) 2026, Gregory Bertilson <gregory@ladybird.org>
+ * Copyright (c) 2026, Gregory Bertilson <gregory@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -269,7 +269,7 @@ static ErrorOr<void> wait_for_pipe_client(HANDLE server)
 ErrorOr<Array<Handle, 2>> duplex_pipe()
 {
     auto security_attributes = TRY(CurrentUserOnlySecurityAttributes::create());
-    auto name = ByteString::formatted("\\\\.\\pipe\\ladybird-{}-{:016x}", GetCurrentProcessId(), get_random<u64>());
+    auto name = ByteString::formatted("\\\\.\\pipe\\webroxi-{}-{:016x}", GetCurrentProcessId(), get_random<u64>());
 
     constexpr DWORD buffer_size = 1 * MiB;
     HANDLE server = CreateNamedPipeA(name.characters(), PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED | FILE_FLAG_FIRST_PIPE_INSTANCE, PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS, 1, buffer_size, buffer_size, 0, security_attributes->attributes());
@@ -412,7 +412,7 @@ ErrorOr<Array<Handle, 2>> pipe2(int flags, PipeReadEnd read_end)
 
     // Only a named pipe can have an overlapped end, which a Notifier needs to watch it. The name is unpredictable, and
     // the pipe has a single instance, so no other process can take either end of it.
-    auto name = ByteString::formatted("\\\\.\\pipe\\ladybird-{}-{:016x}", GetCurrentProcessId(), get_random<u64>());
+    auto name = ByteString::formatted("\\\\.\\pipe\\webroxi-{}-{:016x}", GetCurrentProcessId(), get_random<u64>());
 
     DWORD read_end_flags = PIPE_ACCESS_INBOUND | FILE_FLAG_FIRST_PIPE_INSTANCE;
     if (read_end == PipeReadEnd::ReadInternally)
@@ -436,7 +436,7 @@ ErrorOr<Array<Handle, 2>> pipe2(int flags, PipeReadEnd read_end)
 ErrorOr<Handle> open_socket_poller()
 {
     // Any name under \Device\Afd opens a handle that polls can be issued through.
-    static constexpr wchar_t device_name[] = L"\\Device\\Afd\\Ladybird";
+    static constexpr wchar_t device_name[] = L"\\Device\\Afd\\webroxi";
     UNICODE_STRING name {
         .Length = sizeof(device_name) - sizeof(wchar_t),
         .MaximumLength = sizeof(device_name),

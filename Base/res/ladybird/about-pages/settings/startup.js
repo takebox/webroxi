@@ -1,4 +1,4 @@
-const restorePreviousSession = document.querySelector("#restore-previous-session");
+﻿const restorePreviousSession = document.querySelector("#restore-previous-session");
 const newTabPageURL = document.querySelector("#new-tab-page-url");
 const newTabPageURLReset = document.querySelector("#new-tab-page-url-reset");
 const defaultBrowserGroup = document.querySelector("#default-browser-group");
@@ -7,13 +7,13 @@ const defaultBrowserStatus = document.querySelector("#default-browser-status");
 const makeDefaultBrowser = document.querySelector("#make-default-browser");
 
 const DEFAULT_BROWSER_STATUS = {
-    default: "Links from other apps open in Ladybird.",
+    default: "Links from other apps open in webroxi.",
     "not-default": "Links from other apps open in another browser.",
-    unavailable: "Ladybird cannot determine or set the default browser on this system.",
+    unavailable: "webroxi cannot determine or set the default browser on this system.",
 };
 
 let defaultBrowser;
-// Why the last attempt to make Ladybird the default browser failed, which is shown in place of the status.
+// Why the last attempt to make webroxi the default browser failed, which is shown in place of the status.
 let defaultBrowserFailure = null;
 
 const updateDefaultBrowser = () => {
@@ -60,11 +60,11 @@ makeDefaultBrowser.addEventListener("click", () => {
     defaultBrowserFailure = null;
     updateDefaultBrowser();
 
-    ladybird.sendMessage("makeDefaultBrowser");
+    webroxi.sendMessage("makeDefaultBrowser");
 });
 
 restorePreviousSession.addEventListener("change", () => {
-    ladybird.sendMessage("setRestorePreviousSession", restorePreviousSession.checked);
+    webroxi.sendMessage("setRestorePreviousSession", restorePreviousSession.checked);
 });
 
 newTabPageURL.addEventListener("change", () => {
@@ -78,7 +78,7 @@ newTabPageURL.addEventListener("change", () => {
         return;
     }
 
-    ladybird.sendMessage("setNewTabPageURL", newTabPageURL.value);
+    webroxi.sendMessage("setNewTabPageURL", newTabPageURL.value);
     newTabPageURL.classList.add("success");
 
     setTimeout(() => {

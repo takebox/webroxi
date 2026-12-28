@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -141,14 +141,14 @@ impl RegExpStringIteratorPrototype {
 
         // 13. If matchStr is the empty String, then
         if Utf16View::of_string(&match_string).is_empty() {
-            // a. Let thisIndex be ℝ(? ToLength(? Get(R, "lastIndex"))).
+            // a. Let thisIndex be â„(? ToLength(? Get(R, "lastIndex"))).
             let this_index = regexp.get(vm, &vm.names.lastIndex)?.to_length(vm)?;
 
             // b. Let nextIndex be AdvanceStringIndex(S, thisIndex, fullUnicode).
             let string_data = string.utf16_string();
             let next_index = advance_string_index(Utf16View::of_string(&string_data), this_index, full_unicode);
 
-            // c. Perform ? Set(R, "lastIndex", 𝔽(nextIndex), true).
+            // c. Perform ? Set(R, "lastIndex", ð”½(nextIndex), true).
             regexp.set(
                 vm,
                 &vm.names.lastIndex,

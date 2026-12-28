@@ -1,16 +1,16 @@
-# NOTE: This must not set any variables in the including scope, as the triplet's variables are part of every port's ABI.
+﻿# NOTE: This must not set any variables in the including scope, as the triplet's variables are part of every port's ABI.
 
 if(NOT COMMAND vcpkg_execute_build_process)
     return()
 endif()
 
-if(COMMAND z_ladybird_build_jobs_come_from_jobserver)
+if(COMMAND z_webroxi_build_jobs_come_from_jobserver)
     return()
 endif()
-function(z_ladybird_build_jobs_come_from_jobserver)
+function(z_webroxi_build_jobs_come_from_jobserver)
 endfunction()
 
-function(z_ladybird_make_takes_jobserver_fifo out_var)
+function(z_webroxi_make_takes_jobserver_fifo out_var)
     set(takes_fifo OFF)
     if(DEFINED Z_VCPKG_MAKE)
         execute_process(
@@ -27,7 +27,7 @@ function(z_ladybird_make_takes_jobserver_fifo out_var)
     set("${out_var}" "${takes_fifo}" PARENT_SCOPE)
 endfunction()
 
-function(z_ladybird_ninja_takes_jobserver_fifo out_var)
+function(z_webroxi_ninja_takes_jobserver_fifo out_var)
     set(takes_fifo OFF)
     vcpkg_find_acquire_program(NINJA)
     execute_process(
@@ -52,9 +52,9 @@ function(vcpkg_execute_build_process)
 
     set(ninja_takes_fifo OFF)
     if("${Z_VCPKG_CMAKE_GENERATOR}" STREQUAL "Ninja")
-        z_ladybird_ninja_takes_jobserver_fifo(ninja_takes_fifo)
+        z_webroxi_ninja_takes_jobserver_fifo(ninja_takes_fifo)
     endif()
-    z_ladybird_make_takes_jobserver_fifo(make_takes_fifo)
+    z_webroxi_make_takes_jobserver_fifo(make_takes_fifo)
 
     set(jobs "${VCPKG_CONCURRENCY}")
     set(arguments "")

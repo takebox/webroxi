@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -13,10 +13,10 @@ use crate::header_list::{HeaderList, HeaderListView};
 use crate::http::normalize_header_value;
 use crate::time::{Duration, UnixDateTime, days_from_civil};
 
-pub const TEST_CACHE_ENABLED_HEADER: &str = "X-Ladybird-Enable-Disk-Cache";
-pub const TEST_CACHE_STATUS_HEADER: &str = "X-Ladybird-Disk-Cache-Status";
-pub const TEST_CACHE_REVALIDATION_STATUS_HEADER: &str = "X-Ladybird-Revalidation-Status";
-pub const TEST_CACHE_REQUEST_TIME_OFFSET: &str = "X-Ladybird-Request-Time-Offset";
+pub const TEST_CACHE_ENABLED_HEADER: &str = "X-webroxi-Enable-Disk-Cache";
+pub const TEST_CACHE_STATUS_HEADER: &str = "X-webroxi-Disk-Cache-Status";
+pub const TEST_CACHE_REVALIDATION_STATUS_HEADER: &str = "X-webroxi-Revalidation-Status";
+pub const TEST_CACHE_REQUEST_TIME_OFFSET: &str = "X-webroxi-Request-Time-Offset";
 
 const KIB: u64 = 1024;
 const MIB: u64 = 1024 * KIB;

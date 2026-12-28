@@ -1,4 +1,4 @@
-name: Lint Code
+﻿name: Lint Code
 
 on:
   push:
@@ -8,9 +8,9 @@ on:
 jobs:
   lint:
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     container:
-      image: ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01
+      image: ghcr.io/webroxibrowser/webroxi-ci:2026.12.01
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -47,9 +47,9 @@ jobs:
     permissions:
       contents: read
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: github.repository == 'LadybirdBrowser/ladybird'
+    if: github.repository == 'webroxiBrowser/webroxi'
     container:
-      image: ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01
+      image: ghcr.io/webroxibrowser/webroxi-ci:2026.12.01
 
     steps:
       - uses: actions/checkout@v7.0.1

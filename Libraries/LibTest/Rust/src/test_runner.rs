@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -434,7 +434,7 @@ impl TestRunner {
             target.line(|target| {
                 if current_test_label.is_empty() {
                     target.label(
-                        "⏺ (idle)",
+                        "âº (idle)",
                         b"",
                         LabelColor {
                             prefix: Color::Gray,
@@ -443,7 +443,7 @@ impl TestRunner {
                     );
                 } else {
                     target.label(
-                        "⏺ ",
+                        "âº ",
                         current_test_label,
                         LabelColor {
                             prefix: Color::Yellow,

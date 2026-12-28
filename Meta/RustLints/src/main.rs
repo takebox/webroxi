@@ -1,10 +1,10 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-//! A rustc driver that adds Ladybird's GC lints. Use it as cargo's `RUSTC_WORKSPACE_WRAPPER`, so it compiles the
+//! A rustc driver that adds webroxi's GC lints. Use it as cargo's `RUSTC_WORKSPACE_WRAPPER`, so it compiles the
 //! workspace members and leaves dependencies to plain rustc, or run it in place of rustc on a single file.
 
 #![feature(rustc_private)]
@@ -47,24 +47,24 @@ fn main() -> ExitCode {
     }
 
     // Code that names the lints in an attribute does so under this cfg, which only the driver sets:
-    // #[cfg_attr(ladybird_gc_lints, expect(gc_container_on_stack, reason = "..."))]
+    // #[cfg_attr(webroxi_gc_lints, expect(gc_container_on_stack, reason = "..."))]
     let is_query = args
         .iter()
         .any(|arg| arg == "-vV" || arg == "-V" || arg.starts_with("--print"));
     if !is_query {
         args.extend(
-            ["--cfg", "ladybird_gc_lints", "--check-cfg", "cfg(ladybird_gc_lints)"]
+            ["--cfg", "webroxi_gc_lints", "--check-cfg", "cfg(webroxi_gc_lints)"]
                 .into_iter()
                 .map(String::from),
         );
         // For surveying a tree with hits: a deny would stop the crates that depend on the first crate with one.
-        if std::env::var_os("LADYBIRD_RUST_LINTS_WARN").is_some() {
+        if std::env::var_os("WEBROXI_RUST_LINTS_WARN").is_some() {
             for lint in gc_lints::LINTS {
                 args.extend(["--warn".to_owned(), lint.name_lower()]);
             }
         }
     }
 
-    rustc_driver::install_ice_hook("https://github.com/LadybirdBrowser/ladybird/issues", |_| ());
+    rustc_driver::install_ice_hook("https://github.com/webroxiBrowser/webroxi/issues", |_| ());
     rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut Callbacks))
 }

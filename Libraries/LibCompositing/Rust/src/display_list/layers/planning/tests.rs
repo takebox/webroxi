@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -3007,7 +3007,7 @@ fn the_note_lines_of_a_plan_are_the_lines_the_overlay_of_layers_showed() {
 #[test]
 fn note_lines_past_what_a_plan_holds_are_cut() {
     // The last character that fits is cut in two at the length a line holds, so the line ends before it.
-    let long_line = format!("a{}", "é".repeat(MAXIMUM_NOTE_LINE_LENGTH_OF_PLAN));
+    let long_line = format!("a{}", "Ã©".repeat(MAXIMUM_NOTE_LINE_LENGTH_OF_PLAN));
     let lines = note_lines_a_plan_holds(std::iter::repeat_n(long_line, MAXIMUM_NOTE_LINE_COUNT_OF_PLAN + 1));
     assert_eq!(lines.len(), MAXIMUM_NOTE_LINE_COUNT_OF_PLAN);
     assert!(

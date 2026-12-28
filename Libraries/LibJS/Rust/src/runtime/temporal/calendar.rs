@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -653,7 +653,7 @@ pub fn prepare_calendar_fields(
                 // iii. If Conversion is TO-INTEGER-WITH-TRUNCATION, then
                 CalendarFieldConversion::ToIntegerWithTruncation => {
                     // 1. Set value to ? ToIntegerWithTruncation(value).
-                    // 2. Set value to 𝔽(value).
+                    // 2. Set value to ð”½(value).
                     let integer = to_integer_with_truncation(
                         vm,
                         value,
@@ -665,7 +665,7 @@ pub fn prepare_calendar_fields(
                 // iv. Else if Conversion is TO-POSITIVE-INTEGER-WITH-TRUNCATION, then
                 CalendarFieldConversion::ToPositiveIntegerWithTruncation => {
                     // 1. Set value to ? ToPositiveIntegerWithTruncation(value).
-                    // 2. Set value to 𝔽(value).
+                    // 2. Set value to ð”½(value).
                     let integer = to_positive_integer_with_truncation(
                         vm,
                         value,
@@ -736,7 +736,7 @@ pub fn prepare_calendar_fields(
 
 // 12.3.4 CalendarFieldKeysPresent ( fields ), https://tc39.es/proposal-temporal/#sec-temporal-calendarfieldkeyspresent
 pub fn calendar_field_keys_present(fields: &CalendarFields) -> Vec<CalendarField> {
-    // 1. Let list be « ».
+    // 1. Let list be Â« Â».
     // 2. For each row of Table 19, except the header row, do
     //     a. Let value be fields' field whose name is given in the Field Name column of the row.
     //     b. Let enumerationKey be the value in the Enumeration Key column of the row.
@@ -815,7 +815,7 @@ pub fn non_iso_date_add(
     // 5. Let baseDay be parts.[[Day]].
     let base_day = parts.day;
 
-    // 6. If baseDay ≤ endOfMonth.[[Day]], then
+    // 6. If baseDay â‰¤ endOfMonth.[[Day]], then
     let regulated_day = if base_day <= end_of_month.day {
         // a. Let regulatedDay be baseDay.
         base_day
@@ -874,7 +874,7 @@ pub fn calendar_date_add(
             overflow,
         )?;
 
-        // c. Let days be duration.[[Days]] + 7 × duration.[[Weeks]].
+        // c. Let days be duration.[[Days]] + 7 Ã— duration.[[Weeks]].
         let days = duration.days + (7.0 * duration.weeks);
 
         // d. Let result be AddDaysToISODate(intermediate, days).
@@ -904,7 +904,7 @@ pub fn non_iso_date_until(
     two: ISODate,
     largest_unit: Unit,
 ) -> DateDuration {
-    // 1. Let sign be -1 × CompareISODate(one, two).
+    // 1. Let sign be -1 Ã— CompareISODate(one, two).
     let sign = -compare_iso_date(one, two);
 
     // 2. If sign = 0, return ZeroDateDuration().
@@ -1684,8 +1684,8 @@ pub fn non_iso_month_day_to_iso_reference_date(
         // b. Let row be the row in Table 6 with a value in the "Month Code" column matching monthCode.
         let reference_year = chinese_or_dangi_reference_year(calendar, Utf16View::of_string(&month_code), day);
 
-        // c. If the "Reference Year (Days 1-29)" column of row is "—", or day = 30 and the "Reference Year (Day 30)"
-        //    column of row is "—", then
+        // c. If the "Reference Year (Days 1-29)" column of row is "â€”", or day = 30 and the "Reference Year (Day 30)"
+        //    column of row is "â€”", then
         if reference_year.is_none() {
             // i. If overflow is REJECT, throw a RangeError exception.
             if overflow == Overflow::Reject {
@@ -1848,7 +1848,7 @@ pub fn calendar_iso_to_date(calendar: Utf16View<'_>, iso_date: ISODate) -> Calen
 pub fn calendar_extra_fields(calendar: Utf16View<'_>, fields: &[CalendarField]) -> Vec<CalendarField> {
     // 1. If fields contains an element equal to YEAR and CalendarSupportsEra(calendar) is true, then
     if fields.contains(&CalendarField::Year) && calendar_supports_era(calendar) {
-        // a. Return « ERA, ERA-YEAR ».
+        // a. Return Â« ERA, ERA-YEAR Â».
         return vec![CalendarField::Era, CalendarField::EraYear];
     }
 
@@ -2023,7 +2023,7 @@ pub fn non_iso_resolve_fields(
         let arithmetic_year =
             calendar_date_arithmetic_year_for_era_year(calendar, Utf16View::of_string(&era), era_year);
 
-        // d. If fields.[[Year]] is not UNSET, and fields.[[Year]] ≠ arithmeticYear, throw a RangeError exception.
+        // d. If fields.[[Year]] is not UNSET, and fields.[[Year]] â‰  arithmeticYear, throw a RangeError exception.
         if fields.year.is_some_and(|year| year != f64::from(arithmetic_year)) {
             return vm.throw_completion(
                 ErrorKind::RangeError,
@@ -2073,7 +2073,7 @@ pub fn non_iso_resolve_fields(
             // ii. Let month be MonthCodeToOrdinal(calendar, fields.[[Year]], constrainedMonthCode).
             let month = month_code_to_ordinal(calendar, year, Utf16View::of_string(&constrained_month_code));
 
-            // iii. If fields.[[Month]] is not UNSET and fields.[[Month]] ≠ month, throw a RangeError exception.
+            // iii. If fields.[[Month]] is not UNSET and fields.[[Month]] â‰  month, throw a RangeError exception.
             if fields
                 .month
                 .is_some_and(|fields_month| fields_month != u32::from(month))
@@ -2177,7 +2177,7 @@ pub fn calendar_resolve_fields(
                 );
             }
 
-            // v. If fields.[[Month]] is not UNSET and fields.[[Month]] ≠ month, throw a RangeError exception.
+            // v. If fields.[[Month]] is not UNSET and fields.[[Month]] â‰  month, throw a RangeError exception.
             if fields
                 .month
                 .is_some_and(|fields_month| fields_month != u32::from(month))
@@ -2250,7 +2250,7 @@ pub fn calendar_has_mid_year_eras(calendar: Utf16View<'_>) -> bool {
 
 // 4.1.4 IsValidMonthCodeForCalendar ( calendar, monthCode ), https://tc39.es/proposal-intl-era-monthcode/#sec-temporal-isvalidmonthcodeforcalendar
 pub fn is_valid_month_code_for_calendar(calendar: Utf16View<'_>, month_code: Utf16View<'_>) -> bool {
-    // 1. Let commonMonthCodes be « "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12" ».
+    // 1. Let commonMonthCodes be Â« "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12" Â».
     // 2. If commonMonthCodes contains monthCode, return true.
     const COMMON_MONTH_CODES: [&str; 12] = [
         "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12",
@@ -2369,7 +2369,7 @@ pub fn month_code_to_ordinal(calendar: Utf16View<'_>, arithmetic_year: i32, mont
 
     // 8. Assert: This algorithm will return before the following loop terminates by failing its condition.
 
-    // 9. Repeat, while number ≤ 12,
+    // 9. Repeat, while number â‰¤ 12,
     while number <= 12 {
         // a. Let currentMonthCode be CreateMonthCode(number, isLeap).
         let current_month_code = unicode_calendar::create_month_code(number, is_leap);
@@ -2520,7 +2520,7 @@ pub fn balance_non_iso_date(
     // 3. Let monthsInYear be CalendarMonthsInYear(calendar, resolvedYear).
     let mut months_in_year = months_in_year_of(resolved_year);
 
-    // 4. Repeat, while resolvedMonth ≤ 0,
+    // 4. Repeat, while resolvedMonth â‰¤ 0,
     while resolved_month <= 0 {
         // a. Set resolvedYear to resolvedYear - 1.
         resolved_year -= 1;
@@ -2568,7 +2568,7 @@ pub fn balance_non_iso_date(
         }
     }
 
-    // 8. Repeat, while resolvedDay ≤ 0,
+    // 8. Repeat, while resolvedDay â‰¤ 0,
     while resolved_day <= 0 {
         // a. Set resolvedMonth to resolvedMonth - 1.
         resolved_month -= 1;
@@ -2687,7 +2687,7 @@ pub fn non_iso_date_surpasses(
     // 10. Let baseDay be parts.[[Day]].
     let base_day = parts.day;
 
-    // 11. If baseDay ≤ endOfMonth.[[Day]], then
+    // 11. If baseDay â‰¤ endOfMonth.[[Day]], then
     //     a. Let regulatedDay be baseDay.
     // 12. Else,
     //     a. Let regulatedDay be endOfMonth.[[Day]].

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -53,7 +53,7 @@ pub struct Program {
     pub multiline: bool,
     /// Base dot_all flag from pattern flags.
     pub dot_all: bool,
-    /// Named capture groups (name → group index).
+    /// Named capture groups (name â†’ group index).
     pub named_groups: Vec<NamedGroupEntry>,
 
     // The data of the instructions that do not fit in an instruction. An instruction refers to its data by its index in
@@ -76,7 +76,7 @@ pub struct Program {
     pub loops: Vec<SimpleLoop>,
 }
 
-/// A single bytecode instruction in Ladybird's concrete implementation of the
+/// A single bytecode instruction in webroxi's concrete implementation of the
 /// abstract matchers from ECMA-262 Pattern Semantics.
 /// <https://tc39.es/ecma262/#sec-pattern-semantics>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -137,7 +137,7 @@ pub enum Instruction {
     /// Match succeeded.
     Match,
 
-    /// Fail — force backtrack.
+    /// Fail â€” force backtrack.
     Fail,
 
     /// Backreference: match the same string as capture group `index`.

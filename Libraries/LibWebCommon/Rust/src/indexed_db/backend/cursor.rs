@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -143,9 +143,9 @@ impl Cursor {
     ) -> Result<Option<FoundRecord>, Error> {
         let key = key.map(Rc::new);
         let primary_key = primary_key.map(Rc::new);
-        // 1. Let source be cursor’s source.
+        // 1. Let source be cursorâ€™s source.
         let source_is_index = matches!(self.source, Source::Index { .. });
-        // 2. Let direction be cursor’s direction.
+        // 2. Let direction be cursorâ€™s direction.
         let reverse = self.direction.is_reverse();
 
         // 3. Assert: if primaryKey is given, source is an index and direction is "next" or "prev".
@@ -179,7 +179,7 @@ impl Cursor {
         let mut count = count.max(1);
 
         // 4. Let records be the list of records in source.
-        // 5. Let range be cursor’s range.
+        // 5. Let range be cursorâ€™s range.
         let satisfies = |record_key: &Key,
                          referenced: &Key,
                          position: &Option<Rc<Key>>,
@@ -192,10 +192,10 @@ impl Cursor {
 
             // "next", "nextunique":
             // * If key is defined:
-            // * The record’s key is greater than or equal to key.
+            // * The recordâ€™s key is greater than or equal to key.
             // "prev", "prevunique":
             // * If key is defined:
-            // * The record’s key is less than or equal to key.
+            // * The recordâ€™s key is less than or equal to key.
             if let Some(key) = &key
                 && toward(record_key, key) < 0
             {
@@ -204,12 +204,12 @@ impl Cursor {
 
             // "next":
             // * If primaryKey is defined:
-            // * The record’s key is equal to key and the record’s value is greater than or equal to primaryKey
-            // * The record’s key is greater than key.
+            // * The recordâ€™s key is equal to key and the recordâ€™s value is greater than or equal to primaryKey
+            // * The recordâ€™s key is greater than key.
             // "prev":
             // * If primaryKey is defined:
-            // * The record’s key is equal to key and the record’s value is less than or equal to primaryKey
-            // * The record’s key is less than key.
+            // * The recordâ€™s key is equal to key and the recordâ€™s value is less than or equal to primaryKey
+            // * The recordâ€™s key is less than key.
             if let Some(primary_key) = &primary_key {
                 let key = key.as_ref().expect("primaryKey is given with key");
                 let key_comparison = toward(record_key, key);
@@ -227,21 +227,21 @@ impl Cursor {
                     // "nextunique", "prevunique":
                     // * If position is defined:
                     // "next", "nextunique":
-                    // * The record’s key is greater than position.
+                    // * The recordâ€™s key is greater than position.
                     // "prev", "prevunique":
-                    // * The record’s key is less than position.
+                    // * The recordâ€™s key is less than position.
                     if position_comparison <= 0 {
                         return false;
                     }
                 } else {
                     // * If position is defined and source is an index:
                     // "next":
-                    // * The record’s key is equal to position and the record’s value is greater than
+                    // * The recordâ€™s key is equal to position and the recordâ€™s value is greater than
                     //   object store position
-                    // * The record’s key is greater than position.
+                    // * The recordâ€™s key is greater than position.
                     // "prev":
-                    // * The record’s key is equal to position and the record’s value is less than object store position
-                    // * The record’s key is less than position.
+                    // * The recordâ€™s key is equal to position and the recordâ€™s value is less than object store position
+                    // * The recordâ€™s key is less than position.
                     let object_store_position = object_store_position
                         .as_ref()
                         .expect("a cursor of an index with a position has an object store position");
@@ -333,7 +333,7 @@ impl Cursor {
             // "prevunique"
             // Let temp record be the last record in records which satisfy all of the following requirements:
             // If temp record is defined, let found record be the first record in records whose key is equal to
-            // temp record’s key.
+            // temp recordâ€™s key.
             found = match (self.direction, candidate) {
                 (Direction::PrevUnique, Some((temp_key, _))) => {
                     records_from(store, &self.source, &KeyRange::only(temp_key.as_ref().clone()), false)?
@@ -346,17 +346,17 @@ impl Cursor {
             // 9.2. If found record is not defined, then:
             let Some((found_key, found_referenced)) = &found else {
                 // NB: The agent clears key and value in steps 9.2.1 and 9.2.3.
-                // 9.2.2. If source is an index, set cursor’s object store position to undefined.
+                // 9.2.2. If source is an index, set cursorâ€™s object store position to undefined.
                 self.object_store_position = None;
 
                 // 9.2.4. Return null.
                 return Ok(None);
             };
 
-            // 9.3. Let position be found record’s key.
+            // 9.3. Let position be found recordâ€™s key.
             position = Some(found_key.clone());
 
-            // 9.4. If source is an index, let object store position be found record’s value.
+            // 9.4. If source is an index, let object store position be found recordâ€™s value.
             if source_is_index {
                 object_store_position = Some(found_referenced.clone());
             }
@@ -374,8 +374,8 @@ impl Cursor {
             self.object_store_position = object_store_position;
         }
 
-        // 13. If cursor’s key only flag is false, then:
-        // 13.1. Let serialized be found record’s value if source is an object store, or found record’s
+        // 13. If cursorâ€™s key only flag is false, then:
+        // 13.1. Let serialized be found recordâ€™s value if source is an object store, or found recordâ€™s
         //       referenced value otherwise.
         // NB: The agent sets key, deserializes value and sets got value in steps 12, 13.2 and 14.
         let value = if self.key_only {

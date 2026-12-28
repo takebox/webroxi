@@ -1,9 +1,9 @@
-/*
+﻿/*
  * Copyright (c) 2022-2023, Linus Groh <linusg@serenityos.org>
  * Copyright (c) 2022, networkException <networkexception@serenityos.org>
  * Copyright (c) 2023, Kenneth Myhra <kennethmyhra@serenityos.org>
  * Copyright (c) 2023, Sam Atkins <atkinssj@serenityos.org>
- * Copyright (c) 2024, Andreas Kling <andreas@ladybird.org>
+ * Copyright (c) 2024, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -110,11 +110,11 @@ bool is_code_unit_prefix(Utf16View potential_prefix, Utf16View input)
 
     // 2. While true:
     while (true) {
-        // 1. If i is greater than or equal to potentialPrefix’s length, then return true.
+        // 1. If i is greater than or equal to potentialPrefixâ€™s length, then return true.
         if (i >= potential_prefix.length_in_code_units())
             return true;
 
-        // 2. If i is greater than or equal to input’s length, then return false.
+        // 2. If i is greater than or equal to inputâ€™s length, then return false.
         if (i >= input.length_in_code_units())
             return false;
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -207,7 +207,7 @@ impl FinalizationRegistry {
                 records.0.remove(index).held_value
             };
 
-            // c. Perform ? HostCallJobCallback(callback, undefined, « cell.[[HeldValue]] »).
+            // c. Perform ? HostCallJobCallback(callback, undefined, Â« cell.[[HeldValue]] Â»).
             vm.host_call_job_callback()(vm, cleanup_callback, Value::UNDEFINED, &[held_value])?;
         }
 

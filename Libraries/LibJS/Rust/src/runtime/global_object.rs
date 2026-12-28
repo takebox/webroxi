@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -308,7 +308,7 @@ fn code_point_at(string: Utf16View<'_>, position: usize) -> CodePoint {
     // 1. Let size be the length of string.
     let size = string.length_in_code_units();
 
-    // 2. Assert: position ≥ 0 and position < size.
+    // 2. Assert: position â‰¥ 0 and position < size.
     assert!(position < size);
 
     // 3. Let first be the code unit at index position within string.
@@ -526,20 +526,20 @@ impl GlobalObject {
             trimmed_view = trimmed_view.substring_view(1, trimmed_view.length_in_code_units() - 1);
         }
 
-        // 6. Let R be ℝ(? ToInt32(radix)).
+        // 6. Let R be â„(? ToInt32(radix)).
         let mut radix = vm.argument(1).to_i32(vm)?;
 
         // 7. Let stripPrefix be true.
         let mut strip_prefix = true;
 
-        // 8. If R ≠ 0, then
+        // 8. If R â‰  0, then
         if radix != 0 {
             // a. If R < 2 or R > 36, return NaN.
             if !(2..=36).contains(&radix) {
                 return Ok(js_nan());
             }
 
-            // b. If R ≠ 16, set stripPrefix to false.
+            // b. If R â‰  16, set stripPrefix to false.
             if radix != 16 {
                 strip_prefix = false;
             }
@@ -611,9 +611,9 @@ impl GlobalObject {
         };
 
         // 15. If mathInt = 0, then
-        // a. If sign = -1, return -0𝔽.
-        // b. Return +0𝔽.
-        // 16. Return 𝔽(sign × mathInt).
+        // a. If sign = -1, return -0ð”½.
+        // b. Return +0ð”½.
+        // 16. Return ð”½(sign Ã— mathInt).
         Ok(Value::from_f64(f64::from(sign) * number))
     }
 
@@ -703,14 +703,14 @@ impl GlobalObject {
             // ii. If n < 256, then
             else if code_unit < 256 {
                 // 1. Let hex be the String representation of n, formatted as an uppercase hexadecimal number.
-                // 2. Let S be the string-concatenation of "%" and ! StringPad(hex, 2𝔽, "0", start).
+                // 2. Let S be the string-concatenation of "%" and ! StringPad(hex, 2ð”½, "0", start).
                 append_ascii(&mut escaped, "%");
                 append_uppercase_hex(&mut escaped, u32::from(code_unit), 2);
             }
             // iii. Else,
             else {
                 // 1. Let hex be the String representation of n, formatted as an uppercase hexadecimal number.
-                // 2. Let S be the string-concatenation of "%u" and ! StringPad(hex, 4𝔽, "0", start).
+                // 2. Let S be the string-concatenation of "%u" and ! StringPad(hex, 4ð”½, "0", start).
                 append_ascii(&mut escaped, "%u");
                 append_uppercase_hex(&mut escaped, u32::from(code_unit), 4);
             }
@@ -741,7 +741,7 @@ impl GlobalObject {
         // 4. Let k be 0.
         let mut k = 0;
 
-        // 5. Repeat, while k ≠ length,
+        // 5. Repeat, while k â‰  length,
         while k < length {
             // a. Let c be the code unit at index k within string.
             let mut code_unit = string.code_unit_at(k);
@@ -750,7 +750,7 @@ impl GlobalObject {
             if code_unit == u16::from(b'%') {
                 // i. Let hexEscape be the empty String.
                 // ii. Let skip be 0.
-                // iii. If k ≤ length - 6 and the code unit at index k + 1 within string is the code unit 0x0075 (LATIN SMALL LETTER U), then
+                // iii. If k â‰¤ length - 6 and the code unit at index k + 1 within string is the code unit 0x0075 (LATIN SMALL LETTER U), then
                 if k + 5 < length
                     && string.code_unit_at(k + 1) == u16::from(b'u')
                     && (k + 2..k + 6).all(|index| is_ascii_hex_digit(string.code_unit_at(index)))
@@ -764,7 +764,7 @@ impl GlobalObject {
                     // 2. Set skip to 5.
                     k += 5;
                 }
-                // iv. Else if k ≤ length - 3, then
+                // iv. Else if k â‰¤ length - 3, then
                 else if k + 2 < length
                     && is_ascii_hex_digit(string.code_unit_at(k + 1))
                     && is_ascii_hex_digit(string.code_unit_at(k + 2))
@@ -780,7 +780,7 @@ impl GlobalObject {
                 // v. If hexEscape can be interpreted as an expansion of HexDigits[~Sep], then
                 //    1. Let hexIntegerLiteral be the string-concatenation of "0x" and hexEscape.
                 //    2. Let n be ! ToNumber(hexIntegerLiteral).
-                //    3. Set c to the code unit whose value is ℝ(n).
+                //    3. Set c to the code unit whose value is â„(n).
                 //    4. Set k to k + skip.
                 // NOTE: All of this is already done in the branches above.
             }
@@ -867,7 +867,7 @@ fn encode(vm: &Vm, string: Utf16View<'_>, unescaped_set: &str) -> ThrowCompletio
             let mut octets = [0u8; 4];
             for octet in character.encode_utf8(&mut octets).bytes() {
                 // 1. Let hex be the String representation of octet, formatted as an uppercase hexadecimal number.
-                // 2. Set R to the string-concatenation of R, "%", and ! StringPad(hex, 2𝔽, "0", start).
+                // 2. Set R to the string-concatenation of R, "%", and ! StringPad(hex, 2ð”½, "0", start).
                 append_ascii(&mut encoded_builder, "%");
                 append_uppercase_hex(&mut encoded_builder, u32::from(octet), 2);
             }

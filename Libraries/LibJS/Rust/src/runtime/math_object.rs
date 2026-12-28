@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -217,17 +217,17 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 3. If n is -0𝔽, return +0𝔽.
+        // 3. If n is -0ð”½, return +0ð”½.
         if number.is_negative_zero() {
             return Ok(Value::from_i32(0));
         }
 
-        // 4. If n is -∞𝔽, return +∞𝔽.
+        // 4. If n is -âˆžð”½, return +âˆžð”½.
         if number.is_negative_infinity() {
             return Ok(js_infinity());
         }
 
-        // 5. If n < -0𝔽, return -n.
+        // 5. If n < -0ð”½, return -n.
         // 6. Return n.
         let number = number.as_f64();
         Ok(Value::from_f64(if number < 0.0 { -number } else { number }))
@@ -238,17 +238,17 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN, n > 1𝔽, or n < -1𝔽, return NaN.
+        // 2. If n is NaN, n > 1ð”½, or n < -1ð”½, return NaN.
         if number.is_nan() || number.as_f64() > 1.0 || number.as_f64() < -1.0 {
             return Ok(js_nan());
         }
 
-        // 3. If n is 1𝔽, return +0𝔽.
+        // 3. If n is 1ð”½, return +0ð”½.
         if number.as_f64() == 1.0 {
             return Ok(Value::from_i32(0));
         }
 
-        // 4. Return an implementation-approximated Number value representing the result of the inverse cosine of ℝ(n).
+        // 4. Return an implementation-approximated Number value representing the result of the inverse cosine of â„(n).
         Ok(Value::from_f64(math::acos(number.as_f64())))
     }
 
@@ -257,22 +257,22 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN or n is +∞𝔽, return n.
+        // 2. If n is NaN or n is +âˆžð”½, return n.
         if number.is_nan() || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n is 1𝔽, return +0𝔽.
+        // 3. If n is 1ð”½, return +0ð”½.
         if number.as_f64() == 1.0 {
             return Ok(Value::from_f64(0.0));
         }
 
-        // 4. If n < 1𝔽, return NaN.
+        // 4. If n < 1ð”½, return NaN.
         if number.as_f64() < 1.0 {
             return Ok(js_nan());
         }
 
-        // 5. Return an implementation-approximated Number value representing the result of the inverse hyperbolic cosine of ℝ(n).
+        // 5. Return an implementation-approximated Number value representing the result of the inverse hyperbolic cosine of â„(n).
         Ok(Value::from_f64(math::acosh(number.as_f64())))
     }
 
@@ -281,17 +281,17 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN, n is +0𝔽, or n is -0𝔽, return n.
+        // 2. If n is NaN, n is +0ð”½, or n is -0ð”½, return n.
         if number.is_nan() || number.is_positive_zero() || number.is_negative_zero() {
             return Ok(number);
         }
 
-        // 3. If n > 1𝔽 or n < -1𝔽, return NaN.
+        // 3. If n > 1ð”½ or n < -1ð”½, return NaN.
         if number.as_f64() > 1.0 || number.as_f64() < -1.0 {
             return Ok(js_nan());
         }
 
-        // 4. Return an implementation-approximated Number value representing the result of the inverse sine of ℝ(n).
+        // 4. Return an implementation-approximated Number value representing the result of the inverse sine of â„(n).
         Ok(Value::from_f64(math::asin(number.as_f64())))
     }
 
@@ -300,12 +300,12 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if !number.is_finite_number() || number.is_positive_zero() || number.is_negative_zero() {
             return Ok(number);
         }
 
-        // 3. Return an implementation-approximated Number value representing the result of the inverse hyperbolic sine of ℝ(n).
+        // 3. Return an implementation-approximated Number value representing the result of the inverse hyperbolic sine of â„(n).
         Ok(Value::from_f64(math::asinh(number.as_f64())))
     }
 
@@ -314,22 +314,22 @@ impl MathObject {
         // Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is one of NaN, +0𝔽, or -0𝔽, return n.
+        // 2. If n is one of NaN, +0ð”½, or -0ð”½, return n.
         if number.is_nan() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. If n is +∞𝔽, return an implementation-approximated Number value representing π / 2.
+        // 3. If n is +âˆžð”½, return an implementation-approximated Number value representing Ï€ / 2.
         if number.is_positive_infinity() {
             return Ok(Value::from_f64(M_PI_2));
         }
 
-        // 4. If n is -∞𝔽, return an implementation-approximated Number value representing -π / 2.
+        // 4. If n is -âˆžð”½, return an implementation-approximated Number value representing -Ï€ / 2.
         if number.is_negative_infinity() {
             return Ok(Value::from_f64(-M_PI_2));
         }
 
-        // 5. Return an implementation-approximated Number value representing the result of the inverse tangent of ℝ(n).
+        // 5. Return an implementation-approximated Number value representing the result of the inverse tangent of â„(n).
         Ok(Value::from_f64(math::atan(number.as_f64())))
     }
 
@@ -338,27 +338,27 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN, n is +0𝔽, or n is -0𝔽, return n.
+        // 2. If n is NaN, n is +0ð”½, or n is -0ð”½, return n.
         if number.is_nan() || number.is_positive_zero() || number.is_negative_zero() {
             return Ok(number);
         }
 
-        // 3. If n > 1𝔽 or n < -1𝔽, return NaN.
+        // 3. If n > 1ð”½ or n < -1ð”½, return NaN.
         if number.as_f64() > 1.0 || number.as_f64() < -1.0 {
             return Ok(js_nan());
         }
 
-        // 4. If n is 1𝔽, return +∞𝔽.
+        // 4. If n is 1ð”½, return +âˆžð”½.
         if number.as_f64() == 1.0 {
             return Ok(js_infinity());
         }
 
-        // 5. If n is -1𝔽, return -∞𝔽.
+        // 5. If n is -1ð”½, return -âˆžð”½.
         if number.as_f64() == -1.0 {
             return Ok(js_negative_infinity());
         }
 
-        // 6. Return an implementation-approximated Number value representing the result of the inverse hyperbolic tangent of ℝ(n).
+        // 6. Return an implementation-approximated Number value representing the result of the inverse hyperbolic tangent of â„(n).
         Ok(Value::from_f64(math::atanh(number.as_f64())))
     }
 
@@ -377,103 +377,103 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 4. If ny is +∞𝔽, then
+        // 4. If ny is +âˆžð”½, then
         if y.is_positive_infinity() {
-            // a. If nx is +∞𝔽, return an implementation-approximated Number value representing π / 4.
+            // a. If nx is +âˆžð”½, return an implementation-approximated Number value representing Ï€ / 4.
             if x.is_positive_infinity() {
                 return Ok(Value::from_f64(M_PI_4));
             }
 
-            // b. If nx is -∞𝔽, return an implementation-approximated Number value representing 3π / 4.
+            // b. If nx is -âˆžð”½, return an implementation-approximated Number value representing 3Ï€ / 4.
             if x.is_negative_infinity() {
                 return Ok(Value::from_f64(three_quarters_pi));
             }
 
-            // c. Return an implementation-approximated Number value representing π / 2.
+            // c. Return an implementation-approximated Number value representing Ï€ / 2.
             return Ok(Value::from_f64(M_PI_2));
         }
 
-        // 5. If ny is -∞𝔽, then
+        // 5. If ny is -âˆžð”½, then
         if y.is_negative_infinity() {
-            // a. If nx is +∞𝔽, return an implementation-approximated Number value representing -π / 4.
+            // a. If nx is +âˆžð”½, return an implementation-approximated Number value representing -Ï€ / 4.
             if x.is_positive_infinity() {
                 return Ok(Value::from_f64(-M_PI_4));
             }
 
-            // b. If nx is -∞𝔽, return an implementation-approximated Number value representing -3π / 4.
+            // b. If nx is -âˆžð”½, return an implementation-approximated Number value representing -3Ï€ / 4.
             if x.is_negative_infinity() {
                 return Ok(Value::from_f64(-three_quarters_pi));
             }
 
-            // c. Return an implementation-approximated Number value representing -π / 2.
+            // c. Return an implementation-approximated Number value representing -Ï€ / 2.
             return Ok(Value::from_f64(-M_PI_2));
         }
 
-        // 6. If ny is +0𝔽, then
+        // 6. If ny is +0ð”½, then
         if y.is_positive_zero() {
-            // a. If nx > +0𝔽 or nx is +0𝔽, return +0𝔽.
+            // a. If nx > +0ð”½ or nx is +0ð”½, return +0ð”½.
             if x.as_f64() > 0.0 || x.is_positive_zero() {
                 return Ok(Value::from_f64(0.0));
             }
 
-            // b. Return an implementation-approximated Number value representing π.
+            // b. Return an implementation-approximated Number value representing Ï€.
             return Ok(Value::from_f64(M_PI));
         }
 
-        // 7. If ny is -0𝔽, then
+        // 7. If ny is -0ð”½, then
         if y.is_negative_zero() {
-            // a. If nx > +0𝔽 or nx is +0𝔽, return -0𝔽
+            // a. If nx > +0ð”½ or nx is +0ð”½, return -0ð”½
             if x.as_f64() > 0.0 || x.is_positive_zero() {
                 return Ok(Value::from_f64(-0.0));
             }
 
-            // b. Return an implementation-approximated Number value representing -π.
+            // b. Return an implementation-approximated Number value representing -Ï€.
             return Ok(Value::from_f64(-M_PI));
         }
 
-        // 8. Assert: ny is finite and is neither +0𝔽 nor -0𝔽.
+        // 8. Assert: ny is finite and is neither +0ð”½ nor -0ð”½.
         assert!(y.is_finite_number() && !y.is_positive_zero() && !y.is_negative_zero());
 
-        // 9. If ny > +0𝔽, then
+        // 9. If ny > +0ð”½, then
         if y.as_f64() > 0.0 {
-            // a. If nx is +∞𝔽, return +0𝔽.
+            // a. If nx is +âˆžð”½, return +0ð”½.
             if x.is_positive_infinity() {
                 return Ok(Value::from_i32(0));
             }
 
-            // b. If nx is -∞𝔽, return an implementation-approximated Number value representing π.
+            // b. If nx is -âˆžð”½, return an implementation-approximated Number value representing Ï€.
             if x.is_negative_infinity() {
                 return Ok(Value::from_f64(M_PI));
             }
 
-            // c. If nx is either +0𝔽 or -0𝔽, return an implementation-approximated Number value representing π / 2.
+            // c. If nx is either +0ð”½ or -0ð”½, return an implementation-approximated Number value representing Ï€ / 2.
             if x.is_positive_zero() || x.is_negative_zero() {
                 return Ok(Value::from_f64(M_PI_2));
             }
         }
 
-        // 10. If ny < -0𝔽, then
+        // 10. If ny < -0ð”½, then
         if y.as_f64() < -0.0 {
-            // a. If nx is +∞𝔽, return -0𝔽.
+            // a. If nx is +âˆžð”½, return -0ð”½.
             if x.is_positive_infinity() {
                 return Ok(Value::from_f64(-0.0));
             }
 
-            // b. If nx is -∞𝔽, return an implementation-approximated Number value representing -π.
+            // b. If nx is -âˆžð”½, return an implementation-approximated Number value representing -Ï€.
             if x.is_negative_infinity() {
                 return Ok(Value::from_f64(-M_PI));
             }
 
-            // c. If nx is either +0𝔽 or -0𝔽, return an implementation-approximated Number value representing -π / 2.
+            // c. If nx is either +0ð”½ or -0ð”½, return an implementation-approximated Number value representing -Ï€ / 2.
             if x.is_positive_zero() || x.is_negative_zero() {
                 return Ok(Value::from_f64(-M_PI_2));
             }
         }
 
-        // 11. Assert: nx is finite and is neither +0𝔽 nor -0𝔽.
+        // 11. Assert: nx is finite and is neither +0ð”½ nor -0ð”½.
         assert!(x.is_finite_number() && !x.is_positive_zero() && !x.is_negative_zero());
 
-        // 12. Return an implementation-approximated Number value representing the result of the inverse tangent of the quotient ℝ(ny) / ℝ(nx).
+        // 12. Return an implementation-approximated Number value representing the result of the inverse tangent of the quotient â„(ny) / â„(nx).
         Ok(Value::from_f64(math::atan2(y.as_f64(), x.as_f64())))
     }
 
@@ -482,12 +482,12 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if !number.is_finite_number() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. Return an implementation-approximated Number value representing the result of the cube root of ℝ(n).
+        // 3. Return an implementation-approximated Number value representing the result of the cube root of â„(n).
         Ok(Value::from_f64(math::cbrt(number.as_f64())))
     }
 
@@ -497,18 +497,18 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = x.to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if !number.is_finite_number() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. If n < -0𝔽 and n > -1𝔽, return -0𝔽.
+        // 3. If n < -0ð”½ and n > -1ð”½, return -0ð”½.
         if number.as_f64() < 0.0 && number.as_f64() > -1.0 {
             return Ok(Value::from_f64(-0.0));
         }
 
         // 4. If n is an integral Number, return n.
-        // 5. Return the smallest (closest to -∞) integral Number value that is not less than n.
+        // 5. Return the smallest (closest to -âˆž) integral Number value that is not less than n.
         Ok(Value::from_f64(number.as_f64().ceil()))
     }
 
@@ -518,7 +518,7 @@ impl MathObject {
         let number = vm.argument(0).to_u32(vm)?;
 
         // 2. Let p be the number of leading zero bits in the unsigned 32-bit binary representation of n.
-        // 3. Return 𝔽(p).
+        // 3. Return ð”½(p).
         Ok(Value::from_i32(number.leading_zeros() as i32))
     }
 
@@ -541,17 +541,17 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 3. If n is +∞𝔽 or n is -∞𝔽, return +∞𝔽.
+        // 3. If n is +âˆžð”½ or n is -âˆžð”½, return +âˆžð”½.
         if number.is_positive_infinity() || number.is_negative_infinity() {
             return Ok(js_infinity());
         }
 
-        // 4. If n is +0𝔽 or n is -0𝔽, return 1𝔽.
+        // 4. If n is +0ð”½ or n is -0ð”½, return 1ð”½.
         if number.is_positive_zero() || number.is_negative_zero() {
             return Ok(Value::from_i32(1));
         }
 
-        // 5. Return an implementation-approximated Number value representing the result of the hyperbolic cosine of ℝ(n).
+        // 5. Return an implementation-approximated Number value representing the result of the hyperbolic cosine of â„(n).
         Ok(Value::from_f64(math::cosh(number.as_f64())))
     }
 
@@ -569,17 +569,17 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is one of NaN, +0𝔽, -0𝔽, or +∞𝔽, return n.
+        // 2. If n is one of NaN, +0ð”½, -0ð”½, or +âˆžð”½, return n.
         if number.is_nan() || number.as_f64() == 0.0 || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n is -∞𝔽, return -1𝔽.
+        // 3. If n is -âˆžð”½, return -1ð”½.
         if number.is_negative_infinity() {
             return Ok(Value::from_i32(-1));
         }
 
-        // 4. Return an implementation-approximated Number value representing the result of subtracting 1 from the exponential function of ℝ(n).
+        // 4. Return an implementation-approximated Number value representing the result of subtracting 1 from the exponential function of â„(n).
         Ok(Value::from_f64(math::expm1(number.as_f64())))
     }
 
@@ -589,14 +589,14 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = x.to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if !number.is_finite_number() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. If n < 1𝔽 and n > +0𝔽, return +0𝔽.
+        // 3. If n < 1ð”½ and n > +0ð”½, return +0ð”½.
         // 4. If n is an integral Number, return n.
-        // 5. Return the greatest (closest to +∞) integral Number value that is not greater than n.
+        // 5. Return the greatest (closest to +âˆž) integral Number value that is not greater than n.
         Ok(Value::from_f64(number.as_f64().floor()))
     }
 
@@ -610,7 +610,7 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 3. If n is one of +0𝔽, -0𝔽, +∞𝔽, or -∞𝔽, return n.
+        // 3. If n is one of +0ð”½, -0ð”½, +âˆžð”½, or -âˆžð”½, return n.
         if number.as_f64() == 0.0 || number.is_infinity() {
             return Ok(number);
         }
@@ -631,7 +631,7 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 3. If n is one of +0𝔽, -0𝔽, +∞𝔽, or -∞𝔽, return n.
+        // 3. If n is one of +0ð”½, -0ð”½, +âˆžð”½, or -âˆžð”½, return n.
         if number.as_f64() == 0.0 || number.is_infinity() {
             return Ok(number);
         }
@@ -651,7 +651,7 @@ impl MathObject {
         let coerced = CoercedArguments::of(vm)?;
 
         // 3. For each element number of coerced, do
-        //     a. If number is either +∞𝔽 or -∞𝔽, return +∞𝔽.
+        //     a. If number is either +âˆžð”½ or -âˆžð”½, return +âˆžð”½.
         if coerced.iter().any(|number| number.is_infinite()) {
             return Ok(js_infinity());
         }
@@ -663,8 +663,8 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        //     b. If number is neither +0𝔽 nor -0𝔽, set onlyZero to false.
-        // 6. If onlyZero is true, return +0𝔽.
+        //     b. If number is neither +0ð”½ nor -0ð”½, set onlyZero to false.
+        // 6. If onlyZero is true, return +0ð”½.
         // 7. Return an implementation-approximated Number value representing the square root of the sum of squares of the mathematical values of the elements of coerced.
         // NB: hypot() scales its inputs and maps zeros to +0, which covers steps 5.b to 7. NaN has to be checked first,
         //     since a partial result that overflows to infinity would win over it.
@@ -681,14 +681,14 @@ impl MathObject {
     fn imul(vm: &Vm) -> ThrowCompletionOr<Value> {
         let arg_a = vm.argument(0);
         let arg_b = vm.argument(1);
-        // 1. Let a be ℝ(? ToUint32(x)).
+        // 1. Let a be â„(? ToUint32(x)).
         let a = arg_a.to_u32(vm)?;
 
-        // 2. Let b be ℝ(? ToUint32(y)).
+        // 2. Let b be â„(? ToUint32(y)).
         let b = arg_b.to_u32(vm)?;
 
-        // 3. Let product be (a × b) modulo 2^32.
-        // 4. If product ≥ 2^31, return 𝔽(product - 2^32); otherwise return 𝔽(product).
+        // 3. Let product be (a Ã— b) modulo 2^32.
+        // 4. If product â‰¥ 2^31, return ð”½(product - 2^32); otherwise return ð”½(product).
         Ok(Value::from_i32(a.wrapping_mul(b) as i32))
     }
 
@@ -706,22 +706,22 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN, n is +0𝔽, n is -0𝔽, or n is +∞𝔽, return n.
+        // 2. If n is NaN, n is +0ð”½, n is -0ð”½, or n is +âˆžð”½, return n.
         if number.is_nan() || number.is_positive_zero() || number.is_negative_zero() || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n is -1𝔽, return -∞𝔽.
+        // 3. If n is -1ð”½, return -âˆžð”½.
         if number.as_f64() == -1.0 {
             return Ok(js_negative_infinity());
         }
 
-        // 4. If n < -1𝔽, return NaN.
+        // 4. If n < -1ð”½, return NaN.
         if number.as_f64() < -1.0 {
             return Ok(js_nan());
         }
 
-        // 5. Return an implementation-approximated Number value representing the result of the natural logarithm of 1 + ℝ(n).
+        // 5. Return an implementation-approximated Number value representing the result of the natural logarithm of 1 + â„(n).
         Ok(Value::from_f64(math::log1p(number.as_f64())))
     }
 
@@ -730,27 +730,27 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN or n is +∞𝔽, return n.
+        // 2. If n is NaN or n is +âˆžð”½, return n.
         if number.is_nan() || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n is 1𝔽, return +0𝔽.
+        // 3. If n is 1ð”½, return +0ð”½.
         if number.as_f64() == 1.0 {
             return Ok(Value::from_i32(0));
         }
 
-        // 4. If n is +0𝔽 or n is -0𝔽, return -∞𝔽.
+        // 4. If n is +0ð”½ or n is -0ð”½, return -âˆžð”½.
         if number.is_positive_zero() || number.is_negative_zero() {
             return Ok(js_negative_infinity());
         }
 
-        // 5. If n < -0𝔽, return NaN.
+        // 5. If n < -0ð”½, return NaN.
         if number.as_f64() < -0.0 {
             return Ok(js_nan());
         }
 
-        // 6. Return an implementation-approximated Number value representing the result of the base 10 logarithm of ℝ(n).
+        // 6. Return an implementation-approximated Number value representing the result of the base 10 logarithm of â„(n).
         Ok(Value::from_f64(math::log10(number.as_f64())))
     }
 
@@ -759,27 +759,27 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN or n is +∞𝔽, return n.
+        // 2. If n is NaN or n is +âˆžð”½, return n.
         if number.is_nan() || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n is 1𝔽, return +0𝔽.
+        // 3. If n is 1ð”½, return +0ð”½.
         if number.as_f64() == 1.0 {
             return Ok(Value::from_i32(0));
         }
 
-        // 4. If n is +0𝔽 or n is -0𝔽, return -∞𝔽.
+        // 4. If n is +0ð”½ or n is -0ð”½, return -âˆžð”½.
         if number.is_positive_zero() || number.is_negative_zero() {
             return Ok(js_negative_infinity());
         }
 
-        // 5. If n < -0𝔽, return NaN.
+        // 5. If n < -0ð”½, return NaN.
         if number.as_f64() < -0.0 {
             return Ok(js_nan());
         }
 
-        // 6. Return an implementation-approximated Number value representing the result of the base 2 logarithm of ℝ(n).
+        // 6. Return an implementation-approximated Number value representing the result of the base 2 logarithm of â„(n).
         Ok(Value::from_f64(math::log2(number.as_f64())))
     }
 
@@ -791,7 +791,7 @@ impl MathObject {
         //     b. Append n to coerced.
         let coerced = CoercedArguments::of(vm)?;
 
-        // 3. Let highest be -∞𝔽.
+        // 3. Let highest be -âˆžð”½.
         let mut highest = f64::NEG_INFINITY;
 
         // 4. For each element number of coerced, do
@@ -801,7 +801,7 @@ impl MathObject {
                 return Ok(js_nan());
             }
 
-            // b. If number is +0𝔽 and highest is -0𝔽, set highest to +0𝔽.
+            // b. If number is +0ð”½ and highest is -0ð”½, set highest to +0ð”½.
             // c. If number > highest, set highest to number.
             if (is_positive_zero(number) && is_negative_zero(highest)) || number > highest {
                 highest = number;
@@ -820,7 +820,7 @@ impl MathObject {
         //     b. Append n to coerced.
         let coerced = CoercedArguments::of(vm)?;
 
-        // 3. Let lowest be +∞𝔽.
+        // 3. Let lowest be +âˆžð”½.
         let mut lowest = f64::INFINITY;
 
         // 4. For each element number of coerced, do
@@ -830,7 +830,7 @@ impl MathObject {
                 return Ok(js_nan());
             }
 
-            // b. If number is -0𝔽 and lowest is +0𝔽, set lowest to -0𝔽.
+            // b. If number is -0ð”½ and lowest is +0ð”½, set lowest to -0ð”½.
             // c. If number < lowest, set lowest to number.
             if (is_negative_zero(number) && is_positive_zero(lowest)) || number < lowest {
                 lowest = number;
@@ -858,8 +858,8 @@ impl MathObject {
     // 21.3.2.28 Math.random ( ), https://tc39.es/ecma262/#sec-math.random
     #[allow(clippy::unnecessary_wraps, reason = "native functions can throw")]
     fn random(vm: &Vm) -> ThrowCompletionOr<Value> {
-        // This function returns a Number value with positive sign, greater than or equal to +0𝔽 but strictly less than
-        // 1𝔽, chosen randomly or pseudo randomly with approximately uniform distribution over that range, using an
+        // This function returns a Number value with positive sign, greater than or equal to +0ð”½ but strictly less than
+        // 1ð”½, chosen randomly or pseudo randomly with approximately uniform distribution over that range, using an
         // implementation-defined algorithm or strategy.
         let realm = vm.current_realm().expect("a native function runs in its realm");
         Ok(Value::from_f64(realm.random_number()))
@@ -876,9 +876,9 @@ impl MathObject {
             return Ok(number);
         }
 
-        // 3. If n < 0.5𝔽 and n > +0𝔽, return +0𝔽.
-        // 4. If n < -0𝔽 and n ≥ -0.5𝔽, return -0𝔽.
-        // 5. Return the integral Number closest to n, preferring the Number closer to +∞ in the case of a tie.
+        // 3. If n < 0.5ð”½ and n > +0ð”½, return +0ð”½.
+        // 4. If n < -0ð”½ and n â‰¥ -0.5ð”½, return -0ð”½.
+        // 5. Return the integral Number closest to n, preferring the Number closer to +âˆž in the case of a tie.
         let mut integer = number.as_f64().ceil();
         if integer - 0.5 > number.as_f64() {
             integer -= 1.0;
@@ -891,17 +891,17 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is one of NaN, +0𝔽, or -0𝔽, return n.
+        // 2. If n is one of NaN, +0ð”½, or -0ð”½, return n.
         if number.is_nan() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. If n < -0𝔽, return -1𝔽.
+        // 3. If n < -0ð”½, return -1ð”½.
         if number.as_f64() < 0.0 {
             return Ok(Value::from_i32(-1));
         }
 
-        // 4. Return 1𝔽.
+        // 4. Return 1ð”½.
         Ok(Value::from_i32(1))
     }
 
@@ -919,12 +919,12 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if !number.is_finite_number() || number.is_positive_zero() || number.is_negative_zero() {
             return Ok(number);
         }
 
-        // 3. Return an implementation-approximated Number value representing the result of the hyperbolic sine of ℝ(n).
+        // 3. Return an implementation-approximated Number value representing the result of the hyperbolic sine of â„(n).
         Ok(Value::from_f64(math::sinh(number.as_f64())))
     }
 
@@ -934,17 +934,17 @@ impl MathObject {
         // Let n be ? ToNumber(x).
         let number = x.to_number(vm)?;
 
-        // 2. If n is one of NaN, +0𝔽, -0𝔽, or +∞𝔽, return n.
+        // 2. If n is one of NaN, +0ð”½, -0ð”½, or +âˆžð”½, return n.
         if number.is_nan() || number.as_f64() == 0.0 || number.is_positive_infinity() {
             return Ok(number);
         }
 
-        // 3. If n < -0𝔽, return NaN.
+        // 3. If n < -0ð”½, return NaN.
         if number.as_f64() < 0.0 {
             return Ok(js_nan());
         }
 
-        // 4. Return an implementation-approximated Number value representing the result of the square root of ℝ(n).
+        // 4. Return an implementation-approximated Number value representing the result of the square root of â„(n).
         Ok(Value::from_f64(number.as_f64().sqrt()))
     }
 
@@ -987,7 +987,7 @@ impl MathObject {
         while let Some(next_value) = iterator_step_value(vm, &iterator_record)? {
             // b. If next is not DONE, then
 
-            // i. If count ≥ 2**53 - 1, then
+            // i. If count â‰¥ 2**53 - 1, then
             if count >= (1u64 << 53) - 1 {
                 // 1. NOTE: This step is not expected to be reached in practice and is included only so that implementations
                 //    may rely on inputs being "reasonably sized" without violating this specification.
@@ -1019,7 +1019,7 @@ impl MathObject {
                     // a. Set state to NOT-A-NUMBER.
                     state = State::NotANumber;
                 }
-                // 2. Else if n is +∞𝔽, then
+                // 2. Else if n is +âˆžð”½, then
                 else if next_value.is_positive_infinity() {
                     // a. If state is MINUS-INFINITY, set state to NOT-A-NUMBER.
                     // b. Else, set state to PLUS-INFINITY.
@@ -1029,7 +1029,7 @@ impl MathObject {
                         State::PlusInfinity
                     };
                 }
-                // 3. Else if n is -∞𝔽, then
+                // 3. Else if n is -âˆžð”½, then
                 else if next_value.is_negative_infinity() {
                     // a. If state is PLUS-INFINITY, set state to NOT-A-NUMBER.
                     // b. Else, set state to MINUS-INFINITY.
@@ -1039,12 +1039,12 @@ impl MathObject {
                         State::MinusInfinity
                     };
                 }
-                // 4. Else if n is not -0𝔽 and state is either MINUS-ZERO or FINITE, then
+                // 4. Else if n is not -0ð”½ and state is either MINUS-ZERO or FINITE, then
                 else if !next_value.is_negative_zero() && (state == State::MinusZero || state == State::Finite) {
                     // a. Set state to FINITE.
                     state = State::Finite;
 
-                    // b. Set sum to sum + ℝ(n).
+                    // b. Set sum to sum + â„(n).
                     let mut x = n;
                     let mut used_partials = 0;
 
@@ -1107,22 +1107,22 @@ impl MathObject {
             return Ok(js_nan());
         }
 
-        // 9. If state is PLUS-INFINITY, return +∞𝔽.
+        // 9. If state is PLUS-INFINITY, return +âˆžð”½.
         if state == State::PlusInfinity {
             return Ok(js_infinity());
         }
 
-        // 10. If state is MINUS-INFINITY, return -∞𝔽.
+        // 10. If state is MINUS-INFINITY, return -âˆžð”½.
         if state == State::MinusInfinity {
             return Ok(js_negative_infinity());
         }
 
-        // 11. If state is MINUS-ZERO, return -0𝔽.
+        // 11. If state is MINUS-ZERO, return -0ð”½.
         if state == State::MinusZero {
             return Ok(Value::from_f64(-0.0));
         }
 
-        // 12. Return 𝔽(sum).
+        // 12. Return ð”½(sum).
         let mut n = partials.len() as isize - 1;
         let mut hi = 0.0;
         let mut lo = 0.0;
@@ -1209,22 +1209,22 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is NaN, n is +0𝔽, or n is -0𝔽, return n.
+        // 2. If n is NaN, n is +0ð”½, or n is -0ð”½, return n.
         if number.is_nan() || number.is_positive_zero() || number.is_negative_zero() {
             return Ok(number);
         }
 
-        // 3. If n is +∞𝔽, return 1𝔽.
+        // 3. If n is +âˆžð”½, return 1ð”½.
         if number.is_positive_infinity() {
             return Ok(Value::from_i32(1));
         }
 
-        // 4. If n is -∞𝔽, return -1𝔽.
+        // 4. If n is -âˆžð”½, return -1ð”½.
         if number.is_negative_infinity() {
             return Ok(Value::from_i32(-1));
         }
 
-        // 5. Return an implementation-approximated Number value representing the result of the hyperbolic tangent of ℝ(n).
+        // 5. Return an implementation-approximated Number value representing the result of the hyperbolic tangent of â„(n).
         Ok(Value::from_f64(math::tanh(number.as_f64())))
     }
 
@@ -1233,14 +1233,14 @@ impl MathObject {
         // 1. Let n be ? ToNumber(x).
         let number = vm.argument(0).to_number(vm)?;
 
-        // 2. If n is not finite or n is either +0𝔽 or -0𝔽, return n.
+        // 2. If n is not finite or n is either +0ð”½ or -0ð”½, return n.
         if number.is_nan() || number.is_infinity() || number.as_f64() == 0.0 {
             return Ok(number);
         }
 
-        // 3. If n < 1𝔽 and n > +0𝔽, return +0𝔽.
-        // 4. If n < -0𝔽 and n > -1𝔽, return -0𝔽.
-        // 5. Return the integral Number nearest n in the direction of +0𝔽.
+        // 3. If n < 1ð”½ and n > +0ð”½, return +0ð”½.
+        // 4. If n < -0ð”½ and n > -1ð”½, return -0ð”½.
+        // 5. Return the integral Number nearest n in the direction of +0ð”½.
         Ok(Value::from_f64(if number.as_f64() < 0.0 {
             number.as_f64().ceil()
         } else {
@@ -1281,80 +1281,80 @@ pub(crate) fn round_to_binary16(number: f64) -> f64 {
 
 /// The steps of Math.cos after ToNumber, which JIT code also calls.
 pub fn cos_of_number(number: f64) -> f64 {
-    // 2. If n is NaN, n is +∞𝔽, or n is -∞𝔽, return NaN.
+    // 2. If n is NaN, n is +âˆžð”½, or n is -âˆžð”½, return NaN.
     if number.is_nan() || number.is_infinite() {
         return f64::NAN;
     }
 
-    // 3. If n is +0𝔽 or n is -0𝔽, return 1𝔽.
+    // 3. If n is +0ð”½ or n is -0ð”½, return 1ð”½.
     if number == 0.0 {
         return 1.0;
     }
 
-    // 4. Return an implementation-approximated Number value representing the result of the cosine of ℝ(n).
+    // 4. Return an implementation-approximated Number value representing the result of the cosine of â„(n).
     math::cos(number)
 }
 
 /// The steps of Math.exp after ToNumber, which JIT code also calls.
 pub fn exp_of_number(number: f64) -> f64 {
-    // 2. If n is either NaN or +∞𝔽, return n.
+    // 2. If n is either NaN or +âˆžð”½, return n.
     if number.is_nan() || number == f64::INFINITY {
         return number;
     }
 
-    // 3. If n is either +0𝔽 or -0𝔽, return 1𝔽.
+    // 3. If n is either +0ð”½ or -0ð”½, return 1ð”½.
     if number == 0.0 {
         return 1.0;
     }
 
-    // 4. If n is -∞𝔽, return +0𝔽.
+    // 4. If n is -âˆžð”½, return +0ð”½.
     if number == f64::NEG_INFINITY {
         return 0.0;
     }
 
-    // 5. Return an implementation-approximated Number value representing the result of the exponential function of ℝ(n).
+    // 5. Return an implementation-approximated Number value representing the result of the exponential function of â„(n).
     math::exp(number)
 }
 
 /// The steps of Math.log after ToNumber, which JIT code also calls.
 pub fn log_of_number(number: f64) -> f64 {
-    // 2. If n is NaN or n is +∞𝔽, return n.
+    // 2. If n is NaN or n is +âˆžð”½, return n.
     if number.is_nan() || number == f64::INFINITY {
         return number;
     }
 
-    // 3. If n is 1𝔽, return +0𝔽.
+    // 3. If n is 1ð”½, return +0ð”½.
     if number == 1.0 {
         return 0.0;
     }
 
-    // 4. If n is +0𝔽 or n is -0𝔽, return -∞𝔽.
+    // 4. If n is +0ð”½ or n is -0ð”½, return -âˆžð”½.
     if number == 0.0 {
         return f64::NEG_INFINITY;
     }
 
-    // 5. If n < -0𝔽, return NaN.
+    // 5. If n < -0ð”½, return NaN.
     if number < -0.0 {
         return f64::NAN;
     }
 
-    // 6. Return an implementation-approximated Number value representing the result of the natural logarithm of ℝ(n).
+    // 6. Return an implementation-approximated Number value representing the result of the natural logarithm of â„(n).
     math::log(number)
 }
 
 /// The steps of Math.sin after ToNumber, which JIT code also calls.
 pub fn sin_of_number(number: f64) -> f64 {
-    // 2. If n is NaN, n is +0𝔽, or n is -0𝔽, return n.
+    // 2. If n is NaN, n is +0ð”½, or n is -0ð”½, return n.
     if number.is_nan() || number == 0.0 {
         return number;
     }
 
-    // 3. If n is +∞𝔽 or n is -∞𝔽, return NaN.
+    // 3. If n is +âˆžð”½ or n is -âˆžð”½, return NaN.
     if number.is_infinite() {
         return f64::NAN;
     }
 
-    // 4. Return an implementation-approximated Number value representing the result of the sine of ℝ(n).
+    // 4. Return an implementation-approximated Number value representing the result of the sine of â„(n).
     math::sin(number)
 }
 
@@ -1371,16 +1371,16 @@ fn two_sum(x: f64, y: f64) -> TwoSumResult {
 
 /// The steps of Math.tan after ToNumber, which JIT code also calls.
 pub fn tan_of_number(number: f64) -> f64 {
-    // 2. If n is NaN, n is +0𝔽, or n is -0𝔽, return n.
+    // 2. If n is NaN, n is +0ð”½, or n is -0ð”½, return n.
     if number.is_nan() || number == 0.0 {
         return number;
     }
 
-    // 3. If n is +∞𝔽, or n is -∞𝔽, return NaN.
+    // 3. If n is +âˆžð”½, or n is -âˆžð”½, return NaN.
     if number.is_infinite() {
         return f64::NAN;
     }
 
-    // 4. Return an implementation-approximated Number value representing the result of the tangent of ℝ(n).
+    // 4. Return an implementation-approximated Number value representing the result of the tangent of â„(n).
     math::tan(number)
 }

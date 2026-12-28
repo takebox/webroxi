@@ -1,4 +1,4 @@
-# pdf.js is a prebuilt web asset — nothing to compile.
+﻿# pdf.js is a prebuilt web asset â€” nothing to compile.
 set(VCPKG_BUILD_TYPE release)
 
 vcpkg_download_distfile(ARCHIVE
@@ -13,10 +13,10 @@ vcpkg_extract_source_archive_ex(
     NO_REMOVE_ONE_LEVEL
 )
 
-# Integrate the viewer with Ladybird's resource URLs and PDF transport.
+# Integrate the viewer with webroxi's resource URLs and PDF transport.
 z_vcpkg_apply_patches(
     SOURCE_PATH "${SOURCE_PATH}"
-    PATCHES 0001-ladybird-embed.patch
+    PATCHES 0001-webroxi-embed.patch
 )
 
 # build/: pdf.mjs, pdf.worker.mjs, pdf.renderer.mjs, pdf.sandbox.mjs (no .map files)

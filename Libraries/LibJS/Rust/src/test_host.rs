@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -121,42 +121,42 @@ fn fly_string_from_utf16(units: &[u16]) -> usize {
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_fly_string_from_utf16_string(raw: usize) -> usize {
+extern "C" fn webroxi_utf16_fly_string_from_utf16_string(raw: usize) -> usize {
     // SAFETY: The caller keeps the string alive for this call.
     let string = unsafe { ak::Utf16String::from_raw_borrowed(raw) };
     crate::utf16::Utf16View::of_string(&string).with_utf16_code_units(fly_string_from_utf16)
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_fly_string_from_utf16(data: *const u16, length: usize) -> usize {
+extern "C" fn webroxi_utf16_fly_string_from_utf16(data: *const u16, length: usize) -> usize {
     // SAFETY: The frontend passes `length` readable code units.
     fly_string_from_utf16(unsafe { ak::slice_from_raw_parts(data, length) })
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_fly_string_from_utf8(data: *const u8, length: usize) -> usize {
+extern "C" fn webroxi_utf16_fly_string_from_utf8(data: *const u8, length: usize) -> usize {
     // SAFETY: The frontend passes `length` readable bytes of UTF-8.
     let string = std::str::from_utf8(unsafe { ak::slice_from_raw_parts(data, length) }).expect("valid UTF-8");
     fly_string_from_utf16(&string.encode_utf16().collect::<Vec<_>>())
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_string_from_utf8(data: *const u8, length: usize) -> usize {
+extern "C" fn webroxi_utf16_string_from_utf8(data: *const u8, length: usize) -> usize {
     // SAFETY: The frontend passes `length` readable bytes of UTF-8.
     let string = std::str::from_utf8(unsafe { ak::slice_from_raw_parts(data, length) }).expect("valid UTF-8");
     allocate_utf16_string(&string.encode_utf16().collect::<Vec<_>>())
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_string_create_uninitialized(length: usize, has_latin1_storage: bool) -> usize {
+extern "C" fn webroxi_utf16_string_create_uninitialized(length: usize, has_latin1_storage: bool) -> usize {
     allocate_uninitialized_string(length, has_latin1_storage)
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_utf16_string_unref(_raw: usize) {}
+extern "C" fn webroxi_utf16_string_unref(_raw: usize) {}
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_add_idle_thread_memory_release(_release: extern "C" fn()) {}
+extern "C" fn webroxi_add_idle_thread_memory_release(_release: extern "C" fn()) {}
 
 #[unsafe(no_mangle)]
-extern "C" fn ladybird_release_idle_thread_memory() {}
+extern "C" fn webroxi_release_idle_thread_memory() {}

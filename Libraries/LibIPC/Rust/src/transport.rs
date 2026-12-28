@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -110,7 +110,7 @@ pub(crate) fn release_unused_allocator_memory() {
     // NB: The messages the IO thread receives are freed by the threads that handle them, and the allocator keeps that
     //     memory until this thread allocates again or collects, which an idle process may never do. Unit tests
     //     don't link AK, and use the system allocator.
-    #[cfg(ladybird_links_ak)]
+    #[cfg(webroxi_links_ak)]
     ak::release_unused_allocator_memory();
 }
 

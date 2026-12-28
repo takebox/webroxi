@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 # SPDX-License-Identifier: BSD-2-Clause
 
 """Measure one fixed StyleEngine action and reaction across document sizes."""
@@ -18,7 +18,7 @@ import urllib.request
 
 from pathlib import Path
 
-DEFAULT_WEBDRIVER = "Build/release/bin/Ladybird.app/Contents/MacOS/ladybird-driver"
+DEFAULT_WEBDRIVER = "Build/release/bin/webroxi.app/Contents/MacOS/webroxi-driver"
 
 MATCHING_COUNTERS = [
     "normalizedUniqueKeys",
@@ -135,7 +135,7 @@ def stop_process(process):
 def run_iteration(webdriver, document_size, cycles, warmup_cycles):
     port = unused_port()
     base_url = f"http://127.0.0.1:{port}"
-    with tempfile.TemporaryDirectory(prefix="ladybird-stylegraph-scale-") as profiles_directory:
+    with tempfile.TemporaryDirectory(prefix="webroxi-stylegraph-scale-") as profiles_directory:
         process = subprocess.Popen(
             [
                 webdriver,

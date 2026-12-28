@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -157,7 +157,7 @@ public:
     PublishedState const& published_state() const { return m_published_state; }
 
     // NB: The spec runs most mutating steps synchronously, and only the buffer append algorithm
-    //     asynchronously — so a caller either runs a command immediately, or enqueues it and lets
+    //     asynchronously â€” so a caller either runs a command immediately, or enqueues it and lets
     //     the algorithm's own task run the queue.
     void run(Command);
     void enqueue(Command);

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -12,52 +12,52 @@ pub use fdlibm::{acosh, asinh, atanh};
 
 // SAFETY: These are pure functions defined by AK/MathFunctions.cpp.
 unsafe extern "C" {
-    safe fn ladybird_math_acos(x: f64) -> f64;
-    safe fn ladybird_math_acosf(x: f32) -> f32;
-    safe fn ladybird_math_asin(x: f64) -> f64;
-    safe fn ladybird_math_asinf(x: f32) -> f32;
-    safe fn ladybird_math_atan(x: f64) -> f64;
-    safe fn ladybird_math_atanf(x: f32) -> f32;
-    safe fn ladybird_math_cbrt(x: f64) -> f64;
-    safe fn ladybird_math_cbrtf(x: f32) -> f32;
-    safe fn ladybird_math_cos(x: f64) -> f64;
-    safe fn ladybird_math_cosf(x: f32) -> f32;
-    safe fn ladybird_math_cosh(x: f64) -> f64;
-    safe fn ladybird_math_coshf(x: f32) -> f32;
-    safe fn ladybird_math_exp(x: f64) -> f64;
-    safe fn ladybird_math_expf(x: f32) -> f32;
-    safe fn ladybird_math_exp2(x: f64) -> f64;
-    safe fn ladybird_math_exp2f(x: f32) -> f32;
-    safe fn ladybird_math_expm1(x: f64) -> f64;
-    safe fn ladybird_math_expm1f(x: f32) -> f32;
-    safe fn ladybird_math_log(x: f64) -> f64;
-    safe fn ladybird_math_logf(x: f32) -> f32;
-    safe fn ladybird_math_log10(x: f64) -> f64;
-    safe fn ladybird_math_log10f(x: f32) -> f32;
-    safe fn ladybird_math_log1p(x: f64) -> f64;
-    safe fn ladybird_math_log1pf(x: f32) -> f32;
-    safe fn ladybird_math_log2(x: f64) -> f64;
-    safe fn ladybird_math_log2f(x: f32) -> f32;
-    safe fn ladybird_math_sin(x: f64) -> f64;
-    safe fn ladybird_math_sinf(x: f32) -> f32;
-    safe fn ladybird_math_sinh(x: f64) -> f64;
-    safe fn ladybird_math_sinhf(x: f32) -> f32;
-    safe fn ladybird_math_tan(x: f64) -> f64;
-    safe fn ladybird_math_tanf(x: f32) -> f32;
-    safe fn ladybird_math_tanh(x: f64) -> f64;
-    safe fn ladybird_math_tanhf(x: f32) -> f32;
-    safe fn ladybird_math_atan2(y: f64, x: f64) -> f64;
-    safe fn ladybird_math_atan2f(y: f32, x: f32) -> f32;
-    safe fn ladybird_math_hypot(x: f64, y: f64) -> f64;
-    safe fn ladybird_math_hypotf(x: f32, y: f32) -> f32;
-    safe fn ladybird_math_pow(x: f64, y: f64) -> f64;
-    safe fn ladybird_math_powf(x: f32, y: f32) -> f32;
+    safe fn webroxi_math_acos(x: f64) -> f64;
+    safe fn webroxi_math_acosf(x: f32) -> f32;
+    safe fn webroxi_math_asin(x: f64) -> f64;
+    safe fn webroxi_math_asinf(x: f32) -> f32;
+    safe fn webroxi_math_atan(x: f64) -> f64;
+    safe fn webroxi_math_atanf(x: f32) -> f32;
+    safe fn webroxi_math_cbrt(x: f64) -> f64;
+    safe fn webroxi_math_cbrtf(x: f32) -> f32;
+    safe fn webroxi_math_cos(x: f64) -> f64;
+    safe fn webroxi_math_cosf(x: f32) -> f32;
+    safe fn webroxi_math_cosh(x: f64) -> f64;
+    safe fn webroxi_math_coshf(x: f32) -> f32;
+    safe fn webroxi_math_exp(x: f64) -> f64;
+    safe fn webroxi_math_expf(x: f32) -> f32;
+    safe fn webroxi_math_exp2(x: f64) -> f64;
+    safe fn webroxi_math_exp2f(x: f32) -> f32;
+    safe fn webroxi_math_expm1(x: f64) -> f64;
+    safe fn webroxi_math_expm1f(x: f32) -> f32;
+    safe fn webroxi_math_log(x: f64) -> f64;
+    safe fn webroxi_math_logf(x: f32) -> f32;
+    safe fn webroxi_math_log10(x: f64) -> f64;
+    safe fn webroxi_math_log10f(x: f32) -> f32;
+    safe fn webroxi_math_log1p(x: f64) -> f64;
+    safe fn webroxi_math_log1pf(x: f32) -> f32;
+    safe fn webroxi_math_log2(x: f64) -> f64;
+    safe fn webroxi_math_log2f(x: f32) -> f32;
+    safe fn webroxi_math_sin(x: f64) -> f64;
+    safe fn webroxi_math_sinf(x: f32) -> f32;
+    safe fn webroxi_math_sinh(x: f64) -> f64;
+    safe fn webroxi_math_sinhf(x: f32) -> f32;
+    safe fn webroxi_math_tan(x: f64) -> f64;
+    safe fn webroxi_math_tanf(x: f32) -> f32;
+    safe fn webroxi_math_tanh(x: f64) -> f64;
+    safe fn webroxi_math_tanhf(x: f32) -> f32;
+    safe fn webroxi_math_atan2(y: f64, x: f64) -> f64;
+    safe fn webroxi_math_atan2f(y: f32, x: f32) -> f32;
+    safe fn webroxi_math_hypot(x: f64, y: f64) -> f64;
+    safe fn webroxi_math_hypotf(x: f32, y: f32) -> f32;
+    safe fn webroxi_math_pow(x: f64, y: f64) -> f64;
+    safe fn webroxi_math_powf(x: f32, y: f32) -> f32;
 }
 
 // SAFETY: These write the sine and cosine through the two pointers, and have no other effects.
 unsafe extern "C" {
-    fn ladybird_math_sincos(x: f64, sin_value: *mut f64, cos_value: *mut f64);
-    fn ladybird_math_sincosf(x: f32, sin_value: *mut f32, cos_value: *mut f32);
+    fn webroxi_math_sincos(x: f64, sin_value: *mut f64, cos_value: *mut f64);
+    fn webroxi_math_sincosf(x: f32, sin_value: *mut f32, cos_value: *mut f32);
 }
 
 macro_rules! define_math_functions {
@@ -95,7 +95,7 @@ macro_rules! define_math_functions {
             fn sincos(x: f64) -> (f64, f64) {
                 let (mut sin_value, mut cos_value) = (0.0, 0.0);
                 // SAFETY: Both pointers are to locals that outlive the call.
-                unsafe { ladybird_math_sincos(x, &raw mut sin_value, &raw mut cos_value) };
+                unsafe { webroxi_math_sincos(x, &raw mut sin_value, &raw mut cos_value) };
                 (sin_value, cos_value)
             }
         }
@@ -117,7 +117,7 @@ macro_rules! define_math_functions {
             fn sincos(x: f32) -> (f32, f32) {
                 let (mut sin_value, mut cos_value) = (0.0, 0.0);
                 // SAFETY: Both pointers are to locals that outlive the call.
-                unsafe { ladybird_math_sincosf(x, &raw mut sin_value, &raw mut cos_value) };
+                unsafe { webroxi_math_sincosf(x, &raw mut sin_value, &raw mut cos_value) };
                 (sin_value, cos_value)
             }
         }
@@ -139,28 +139,28 @@ macro_rules! define_math_functions {
 
 define_math_functions! {
     unary: [
-        acos => ladybird_math_acos, ladybird_math_acosf;
-        asin => ladybird_math_asin, ladybird_math_asinf;
-        atan => ladybird_math_atan, ladybird_math_atanf;
-        cbrt => ladybird_math_cbrt, ladybird_math_cbrtf;
-        cos => ladybird_math_cos, ladybird_math_cosf;
-        cosh => ladybird_math_cosh, ladybird_math_coshf;
-        exp => ladybird_math_exp, ladybird_math_expf;
-        exp2 => ladybird_math_exp2, ladybird_math_exp2f;
-        expm1 => ladybird_math_expm1, ladybird_math_expm1f;
-        log => ladybird_math_log, ladybird_math_logf;
-        log10 => ladybird_math_log10, ladybird_math_log10f;
-        log1p => ladybird_math_log1p, ladybird_math_log1pf;
-        log2 => ladybird_math_log2, ladybird_math_log2f;
-        sin => ladybird_math_sin, ladybird_math_sinf;
-        sinh => ladybird_math_sinh, ladybird_math_sinhf;
-        tan => ladybird_math_tan, ladybird_math_tanf;
-        tanh => ladybird_math_tanh, ladybird_math_tanhf;
+        acos => webroxi_math_acos, webroxi_math_acosf;
+        asin => webroxi_math_asin, webroxi_math_asinf;
+        atan => webroxi_math_atan, webroxi_math_atanf;
+        cbrt => webroxi_math_cbrt, webroxi_math_cbrtf;
+        cos => webroxi_math_cos, webroxi_math_cosf;
+        cosh => webroxi_math_cosh, webroxi_math_coshf;
+        exp => webroxi_math_exp, webroxi_math_expf;
+        exp2 => webroxi_math_exp2, webroxi_math_exp2f;
+        expm1 => webroxi_math_expm1, webroxi_math_expm1f;
+        log => webroxi_math_log, webroxi_math_logf;
+        log10 => webroxi_math_log10, webroxi_math_log10f;
+        log1p => webroxi_math_log1p, webroxi_math_log1pf;
+        log2 => webroxi_math_log2, webroxi_math_log2f;
+        sin => webroxi_math_sin, webroxi_math_sinf;
+        sinh => webroxi_math_sinh, webroxi_math_sinhf;
+        tan => webroxi_math_tan, webroxi_math_tanf;
+        tanh => webroxi_math_tanh, webroxi_math_tanhf;
     ]
     binary: [
-        atan2 => ladybird_math_atan2, ladybird_math_atan2f;
-        hypot => ladybird_math_hypot, ladybird_math_hypotf;
-        pow => ladybird_math_pow, ladybird_math_powf;
+        atan2 => webroxi_math_atan2, webroxi_math_atan2f;
+        hypot => webroxi_math_hypot, webroxi_math_hypotf;
+        pow => webroxi_math_pow, webroxi_math_powf;
     ]
 }
 

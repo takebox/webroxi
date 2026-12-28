@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -20,7 +20,7 @@
 
 namespace WakeLock::Freedesktop {
 
-static constexpr auto application_name = "Ladybird";
+static constexpr auto application_name = "webroxi";
 
 static constexpr auto portal_request_interface_name = "org.freedesktop.portal.Request";
 
@@ -222,7 +222,7 @@ DBusMessage* create_inhibit_message(InhibitService const& service, ByteString co
 
         // Each inhibition needs a request handle of its own, which the portal derives from this token.
         static u64 next_handle_token = 0;
-        auto handle_token = ByteString::formatted("ladybird_wake_lock_{}", next_handle_token++);
+        auto handle_token = ByteString::formatted("webroxi_wake_lock_{}", next_handle_token++);
 
         DBusMessageIter arguments;
         dbus_message_iter_init_append(message, &arguments);

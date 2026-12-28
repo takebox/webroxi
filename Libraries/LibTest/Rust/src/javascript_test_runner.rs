@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -572,7 +572,7 @@ impl TestRunner {
 
         if !file_result.logged_messages.is_empty() {
             print_modifiers(&[Modifier::FgGray, Modifier::FgBold]);
-            outln("    ℹ️  Console output:".as_bytes());
+            outln("    â„¹ï¸  Console output:".as_bytes());
             print_modifiers(&[Modifier::Clear, Modifier::FgGray]);
             for message in &file_result.logged_messages {
                 outln_indented(b"         ", message);
@@ -581,7 +581,7 @@ impl TestRunner {
 
         if let Some(test_error) = &file_result.error {
             print_modifiers(&[Modifier::FgRed]);
-            outln("    ❌ The file failed to parse".as_bytes());
+            outln("    âŒ The file failed to parse".as_bytes());
             outln(b"");
             print_modifiers(&[Modifier::FgGray]);
             for message in test_error.hint.split(|&code_unit| code_unit == u16::from(b'\n')) {
@@ -604,9 +604,9 @@ impl TestRunner {
                 print_modifiers(&[Modifier::FgGray, Modifier::FgBold]);
 
                 if failed {
-                    out("    ❌ Suite:  ".as_bytes());
+                    out("    âŒ Suite:  ".as_bytes());
                 } else {
-                    out("    ⚠️  Suite:  ".as_bytes());
+                    out("    âš ï¸  Suite:  ".as_bytes());
                 }
 
                 print_modifiers(&[Modifier::Clear, Modifier::FgGray]);

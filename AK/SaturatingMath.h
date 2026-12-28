@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -60,7 +60,7 @@ constexpr T saturating_mul(T a, T b)
     using U = MakeUnsigned<T>;
     T result;
     U overflowed = __builtin_mul_overflow(a, b, &result);
-    // Same signs → positive overflow → max. Different signs → negative overflow → min.
+    // Same signs â†’ positive overflow â†’ max. Different signs â†’ negative overflow â†’ min.
     T saturated = static_cast<T>(static_cast<U>(NumericLimits<T>::max()) + ((static_cast<U>(a) ^ static_cast<U>(b)) >> (sizeof(T) * 8 - 1)));
     U mask = -overflowed;
     return static_cast<T>((static_cast<U>(saturated) & mask) | (static_cast<U>(result) & ~mask));

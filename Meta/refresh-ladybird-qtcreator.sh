@@ -1,15 +1,15 @@
-#!/bin/sh
+﻿#!/bin/sh
 
 set -e
 
-if [ -z "$LADYBIRD_SOURCE_DIR" ]
+if [ -z "$WEBROXI_SOURCE_DIR" ]
 then
-    LADYBIRD_SOURCE_DIR="$(git rev-parse --show-toplevel)"
-    echo "Ladybird root not set. This is fine! Other scripts may require you to set the environment variable first, e.g.:"
-    echo "    export LADYBIRD_SOURCE_DIR=${LADYBIRD_SOURCE_DIR}"
+    WEBROXI_SOURCE_DIR="$(git rev-parse --show-toplevel)"
+    echo "webroxi root not set. This is fine! Other scripts may require you to set the environment variable first, e.g.:"
+    echo "    export WEBROXI_SOURCE_DIR=${WEBROXI_SOURCE_DIR}"
 fi
 
-cd "${LADYBIRD_SOURCE_DIR}"
+cd "${WEBROXI_SOURCE_DIR}"
 
 find . \( \
         -name Base \
@@ -30,10 +30,10 @@ find . \( \
         -o -name '*.json' \
         -o -name 'CMakeLists.txt' \
     \) \
-    -print > ladybird.files
+    -print > webroxi.files
 find Build/release/ \( \
         -name '*.cpp' \
         -o -name '*.idl' \
         -o -name '*.h' \
     \) \
-    -print >> ladybird.files  # Append
+    -print >> webroxi.files  # Append

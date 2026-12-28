@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -23,7 +23,7 @@ struct Chromaticity {
     bool operator==(Chromaticity const&) const = default;
 };
 
-// SMPTE ST 2086 mastering display color volume, with luminances in cd/m².
+// SMPTE ST 2086 mastering display color volume, with luminances in cd/mÂ².
 struct MasteringDisplayColorVolume {
     Chromaticity red;
     Chromaticity green;
@@ -35,7 +35,7 @@ struct MasteringDisplayColorVolume {
     bool operator==(MasteringDisplayColorVolume const&) const = default;
 };
 
-// CTA-861.3 content light level information, in cd/m². A value of zero is unknown.
+// CTA-861.3 content light level information, in cd/mÂ². A value of zero is unknown.
 struct ContentLightLevelInformation {
     u16 maximum_content_light_level { 0 };
     u16 maximum_frame_average_light_level { 0 };
@@ -47,7 +47,7 @@ struct ColorMetadata {
     CodingIndependentCodePoints cicp;
     Optional<MasteringDisplayColorVolume> mastering_display_color_volume;
     Optional<ContentLightLevelInformation> content_light_level_information;
-    // The brightest light in the frame's scene in cd/m².
+    // The brightest light in the frame's scene in cd/mÂ².
     Optional<float> maximum_scene_luminance;
 
     bool operator==(ColorMetadata const&) const = default;
@@ -86,7 +86,7 @@ template<>
 struct Formatter<Media::MasteringDisplayColorVolume> : StandardFormatter {
     static ErrorOr<void> format(FormatBuilder& builder, Media::MasteringDisplayColorVolume const& volume)
     {
-        return builder.builder().try_appendff("R {} G {} B {} WP {}, {:.4}-{:.1} cd/m²", volume.red, volume.green, volume.blue, volume.white_point, volume.minimum_luminance, volume.maximum_luminance);
+        return builder.builder().try_appendff("R {} G {} B {} WP {}, {:.4}-{:.1} cd/mÂ²", volume.red, volume.green, volume.blue, volume.white_point, volume.minimum_luminance, volume.maximum_luminance);
     }
 };
 
@@ -97,7 +97,7 @@ struct Formatter<Media::ContentLightLevelInformation> : StandardFormatter {
         auto append_light_level = [&](StringView name, u16 light_level) -> ErrorOr<void> {
             if (light_level == 0)
                 return builder.builder().try_appendff("{} unknown", name);
-            return builder.builder().try_appendff("{} {} cd/m²", name, light_level);
+            return builder.builder().try_appendff("{} {} cd/mÂ²", name, light_level);
         };
         TRY(append_light_level("MaxCLL"sv, information.maximum_content_light_level));
         TRY(builder.builder().try_append(", "sv));

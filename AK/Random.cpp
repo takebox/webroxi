@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Copyright (c) 2021, the SerenityOS developers.
- * Copyright (c) 2024-present, the Ladybird developers.
+ * Copyright (c) 2024-present, the webroxi developers.
  * Copyright (c) 2025-2026, Colleirose <criticskate@pm.me>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -103,7 +103,7 @@ String generate_random_uuid()
     // 4. Set the 2 most significant bits of bytes[8], which represent the UUID variant, to 10.
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
 
-    // 5. Return the string concatenation of «
+    // 5. Return the string concatenation of Â«
     //     hexadecimal representation of bytes[0],
     //     hexadecimal representation of bytes[1],
     //     hexadecimal representation of bytes[2],
@@ -124,7 +124,7 @@ String generate_random_uuid()
     //     hexadecimal representation of bytes[13],
     //     hexadecimal representation of bytes[14],
     //     hexadecimal representation of bytes[15]
-    // ».
+    // Â».
     return MUST(String::formatted(
         "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
         bytes[0], bytes[1], bytes[2], bytes[3],

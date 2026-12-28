@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -264,7 +264,7 @@ impl DataViewPrototype {
         // 4. Let viewRecord be MakeDataViewWithBufferWitnessRecord(obj, SEQ-CST).
         let view_record = make_data_view_with_buffer_witness_record(data_view, Order::SeqCst);
 
-        // 5. If IsViewOutOfBounds(viewRecord) is true, return +0𝔽.
+        // 5. If IsViewOutOfBounds(viewRecord) is true, return +0ð”½.
         if is_view_out_of_bounds(&view_record) {
             return Ok(Value::from_i32(0));
         }
@@ -272,7 +272,7 @@ impl DataViewPrototype {
         // 6. Let size be GetViewByteLength(viewRecord).
         let size = get_view_byte_length(&view_record);
 
-        // 7. Return 𝔽(size).
+        // 7. Return ð”½(size).
         Ok(Value::from_f64(size as f64))
     }
 
@@ -286,7 +286,7 @@ impl DataViewPrototype {
         // 4. Let viewRecord be MakeDataViewWithBufferWitnessRecord(obj, SEQ-CST).
         let view_record = make_data_view_with_buffer_witness_record(data_view, Order::SeqCst);
 
-        // 5. If IsViewOutOfBounds(viewRecord) is true, return +0𝔽.
+        // 5. If IsViewOutOfBounds(viewRecord) is true, return +0ð”½.
         if is_view_out_of_bounds(&view_record) {
             return Ok(Value::from_i32(0));
         }
@@ -294,7 +294,7 @@ impl DataViewPrototype {
         // 6. Let offset be obj.[[ByteOffset]].
         let offset = data_view.byte_offset();
 
-        // 7. Return 𝔽(offset).
+        // 7. Return ð”½(offset).
         Ok(Value::from_f64(offset as f64))
     }
 

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026, Jelle Raaijmakers <jelle@ladybird.org>
+﻿/*
+ * Copyright (c) 2026, Jelle Raaijmakers <jelle@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */

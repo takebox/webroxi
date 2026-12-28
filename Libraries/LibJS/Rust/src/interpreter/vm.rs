@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -295,7 +295,7 @@ pub struct VmOptions {
 /// was active on it.
 struct SavedExecutionContextStack {
     #[cfg_attr(
-        ladybird_gc_lints,
+        webroxi_gc_lints,
         expect(
             gc_container_in_untraced_type,
             reason = "a traced context below each entry holds its previous realm"
@@ -844,7 +844,7 @@ impl Vm {
         let interpreter_stack_memory = InterpreterStackMemory::allocate();
         let native_function_table = NativeFunctionTableMemory::allocate();
         #[cfg_attr(
-            ladybird_gc_lints,
+            webroxi_gc_lints,
             expect(
                 gc_container_on_stack,
                 reason = "a traced context below each entry holds its previous realm"
@@ -1303,7 +1303,7 @@ impl Vm {
 
     /// Hands the head the storage of an execution context stack with `length` entries on it.
     #[cfg_attr(
-        ladybird_gc_lints,
+        webroxi_gc_lints,
         expect(
             gc_container_on_stack,
             reason = "a traced context below each entry holds its previous realm"
@@ -1397,7 +1397,7 @@ impl Vm {
     /// stack until restore_execution_context_stack() brings it back.
     pub fn save_execution_context_stack(&self) {
         #[cfg_attr(
-            ladybird_gc_lints,
+            webroxi_gc_lints,
             expect(
                 gc_container_on_stack,
                 reason = "a traced context below each entry holds its previous realm"
@@ -1428,7 +1428,7 @@ impl Vm {
     /// save_execution_context_stack() set aside.
     pub fn restore_execution_context_stack(&self) {
         #[cfg_attr(
-            ladybird_gc_lints,
+            webroxi_gc_lints,
             expect(
                 gc_container_on_stack,
                 reason = "a traced context below each entry holds its previous realm"

@@ -1,8 +1,8 @@
-(module
-  ;; Regression test for https://github.com/LadybirdBrowser/ladybird/issues/9614
+﻿(module
+  ;; Regression test for https://github.com/webroxiBrowser/webroxi/issues/9614
   ;;
   ;; The 'return' instruction must drop intermediate working values from the value stack, keeping only the top .arity()
-  ;; values (the return values). The spec validation rule for 'return' doesn’t require the value stack to be otherwise
+  ;; values (the return values). The spec validation rule for 'return' doesnâ€™t require the value stack to be otherwise
   ;; empty when return fires. So a function is allowed to leave extras on the stack, provided the top items match the
   ;; result types.
   ;;

@@ -1,7 +1,7 @@
-/*
+﻿/*
  * Copyright (c) 2024, stelar7 <dudedbz@gmail.com>
- * Copyright (c) 2026, Sam Atkins <sam@ladybird.org>
- * Copyright (c) 2026-present, the Ladybird developers.
+ * Copyright (c) 2026, Sam Atkins <sam@webroxi.org>
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -245,7 +245,7 @@ impl Key {
                     unreachable!("the value of an array key is a list of keys");
                 };
 
-                // 1. Let length be the lesser of va’s size and vb’s size.
+                // 1. Let length be the lesser of vaâ€™s size and vbâ€™s size.
                 let length = a_value.len().min(b_value.len());
 
                 // 2. Let i be 0.
@@ -265,12 +265,12 @@ impl Key {
                     i += 1;
                 }
 
-                // 4. If va’s size is greater than vb’s size, then return 1.
+                // 4. If vaâ€™s size is greater than vbâ€™s size, then return 1.
                 if a_value.len() > b_value.len() {
                     return 1;
                 }
 
-                // 5. If va’s size is less than vb’s size, then return -1.
+                // 5. If vaâ€™s size is less than vbâ€™s size, then return -1.
                 if a_value.len() < b_value.len() {
                     return -1;
                 }

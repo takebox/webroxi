@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -59,7 +59,7 @@ impl SegmentIterator {
         string: Utf16String,
         segments: Gc<Segments>,
     ) -> Gc<SegmentIterator> {
-        // 1. Let internalSlotsList be « [[IteratingSegmenter]], [[IteratedString]], [[IteratedStringNextSegmentCodeUnitIndex]] ».
+        // 1. Let internalSlotsList be Â« [[IteratingSegmenter]], [[IteratedString]], [[IteratedStringNextSegmentCodeUnitIndex]] Â».
         // 2. Let iterator be OrdinaryObjectCreate(%IntlSegmentIteratorPrototype%, internalSlotsList).
         // 3. Set iterator.[[IteratingSegmenter]] to segmenter.
         // 4. Set iterator.[[IteratedString]] to string.

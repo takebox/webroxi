@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
+﻿/*
+ * Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -28,7 +28,7 @@ using RustSymbolDemangler = bool (*)(char const* name, size_t name_length, void 
 
 }
 
-extern "C" void ladybird_set_rust_symbol_demangler(AK::RustSymbolDemangler);
+extern "C" void webroxi_set_rust_symbol_demangler(AK::RustSymbolDemangler);
 
 #if USING_AK_GLOBALLY
 using AK::demangle;

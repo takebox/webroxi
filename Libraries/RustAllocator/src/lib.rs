@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -15,35 +15,35 @@ use std::alloc::Layout;
 /// cbindgen:ignore
 mod ffi {
     unsafe extern "C" {
-        pub(super) fn ladybird_alloc(size: usize, alignment: usize) -> *mut u8;
-        pub(super) fn ladybird_alloc_zeroed(size: usize, alignment: usize) -> *mut u8;
-        pub(super) fn ladybird_realloc(pointer: *mut u8, old_size: usize, new_size: usize, alignment: usize)
+        pub(super) fn webroxi_alloc(size: usize, alignment: usize) -> *mut u8;
+        pub(super) fn webroxi_alloc_zeroed(size: usize, alignment: usize) -> *mut u8;
+        pub(super) fn webroxi_realloc(pointer: *mut u8, old_size: usize, new_size: usize, alignment: usize)
         -> *mut u8;
-        pub(super) fn ladybird_dealloc(pointer: *mut u8, alignment: usize);
+        pub(super) fn webroxi_dealloc(pointer: *mut u8, alignment: usize);
     }
 }
 
-use ffi::{ladybird_alloc, ladybird_alloc_zeroed, ladybird_dealloc, ladybird_realloc};
+use ffi::{webroxi_alloc, webroxi_alloc_zeroed, webroxi_dealloc, webroxi_realloc};
 
-struct LadybirdAllocator;
+struct webroxiAllocator;
 
 #[global_allocator]
-static LADYBIRD_ALLOCATOR: LadybirdAllocator = LadybirdAllocator;
+static WEBROXI_ALLOCATOR: webroxiAllocator = webroxiAllocator;
 
-unsafe impl GlobalAlloc for LadybirdAllocator {
+unsafe impl GlobalAlloc for webroxiAllocator {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        unsafe { ladybird_alloc(layout.size(), layout.align()) }
+        unsafe { webroxi_alloc(layout.size(), layout.align()) }
     }
 
     unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
-        unsafe { ladybird_alloc_zeroed(layout.size(), layout.align()) }
+        unsafe { webroxi_alloc_zeroed(layout.size(), layout.align()) }
     }
 
     unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
-        unsafe { ladybird_dealloc(pointer, layout.align()) };
+        unsafe { webroxi_dealloc(pointer, layout.align()) };
     }
 
     unsafe fn realloc(&self, pointer: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
-        unsafe { ladybird_realloc(pointer, layout.size(), new_size, layout.align()) }
+        unsafe { webroxi_realloc(pointer, layout.size(), new_size, layout.align()) }
     }
 }

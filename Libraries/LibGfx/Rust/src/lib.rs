@@ -1,11 +1,11 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
 #[cfg(feature = "allocator")]
-extern crate ladybird_allocator;
+extern crate webroxi_allocator;
 
 #[path = "../../../RustDemangle.rs"]
 mod rust_demangle;
@@ -52,14 +52,14 @@ pub use paint_enums::*;
 ///
 /// `MARKER` is immutable and per copy on purpose.
 #[unsafe(no_mangle)]
-pub extern "C" fn ladybird_gfx_register_rust_crate_copy() {
+pub extern "C" fn webroxi_gfx_register_rust_crate_copy() {
     static MARKER: u8 = 0;
     // SAFETY: The address of a `static` outlives the process.
-    unsafe { ladybird_gfx_process_note_crate_copy((&raw const MARKER).cast()) };
+    unsafe { webroxi_gfx_process_note_crate_copy((&raw const MARKER).cast()) };
 }
 
 unsafe extern "C" {
-    fn ladybird_gfx_process_note_crate_copy(marker: *const std::ffi::c_void);
+    fn webroxi_gfx_process_note_crate_copy(marker: *const std::ffi::c_void);
 }
 
 // The handles that layout and painting keep in their output, so that output can cross threads.

@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     AddressInfoVector.cpp
     ArgsParser.cpp
     ConfigFile.cpp
@@ -125,20 +125,20 @@ if (APPLE)
     list(APPEND SOURCES Platform/ScopedAutoreleasePoolMacOS.mm)
 endif()
 
-ladybird_lib(LibCore core EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibCore core EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibCore PRIVATE Threads::Threads LibUnicode LibTextCodec mimalloc)
 
 # Development builds are in no stage of development, and leave it out of their product name.
 set(browser_is_release_build 0)
 set(browser_is_final_release 0)
-if (NOT LADYBIRD_VERSION STREQUAL "")
+if (NOT WEBROXI_VERSION STREQUAL "")
     set(browser_is_release_build 1)
-    set(browser_release_stage "${LADYBIRD_RELEASE_STAGE}")
+    set(browser_release_stage "${WEBROXI_RELEASE_STAGE}")
     if (browser_release_stage STREQUAL "")
         set(browser_is_final_release 1)
     endif()
 endif()
-string(JOIN " " browser_product_name "${LADYBIRD_BROWSER_NAME}" ${browser_release_stage})
+string(JOIN " " browser_product_name "${WEBROXI_BROWSER_NAME}" ${browser_release_stage})
 configure_file(BrowserVersion.h.in BrowserVersion.h @ONLY)
 if (ENABLE_INSTALL_HEADERS)
     install(FILES "${CMAKE_CURRENT_BINARY_DIR}/BrowserVersion.h" COMPONENT Lagom_Development
@@ -169,7 +169,7 @@ endif()
 
 if (WIN32)
     target_link_libraries(LibCore PRIVATE ntdll.dll)
-    ladybird_delay_load(LibCore user32.dll)
+    webroxi_delay_load(LibCore user32.dll)
     find_path(DIRENT_INCLUDE_DIR dirent.h REQUIRED)
     target_include_directories(LibCore PRIVATE ${DIRENT_INCLUDE_DIR})
 endif()

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -161,7 +161,7 @@ impl PlainDateConstructor {
         // 2. Set two to ? ToTemporalDate(two).
         let two = to_temporal_date(vm, vm.argument(1), Value::UNDEFINED)?;
 
-        // 3. Return 𝔽(CompareISODate(one.[[ISODate]], two.[[ISODate]])).
+        // 3. Return ð”½(CompareISODate(one.[[ISODate]], two.[[ISODate]])).
         Ok(Value::from_i32(i32::from(compare_iso_date(
             one.iso_date(),
             two.iso_date(),

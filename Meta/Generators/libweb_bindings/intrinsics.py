@@ -1,4 +1,4 @@
-# Copyright (c) 2026-present, the Ladybird developers.
+﻿# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -257,7 +257,7 @@ bool is_exposed(InterfaceName name, HTML::EnvironmentSettingsObject& settings)
 {
     auto const& global_object = settings.global_object_impl();
 
-    // 1. If construct’s exposure set is not *, and realm.[[GlobalObject]] does not implement an interface that is in construct’s exposure set, then return false.
+    // 1. If constructâ€™s exposure set is not *, and realm.[[GlobalObject]] does not implement an interface that is in constructâ€™s exposure set, then return false.
     if (is<HTML::Window>(global_object)) {
        if (!is_window_exposed(name))
            return false;
@@ -277,7 +277,7 @@ bool is_exposed(InterfaceName name, HTML::EnvironmentSettingsObject& settings)
         TODO(); // FIXME: Non-audio WorkletGlobalScopes.
     }
 
-    // 2. If realm’s settings object is not a secure context, and construct is conditionally exposed on
+    // 2. If realmâ€™s settings object is not a secure context, and construct is conditionally exposed on
     //    [SecureContext], then return false.
     if (is_secure_context_interface(name) && HTML::is_non_secure_context(settings))
         return false;
@@ -290,7 +290,7 @@ bool is_exposed(InterfaceName name, HTML::EnvironmentSettingsObject& settings)
     if (auto mode = navigator_compatibility_mode_of_interface(name); mode.has_value() && *mode != ResourceLoader::navigator_compatibility_mode())
         return false;
 
-    // FIXME: 3. If realm’s settings object’s cross-origin isolated capability is false, and construct is
+    // FIXME: 3. If realmâ€™s settings objectâ€™s cross-origin isolated capability is false, and construct is
     //           conditionally exposed on [CrossOriginIsolated], then return false.
 
     // 4. Return true.

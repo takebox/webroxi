@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -57,7 +57,7 @@ impl Segments {
         mut segmenter: unicode::Segmenter,
         string: Gc<PrimitiveString>,
     ) -> Gc<Segments> {
-        // 1. Let internalSlotsList be « [[SegmentsSegmenter]], [[SegmentsString]] ».
+        // 1. Let internalSlotsList be Â« [[SegmentsSegmenter]], [[SegmentsString]] Â».
         // 2. Let segments be OrdinaryObjectCreate(%IntlSegmentsPrototype%, internalSlotsList).
         // 3. Set segments.[[SegmentsSegmenter]] to segmenter.
         // 4. Set segments.[[SegmentsString]] to string.

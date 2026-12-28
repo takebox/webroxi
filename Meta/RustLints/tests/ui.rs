@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -10,7 +10,7 @@
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-const DRIVER: &str = env!("CARGO_BIN_EXE_ladybird-rust-lints");
+const DRIVER: &str = env!("CARGO_BIN_EXE_webroxi-rust-lints");
 
 fn run_driver(args: &[&str]) -> String {
     let output = Command::new(DRIVER).args(args).output().expect("run the driver");

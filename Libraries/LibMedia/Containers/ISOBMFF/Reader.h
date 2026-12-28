@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -18,7 +18,7 @@ namespace Media::ISOBMFF {
 
 class Streamer;
 
-// A box may only extend to the end of the file if it is in a top-level container (ISO/IEC 14496-12 § 4.2), which
+// A box may only extend to the end of the file if it is in a top-level container (ISO/IEC 14496-12 Â§ 4.2), which
 // only the caller that read its header knows.
 enum class IsTopLevel {
     Yes,

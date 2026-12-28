@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -400,7 +400,7 @@ fn connection_for_handshake() -> ConnectionInfo {
     let mut connection = ConnectionInfo::new("example.test:8080", "/chat?room=1");
     connection.origin = b"https://example.test".to_vec();
     connection.protocols = vec![b"chat".to_vec(), b"superchat".to_vec()];
-    connection.headers = vec![Header::new("User-Agent", "Ladybird"), Header::new("X-Empty", "")];
+    connection.headers = vec![Header::new("User-Agent", "webroxi"), Header::new("X-Empty", "")];
     connection
 }
 
@@ -421,7 +421,7 @@ fn opening_handshake_upgrades_connection() {
          Sec-WebSocket-Version: 13\r\n\
          Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
          Origin: https://example.test\r\n\
-         User-Agent: Ladybird\r\n\
+         User-Agent: webroxi\r\n\
          X-Empty:\r\n\
          Sec-WebSocket-Protocol: chat,superchat\r\n\
          \r\n"

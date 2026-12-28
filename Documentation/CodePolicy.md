@@ -1,16 +1,16 @@
-# Code Policy
+﻿# Code Policy
 
-This document describes expectations for code maintained in upstream Ladybird. It is primarily intended for project maintainers and people studying local Ladybird development.
+This document describes expectations for code maintained in upstream webroxi. It is primarily intended for project maintainers and people studying local webroxi development.
 
 ## Testing policy
 
 When possible, code changes should include tests when fixing bugs or adding new features.
 
-If changes have relevant [Web Platform Tests (WPT)](https://wpt.fyi/) tests - especially if the changes cause Ladybird to pass any WPT tests it had not yet been passing - consider [importing those tests into the Ladybird tree](Testing.md#importing-web-platform-tests), and then committing the imported tests along with the code changes.
+If changes have relevant [Web Platform Tests (WPT)](https://wpt.fyi/) tests - especially if the changes cause webroxi to pass any WPT tests it had not yet been passing - consider [importing those tests into the webroxi tree](Testing.md#importing-web-platform-tests), and then committing the imported tests along with the code changes.
 
 ## Human language policy
 
-In Ladybird, we treat human language as seriously as we do programming language.
+In webroxi, we treat human language as seriously as we do programming language.
 
 The following applies to all user-facing strings, code, comments, and commit messages:
 
@@ -85,7 +85,7 @@ To prepare the environment in advance or run a pinned tool directly:
 ```console
 python3 Meta/Linters/run.py
 python3 Meta/Linters/run.py ruff --version
-python3 Meta/Linters/run.py ruff check Meta/ladybird.py
+python3 Meta/Linters/run.py ruff check Meta/webroxi.py
 ```
 
 Once prepared, the environment can be reused without downloading the packages
@@ -115,7 +115,7 @@ git config --add remote.upstream.fetch '+refs/notes/*:refs/notes/*'
 ```
 
 > [!NOTE]
-> The `upstream` remote in this command should be replaced with whatever you've named the LadybirdBrowser/ladybird.git
+> The `upstream` remote in this command should be replaced with whatever you've named the webroxiBrowser/webroxi.git
 > remote in your local clone. Use `git remote -v` to find that name.
 
 Now, any time you `git fetch`, the latest notes will be fetched as well. You will see information like the following when you run `git log`:
@@ -132,7 +132,7 @@ Date:   Mon Jul 29 10:18:25 2024 -0400
 
 Notes:
     Author: https://github.com/trflynn89
-    Commit: https://github.com/LadybirdBrowser/ladybird/commit/c1b0e180ba6
-    Pull-request: https://github.com/LadybirdBrowser/ladybird/pull/892
-    Reviewed-by: https://github.com/AtkinsSJ ✅
+    Commit: https://github.com/webroxiBrowser/webroxi/commit/c1b0e180ba6
+    Pull-request: https://github.com/webroxiBrowser/webroxi/pull/892
+    Reviewed-by: https://github.com/AtkinsSJ âœ…
 ```

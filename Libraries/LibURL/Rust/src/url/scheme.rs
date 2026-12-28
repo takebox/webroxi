@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2026, Shannon Booth <shannon@serenityos.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
@@ -46,9 +46,9 @@ impl SchemeType {
     }
 }
 
-// The scheme of the URLs that WebExtensions serve their files under, as ladybird-extension://<extension id>/<path>.
+// The scheme of the URLs that WebExtensions serve their files under, as webroxi-extension://<extension id>/<path>.
 // It is not a special scheme. This is the one place that names it: C++ reads it with URL::extension_scheme().
-pub const EXTENSION_SCHEME: &str = "ladybird-extension";
+pub const EXTENSION_SCHEME: &str = "webroxi-extension";
 
 // https://url.spec.whatwg.org/#special-scheme
 pub(crate) fn special_schemes() -> &'static [&'static str] {

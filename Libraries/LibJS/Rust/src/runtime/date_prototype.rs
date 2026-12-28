@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -504,7 +504,7 @@ impl DatePrototype {
         // 2. Let y be ? ToNumber(year).
         let year = vm.argument(0).to_number(vm)?.as_f64();
 
-        // 3. If t is NaN, set t to +0𝔽; otherwise, set t to LocalTime(t).
+        // 3. If t is NaN, set t to +0ð”½; otherwise, set t to LocalTime(t).
         let time = if this_time.is_nan() { 0.0 } else { local_time(this_time) };
 
         // 4. If month is not present, let m be MonthFromTime(t); otherwise, let m be ? ToNumber(month).
@@ -783,7 +783,7 @@ impl DatePrototype {
         // 1. Let t be ? thisTimeValue(this value).
         let this_time = this_time_value(vm, vm.this_value())?;
 
-        // 2. If t is NaN, set t to +0𝔽.
+        // 2. If t is NaN, set t to +0ð”½.
         let time = if this_time.is_nan() { 0.0 } else { this_time };
 
         // 3. Let y be ? ToNumber(year).
@@ -1187,16 +1187,16 @@ impl DatePrototype {
         // 5. Let month be the Name of the entry in Table 63 with the Number MonthFromTime(tv).
         let month = SHORT_MONTH_NAMES[usize::from(month_from_time(time))];
 
-        // 6. Let day be ToZeroPaddedDecimalString(ℝ(DateFromTime(tv)), 2).
+        // 6. Let day be ToZeroPaddedDecimalString(â„(DateFromTime(tv)), 2).
         let day = date_from_time(time);
 
         // 7. Let yv be YearFromTime(tv).
         let year = year_from_time(time);
 
-        // 8. If yv is +0𝔽 or yv > +0𝔽, let yearSign be the empty String; otherwise, let yearSign be "-".
+        // 8. If yv is +0ð”½ or yv > +0ð”½, let yearSign be the empty String; otherwise, let yearSign be "-".
         let year_sign = if year >= 0 { "" } else { "-" };
 
-        // 9. Let paddedYear be ToZeroPaddedDecimalString(abs(ℝ(yv)), 4).
+        // 9. Let paddedYear be ToZeroPaddedDecimalString(abs(â„(yv)), 4).
         // 10. Return the string-concatenation of weekday, ",", the code unit 0x0020 (SPACE), day, the code unit 0x0020 (SPACE), month, the code unit 0x0020 (SPACE), yearSign, paddedYear, the code unit 0x0020 (SPACE), and TimeString(tv).
         let string = format!(
             "{weekday}, {day:02} {month} {year_sign}{:04} {}",
@@ -1237,7 +1237,7 @@ impl DatePrototype {
         // 3. Let t be dateObject.[[DateValue]].
         let time = date_object.date_value();
 
-        // 4. Let ns be ? NumberToBigInt(t) × ℤ(10**6).
+        // 4. Let ns be ? NumberToBigInt(t) Ã— â„¤(10**6).
         let nanoseconds = number_to_bigint(vm, Value::from_f64(time))?;
         let nanoseconds = BigInt::create(vm, nanoseconds.big_integer() * &*NANOSECONDS_PER_MILLISECOND);
 
@@ -1257,7 +1257,7 @@ impl DatePrototype {
             return Ok(nan());
         }
 
-        // 3. Return YearFromTime(LocalTime(t)) - 1900𝔽.
+        // 3. Return YearFromTime(LocalTime(t)) - 1900ð”½.
         Ok(Value::from_i32(year_from_time(local_time(time)).wrapping_sub(1900)))
     }
 
@@ -1266,7 +1266,7 @@ impl DatePrototype {
         // 1. Let t be ? thisTimeValue(this value).
         let this_time = this_time_value(vm, vm.this_value())?;
 
-        // 2. If t is NaN, set t to +0𝔽; otherwise, set t to LocalTime(t).
+        // 2. If t is NaN, set t to +0ð”½; otherwise, set t to LocalTime(t).
         let time = if this_time.is_nan() { 0.0 } else { local_time(this_time) };
 
         // 3. Let y be ? ToNumber(year).
@@ -1286,7 +1286,7 @@ impl DatePrototype {
         // 5. Let yi be ! ToIntegerOrInfinity(y).
         let year_integer = to_integer_or_infinity(year);
 
-        // 6. If 0 ≤ yi ≤ 99, let yyyy be 1900𝔽 + 𝔽(yi).
+        // 6. If 0 â‰¤ yi â‰¤ 99, let yyyy be 1900ð”½ + ð”½(yi).
         if (0.0..=99.0).contains(&year_integer) {
             year = 1900.0 + year_integer;
         }
@@ -1310,7 +1310,7 @@ impl DatePrototype {
 // 21.4.4.41.1 TimeString ( tv ), https://tc39.es/ecma262/#sec-timestring
 // 14.5.8 TimeString ( tv ), https://tc39.es/proposal-temporal/#sec-timestring
 pub fn time_string(time: f64) -> Utf16String {
-    // 1. Let timeString be FormatTimeString(ℝ(HourFromTime(tv)), ℝ(MinFromTime(tv)), ℝ(SecFromTime(tv)), 0, 0).
+    // 1. Let timeString be FormatTimeString(â„(HourFromTime(tv)), â„(MinFromTime(tv)), â„(SecFromTime(tv)), 0, 0).
     let time_string = format_time_string(
         hour_from_time(time),
         min_from_time(time),
@@ -1332,16 +1332,16 @@ pub fn date_string(time: f64) -> Utf16String {
     // 2. Let month be the Name of the entry in Table 63 with the Number MonthFromTime(tv).
     let month = SHORT_MONTH_NAMES[usize::from(month_from_time(time))];
 
-    // 3. Let day be ToZeroPaddedDecimalString(ℝ(DateFromTime(tv)), 2).
+    // 3. Let day be ToZeroPaddedDecimalString(â„(DateFromTime(tv)), 2).
     let day = date_from_time(time);
 
     // 4. Let yv be YearFromTime(tv).
     let year = year_from_time(time);
 
-    // 5. If yv is +0𝔽 or yv > +0𝔽, let yearSign be the empty String; otherwise, let yearSign be "-".
+    // 5. If yv is +0ð”½ or yv > +0ð”½, let yearSign be the empty String; otherwise, let yearSign be "-".
     let year_sign = if year >= 0 { "" } else { "-" };
 
-    // 6. Let paddedYear be ToZeroPaddedDecimalString(abs(ℝ(yv)), 4).
+    // 6. Let paddedYear be ToZeroPaddedDecimalString(abs(â„(yv)), 4).
     // 7. Return the string-concatenation of weekday, the code unit 0x0020 (SPACE), month, the code unit 0x0020 (SPACE), day, the code unit 0x0020 (SPACE), yearSign, and paddedYear.
     Utf16String::from_utf8(&format!(
         "{weekday} {month} {day:02} {year_sign}{:04}",
@@ -1362,11 +1362,11 @@ pub fn time_zone_string(time: f64) -> Utf16String {
 
     // 2. If offsetMinutes is EMPTY, then
     if offset_minutes.is_none() {
-        // a. Let offsetNs be GetNamedTimeZoneOffsetNanoseconds(systemTimeZoneIdentifier, ℤ(ℝ(tv) × 10^6)).
+        // a. Let offsetNs be GetNamedTimeZoneOffsetNanoseconds(systemTimeZoneIdentifier, â„¤(â„(tv) Ã— 10^6)).
         let offset = get_named_time_zone_offset_milliseconds(Utf16View::of_string(&system_time_zone_identifier), time);
         in_dst = offset.in_dst;
 
-        // b. Set offsetMinutes to truncate(offsetNs / (60 × 10**9)).
+        // b. Set offsetMinutes to truncate(offsetNs / (60 Ã— 10**9)).
         offset_minutes = Some((offset.offset_nanoseconds as f64 / 60_000_000_000.0).trunc() as i64);
     }
 

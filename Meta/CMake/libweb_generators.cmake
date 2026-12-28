@@ -1,4 +1,4 @@
-function (generate_css_implementation)
+﻿function (generate_css_implementation)
     set(LIBWEB_INPUT_FOLDER "${CMAKE_CURRENT_SOURCE_DIR}")
 
 
@@ -38,7 +38,7 @@ function (generate_css_implementation)
                   -e "${LIBWEB_INPUT_FOLDER}/CSS/Enums.json"
                   -g "${LIBWEB_INPUT_FOLDER}/CSS/LogicalPropertyGroups.json"
         dependencies "${LIBWEB_INPUT_FOLDER}/CSS/Enums.json" "${LIBWEB_INPUT_FOLDER}/CSS/LogicalPropertyGroups.json"
-                     "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
+                     "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
     )
 
     invoke_py_header_generator(
@@ -82,7 +82,7 @@ function (generate_css_implementation)
         "CSS/Keyword.h"
         "CSS/Keyword.cpp"
         arguments -j "${LIBWEB_INPUT_FOLDER}/CSS/Keywords.json"
-        dependencies "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
+        dependencies "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
     )
 
     invoke_py_idl_generator(
@@ -276,46 +276,46 @@ function (generate_js_bindings target)
         list(APPEND LIBWEB_ALL_PARSED_IDL_FILES "${idl_path}")
     endmacro()
 
-    set(bindings_generator "${LADYBIRD_SOURCE_DIR}/Meta/Generators/generate_libweb_bindings.py")
+    set(bindings_generator "${WEBROXI_SOURCE_DIR}/Meta/Generators/generate_libweb_bindings.py")
     set(bindings_generator_dependencies
         "${bindings_generator}"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/__init__.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/attributes.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/constants.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/constructors.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/context.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/cpp_types.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/default_values.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/glue_headers.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/includes.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/interface_declaration.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/interfaces.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/intrinsics.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/json_conversions.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/named_and_indexed_properties.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/operations.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/overload_resolution.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/realms.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_bindings.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_cpp_steps.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_event_handlers.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_interface_objects.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_members.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_names.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_overloads.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_reflection.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_structured_serialize.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_to_idl_value.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_to_js_value.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_types.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_usage.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/security_checks.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/to_idl_value.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/to_js_value.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Generators/libweb_bindings/wrappers.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Utils/lexer.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Utils/utils.py"
-        "${LADYBIRD_SOURCE_DIR}/Meta/Utils/webidl_parser.py")
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/__init__.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/attributes.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/constants.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/constructors.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/context.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/cpp_types.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/default_values.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/glue_headers.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/includes.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/interface_declaration.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/interfaces.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/intrinsics.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/json_conversions.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/named_and_indexed_properties.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/operations.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/overload_resolution.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/realms.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_bindings.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_cpp_steps.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_event_handlers.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_interface_objects.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_members.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_names.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_overloads.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_reflection.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_structured_serialize.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_to_idl_value.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_to_js_value.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_types.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/rust_usage.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/security_checks.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/to_idl_value.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/to_js_value.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Generators/libweb_bindings/wrappers.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Utils/lexer.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Utils/utils.py"
+        "${WEBROXI_SOURCE_DIR}/Meta/Utils/webidl_parser.py")
 
     set(exposed_interface_sources
         Forward.h
@@ -368,12 +368,12 @@ function (generate_js_bindings target)
     )
 
     add_custom_target(generate_bindings DEPENDS ${LIBWEB_ALL_BINDINGS_SOURCES} ${LIBWEB_ALL_COMMON_BINDINGS_HEADERS} ${rust_bindings_source})
-    add_dependencies(ladybird_codegen_accumulator generate_bindings)
+    add_dependencies(webroxi_codegen_accumulator generate_bindings)
     add_dependencies(${target} generate_bindings)
     add_dependencies(generate_bindings ${generated_idl_targets})
 
     add_custom_target(generate_exposed_interfaces DEPENDS ${exposed_interface_sources})
-    add_dependencies(ladybird_codegen_accumulator generate_exposed_interfaces)
+    add_dependencies(webroxi_codegen_accumulator generate_exposed_interfaces)
     add_dependencies(${target} generate_exposed_interfaces)
     add_dependencies(generate_exposed_interfaces ${generated_idl_targets})
 

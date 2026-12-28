@@ -1,6 +1,6 @@
-/*
- * Copyright (c) 2025, Luke Wilde <luke@ladybird.org>
- * Copyright (c) 2025, Kenneth Myhra <kennethmyhra@ladybird.org>
+﻿/*
+ * Copyright (c) 2025, Luke Wilde <luke@webroxi.org>
+ * Copyright (c) 2025, Kenneth Myhra <kennethmyhra@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -22,7 +22,7 @@ u64 index_of_policy_in_requests_csp_list(Fetch::Infrastructure::Request const& r
 RequestViolation violation_of_request(Fetch::Infrastructure::Request const& request, NonnullRefPtr<Policy const> policy)
 {
     // https://w3c.github.io/webappsec-csp/#create-violation-for-request
-    // 1. Let directive be the result of executing § 6.8.1 Get the effective directive for request on request.
+    // 1. Let directive be the result of executing Â§ 6.8.1 Get the effective directive for request on request.
     auto effective_directive = Directives::get_the_effective_directive_for_request(request);
 
     // NOTE: The spec assumes that the effective directive of a Violation is a non-empty string.

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -1201,7 +1201,7 @@ async fn add_audio_track(
     let track = Arc::new(TrackLocalStaticSample::new(
         capability,
         format!("audio-{sender_id}"),
-        format!("ladybird-stream-{pc_id}"),
+        format!("webroxi-stream-{pc_id}"),
     ));
     let existing = state.registry.lock().await.transceivers.get(&sender_id).cloned();
     let added = if let Some((owner, transceiver)) = existing {
@@ -1345,7 +1345,7 @@ fn new_video_track(state: &Arc<State>, pc_id: u64, sender_id: u64) -> Arc<Negoti
     let writer = state.writer.clone();
     Arc::new(NegotiatedVideoTrack::new(
         format!("video-{sender_id}"),
-        format!("ladybird-stream-{pc_id}"),
+        format!("webroxi-stream-{pc_id}"),
         Box::new(move |codec| {
             log::info!("pc_id={pc_id} sender_id={sender_id}: sending {codec:?}");
             let (codec, payload_type) = codec.map_or(("", 0), |(codec, payload_type)| (codec.name(), payload_type));

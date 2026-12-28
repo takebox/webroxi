@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -54,7 +54,7 @@ struct SeatbeltProfile {
 [[nodiscard]] ErrorOr<void> install_no_new_privileges();
 [[nodiscard]] ErrorOr<void> configure_runtime();
 
-// Whether LADYBIRD_SANDBOX_DEBUG asks the sandbox to log what it refuses. On Linux, the file broker then confines the
+// Whether WEBROXI_SANDBOX_DEBUG asks the sandbox to log what it refuses. On Linux, the file broker then confines the
 // file system even where Landlock exists, because Landlock refuses a path without telling the process, and the broker
 // can log it.
 [[nodiscard]] bool sandbox_debugging_is_enabled();

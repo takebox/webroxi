@@ -1,4 +1,4 @@
-set(SOURCES
+﻿set(SOURCES
     ContentSecurityPolicy/Directives/DirectiveOperations.cpp
     ContentSecurityPolicy/Directives/FetchIntegration.cpp
     ContentSecurityPolicy/Directives/HTMLIntegration.cpp
@@ -65,7 +65,7 @@ set(GENERATED_SOURCES
     ServiceWorker/ServiceWorkerResponseBodySourceEndpoint.h
 )
 
-ladybird_lib(LibFetch fetch EXPLICIT_SYMBOL_EXPORT)
+webroxi_lib(LibFetch fetch EXPLICIT_SYMBOL_EXPORT)
 target_link_libraries(LibFetch PUBLIC LibWebCommon)
 target_link_libraries(LibFetch PRIVATE LibCore LibCrypto LibHTTP LibIPC LibRequests LibTextCodec LibURL libweb_content_blocker_rust)
 

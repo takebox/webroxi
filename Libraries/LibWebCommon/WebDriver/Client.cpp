@@ -1,9 +1,9 @@
-/*
+﻿/*
  * Copyright (c) 2022, Florent Castelli <florent.castelli@gmail.com>
  * Copyright (c) 2022, Sam Atkins <atkinssj@serenityos.org>
  * Copyright (c) 2022, Tobias Christiansen <tobyase@serenityos.org>
  * Copyright (c) 2022, Linus Groh <linusg@serenityos.org>
- * Copyright (c) 2022-2024, Tim Flynn <trflynn89@ladybird.org>
+ * Copyright (c) 2022-2024, Tim Flynn <trflynn89@webroxi.org>
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -75,10 +75,10 @@ static constexpr auto s_webdriver_endpoints = Array {
     ROUTE(POST, "/session/:session_id/window/minimize"sv, minimize_window),
     ROUTE(POST, "/session/:session_id/window/fullscreen"sv, fullscreen_window),
     ROUTE(POST, "/session/:session_id/window/consume-user-activation"sv, consume_user_activation),
-    ROUTE(POST, "/session/:session_id/ladybird/crash-current-page"sv, crash_current_page),
-    ROUTE(POST, "/session/:session_id/ladybird/load-url-from-ui"sv, load_url_from_ui),
-    ROUTE(POST, "/session/:session_id/ladybird/traverse-history-from-ui"sv, traverse_history_from_ui),
-    ROUTE(GET, "/session/:session_id/ladybird/session-history"sv, get_session_history),
+    ROUTE(POST, "/session/:session_id/webroxi/crash-current-page"sv, crash_current_page),
+    ROUTE(POST, "/session/:session_id/webroxi/load-url-from-ui"sv, load_url_from_ui),
+    ROUTE(POST, "/session/:session_id/webroxi/traverse-history-from-ui"sv, traverse_history_from_ui),
+    ROUTE(GET, "/session/:session_id/webroxi/session-history"sv, get_session_history),
     ROUTE(POST, "/session/:session_id/element"sv, find_element),
     ROUTE(POST, "/session/:session_id/elements"sv, find_elements),
     ROUTE(POST, "/session/:session_id/element/:element_id/element"sv, find_element_from_element),

@@ -1,4 +1,4 @@
-From: Ladybird
+﻿From: webroxi
 Subject: http2: open at most 10 streams before the server SETTINGS arrive
 
 nghttp2 assumes 100 concurrent streams until the server SETTINGS arrive.

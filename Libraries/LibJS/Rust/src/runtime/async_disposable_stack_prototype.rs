@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -133,11 +133,11 @@ impl AsyncDisposableStackPrototype {
 
         // 5. Let closure be a new Abstract Closure with no parameters that captures value and onDisposeAsync and performs the following steps when called:
         let closure = |vm: &Vm, &(value, on_dispose_async): &(Value, Gc<FunctionObject>)| {
-            // a. Return ? Call(onDisposeAsync, undefined, « value »).
+            // a. Return ? Call(onDisposeAsync, undefined, Â« value Â»).
             call_function_object(vm, on_dispose_async, Value::UNDEFINED, &[value])
         };
 
-        // 6. Let F be CreateBuiltinFunction(closure, 0, "", « »).
+        // 6. Let F be CreateBuiltinFunction(closure, 0, "", Â« Â»).
         let function = NativeFunction::create(
             vm,
             (value, on_dispose_async.as_function()),
@@ -215,7 +215,7 @@ impl AsyncDisposableStackPrototype {
 
         // 3. If asyncDisposableStack does not have an [[AsyncDisposableState]] internal slot, then
         let Some(async_disposable_stack) = async_disposable_stack else {
-            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, « a newly created TypeError object »).
+            // a. Perform ! Call(promiseCapability.[[Reject]], undefined, Â« a newly created TypeError object Â»).
             let error = vm
                 .throw_completion::<()>(ErrorKind::TypeError, ErrorType::NotAnObjectOfType, &[&DISPLAY_NAME])
                 .expect_err("throw_completion() throws");
@@ -227,7 +227,7 @@ impl AsyncDisposableStackPrototype {
 
         // 4. If asyncDisposableStack.[[AsyncDisposableState]] is disposed, then
         if async_disposable_stack.async_disposable_state() == AsyncDisposableState::Disposed {
-            // a. Perform ! Call(promiseCapability.[[Resolve]], undefined, « undefined »).
+            // a. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« undefined Â»).
             call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED]).must();
 
             // b. Return promiseCapability.[[Promise]].
@@ -239,7 +239,7 @@ impl AsyncDisposableStackPrototype {
 
         // 6. Let result be DisposeResources(asyncDisposableStack.[[DisposeCapability]], NormalCompletion(undefined)).
         // 7. IfAbruptRejectPromise(result, promiseCapability).
-        // 8. Perform ! Call(promiseCapability.[[Resolve]], undefined, « result »).
+        // 8. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« result Â»).
         // NB: DisposeResources may Await, which suspends this function until the awaited promise settles. We perform it
         //     one step at a time, and continue with the next step from a reaction to each awaited promise, instead of
         //     blocking until the promise settles. The resources move to a DisposableResourceStack, which keeps the
@@ -282,7 +282,7 @@ impl AsyncDisposableStackPrototype {
             );
         }
 
-        // 4. Let newAsyncDisposableStack be ? OrdinaryCreateFromConstructor(%AsyncDisposableStack%, "%AsyncDisposableStack.prototype%", « [[AsyncDisposableState]], [[DisposeCapability]] »).
+        // 4. Let newAsyncDisposableStack be ? OrdinaryCreateFromConstructor(%AsyncDisposableStack%, "%AsyncDisposableStack.prototype%", Â« [[AsyncDisposableState]], [[DisposeCapability]] Â»).
         // 5. Set newAsyncDisposableStack.[[AsyncDisposableState]] to pending.
         let new_async_disposable_stack = ordinary_create_from_constructor_of(
             vm,
@@ -348,7 +348,7 @@ fn continue_dispose_resources(
     let value = match stack.async_dispose_resources_step(vm, Completion::normal(Value::UNDEFINED), await_completion) {
         Ok(AsyncDisposeResourcesStep::Await(value)) => value,
         Ok(AsyncDisposeResourcesStep::Done) => {
-            // 8. Perform ! Call(promiseCapability.[[Resolve]], undefined, « result »).
+            // 8. Perform ! Call(promiseCapability.[[Resolve]], undefined, Â« result Â»).
             call_function_object(vm, promise_capability.resolve(), Value::UNDEFINED, &[Value::UNDEFINED]).must();
             return;
         }
@@ -374,7 +374,7 @@ fn continue_dispose_resources(
 
     // 3. Let fulfilledClosure be a new Abstract Closure with parameters (v) that captures asyncContext and performs the
     //    following steps when called:
-    // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", « »).
+    // 4. Let onFulfilled be CreateBuiltinFunction(fulfilledClosure, 1, "", Â« Â»).
     let on_fulfilled = NativeFunction::create_anonymous(
         vm,
         (stack, promise_capability),
@@ -391,7 +391,7 @@ fn continue_dispose_resources(
 
     // 5. Let rejectedClosure be a new Abstract Closure with parameters (reason) that captures asyncContext and performs
     //    the following steps when called:
-    // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", « »).
+    // 6. Let onRejected be CreateBuiltinFunction(rejectedClosure, 1, "", Â« Â»).
     let on_rejected = NativeFunction::create_anonymous(
         vm,
         (stack, promise_capability),

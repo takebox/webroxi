@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -54,7 +54,7 @@ void set_rust_panic_callback(RustPanicCallback);
 
 }
 
-extern "C" void ladybird_rust_panic(u8 const*, size_t, u8 const*, size_t, u32, u32, bool (*)());
-extern "C" void ladybird_rust_panic_hook_returned();
-extern "C" void ladybird_rust_panic_may_abort();
-extern "C" void ladybird_rust_panic_will_abort();
+extern "C" void webroxi_rust_panic(u8 const*, size_t, u8 const*, size_t, u32, u32, bool (*)());
+extern "C" void webroxi_rust_panic_hook_returned();
+extern "C" void webroxi_rust_panic_may_abort();
+extern "C" void webroxi_rust_panic_will_abort();

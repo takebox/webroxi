@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -15,18 +15,18 @@ import urllib.request
 from enum import Enum
 from pathlib import Path
 
-LADYBIRD_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
+WEBROXI_SOURCE_DIR = Path(__file__).resolve().parent.parent.parent
 
-VCPKG = LADYBIRD_SOURCE_DIR / "vcpkg.json"
-VCPKG_OVERLAYS_PORTS = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / "overlay-ports"
-VCPKG_REPO = LADYBIRD_SOURCE_DIR / "Build" / "vcpkg-release"
+VCPKG = WEBROXI_SOURCE_DIR / "vcpkg.json"
+VCPKG_OVERLAYS_PORTS = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "vcpkg" / "overlay-ports"
+VCPKG_REPO = WEBROXI_SOURCE_DIR / "Build" / "vcpkg-release"
 VCPKG_BASELINE_URL = "https://raw.githubusercontent.com/microsoft/vcpkg/{}/versions/baseline.json"
-FLATPAK_MANIFEST = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "org.ladybird.Ladybird.json"
-LGPL_LIBRARIES = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "lgpl-libraries.txt"
-CARGO_LOCK = LADYBIRD_SOURCE_DIR / "Cargo.lock"
-CARGO_SOURCES = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "cargo-sources.json"
-GENERATE_CARGO_SOURCES = LADYBIRD_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "generate-cargo-sources.py"
-SELF = "Ladybird"
+FLATPAK_MANIFEST = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "org.webroxi.webroxi.json"
+LGPL_LIBRARIES = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "lgpl-libraries.txt"
+CARGO_LOCK = WEBROXI_SOURCE_DIR / "Cargo.lock"
+CARGO_SOURCES = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "cargo-sources.json"
+GENERATE_CARGO_SOURCES = WEBROXI_SOURCE_DIR / "Meta" / "CMake" / "flatpak" / "generate-cargo-sources.py"
+SELF = "webroxi"
 
 # List of build tools that are not provided by the Flatpak SDK and therefore in the manifest
 # For a vcpkg build these are installed on the host system

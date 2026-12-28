@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -63,7 +63,7 @@ impl AsyncFunctionConstructor {
         );
     }
 
-    // 27.7.1.1 AsyncFunction ( p1, p2, … , pn, body ), https://tc39.es/ecma262/#sec-async-function-constructor-arguments
+    // 27.7.1.1 AsyncFunction ( p1, p2, â€¦ , pn, body ), https://tc39.es/ecma262/#sec-async-function-constructor-arguments
     fn call(function: &NativeFunction, vm: &Vm) -> ThrowCompletionOr<Value> {
         Ok(Value::from_object(Self::construct(
             function,

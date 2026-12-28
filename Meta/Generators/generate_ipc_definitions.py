@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 
-# Copyright (c) 2018-2020, Andreas Kling <andreas@ladybird.org>
-# Copyright (c) 2026-present, the Ladybird developers.
+# Copyright (c) 2018-2020, Andreas Kling <andreas@webroxi.org>
+# Copyright (c) 2026-present, the webroxi developers.
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
@@ -2096,7 +2096,7 @@ def build_rust(out: TextIO, document: Document) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ladybird IPC endpoint compiler")
+    parser = argparse.ArgumentParser(description="webroxi IPC endpoint compiler")
     parser.add_argument("--input", required=True, help="IPC endpoint definition file")
     parser.add_argument("--output", help="Generated header file")
     parser.add_argument("--implementation", help="Generated implementation file")

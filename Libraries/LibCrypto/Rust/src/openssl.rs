@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -844,7 +844,7 @@ pub(crate) fn ec_public_point(nid: c_int, scalar: &[u8]) -> Result<Option<Vec<u8
     // SAFETY: The group is live, and owns its order.
     let order = unsafe { sys::EC_GROUP_get0_order(group.as_ptr()) };
     // SAFETY: Both numbers are live.
-    // NB: SEC 1 requires d to be in [1, n − 1].
+    // NB: SEC 1 requires d to be in [1, n âˆ’ 1].
     if scalar.num_bits() == 0 || unsafe { sys::BN_cmp(scalar.as_ptr(), order) } >= 0 {
         return Ok(None);
     }

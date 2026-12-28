@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -181,7 +181,7 @@ impl ZonedDateTimeConstructor {
         // 2. Set two to ? ToTemporalZonedDateTime(two).
         let two = to_temporal_zoned_date_time(vm, vm.argument(1), Value::UNDEFINED)?;
 
-        // 3. Return 𝔽(CompareEpochNanoseconds(one.[[EpochNanoseconds]], two.[[EpochNanoseconds]])).
+        // 3. Return ð”½(CompareEpochNanoseconds(one.[[EpochNanoseconds]], two.[[EpochNanoseconds]])).
         Ok(Value::from_i32(i32::from(compare_epoch_nanoseconds(
             one.epoch_nanoseconds().big_integer(),
             two.epoch_nanoseconds().big_integer(),

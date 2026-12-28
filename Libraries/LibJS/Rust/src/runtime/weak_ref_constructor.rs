@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -81,7 +81,7 @@ impl WeakRefConstructor {
             return vm.throw_completion(ErrorKind::TypeError, ErrorType::CannotBeHeldWeakly, &[&target]);
         }
 
-        // 3. Let weakRef be ? OrdinaryCreateFromConstructor(NewTarget, "%WeakRef.prototype%", « [[WeakRefTarget]] »).
+        // 3. Let weakRef be ? OrdinaryCreateFromConstructor(NewTarget, "%WeakRef.prototype%", Â« [[WeakRefTarget]] Â»).
         // 4. Perform AddToKeptObjects(target).
         // 5. Set weakRef.[[WeakRefTarget]] to target.
         // 6. Return weakRef.

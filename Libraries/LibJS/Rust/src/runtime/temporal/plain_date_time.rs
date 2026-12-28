@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -133,15 +133,15 @@ pub fn iso_date_time_within_limits(iso_date_time: &ISODateTime) -> bool {
         return false;
     }
 
-    // 2. Let ns be ℝ(GetUTCEpochNanoseconds(isoDateTime)).
+    // 2. Let ns be â„(GetUTCEpochNanoseconds(isoDateTime)).
     let nanoseconds = get_utc_epoch_nanoseconds(iso_date_time);
 
-    // 3. If ns ≤ nsMinInstant - nsPerDay, return false.
+    // 3. If ns â‰¤ nsMinInstant - nsPerDay, return false.
     if nanoseconds <= *DATETIME_NANOSECONDS_MIN {
         return false;
     }
 
-    // 4. If ns ≥ nsMaxInstant + nsPerDay, return false.
+    // 4. If ns â‰¥ nsMaxInstant + nsPerDay, return false.
     if nanoseconds >= *DATETIME_NANOSECONDS_MAX {
         return false;
     }
@@ -240,7 +240,7 @@ pub fn to_temporal_date_time(vm: &Vm, item: Value, options: Value) -> ThrowCompl
         // d. Let calendar be ? GetTemporalCalendarIdentifierWithISODefault(item).
         let calendar = get_temporal_calendar_identifier_with_iso_default(vm, &object)?;
 
-        // e. Let fields be ? PrepareCalendarFields(calendar, item, « YEAR, MONTH, MONTH-CODE, DAY », « HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND », «»).
+        // e. Let fields be ? PrepareCalendarFields(calendar, item, Â« YEAR, MONTH, MONTH-CODE, DAY Â», Â« HOUR, MINUTE, SECOND, MILLISECOND, MICROSECOND, NANOSECOND Â», Â«Â»).
         const CALENDAR_FIELD_NAMES: [CalendarField; 4] = [
             CalendarField::Year,
             CalendarField::Month,
@@ -282,7 +282,7 @@ pub fn to_temporal_date_time(vm: &Vm, item: Value, options: Value) -> ThrowCompl
         return vm.throw_completion(ErrorKind::TypeError, ErrorType::TemporalInvalidPlainDateTime, &[]);
     }
 
-    // 4. Let result be ? ParseISODateTime(item, « TemporalDateTimeString[~Zoned] »).
+    // 4. Let result be ? ParseISODateTime(item, Â« TemporalDateTimeString[~Zoned] Â»).
     let item_string = item.as_string().utf16_string();
     let result = parse_iso_date_time(
         vm,
@@ -363,7 +363,7 @@ pub fn create_temporal_date_time(
     // 2. If newTarget is not present, set newTarget to %Temporal.PlainDateTime%.
     let new_target = new_target.unwrap_or_else(|| realm.intrinsics().temporal_plain_date_time_constructor(vm));
 
-    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainDateTime.prototype%", « [[InitializedTemporalDateTime]], [[ISODateTime]], [[Calendar]] »).
+    // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget, "%Temporal.PlainDateTime.prototype%", Â« [[InitializedTemporalDateTime]], [[ISODateTime]], [[Calendar]] Â»).
     // 4. Set object.[[ISODateTime]] to isoDateTime.
     // 5. Set object.[[Calendar]] to calendar.
     let iso_date_time = *iso_date_time;
@@ -395,7 +395,7 @@ pub fn iso_date_time_to_string(
     // 3. Let dayString be ToZeroPaddedDecimalString(isoDateTime.[[ISODate]].[[Day]], 2).
     let day = iso_date_time.iso_date.day;
 
-    // 4. Let subSecondNanoseconds be isoDateTime.[[Time]].[[Millisecond]] × 10**6 + isoDateTime.[[Time]].[[Microsecond]] × 10**3 + isoDateTime.[[Time]].[[Nanosecond]].
+    // 4. Let subSecondNanoseconds be isoDateTime.[[Time]].[[Millisecond]] Ã— 10**6 + isoDateTime.[[Time]].[[Microsecond]] Ã— 10**3 + isoDateTime.[[Time]].[[Nanosecond]].
     let sub_second_nanoseconds = u64::from(iso_date_time.time.millisecond) * 1_000_000
         + u64::from(iso_date_time.time.microsecond) * 1000
         + u64::from(iso_date_time.time.nanosecond);
@@ -423,7 +423,7 @@ pub fn compare_iso_date_time(iso_date_time1: &ISODateTime, iso_date_time2: &ISOD
     // 1. Let dateResult be CompareISODate(isoDateTime1.[[ISODate]], isoDateTime2.[[ISODate]]).
     let date_result = compare_iso_date(iso_date_time1.iso_date, iso_date_time2.iso_date);
 
-    // 2. If dateResult ≠ 0, return dateResult.
+    // 2. If dateResult â‰  0, return dateResult.
     if date_result != 0 {
         return date_result;
     }
@@ -630,7 +630,7 @@ pub fn difference_temporal_plain_date_time(
     // 3. Let resolvedOptions be ? GetOptionsObject(options).
     let resolved_options = get_options_object(vm, options)?;
 
-    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATETIME, « », NANOSECOND, DAY).
+    // 4. Let settings be ? GetDifferenceSettings(operation, resolvedOptions, DATETIME, Â« Â», NANOSECOND, DAY).
     let settings = get_difference_settings(
         vm,
         operation,

@@ -1,5 +1,5 @@
-/*
- * Copyright (c) 2026-present, the Ladybird developers.
+﻿/*
+ * Copyright (c) 2026-present, the webroxi developers.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -154,7 +154,7 @@ impl StringConstructor {
 
         // 2. For each element next of codeUnits, do
         for i in 0..vm.argument_count() {
-            // a. Let nextCU be the code unit whose numeric value is ℝ(? ToUint16(next)).
+            // a. Let nextCU be the code unit whose numeric value is â„(? ToUint16(next)).
             let next_code_unit = vm.argument(i).to_u16(vm)?;
 
             // b. Set result to the string-concatenation of result and nextCU.
@@ -184,13 +184,13 @@ impl StringConstructor {
                 return vm.throw_completion(ErrorKind::RangeError, ErrorType::InvalidCodePoint, &[&next_code_point]);
             }
 
-            // c. If ℝ(nextCP) < 0 or ℝ(nextCP) > 0x10FFFF, throw a RangeError exception.
+            // c. If â„(nextCP) < 0 or â„(nextCP) > 0x10FFFF, throw a RangeError exception.
             let code_point = next_code_point.as_f64();
             if !(0.0..=f64::from(0x10FFFF)).contains(&code_point) {
                 return vm.throw_completion(ErrorKind::RangeError, ErrorType::InvalidCodePoint, &[&next_code_point]);
             }
 
-            // d. Set result to the string-concatenation of result and UTF16EncodeCodePoint(ℝ(nextCP)).
+            // d. Set result to the string-concatenation of result and UTF16EncodeCodePoint(â„(nextCP)).
             builder.append_code_point(code_point as u32);
         }
 
@@ -222,7 +222,7 @@ impl StringConstructor {
         // 4. Let literalCount be ? LengthOfArrayLike(literals).
         let literal_count = length_of_array_like(vm, &literals)?;
 
-        // 5. If literalCount ≤ 0, return the empty String.
+        // 5. If literalCount â‰¤ 0, return the empty String.
         if literal_count == 0 {
             return Ok(Value::from_string(vm.empty_string()));
         }
@@ -233,7 +233,7 @@ impl StringConstructor {
         // 7. Let nextIndex be 0.
         // 8. Repeat,
         for i in 0..literal_count {
-            // a. Let nextLiteralVal be ? Get(literals, ! ToString(𝔽(nextIndex))).
+            // a. Let nextLiteralVal be ? Get(literals, ! ToString(ð”½(nextIndex))).
             let next_literal_value = literals.get(vm, &PropertyKey::from_number(i))?;
 
             // b. Let nextLiteral be ? ToString(nextLiteralVal).

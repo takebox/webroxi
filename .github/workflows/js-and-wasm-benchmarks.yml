@@ -1,4 +1,4 @@
-name: 'JS benchmarks'
+﻿name: 'JS benchmarks'
 
 on:
   workflow_run:
@@ -9,7 +9,7 @@ on:
 jobs:
   js-benchmarks:
     runs-on: ${{ fromJSON(matrix.runner_labels) }}
-    if: ${{ github.repository == 'LadybirdBrowser/ladybird' && github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.repository == 'webroxiBrowser/webroxi' && github.event.workflow_run.conclusion == 'success' }}
     name: ${{ matrix.os_name }}, ${{ matrix.arch }}
     container: ${{ fromJSON(matrix.container) }}
 
@@ -20,7 +20,7 @@ jobs:
         arch: ['x86_64']
         package_type: ['Linux-x86_64']
         runner_labels: ['["ubuntu-24.04-internal", "js-benchmarks", "self-hosted"]']
-        container: ['{"image":"ghcr.io/ladybirdbrowser/ladybird-ci:2026.12.01"}']
+        container: ['{"image":"ghcr.io/webroxibrowser/webroxi-ci:2026.12.01"}']
 
         include:
           - os_name: 'macOS'
@@ -34,10 +34,10 @@ jobs:
       contents: read
 
     steps:
-      - name: 'Checkout LadybirdBrowser/js-benchmarks'
+      - name: 'Checkout webroxiBrowser/js-benchmarks'
         uses: actions/checkout@v7.0.1
         with:
-          repository: LadybirdBrowser/js-benchmarks
+          repository: webroxiBrowser/js-benchmarks
           path: js-benchmarks
           ref: master
 
@@ -52,14 +52,14 @@ jobs:
         uses: dawidd6/action-download-artifact@v28
         with:
           run_id: ${{ github.event.workflow_run.id }}
-          name: ladybird-js-${{ matrix.package_type }}
+          name: webroxi-js-${{ matrix.package_type }}
           path: js-repl
 
       - name: 'Extract JS repl'
         shell: bash
         run: |
           cd js-repl
-          tar -xvzf ladybird-js-${{ matrix.os_name }}-${{ matrix.arch }}.tar.gz
+          tar -xvzf webroxi-js-${{ matrix.os_name }}-${{ matrix.arch }}.tar.gz
 
       - name: 'Determine JS repl build commit hash'
         id: js-build-commit
@@ -72,7 +72,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v28
         with:
           run_id: ${{ github.event.workflow_run.id }}
-          name: ladybird-wasm-${{ matrix.package_type }}
+          name: webroxi-wasm-${{ matrix.package_type }}
           path: wasm-repl
           if_no_artifact_found: warn
 
@@ -81,7 +81,7 @@ jobs:
         shell: bash
         run: |
           cd wasm-repl
-          tar -xvzf ladybird-wasm-${{ matrix.os_name }}-${{ matrix.arch }}.tar.gz
+          tar -xvzf webroxi-wasm-${{ matrix.os_name }}-${{ matrix.arch }}.tar.gz
 
       - name: 'Run the benchmarks'
         shell: bash
