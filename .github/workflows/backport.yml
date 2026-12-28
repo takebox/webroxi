@@ -1,4 +1,4 @@
-﻿name: Backport
+name: Backport
 
 # Labeling a PR to master with `backport 2026.46` cherry-picks its commits onto release/2026.46 once it is merged, or
 # right away if it already is, with `git cherry-pick -x`, and opens a PR against that release branch from a branch named
@@ -160,7 +160,7 @@ jobs:
     steps:
       - name: 'Create a token for the webroxi Backport app'
         id: app-token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.BACKPORT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BACKPORT_APP_PRIVATE_KEY }}
