@@ -1,4 +1,4 @@
-﻿name: Backport
+name: Backport
 
 # Labeling a PR to master with `backport 2026.46` cherry-picks its commits onto release/2026.46 once it is merged, or
 # right away if it already is, with `git cherry-pick -x`, and opens a PR against that release branch from a branch named
@@ -172,7 +172,7 @@ jobs:
 
       - name: 'Create the backport PRs'
         id: backport
-        uses: korthout/backport-action@v5.0.0
+        uses: korthout/backport-action@v5.1.0
         with:
           github_token: ${{ steps.app-token.outputs.token }}
           label_pattern: ''
